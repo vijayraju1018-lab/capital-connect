@@ -245,7 +245,7 @@ async function main(): Promise<void> {
         dbName: 'lbi_demo',
         aiProvider: process.env.AI_PROVIDER ?? 'none',
         geminiKeyConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
-        geminiModel: process.env.GEMINI_MODEL?.trim() || 'gemini-3.8-flash',
+        geminiModel: process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash',
         grokKeyConfigured: Boolean(process.env.GROK_API_KEY?.trim()),
         businessId: seeded.businessId,
         healthUrl: `http://127.0.0.1:${port}/api/v1/health`,

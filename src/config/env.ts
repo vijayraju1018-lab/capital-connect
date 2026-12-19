@@ -8,8 +8,12 @@ const DEFAULT_DB_BY_ENV = {
   production: 'lbi_prod',
 } as const;
 
+const PLACEHOLDER_SECRET_PATTERN = /^(your_[a-z0-9_]+|replace_me|change_me|<[^>]+>)$/i;
+
 const emptyStringToUndefined = (val: unknown): unknown =>
-  typeof val === 'string' && val.trim() === '' ? undefined : val;
+  typeof val === 'string' && (val.trim() === '' || PLACEHOLDER_SECRET_PATTERN.test(val.trim()))
+    ? undefined
+    : val;
 
 const optionalTrimmedString = z.preprocess(
   emptyStringToUndefined,
@@ -56,7 +60,7 @@ const envSchema = z
     GEMINI_API_KEY: optionalTrimmedString,
     GEMINI_MODEL: z.preprocess(
       emptyStringToUndefined,
-      z.string().trim().min(1).default('gemini-3.8-flash')
+      z.string().trim().min(1).default('gemini-2.5-flash')
     ),
     OPENAI_API_KEY: optionalTrimmedString,
     OPENAI_BASE_URL: z.string().trim().url().default('https://api.openai.com/v1'),

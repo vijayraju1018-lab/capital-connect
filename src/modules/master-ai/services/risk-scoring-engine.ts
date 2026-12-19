@@ -574,9 +574,14 @@ export async function computeAuthorizedR2RiskScore(params: {
     : expenses
         .filter((e) => e.paymentStatus === 'overdue')
         .reduce((s, e) => s + Number(decimal128ToMinorUnits(e.amount)), 0);
-  const totalObligations = finAnalytics
-    ? Number(parseMoneyToMinorUnits(finAnalytics.outstandingPayments.totalObligationsTracked, { allowZero: true }))
-    : unpaidBillsPaise;
+  const totalObligations =
+    finAnalytics?.outstandingPayments.totalObligationsTracked != null
+      ? Number(
+          parseMoneyToMinorUnits(finAnalytics.outstandingPayments.totalObligationsTracked, {
+            allowZero: true,
+          }),
+        )
+      : unpaidBillsPaise;
 
   const workingCapitalRatio =
     unpaidBillsPaise > 0

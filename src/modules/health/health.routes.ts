@@ -1,9 +1,10 @@
 import { Router } from 'express';
-import { getHealth, getReadiness } from './health.controller';
+import { getDependenciesHealth, getHealth, getReadiness } from './health.controller';
 
 const healthRouter = Router();
 
 healthRouter.get('/', getHealth);
 healthRouter.get('/ready', getReadiness);
+healthRouter.get('/dependencies', getDependenciesHealth);
 
 export { healthRouter };

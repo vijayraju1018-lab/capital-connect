@@ -1,4 +1,14 @@
+import dns from 'node:dns';
+import net from 'node:net';
 import { ApiError, Content, GenerateContentConfig, GenerateContentResponse, GoogleGenAI } from '@google/genai';
+
+// Prefer IPv4 on hosts where IPv6 routes to generativelanguage.googleapis.com black-hole
+try {
+  dns.setDefaultResultOrder('ipv4first');
+  net.setDefaultAutoSelectFamily(false);
+} catch {
+  // Ignore on runtimes that disallow mutating DNS/socket defaults
+}
 import {
   BadGatewayError,
   GatewayTimeoutError,

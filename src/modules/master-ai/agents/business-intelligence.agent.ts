@@ -1,6 +1,6 @@
 import { CurrencyCode } from '../../../core/types';
 import { PERMISSIONS } from '../../auth/permissions';
-import { UnconfiguredAiProvider } from '../../business-owner/ai/openai-compatible-ai.provider';
+import { MasterAiAgentAdapter } from '../../business-owner/ai/master-ai-agent.interface';
 import {
   BusinessModel,
   ExpenseRecordModel,
@@ -1049,6 +1049,10 @@ export const businessIntelligenceAgent: RegisteredAgent = {
       permissions: [...context.permissions],
       isVerified: true,
     };
+    const deterministicOnlyAdapter: MasterAiAgentAdapter = {
+      isAvailable: () => false,
+      analyzeFinancialFindings: async () => null,
+    };
     const rca =
       capability === 'business_root_cause_analysis'
         ? await runRootCauseAnalysis(
@@ -1064,7 +1068,7 @@ export const businessIntelligenceAgent: RegisteredAgent = {
               includeAiNarrative: false,
             },
             actor,
-            new UnconfiguredAiProvider(),
+            deterministicOnlyAdapter,
             input.requestId,
           )
         : await getBusinessInsights(
@@ -1080,7 +1084,7 @@ export const businessIntelligenceAgent: RegisteredAgent = {
               includeAiNarrative: false,
             },
             actor,
-            new UnconfiguredAiProvider(),
+            deterministicOnlyAdapter,
             input.requestId,
           );
 

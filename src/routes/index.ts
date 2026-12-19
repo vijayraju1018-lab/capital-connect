@@ -9,11 +9,6 @@ import {
   SharedAuthConfig,
 } from '../modules/auth';
 import {
-  AuthEmailAdapter,
-  createAuthRouter,
-  SharedAuthConfig,
-} from '../modules/auth';
-import {
   AiProviderContract,
   CentralRiskAssessmentAdapter,
   MasterAiAgentAdapter,
@@ -97,6 +92,8 @@ export function buildModuleRegistrations(
     storage: options.documentStorage,
     aiProvider: options.aiProvider,
     aiRateLimitMaxPerMinute: options.aiRateLimitMaxPerMinute,
+    riskAssessmentAdapter: options.riskAssessmentAdapter,
+    masterAiAgent: options.masterAiAgent,
     emailProvider: options.emailProvider,
   });
 
@@ -107,15 +104,6 @@ export function buildModuleRegistrations(
   }
 
   return [
-    {
-      name: 'auth',
-      owner: 'shared',
-      basePath: '/auth',
-      router: createAuthRouter({
-        config: options.authConfig,
-        emailAdapter: options.authEmailAdapter,
-      }),
-    },
     {
       name: 'health',
       owner: 'shared',
