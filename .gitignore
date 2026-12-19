@@ -14,13 +14,14 @@ node_modules/
 .env.demo.local
 .env.production
 .env.production.local
+.env.*.local
 *.pem
 *.key
 *.crt
 
 # Build outputs
-dist/
 build/
+dist/
 out/
 .vite/
 *.tsbuildinfo
@@ -35,6 +36,9 @@ test-results/
 logs/
 *.log
 npm-debug.log*
+
+# Local uploads
+uploads/
 
 # OS & Editor
 .DS_Store

@@ -1,4 +1,4 @@
-# LBI — Local Business Investor
+# capital-connect
 
 LBI is intended to be a local business management, discovery, analytics, and investor-intelligence platform. The initial market is Andhra Pradesh, India, with a path to Pan-India expansion.
 
@@ -34,7 +34,7 @@ C:\Projects\LBI
 ├── documentation/
 │   ├── original-references/  # Preserved source documents; do not edit
 │   ├── architecture/        # Approved architecture and interface decisions
-│   └── reports/             # Verification and project reports
+│   └── reports/               # Verification and project reports
 ├── LBI-REBUILD-BASELINE.md
 ├── LBI-REBUILD-ROADMAP.md
 └── README.md

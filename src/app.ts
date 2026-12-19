@@ -1,0 +1,66 @@
+import compression from 'compression';
+import cors from 'cors';
+import express, { Express } from 'express';
+import helmet from 'helmet';
+import morgan from 'morgan';
+import { env } from './config';
+import { ForbiddenError } from './core/errors';
+import { errorHandler, nosqlSanitizer, notFoundHandler, requestId } from './core/middlewares';
+import { ApiRouterOptions, createApiRouter } from './routes';
+
+export interface CreateAppOptions {
+  routerOptions?: ApiRouterOptions;
+}
+
+/**
+ * Builds and configures the Express application instance without binding a network port.
+ */
+export function createApp(options: CreateAppOptions = {}): Express {
+  const app = express();
+
+  app.disable('x-powered-by');
+  app.set('trust proxy', 1);
+
+  app.use(requestId);
+  app.use(
+    helmet({
+      frameguard: { action: 'deny' },
+      referrerPolicy: { policy: 'no-referrer' },
+      noSniff: true,
+    })
+  );
+  app.use(
+    cors({
+      origin: (origin, callback) => {
+        // Allow server-to-server, curl, and Postman requests without an Origin header.
+        if (!origin) {
+          callback(null, true);
+          return;
+        }
+
+        if (env.corsOrigins.includes(origin)) {
+          callback(null, true);
+          return;
+        }
+
+        callback(new ForbiddenError(`CORS origin not allowed: ${origin}`, 'CORS_ORIGIN_FORBIDDEN'));
+      },
+      credentials: true,
+    })
+  );
+  app.use(compression());
+  app.use(express.json({ limit: '1mb' }));
+  app.use(express.urlencoded({ extended: true, limit: '1mb' }));
+  app.use(nosqlSanitizer);
+
+  if (env.NODE_ENV !== 'test') {
+    app.use(morgan(env.NODE_ENV === 'development' ? 'dev' : 'combined'));
+  }
+
+  app.use(env.API_PREFIX, createApiRouter(options.routerOptions));
+
+  app.use(notFoundHandler);
+  app.use(errorHandler);
+
+  return app;
+}
