@@ -1,0 +1,39 @@
+
+import { z } from "zod";
+
+export const createInvestorSchema = z.object({
+  fullName: z.string().trim().min(3).max(100),
+
+  investorType: z.enum([
+    "INDIVIDUAL",
+    "INSTITUTIONAL"
+  ]).default("INDIVIDUAL"),
+
+  mobileNumber: z.string().optional(),
+
+  country: z.string().default("India"),
+
+  state: z.string().optional(),
+  city: z.string().optional(),
+
+  investmentExperience: z.string().optional(),
+
+  riskProfile: z.enum([
+    "LOW",
+    "MEDIUM",
+    "HIGH"
+  ]).default("MEDIUM"),
+
+  preferredIndustries: z.array(
+    z.string().trim()
+  ).default([]),
+
+  preferredInvestmentRange: z.object({
+    min: z.number().nonnegative(),
+    max: z.number().positive(),
+    currency: z.string().default("INR")
+  }).refine(
+    value => value.max >= value.min,
+    "Maximum investment must be greater than or equal to minimum"
+  ).optional()
+});

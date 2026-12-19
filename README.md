@@ -42,6 +42,30 @@ C:\Projects\LBI
 
 This is the proposed organization, not a claim that the listed components are implemented. The corresponding top-level folders already exist in the workspace; their present contents and provenance have not been validated.
 
+## Existing Investor FastAPI backend
+
+A separate Investor FastAPI application is present under `capital-connect-investor/app`. Its setup and test instructions are documented here for that artifact; its presence does not change the proposed architecture or establish that the broader product requirements are implemented. Python 3.11+ is required (Python 3.14 was verified). From the repository root, create a local environment and install its pinned runtime dependencies:
+
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r capital-connect-investor\requirements.txt
+```
+
+Run tests from the application directory:
+
+```powershell
+Set-Location capital-connect-investor\app
+..\..\.venv\Scripts\python.exe -m unittest tests.test_main -v
+```
+
+Start the app from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn main:app --app-dir capital-connect-investor\app --host 127.0.0.1 --port 8000
+```
+
+The health endpoints are `/health/live` and `/health/ready`. See [HYBRID_BACKEND_INTEGRATION_AUDIT.md](HYBRID_BACKEND_INTEGRATION_AUDIT.md) for repository and integration status.
+
 ## Data and safety boundaries
 
 - Keep development (`lbi_dev`), test (`lbi_test`), and synthetic demo (`lbi_demo`) data strictly separate. Never use demo records as real business or investor data.

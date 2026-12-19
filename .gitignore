@@ -3,21 +3,25 @@ node_modules/
 .pnp
 .pnp.js
 
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
 # Environment & Secrets (NEVER commit real credentials)
-.env
-.env.local
-.env.development
-.env.development.local
-.env.test
-.env.test.local
-.env.demo
-.env.demo.local
-.env.production
-.env.production.local
-.env.*.local
+.env*
 *.pem
 *.key
 *.crt
+*.p12
+*.pfx
+**/credentials.*
+**/secrets.*
 
 # Build outputs
 build/
@@ -28,6 +32,7 @@ out/
 
 # Test & coverage artifacts
 coverage/
+.coverage
 playwright-report/
 test-results/
 .vitest/
