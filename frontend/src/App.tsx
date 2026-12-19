@@ -28,24 +28,28 @@ const PORTAL_CARDS = [
   {
     name: 'Business Owner Portal',
     path: '/owner',
+    icon: 'storefront',
     summary:
       'Business onboarding, Indian financial records, industrial operations, BI analytics, AI analyst & public website publishing.',
   },
   {
     name: 'Investor Portal',
     path: '/investor',
+    icon: 'trending_up',
     summary:
       'Investor KYC onboarding, verified business discovery, due diligence, watchlists, comparisons, portfolio & AI research.',
   },
   {
     name: 'Admin Portal',
     path: '/admin',
+    icon: 'admin_panel_settings',
     summary:
       'Role-scoped governance, business & investor verification queues, opportunity review, compliance, support & immutable audits.',
   },
   {
     name: 'Customer Portal',
     path: '/customer',
+    icon: 'group',
     summary:
       'Local business discovery, public business websites, saved listings, enquiry & appointment threads, notifications & support.',
   },
@@ -117,6 +121,9 @@ function HomePage() {
       <section aria-label="LBI Portals" className="lbi-grid">
         {PORTAL_CARDS.map((portal) => (
           <article key={portal.name} className="lbi-card">
+            <div className="lbi-portal-icon" aria-hidden="true">
+              <span className="material-symbols-outlined">{portal.icon}</span>
+            </div>
             <h3>{portal.name}</h3>
             <p className="lbi-muted">{portal.summary}</p>
             <Link to={portal.path} className="lbi-nav-link">

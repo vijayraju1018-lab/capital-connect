@@ -35,7 +35,13 @@ export function InvestorPortalPage() {
   const [dossier, setDossier] = useState<OpportunityDossier | null>(null);
   const [aiResearch, setAiResearch] = useState<InvestorAiResearchResponse | null>(null);
   const [watchlist, setWatchlist] = useState<
-    Array<{ id: string; businessId: string; folderName: string; privateNotes?: string }>
+    Array<{
+      id: string;
+      businessId: string;
+      businessName?: string;
+      folderName: string;
+      privateNotes?: string;
+    }>
   >([]);
   const [comparisons, setComparisons] = useState<
     Array<{
@@ -56,6 +62,9 @@ export function InvestorPortalPage() {
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [noteTitle, setNoteTitle] = useState('');
   const [noteContent, setNoteContent] = useState('');
+  const [eoiAmountRupees, setEoiAmountRupees] = useState('500000');
+  const [eoiNote, setEoiNote] = useState('');
+  const [panInput, setPanInput] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [investorType, setInvestorType] = useState('INDIVIDUAL');
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
@@ -177,6 +186,41 @@ export function InvestorPortalPage() {
       await loadDashboard();
     } catch (err) {
       setError(err instanceof ApiRequestError ? err.message : 'Unable to update investor profile.');
+    }
+  };
+
+  const handleSubmitKyc = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!accessToken || !panInput.trim()) return;
+    setError(null);
+    try {
+      await investorApi.submitKyc(accessToken, {
+        pan: panInput.trim().toUpperCase(),
+        documentStorageKeys: ['private/kyc/pan-card.pdf'],
+      });
+      setStatusMsg('Investor KYC submitted for manual administrative review.');
+      await loadDashboard();
+    } catch (err) {
+      setError(err instanceof ApiRequestError ? err.message : 'Unable to submit KYC.');
+    }
+  };
+
+  const handleSubmitInterest = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!accessToken || !selectedBizId) return;
+    setError(null);
+    try {
+      await investorApi.submitInterest(accessToken, {
+        businessId: selectedBizId,
+        interestType: 'EXPRESSION_OF_INTEREST',
+        proposedAmountPaise: Math.max(0, Math.round(Number(eoiAmountRupees || 0) * 100)),
+        note: eoiNote.trim() || 'Non-binding expression of interest submitted via Investor Portal.',
+      });
+      setEoiNote('');
+      setStatusMsg('Non-binding expression of interest submitted to business owner.');
+      await loadDashboard();
+    } catch (err) {
+      setError(err instanceof ApiRequestError ? err.message : 'Unable to submit interest.');
     }
   };
 
@@ -390,6 +434,35 @@ export function InvestorPortalPage() {
                 </div>
               )}
 
+              <form onSubmit={handleSubmitInterest} className="lbi-form">
+                <h4>Submit Non-Binding Expression of Interest</h4>
+                <p className="lbi-muted">
+                  Informational expression only. No real-money securities trading or withdrawals.
+                </p>
+                <div className="lbi-grid">
+                  <label className="lbi-field">
+                    <span>Indicative Amount (INR)</span>
+                    <input
+                      type="number"
+                      min="0"
+                      value={eoiAmountRupees}
+                      onChange={(e) => setEoiAmountRupees(e.target.value)}
+                    />
+                  </label>
+                  <label className="lbi-field">
+                    <span>Message to Business Owner</span>
+                    <input
+                      value={eoiNote}
+                      onChange={(e) => setEoiNote(e.target.value)}
+                      placeholder="Request financial statements or site visit"
+                    />
+                  </label>
+                </div>
+                <button type="submit" className="lbi-btn">
+                  Submit Non-Binding Interest
+                </button>
+              </form>
+
               <form onSubmit={handleSaveNote} className="lbi-form">
                 <h4>Private Due-Diligence Note (Visible Only to You)</h4>
                 <label className="lbi-field">
@@ -438,7 +511,7 @@ export function InvestorPortalPage() {
                     }
                   />
                   <span>
-                    [{w.folderName}] Business {w.businessId}
+                    [{w.folderName}] {w.businessName ?? `Business ${w.businessId}`}
                   </span>
                 </label>
               ))}
@@ -514,6 +587,23 @@ export function InvestorPortalPage() {
             </label>
             <button type="submit" className="lbi-btn">
               Save Investor Profile
+            </button>
+          </form>
+
+          <hr className="lbi-divider" />
+          <h4>Submit KYC Verification (Manual Admin Review)</h4>
+          <form onSubmit={handleSubmitKyc} className="lbi-form">
+            <label className="lbi-field">
+              <span>Indian PAN Number (stored hashed + masked)</span>
+              <input
+                required
+                value={panInput}
+                onChange={(e) => setPanInput(e.target.value)}
+                placeholder="ABCDE1234F"
+              />
+            </label>
+            <button type="submit" className="lbi-btn">
+              Submit KYC for Verification
             </button>
           </form>
         </section>

@@ -17,11 +17,16 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="lbi-shell">
       <header className="lbi-header">
-        <div>
-          <Link to="/" className="lbi-brand-link">
-            <h1 className="lbi-title">LBI — Local Business Investor</h1>
-          </Link>
-          <p className="lbi-tagline">One Platform. Every Local Business. More Opportunities.</p>
+        <div className="lbi-brand-wrap">
+          <div className="lbi-monogram" aria-hidden="true">
+            LBI
+          </div>
+          <div>
+            <Link to="/" className="lbi-brand-link">
+              <h1 className="lbi-title">LBI — Local Business Investor</h1>
+            </Link>
+            <p className="lbi-tagline">One Platform. Every Local Business. More Opportunities.</p>
+          </div>
         </div>
 
         <nav className="lbi-nav" aria-label="Primary navigation">
