@@ -1,6 +1,12 @@
 import { Router } from 'express';
 import { AuthMiddlewareContract } from '../core/types';
 import {
+  AuthEmailAdapter,
+  createAuthRouter,
+  createCoreAdminRouter,
+  SharedAuthConfig,
+} from '../modules/auth';
+import {
   AiProviderContract,
   DocumentStorageProvider,
   NotificationDeliveryProvider,
@@ -17,6 +23,8 @@ export interface ModuleRouteRegistration {
 
 export interface ApiRouterOptions {
   auth?: AuthMiddlewareContract;
+  authConfig?: SharedAuthConfig;
+  authEmailAdapter?: AuthEmailAdapter;
   documentStorage?: DocumentStorageProvider;
   aiProvider?: AiProviderContract;
   aiRateLimitMaxPerMinute?: number;
@@ -52,6 +60,24 @@ export function buildModuleRegistrations(
       router: healthRouter,
     },
     {
+      name: 'auth',
+      owner: 'Srinu',
+      basePath: '/auth',
+      router: createAuthRouter({
+        config: options.authConfig,
+        emailAdapter: options.authEmailAdapter,
+      }),
+    },
+    {
+      name: 'admin',
+      owner: 'Srinu',
+      basePath: '/admin',
+      router: createCoreAdminRouter({
+        config: options.authConfig,
+        emailAdapter: options.authEmailAdapter,
+      }),
+    },
+    {
       name: 'business-owner',
       owner: 'Lasya',
       basePath: '/business-owner',
@@ -63,8 +89,7 @@ export function buildModuleRegistrations(
         emailProvider: options.emailProvider,
       }),
     },
-    // Future team module mounts (to be enabled as each module is implemented):
-    // { name: 'auth', owner: 'Srinu', basePath: '/auth', router: authRouter },
+    // Future team module mount (next phase — Vijay Raju):
     // { name: 'investor', owner: 'Vijay Raju', basePath: '/investor', router: investorRouter },
   ];
 }

@@ -1,5 +1,5 @@
 import http from 'node:http';
-import { createApp } from './app';
+import { createIntegratedApp } from './app';
 import { connectDatabase, disconnectDatabase, env } from './config';
 import { logger } from './core/utils';
 
@@ -50,7 +50,7 @@ async function startServer(): Promise<void> {
   try {
     await connectDatabase();
 
-    const app = createApp();
+    const app = createIntegratedApp();
     server = app.listen(env.PORT, () => {
       logger.info('LBI backend server started', {
         port: env.PORT,
