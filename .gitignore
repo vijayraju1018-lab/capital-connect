@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs and coverage
+logs/
+*.log
+coverage/
+
+# Local uploads
+uploads/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
