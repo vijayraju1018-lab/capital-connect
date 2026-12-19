@@ -194,6 +194,20 @@ export function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="*"
+          element={
+            <section className="lbi-card" role="status">
+              <h2>404 — Page Not Found</h2>
+              <p className="lbi-muted">
+                The requested LBI route does not exist or is not accessible.
+              </p>
+              <Link to="/" className="lbi-btn">
+                Return to Home
+              </Link>
+            </section>
+          }
+        />
       </Routes>
     </Layout>
   );

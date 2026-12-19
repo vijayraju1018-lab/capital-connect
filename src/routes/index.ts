@@ -25,6 +25,13 @@ import {
   createPublicWebsiteRouter,
 } from '../modules/public-website/public-website.module';
 import { createSupportRouter } from '../modules/support/support.module';
+import { createDealsRouter } from '../modules/deals/deals.module';
+import { createDocumentsRouter } from '../modules/documents';
+import {
+  createMasterAiRouter,
+  MasterAiAgentRegistry,
+  MasterAiProviderService,
+} from '../modules/master-ai';
 
 export interface ModuleRouteRegistration {
   name: string;
@@ -40,7 +47,10 @@ export interface ApiRouterOptions {
   documentStorage?: DocumentStorageProvider;
   aiProvider?: AiProviderContract;
   aiRateLimitMaxPerMinute?: number;
+  documentUploadRateLimitMaxPerMinute?: number;
   emailProvider?: NotificationDeliveryProvider;
+  masterAiRegistry?: MasterAiAgentRegistry;
+  masterAiProviderService?: MasterAiProviderService;
 }
 
 /**
@@ -144,6 +154,33 @@ export function buildModuleRegistrations(
       owner: 'Lasya',
       basePath: '/business-owner',
       router: businessOwnerCombinedRouter,
+    },
+    {
+      name: 'documents',
+      owner: 'Srinu',
+      basePath: '/documents',
+      router: createDocumentsRouter({
+        authConfig: options.authConfig,
+        storage: options.documentStorage,
+        uploadRateLimitMaxPerMinute: options.documentUploadRateLimitMaxPerMinute,
+      }),
+    },
+    {
+      name: 'deals',
+      owner: 'Srinu + Vijay + Sahithi',
+      basePath: '/deals',
+      router: createDealsRouter(options.authConfig),
+    },
+    {
+      name: 'master-ai',
+      owner: 'Srinu',
+      basePath: '/ai',
+      router: createMasterAiRouter({
+        authConfig: options.authConfig,
+        registry: options.masterAiRegistry,
+        providerService: options.masterAiProviderService,
+        rateLimitMaxPerMinute: options.aiRateLimitMaxPerMinute,
+      }),
     },
   ];
 }

@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { BadRequestError, ConflictError, NotFoundError } from '../../../core/errors';
 import { AuthenticatedUser } from '../../../core/types';
 import {
@@ -16,6 +17,8 @@ import {
 } from '../validators/business-owner.validators';
 import { validateAndNormalizeDocumentFilename } from '../middlewares/document-upload.middleware';
 import { recordAuditEvent } from './audit-log.service';
+import { allocateNextDocumentVersion } from '../../documents/document-version-counter.model';
+import { assertDocumentIntegrityOrThrow } from '../../documents/document-storage.security';
 
 export interface SafeDocumentDto {
   id: string;
@@ -112,24 +115,37 @@ export async function uploadBusinessDocument(params: {
     buffer: file.buffer,
   });
 
-  let nextVersion = 1;
   const allowsMultiple = MULTI_FILE_DOCUMENT_TYPES.includes(metadata.documentType);
+  const logicalDocumentId = allowsMultiple
+    ? `doc_${business._id.toString()}_${metadata.documentType}_${crypto.randomUUID().slice(0, 12)}`
+    : `doc_${business._id.toString()}_${metadata.documentType}`;
 
+  let nextVersion = 1;
   if (!allowsMultiple) {
-    const previousActive = await BusinessDocumentRecordModel.findOne({
+    const previousLatest = await BusinessDocumentRecordModel.findOne({
       businessId: business._id,
       documentType: metadata.documentType,
-      isActive: true,
     }).sort({ version: -1 });
-
-    if (previousActive) {
-      nextVersion = previousActive.version + 1;
-      previousActive.isActive = false;
-      await previousActive.save();
-    }
+    nextVersion = await allocateNextDocumentVersion(
+      logicalDocumentId,
+      previousLatest?.version ?? 0,
+    );
+    await BusinessDocumentRecordModel.updateMany(
+      {
+        businessId: business._id,
+        documentType: metadata.documentType,
+        isActive: true,
+        version: { $lt: nextVersion },
+      },
+      { $set: { isActive: false } },
+    );
+  } else {
+    nextVersion = await allocateNextDocumentVersion(logicalDocumentId, 0);
   }
 
   const record = await BusinessDocumentRecordModel.create({
+    logicalDocumentId,
+    documentScope: 'BUSINESS',
     businessId: business._id,
     ownerId: business.ownerId,
     documentType: metadata.documentType,
@@ -145,6 +161,7 @@ export async function uploadBusinessDocument(params: {
       sha256Checksum: stored.sha256Checksum,
     },
     verificationStatus: 'pending',
+    accessClassification: 'OWNER_PRIVATE',
     version: nextVersion,
     uploadedBy: actor.userId,
     isActive: true,
@@ -170,6 +187,10 @@ export async function uploadBusinessDocument(params: {
   return toSafeDocumentDto(record);
 }
 
+export interface SafeDocumentVersionDto extends SafeDocumentDto {
+  isLatest: boolean;
+}
+
 export async function listBusinessDocuments(businessId: string): Promise<SafeDocumentDto[]> {
   const docs = await BusinessDocumentRecordModel.find({
     businessId,
@@ -177,6 +198,27 @@ export async function listBusinessDocuments(businessId: string): Promise<SafeDoc
   }).sort({ createdAt: -1 });
 
   return docs.map(toSafeDocumentDto);
+}
+
+export async function listBusinessDocumentVersions(
+  businessId: string,
+  documentType?: string
+): Promise<SafeDocumentVersionDto[]> {
+  const query: Record<string, unknown> = { businessId };
+  if (documentType && documentType.trim().length > 0) {
+    query.documentType = documentType.trim();
+  }
+
+  const docs = await BusinessDocumentRecordModel.find(query).sort({
+    documentType: 1,
+    version: -1,
+    createdAt: -1,
+  });
+
+  return docs.map((doc) => ({
+    ...toSafeDocumentDto(doc),
+    isLatest: doc.isActive,
+  }));
 }
 
 export async function getBusinessDocumentMetadata(
@@ -217,6 +259,7 @@ export async function downloadBusinessDocument(
   }
 
   const buffer = await storage.readBuffer(doc.fileMetadata.storageKey);
+  assertDocumentIntegrityOrThrow(buffer, doc.fileMetadata.sha256Checksum);
 
   return {
     buffer,

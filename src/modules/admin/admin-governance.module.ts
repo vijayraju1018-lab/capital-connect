@@ -16,6 +16,7 @@ import {
   toSafeUserView,
   UserModel,
 } from '../auth';
+import { createConfiguredAiProviderFromEnv } from '../business-owner/ai/openai-compatible-ai.provider';
 import {
   INVESTOR_DISCLOSABLE_DOCUMENT_TYPES,
   VerificationStatus,
@@ -365,7 +366,7 @@ export const ADMIN_AI_MODES = [
 
 export type AdminAiMode = (typeof ADMIN_AI_MODES)[number];
 
-async function computeAdminDashboard() {
+export async function computeAdminDashboard() {
   const [
     userCountsByRole,
     registeredBusinesses,
@@ -491,7 +492,7 @@ async function computeAdminDashboard() {
   };
 }
 
-async function computePlatformAnalytics() {
+export async function computePlatformAnalytics() {
   const [
     bizMonthly,
     invMonthly,
@@ -690,69 +691,38 @@ async function runAdminAiAnalyst(mode: AdminAiMode) {
   let model: string | null = null;
   let narrative: string | null = null;
 
-  const activeProvider =
-    env.AI_PROVIDER === 'openai' && env.OPENAI_API_KEY
-      ? {
-          name: 'openai',
-          baseUrl: env.OPENAI_BASE_URL,
-          apiKey: env.OPENAI_API_KEY,
-          model: env.OPENAI_MODEL,
-        }
-      : env.AI_PROVIDER === 'grok' && env.GROK_API_KEY
-        ? {
-            name: 'grok',
-            baseUrl: env.GROK_BASE_URL,
-            apiKey: env.GROK_API_KEY,
-            model: env.GROK_MODEL,
-          }
-        : null;
+  const configuredProvider = createConfiguredAiProviderFromEnv();
 
-  if (activeProvider) {
+  if (configuredProvider.isConfigured()) {
     try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), env.AI_REQUEST_TIMEOUT_MS);
-      const response = await fetch(`${activeProvider.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${activeProvider.apiKey}`,
-        },
-        signal: controller.signal,
-        body: JSON.stringify({
-          model: activeProvider.model,
-          max_tokens: Math.min(512, env.AI_MAX_OUTPUT_TOKENS),
-          temperature: 0.2,
-          messages: [
-            {
-              role: 'system',
-              content:
-                'You are an advisory-only platform governance analyst for Local Business Investor (LBI). Summarize ONLY the aggregate PII-free JSON metrics provided. Never invent numbers or claim autonomous enforcement.',
-            },
-            {
-              role: 'user',
-              content: JSON.stringify({
-                mode,
-                kpis: k,
-                verificationWorkload: dashboard.verificationWorkload,
-                industryDistribution: analytics.industryDistribution,
-                businessPerformanceDistribution: analytics.businessPerformanceDistribution,
-              }),
-            },
-          ],
-        }),
+      const completion = await configuredProvider.generateCompletion({
+        maxTokens: Math.min(512, env.AI_MAX_OUTPUT_TOKENS),
+        temperature: 0.2,
+        timeoutMs: env.AI_REQUEST_TIMEOUT_MS,
+        messages: [
+          {
+            role: 'system',
+            content:
+              'You are an advisory-only platform governance analyst for Local Business Investor (LBI). Summarize ONLY the aggregate PII-free JSON metrics provided. Never invent numbers or claim autonomous enforcement.',
+          },
+          {
+            role: 'user',
+            content: JSON.stringify({
+              mode,
+              kpis: k,
+              verificationWorkload: dashboard.verificationWorkload,
+              industryDistribution: analytics.industryDistribution,
+              businessPerformanceDistribution: analytics.businessPerformanceDistribution,
+            }),
+          },
+        ],
       });
-      clearTimeout(timeout);
-      if (response.ok) {
-        const json = (await response.json()) as {
-          choices?: Array<{ message?: { content?: string } }>;
-        };
-        const content = json.choices?.[0]?.message?.content?.trim();
-        if (content) {
-          aiStatus = 'AVAILABLE';
-          provider = activeProvider.name;
-          model = activeProvider.model;
-          narrative = content;
-        }
+      const content = completion.rawText.trim();
+      if (content) {
+        aiStatus = 'AVAILABLE';
+        provider = completion.provider;
+        model = completion.model;
+        narrative = content;
       }
     } catch {
       // Fall back gracefully to deterministic database analytics without failing the request
@@ -1419,7 +1389,7 @@ export function createExtendedAdminRouter(authConfig?: SharedAuthConfig): Router
       const documentId = assertObjectId(req.params.documentId, 'documentId');
       const body = z
         .object({
-          status: z.enum(['UNDER_REVIEW', 'APPROVED', 'REJECTED']),
+          status: z.enum(['UNDER_REVIEW', 'APPROVED', 'REJECTED', 'REQUIRES_RESUBMISSION']),
           comment: z.string().trim().min(3).max(500),
         })
         .parse(req.body);
@@ -1433,7 +1403,9 @@ export function createExtendedAdminRouter(authConfig?: SharedAuthConfig): Router
           ? 'approved'
           : body.status === 'REJECTED'
             ? 'rejected'
-            : 'under_review';
+            : body.status === 'REQUIRES_RESUBMISSION'
+              ? 'resubmission_required'
+              : 'under_review';
 
       doc.verificationStatus = nextCanonical;
       if (!doc.verification) doc.verification = {};
@@ -1513,7 +1485,8 @@ export function createExtendedAdminRouter(authConfig?: SharedAuthConfig): Router
           fileName: doc.fileMetadata.originalFileName,
           mimeType: doc.fileMetadata.mimeType,
           sha256Checksum: doc.fileMetadata.sha256Checksum,
-          authorizedStorageReference: doc.fileMetadata.storageKey,
+          downloadEndpoint: `/api/v1/documents/${doc._id.toString()}/download`,
+          previewEndpoint: `/api/v1/documents/${doc._id.toString()}/preview`,
           auditLogged: true,
         },
       });

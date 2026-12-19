@@ -83,11 +83,12 @@ export function detectUnsafeRequestPatterns(message: string): {
  */
 export function redactSensitiveOutput(text: string): string {
   return text
+    .replace(/\bAIza[0-9A-Za-z_-]{20,}\b/g, '[REDACTED_KEY]')
     .replace(/\bsk-[A-Za-z0-9_-]{12,}\b/g, '[REDACTED_KEY]')
     .replace(/\bxai-[A-Za-z0-9_-]{12,}\b/g, '[REDACTED_KEY]')
     .replace(/mongodb(?:\+srv)?:\/\/[^\s"'`]+/gi, '[REDACTED_DB_URI]')
     .replace(/Bearer\s+[A-Za-z0-9._-]{10,}/gi, 'Bearer [REDACTED_TOKEN]')
-    .replace(/\b(OPENAI_API_KEY|GROK_API_KEY|MONGODB_URI)\b/g, '[REDACTED_ENV_NAME]');
+    .replace(/\b(GEMINI_API_KEY|OPENAI_API_KEY|GROK_API_KEY|MONGODB_URI)\b/g, '[REDACTED_ENV_NAME]');
 }
 
 function stripSensitiveKeysDeep(value: unknown, depth = 0): unknown {

@@ -89,7 +89,9 @@ export function AuthProvider({
         (err.code === 'AUTH_SESSION_EXPIRED' ||
           err.code === 'AUTH_REFRESH_EXPIRED' ||
           err.code === 'AUTH_REFRESH_REUSE_DETECTED' ||
-          err.code === 'AUTH_TOKEN_REVOKED')
+          err.code === 'AUTH_TOKEN_REVOKED' ||
+          err.code === 'TOKEN_EXPIRED' ||
+          err.code === 'INVALID_TOKEN')
       ) {
         clearAuth('session_expired');
       } else {

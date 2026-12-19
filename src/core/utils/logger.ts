@@ -10,10 +10,12 @@ const LOG_LEVEL_PRIORITY: Record<LogLevel, number> = {
 };
 
 const SENSITIVE_KEY_PATTERN =
-  /^(password|pass|pwd|token|accesstoken|refreshtoken|idtoken|secret|apikey|api_key|authorization|cookie|set-cookie|mongodb_uri|connectionstring|privatekey|credential|credentials)$/i;
+  /^(password|passwordhash|pass|pwd|token|tokenhash|accesstoken|refreshtoken|lbi_refresh_token|idtoken|jwt|secret|apikey|api_key|geminiapikey|gemini_api_key|openai_api_key|grok_api_key|authorization|cookie|set-cookie|mongodb_uri|connectionstring|privatekey|credential|credentials|panhash|extractedtext|filebuffer|buffer|documentcontent)$/i;
 
 const SENSITIVE_STRING_PATTERNS: RegExp[] = [
   /Bearer\s+[A-Za-z0-9\-._~+/]+=*/gi,
+  /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g,
+  /\bAIza[0-9A-Za-z_-]{20,}\b/g,
   /\bsk-[A-Za-z0-9_-]{12,}\b/g,
   /\bxai-[A-Za-z0-9_-]{12,}\b/g,
   /(mongodb(?:\+srv)?:\/\/)([^:@/\s]+):([^@/\s]+)@/gi,
@@ -26,6 +28,8 @@ function sanitizeString(value: string): string {
       sanitized = sanitized.replace(pattern, '$1[REDACTED]:[REDACTED]@');
     } else if (pattern.source.startsWith('Bearer')) {
       sanitized = sanitized.replace(pattern, 'Bearer [REDACTED]');
+    } else if (pattern.source.includes('eyJ')) {
+      sanitized = sanitized.replace(pattern, '[REDACTED_JWT]');
     } else {
       sanitized = sanitized.replace(pattern, '[REDACTED]');
     }

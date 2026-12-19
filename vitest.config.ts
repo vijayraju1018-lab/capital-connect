@@ -7,5 +7,10 @@ export default defineConfig({
     testTimeout: 30000,
     hookTimeout: 60000,
     fileParallelism: false,
+    env: {
+      NODE_ENV: 'test',
+      MONGODB_DB_NAME: 'lbi_test',
+      AI_PROVIDER: 'none',
+    },
   },
 });

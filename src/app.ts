@@ -2,6 +2,7 @@ import compression from 'compression';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express, { Express } from 'express';
+import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import { env } from './config';
@@ -12,6 +13,7 @@ import { ApiRouterOptions, createApiRouter } from './routes';
 
 export interface CreateAppOptions {
   routerOptions?: ApiRouterOptions;
+  apiRateLimitMaxPerMinute?: number;
 }
 
 /**
@@ -60,6 +62,27 @@ export function createApp(options: CreateAppOptions = {}): Express {
     app.use(morgan(env.NODE_ENV === 'development' ? 'dev' : 'combined'));
   }
 
+  if (options.apiRateLimitMaxPerMinute !== undefined || env.NODE_ENV !== 'test') {
+    const apiLimiter = rateLimit({
+      windowMs: 60 * 1000,
+      max: options.apiRateLimitMaxPerMinute ?? 300,
+      standardHeaders: true,
+      legacyHeaders: false,
+      skip: (req) => req.path === '/health' || req.path === '/health/live',
+      handler: (req, res) => {
+        res.status(429).json({
+          success: false,
+          error: {
+            code: 'API_RATE_LIMIT_EXCEEDED',
+            message: 'Too many API requests. Please slow down and try again shortly.',
+          },
+          requestId: req.requestId,
+        });
+      },
+    });
+    app.use(env.API_PREFIX, apiLimiter);
+  }
+
   app.use(env.API_PREFIX, createApiRouter(options.routerOptions));
 
   app.use(notFoundHandler);
@@ -79,5 +102,5 @@ export function createIntegratedApp(options: CreateAppOptions = {}): Express {
       options.routerOptions?.auth ??
       createSharedAuthContract(options.routerOptions?.authConfig),
   };
-  return createApp({ routerOptions });
+  return createApp({ ...options, routerOptions });
 }

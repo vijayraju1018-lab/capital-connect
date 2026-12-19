@@ -473,3 +473,212 @@ h4 {
     grid-template-columns: 1fr;
   }
 }
+
+/* Phase 5 Master AI Assistant Drawer (Midnight Crisis & Barely Working Theme Tokens) */
+.lbi-ai-fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 950;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.lbi-ai-drawer {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 4.5rem;
+  width: min(720px, calc(100vw - 2rem));
+  height: min(640px, calc(100vh - 6rem));
+  z-index: 960;
+  background-color: var(--lbi-bg-card);
+  color: var(--lbi-text-primary);
+  border: 1px solid var(--lbi-border);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.lbi-ai-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  background-color: var(--lbi-bg-secondary);
+  border-bottom: 1px solid var(--lbi-border);
+}
+
+.lbi-ai-drawer-body {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+
+.lbi-ai-history {
+  border-right: 1px solid var(--lbi-border);
+  padding: 0.65rem;
+  overflow-y: auto;
+  background-color: var(--lbi-bg-secondary);
+}
+
+.lbi-ai-history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.lbi-ai-history-item {
+  display: flex;
+  gap: 0.2rem;
+  align-items: center;
+}
+
+.lbi-ai-history-btn {
+  flex: 1;
+  text-align: left;
+  font-size: 0.78rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--lbi-text-primary);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lbi-ai-history-btn.is-active {
+  background-color: var(--lbi-accent-primary);
+  color: #ffffff;
+}
+
+.lbi-ai-del-btn {
+  background: transparent;
+  border: none;
+  color: var(--lbi-text-secondary);
+  cursor: pointer;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.9rem;
+}
+
+.lbi-ai-main {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+  min-height: 0;
+}
+
+.lbi-ai-suggestions,
+.lbi-ai-export-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+  align-items: center;
+}
+
+.lbi-ai-chip {
+  font-size: 0.76rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--lbi-border);
+  background-color: var(--lbi-bg-secondary);
+  color: var(--lbi-text-primary);
+  cursor: pointer;
+}
+
+.lbi-ai-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-right: 0.2rem;
+}
+
+.lbi-ai-bubble {
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--lbi-border);
+  font-size: 0.88rem;
+}
+
+.lbi-ai-bubble-user {
+  align-self: flex-end;
+  max-width: 85%;
+  background-color: var(--lbi-bg-secondary);
+}
+
+.lbi-ai-bubble-assistant {
+  align-self: stretch;
+  background-color: var(--lbi-bg-card);
+}
+
+.lbi-ai-bubble-meta {
+  font-size: 0.76rem;
+  color: var(--lbi-text-secondary);
+}
+
+.lbi-ai-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+.lbi-ai-metric-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.4rem 0.55rem;
+  border-radius: 8px;
+  background-color: var(--lbi-bg-secondary);
+  border: 1px solid var(--lbi-border);
+  font-size: 0.8rem;
+}
+
+.lbi-ai-feedback-row {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+
+.lbi-ai-composer {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--lbi-border);
+}
+
+.lbi-ai-composer input {
+  flex: 1;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--lbi-border);
+  background-color: var(--lbi-bg-secondary);
+  color: var(--lbi-text-primary);
+}
+
+@media (max-width: 768px) {
+  .lbi-ai-drawer {
+    right: 0.5rem;
+    left: 0.5rem;
+    bottom: 4.2rem;
+    width: auto;
+    height: calc(100vh - 5.5rem);
+  }
+  .lbi-ai-drawer-body {
+    grid-template-columns: 1fr;
+  }
+  .lbi-ai-history {
+    border-right: none;
+    border-bottom: 1px solid var(--lbi-border);
+    max-height: 110px;
+  }
+}

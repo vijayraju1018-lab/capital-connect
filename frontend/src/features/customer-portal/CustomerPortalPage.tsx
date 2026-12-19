@@ -8,6 +8,7 @@ import {
   type SupportTicketSummary,
 } from '../../api/customerPublicApi';
 import { useAuth } from '../../app/AuthProvider';
+import { MasterAIAssistantDrawer } from '../ai-assistant/MasterAIAssistantDrawer';
 
 type CustomerTab = 'discover' | 'saved' | 'enquiries' | 'profile' | 'support';
 
@@ -517,6 +518,8 @@ export function CustomerPortalPage() {
           )}
         </section>
       )}
+
+      {token && <MasterAIAssistantDrawer token={token} portalType="CUSTOMER" />}
     </div>
   );
 }

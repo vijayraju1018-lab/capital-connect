@@ -8,6 +8,14 @@ const DEFAULT_DB_BY_ENV = {
   production: 'lbi_prod',
 } as const;
 
+const emptyStringToUndefined = (val: unknown): unknown =>
+  typeof val === 'string' && val.trim() === '' ? undefined : val;
+
+const optionalTrimmedString = z.preprocess(
+  emptyStringToUndefined,
+  z.string().trim().min(1).optional()
+);
+
 const envSchema = z
   .object({
     NODE_ENV: z.enum(['development', 'demo', 'test', 'production']).default('development'),
@@ -22,26 +30,34 @@ const envSchema = z
       .default('/api/v1'),
     CORS_ORIGINS: z.string().default('http://localhost:3000,http://localhost:5173'),
     LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
-    MONGODB_URI: z
-      .string()
-      .trim()
-      .optional()
-      .refine(
-        (val) => !val || val.startsWith('mongodb://') || val.startsWith('mongodb+srv://'),
-        {
-          message: 'MONGODB_URI must start with "mongodb://" or "mongodb+srv://"',
-        }
-      ),
-    MONGODB_DB_NAME: z.string().trim().min(1).optional(),
+    MONGODB_URI: z.preprocess(
+      emptyStringToUndefined,
+      z
+        .string()
+        .trim()
+        .optional()
+        .refine(
+          (val) => !val || val.startsWith('mongodb://') || val.startsWith('mongodb+srv://'),
+          {
+            message: 'MONGODB_URI must start with "mongodb://" or "mongodb+srv://"',
+          }
+        )
+    ),
+    MONGODB_DB_NAME: optionalTrimmedString,
     MONGODB_MAX_POOL_SIZE: z.coerce.number().int().min(1).max(100).default(10),
     MONGODB_SERVER_SELECTION_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60000).default(10000),
     UPLOAD_DIR: z.string().trim().min(1).default('uploads/business-documents'),
     MAX_DOCUMENT_SIZE_MB: z.coerce.number().int().min(1).max(25).default(5),
-    AI_PROVIDER: z.enum(['openai', 'grok', 'none']).default('none'),
-    OPENAI_API_KEY: z.string().trim().min(1).optional(),
+    AI_PROVIDER: z.enum(['gemini', 'openai', 'grok', 'none']).default('none'),
+    GEMINI_API_KEY: optionalTrimmedString,
+    GEMINI_MODEL: z.preprocess(
+      emptyStringToUndefined,
+      z.string().trim().min(1).default('gemini-3.8-flash')
+    ),
+    OPENAI_API_KEY: optionalTrimmedString,
     OPENAI_BASE_URL: z.string().trim().url().default('https://api.openai.com/v1'),
     OPENAI_MODEL: z.string().trim().min(1).default('gpt-4o-mini'),
-    GROK_API_KEY: z.string().trim().min(1).optional(),
+    GROK_API_KEY: optionalTrimmedString,
     GROK_BASE_URL: z.string().trim().url().default('https://api.x.ai/v1'),
     GROK_MODEL: z.string().trim().min(1).default('grok-2-latest'),
     AI_REQUEST_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60000).default(15000),

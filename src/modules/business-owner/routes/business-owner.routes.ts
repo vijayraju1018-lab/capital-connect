@@ -282,6 +282,12 @@ export function createBusinessOwnerRouter(options: BusinessOwnerModuleOptions = 
     documentControllers.listDocumentsHandler
   );
   router.get(
+    '/businesses/:businessId/documents/versions',
+    ownerOrAdmin,
+    requireBusinessAccess({ allowAdmin: true, requiredRepPermission: 'view' }),
+    documentControllers.listDocumentVersionsHandler
+  );
+  router.get(
     '/businesses/:businessId/documents/:documentId',
     ownerOrAdmin,
     requireBusinessAccess({ allowAdmin: true, requiredRepPermission: 'view' }),

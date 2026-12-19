@@ -28,6 +28,13 @@ export type {
   AiProviderContract,
 } from './ai/ai-provider.interface';
 export {
+  GeminiAiProvider,
+} from './ai/gemini-ai.provider';
+export type {
+  GeminiAiProviderConfig,
+  GeminiModelsClient,
+} from './ai/gemini-ai.provider';
+export {
   OpenAiCompatibleAiProvider,
   UnconfiguredAiProvider,
   createConfiguredAiProviderFromEnv,

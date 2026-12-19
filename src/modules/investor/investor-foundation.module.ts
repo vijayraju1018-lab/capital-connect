@@ -19,6 +19,7 @@ import {
   businessInvestorReadService,
   businessReadService,
   BusinessModel,
+  createConfiguredAiProviderFromEnv,
   ExpenseRecordModel,
   InventoryItemModel,
   ProductionPlanModel,
@@ -544,7 +545,7 @@ interface BusinessInvestorSnapshot {
   };
 }
 
-async function buildDiscoverableBusinessSnapshot(
+export async function buildDiscoverableBusinessSnapshot(
   businessId: string,
 ): Promise<BusinessInvestorSnapshot> {
   const oid = new Types.ObjectId(businessId);
@@ -1279,60 +1280,39 @@ export function createInvestorFoundationRouter(authConfig?: SharedAuthConfig): R
       let aiModel: string | undefined;
       let aiNarrative: string | undefined;
 
-      const activeProvider =
-        env.AI_PROVIDER === 'openai' && env.OPENAI_API_KEY
-          ? { name: 'openai', baseUrl: env.OPENAI_BASE_URL, apiKey: env.OPENAI_API_KEY, model: env.OPENAI_MODEL }
-          : env.AI_PROVIDER === 'grok' && env.GROK_API_KEY
-            ? { name: 'grok', baseUrl: env.GROK_BASE_URL, apiKey: env.GROK_API_KEY, model: env.GROK_MODEL }
-            : null;
+      const configuredProvider = createConfiguredAiProviderFromEnv();
 
-      if (activeProvider) {
+      if (configuredProvider.isConfigured()) {
         try {
-          const controller = new AbortController();
-          const timeout = setTimeout(() => controller.abort(), env.AI_REQUEST_TIMEOUT_MS);
-          const response = await fetch(`${activeProvider.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${activeProvider.apiKey}`,
-            },
-            signal: controller.signal,
-            body: JSON.stringify({
-              model: activeProvider.model,
-              max_tokens: Math.min(512, env.AI_MAX_OUTPUT_TOKENS),
-              temperature: 0.2,
-              messages: [
-                {
-                  role: 'system',
-                  content:
-                    'You are an informational Investor Research Analyst for LBI. Cite ONLY the provided verified business figures. Never invent numbers, never guarantee returns, and clearly label opinions as AI commentary.',
-                },
-                {
-                  role: 'user',
-                  content: JSON.stringify({
-                    reportingPeriod: body.fy,
-                    businessName: snapshot.businessName,
-                    industry: snapshot.industry,
-                    financialsPaise: snapshot.financialsPaise,
-                    operationalIndicators: snapshot.operationalIndicators,
-                    riskAssessment: snapshot.riskAssessment,
-                  }),
-                },
-              ],
-            }),
+          const completion = await configuredProvider.generateCompletion({
+            maxTokens: Math.min(512, env.AI_MAX_OUTPUT_TOKENS),
+            temperature: 0.2,
+            timeoutMs: env.AI_REQUEST_TIMEOUT_MS,
+            messages: [
+              {
+                role: 'system',
+                content:
+                  'You are an informational Investor Research Analyst for LBI. Cite ONLY the provided verified business figures. Never invent numbers, never guarantee returns, and clearly label opinions as AI commentary.',
+              },
+              {
+                role: 'user',
+                content: JSON.stringify({
+                  reportingPeriod: body.fy,
+                  businessName: snapshot.businessName,
+                  industry: snapshot.industry,
+                  financialsPaise: snapshot.financialsPaise,
+                  operationalIndicators: snapshot.operationalIndicators,
+                  riskAssessment: snapshot.riskAssessment,
+                }),
+              },
+            ],
           });
-          clearTimeout(timeout);
-          if (response.ok) {
-            const json = (await response.json()) as {
-              choices?: Array<{ message?: { content?: string } }>;
-            };
-            const content = json.choices?.[0]?.message?.content?.trim();
-            if (content) {
-              aiAvailable = true;
-              aiProvider = activeProvider.name;
-              aiModel = activeProvider.model;
-              aiNarrative = content;
-            }
+          const content = completion.rawText.trim();
+          if (content) {
+            aiAvailable = true;
+            aiProvider = completion.provider;
+            aiModel = completion.model;
+            aiNarrative = content;
           }
         } catch {
           // Graceful deterministic fallback

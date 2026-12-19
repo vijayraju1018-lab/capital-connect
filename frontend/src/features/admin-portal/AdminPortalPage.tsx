@@ -7,6 +7,7 @@ import {
 } from '../../api/adminApi';
 import { useAuth } from '../../app/AuthProvider';
 import { ADMIN_ROLES, type SafeUser } from '../../types/auth';
+import { MasterAIAssistantDrawer } from '../ai-assistant/MasterAIAssistantDrawer';
 import {
   AdminAiAnalystSection,
   AdminAnalyticsSection,
@@ -722,6 +723,8 @@ export function AdminPortalPage() {
           )}
         </div>
       </div>
+
+      {token && <MasterAIAssistantDrawer token={token} portalType="ADMIN" />}
     </div>
   );
 }

@@ -7,6 +7,7 @@ import {
   type OperationsAnalyticsResponse,
 } from '../../api/ownerApi';
 import { ApiRequestError } from '../../types/auth';
+import { OwnerDecisionIntelligencePanel } from '../ai-assistant/OwnerDecisionIntelligencePanel';
 
 interface Props {
   token: string;
@@ -232,6 +233,12 @@ export function OwnerAnalyticsAiSection({ token, businessId }: Props) {
           </div>
         )}
       </section>
+
+      <OwnerDecisionIntelligencePanel
+        token={token}
+        businessId={businessId}
+        financialYear={fy}
+      />
     </div>
   );
 }

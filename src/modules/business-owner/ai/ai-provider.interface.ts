@@ -1,4 +1,4 @@
-export type AiProviderName = 'openai' | 'grok' | 'none';
+export type AiProviderName = 'gemini' | 'openai' | 'grok' | 'none';
 
 export interface AiChatMessage {
   role: 'system' | 'user' | 'assistant';
@@ -11,6 +11,7 @@ export interface AiCompletionRequest {
   timeoutMs?: number;
   temperature?: number;
   responseFormat?: 'json_object';
+  responseJsonSchema?: Record<string, unknown>;
 }
 
 export interface AiCompletionResponse {
@@ -26,8 +27,8 @@ export interface AiCompletionResponse {
 }
 
 /**
- * Injectable AI provider abstraction decoupling Business Owner Analyst services
- * from concrete OpenAI / Grok (xAI) HTTP transport details.
+ * Injectable AI provider abstraction decoupling Business Owner, Master AI, Investor, and Admin
+ * services from concrete Gemini / OpenAI / Grok HTTP or SDK transport details.
  */
 export interface AiProviderContract {
   readonly providerName: AiProviderName;

@@ -92,11 +92,11 @@ export function RegisterPage() {
           <input
             type="password"
             required
-            minLength={10}
+            minLength={12}
             autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Min 10 chars (upper, lower, digit, symbol)"
+            placeholder="Min 12 chars (upper, lower, digit, symbol)"
           />
         </label>
 

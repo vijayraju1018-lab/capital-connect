@@ -11,9 +11,10 @@ import {
   AiProviderContract,
   AiProviderName,
 } from './ai-provider.interface';
+import { GeminiAiProvider } from './gemini-ai.provider';
 
 export interface OpenAiCompatibleProviderConfig {
-  providerName: Exclude<AiProviderName, 'none'>;
+  providerName: 'openai' | 'grok';
   apiKey: string;
   baseUrl: string;
   modelName: string;
@@ -59,7 +60,7 @@ export class UnconfiguredAiProvider implements AiProviderContract {
  * with strict AbortController timeouts, bounded tokens, and sanitized error mapping.
  */
 export class OpenAiCompatibleAiProvider implements AiProviderContract {
-  public readonly providerName: Exclude<AiProviderName, 'none'>;
+  public readonly providerName: 'openai' | 'grok';
   public readonly modelName: string;
   private readonly apiKey: string;
   private readonly baseUrl: string;
@@ -203,6 +204,15 @@ export class OpenAiCompatibleAiProvider implements AiProviderContract {
  * Never hardcodes credentials; fails closed to UnconfiguredAiProvider when unconfigured.
  */
 export function createConfiguredAiProviderFromEnv(): AiProviderContract {
+  if (env.AI_PROVIDER === 'gemini' && env.GEMINI_API_KEY) {
+    return new GeminiAiProvider({
+      apiKey: env.GEMINI_API_KEY,
+      modelName: env.GEMINI_MODEL,
+      defaultTimeoutMs: env.AI_REQUEST_TIMEOUT_MS,
+      defaultMaxTokens: env.AI_MAX_OUTPUT_TOKENS,
+    });
+  }
+
   if (env.AI_PROVIDER === 'openai' && env.OPENAI_API_KEY) {
     return new OpenAiCompatibleAiProvider({
       providerName: 'openai',

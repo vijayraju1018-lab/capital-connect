@@ -8,6 +8,10 @@ import {
 } from '../../api/ownerApi';
 import { useAuth } from '../../app/AuthProvider';
 import { ApiRequestError } from '../../types/auth';
+import { MasterAIAssistantDrawer } from '../ai-assistant/MasterAIAssistantDrawer';
+import { R2RiskScorePanel } from '../ai-assistant/R2RiskScorePanel';
+import { DealsWorkspaceSection } from '../deals/DealsWorkspaceSection';
+import { DocumentIntelligenceSection } from '../documents/DocumentIntelligenceSection';
 import { BusinessOnboardingWizard } from './BusinessOnboardingWizard';
 import { OwnerAnalyticsAiSection } from './OwnerAnalyticsAiSection';
 import { OwnerFinanceSection } from './OwnerFinanceSection';
@@ -16,14 +20,24 @@ import { OwnerInvestorSettingsSection } from './OwnerInvestorSettingsSection';
 import { OwnerWebsiteSection } from './OwnerWebsiteSection';
 
 type OwnerTab =
-  'overview' | 'onboarding' | 'finance' | 'industrial' | 'analytics' | 'investor' | 'website';
+  | 'overview'
+  | 'onboarding'
+  | 'documents'
+  | 'finance'
+  | 'industrial'
+  | 'analytics'
+  | 'deals'
+  | 'investor'
+  | 'website';
 
 const TABS: Array<{ id: OwnerTab; label: string }> = [
   { id: 'overview', label: 'Overview' },
   { id: 'onboarding', label: 'Register Business' },
+  { id: 'documents', label: 'Documents & AI' },
   { id: 'finance', label: 'Financials' },
   { id: 'industrial', label: 'Inventory & Industrial' },
   { id: 'analytics', label: 'BI Analytics & AI' },
+  { id: 'deals', label: 'Deals & Term Sheets' },
   { id: 'investor', label: 'Investor & Settings' },
   { id: 'website', label: 'Public Website' },
 ];
@@ -226,6 +240,9 @@ export function OwnerPortalPage() {
         </section>
       )}
 
+      {tab === 'documents' && accessToken && activeBiz && (
+        <DocumentIntelligenceSection token={accessToken} businessId={activeBiz.id} />
+      )}
       {tab === 'finance' && accessToken && activeBiz && (
         <OwnerFinanceSection token={accessToken} businessId={activeBiz.id} />
       )}
@@ -233,7 +250,17 @@ export function OwnerPortalPage() {
         <OwnerIndustrialSection token={accessToken} businessId={activeBiz.id} />
       )}
       {tab === 'analytics' && accessToken && activeBiz && (
-        <OwnerAnalyticsAiSection token={accessToken} businessId={activeBiz.id} />
+        <div className="lbi-stack">
+          <R2RiskScorePanel token={accessToken} businessId={activeBiz.id} />
+          <OwnerAnalyticsAiSection token={accessToken} businessId={activeBiz.id} />
+        </div>
+      )}
+      {tab === 'deals' && accessToken && (
+        <DealsWorkspaceSection
+          token={accessToken}
+          portalRole="BUSINESS_OWNER"
+          defaultBusinessId={activeBiz?.id}
+        />
       )}
       {tab === 'investor' && accessToken && activeBiz && (
         <OwnerInvestorSettingsSection token={accessToken} businessId={activeBiz.id} />
@@ -243,6 +270,14 @@ export function OwnerPortalPage() {
           accessToken={accessToken}
           businessId={activeBiz.id}
           businessName={activeBiz.legalName}
+        />
+      )}
+
+      {accessToken && (
+        <MasterAIAssistantDrawer
+          token={accessToken}
+          portalType="BUSINESS_OWNER"
+          businessId={activeBiz?.id}
         />
       )}
     </div>

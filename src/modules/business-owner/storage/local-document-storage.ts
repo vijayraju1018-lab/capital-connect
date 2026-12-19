@@ -30,6 +30,17 @@ export class LocalDocumentStorageProvider implements DocumentStorageProvider {
   }
 
   private resolveSafePath(storageKey: string): string {
+    if (
+      !storageKey ||
+      storageKey.includes('\0') ||
+      storageKey.includes('..') ||
+      /%2e|%2f|%5c/i.test(storageKey) ||
+      /^[a-zA-Z]:/.test(storageKey) ||
+      storageKey.startsWith('\\\\')
+    ) {
+      throw new ForbiddenError('Invalid document storage path', 'INVALID_STORAGE_KEY');
+    }
+
     const normalizedKey = storageKey.replace(/^[/\\]+/, '');
     const resolved = path.resolve(this.baseDir, normalizedKey);
     const relative = path.relative(this.baseDir, resolved);

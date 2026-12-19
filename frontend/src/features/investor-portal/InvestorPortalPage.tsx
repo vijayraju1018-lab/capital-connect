@@ -9,13 +9,21 @@ import {
 import { formatInrFromPaise } from '../../api/ownerApi';
 import { useAuth } from '../../app/AuthProvider';
 import { ApiRequestError } from '../../types/auth';
+import {
+  InvestorDecisionResearchPanel,
+  InvestorMasterComparePanel,
+} from '../ai-assistant/InvestorDecisionIntelligencePanel';
+import { MasterAIAssistantDrawer } from '../ai-assistant/MasterAIAssistantDrawer';
+import { R2RiskScorePanel } from '../ai-assistant/R2RiskScorePanel';
+import { DealsWorkspaceSection } from '../deals/DealsWorkspaceSection';
 
-type InvestorTab = 'dashboard' | 'discover' | 'research' | 'watchlist' | 'onboarding';
+type InvestorTab = 'dashboard' | 'discover' | 'research' | 'deals' | 'watchlist' | 'onboarding';
 
 const TABS: Array<{ id: InvestorTab; label: string }> = [
   { id: 'dashboard', label: 'Portfolio & Dashboard' },
   { id: 'discover', label: 'Discover Opportunities' },
   { id: 'research', label: 'Research & AI Analyst' },
+  { id: 'deals', label: 'Deals & Milestones' },
   { id: 'watchlist', label: 'Watchlists & Compare' },
   { id: 'onboarding', label: 'Profile & KYC' },
 ];
@@ -434,6 +442,17 @@ export function InvestorPortalPage() {
                 </div>
               )}
 
+              {accessToken && selectedBizId && (
+                <>
+                  <R2RiskScorePanel token={accessToken} businessId={selectedBizId} />
+                  <InvestorDecisionResearchPanel
+                    token={accessToken}
+                    businessId={selectedBizId}
+                    financialYear={dossier.financialPerformance.financialYear}
+                  />
+                </>
+              )}
+
               <form onSubmit={handleSubmitInterest} className="lbi-form">
                 <h4>Submit Non-Binding Expression of Interest</h4>
                 <p className="lbi-muted">
@@ -526,6 +545,12 @@ export function InvestorPortalPage() {
             </div>
           )}
 
+          {accessToken && (
+            <div style={{ marginTop: '1rem' }}>
+              <InvestorMasterComparePanel token={accessToken} businessIds={compareIds} />
+            </div>
+          )}
+
           {comparisons.length > 0 && (
             <div className="lbi-stack" style={{ marginTop: '1rem' }}>
               <h4>Saved Comparison History</h4>
@@ -561,6 +586,15 @@ export function InvestorPortalPage() {
             </div>
           )}
         </section>
+      )}
+
+      {tab === 'deals' && accessToken && (
+        <DealsWorkspaceSection
+          token={accessToken}
+          portalRole="INVESTOR"
+          defaultBusinessId={selectedBizId || opportunities[0]?.id || ''}
+          availableBusinesses={opportunities.map((o) => ({ id: o.id, name: o.legalName }))}
+        />
       )}
 
       {tab === 'onboarding' && (
@@ -607,6 +641,15 @@ export function InvestorPortalPage() {
             </button>
           </form>
         </section>
+      )}
+
+      {accessToken && (
+        <MasterAIAssistantDrawer
+          token={accessToken}
+          portalType="INVESTOR"
+          businessId={selectedBizId || undefined}
+          compareBusinessIds={compareIds}
+        />
       )}
     </div>
   );

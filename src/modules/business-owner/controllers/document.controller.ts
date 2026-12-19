@@ -6,6 +6,7 @@ import {
   downloadBusinessDocument,
   getBusinessDocumentMetadata,
   listBusinessDocuments,
+  listBusinessDocumentVersions,
   uploadBusinessDocument,
 } from '../services/document.service';
 import { DocumentStorageProvider } from '../storage/document-storage.interface';
@@ -59,6 +60,20 @@ export function createDocumentControllers(storage: DocumentStorageProvider) {
     });
   });
 
+  const listDocumentVersionsHandler = asyncHandler(async (req: Request, res: Response) => {
+    const documentType =
+      typeof req.query.documentType === 'string' ? req.query.documentType : undefined;
+    const versions = await listBusinessDocumentVersions(req.params.businessId, documentType);
+    sendSuccess(res, {
+      message: 'Business document version history retrieved successfully',
+      data: {
+        businessId: req.params.businessId,
+        totalVersions: versions.length,
+        versions,
+      },
+    });
+  });
+
   const getDocumentMetadataHandler = asyncHandler(async (req: Request, res: Response) => {
     const documentId = parseDocumentId(req.params.documentId);
     const document = await getBusinessDocumentMetadata(req.params.businessId, documentId);
@@ -108,6 +123,7 @@ export function createDocumentControllers(storage: DocumentStorageProvider) {
   return {
     uploadDocumentHandler,
     listDocumentsHandler,
+    listDocumentVersionsHandler,
     getDocumentMetadataHandler,
     downloadDocumentHandler,
     deleteDocumentHandler,
