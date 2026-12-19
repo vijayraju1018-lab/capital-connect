@@ -1,7 +1,14 @@
-import { NotFoundError } from '../../core/errors';
-import { BusinessFinancialSummaryContract, CurrencyCode } from '../../core/types';
-import { BusinessModel } from './models';
-import { getFinancialSummary } from './services/financial-summary.service';
+import {
+  AuthenticatedUser,
+  BusinessFinancialSummaryContract,
+  CurrencyCode,
+} from '../../core/types';
+import {
+  getDiscoverableBusinessSummary,
+  getInvestorFinancialSummary,
+  listInvestorApprovedDocuments,
+  readInvestorApprovedDocument,
+} from './services/investor-integration.service';
 
 export { createBusinessOwnerRouter } from './routes/business-owner.routes';
 export type { BusinessOwnerModuleOptions } from './routes/business-owner.routes';
@@ -76,6 +83,7 @@ export {
   REPRESENTATIVE_PERMISSIONS,
   ALLOWED_DOCUMENT_MIME_TYPES,
   MANDATORY_DOCUMENTS_BY_STRUCTURE,
+  INVESTOR_DISCLOSABLE_DOCUMENT_TYPES,
 } from './constants/business.constants';
 export type {
   BusinessCategory,
@@ -247,13 +255,7 @@ export type {
  */
 export const businessReadService = {
   async getApprovedBusinessSummary(businessId: string) {
-    return BusinessModel.findOne({
-      _id: businessId,
-      isActive: true,
-      verificationStatus: 'approved',
-    }).select(
-      'businessName description businessType industry category ownershipStructure address.city address.district address.state verificationStatus createdAt'
-    );
+    return getDiscoverableBusinessSummary(businessId);
   },
 };
 
@@ -264,25 +266,18 @@ export const businessReadService = {
 export const businessFinancialReadService = {
   async getApprovedBusinessFinancialSummary(
     businessId: string,
+    actor: AuthenticatedUser,
     options: { currency?: CurrencyCode; fromDate?: Date; toDate?: Date } = {}
   ): Promise<BusinessFinancialSummaryContract> {
-    const approved = await BusinessModel.findOne({
-      _id: businessId,
-      isActive: true,
-      verificationStatus: 'approved',
-    }).select('_id');
-
-    if (!approved) {
-      throw new NotFoundError(
-        'Approved business not found for financial summary',
-        'BUSINESS_NOT_FOUND'
-      );
-    }
-
-    return getFinancialSummary(businessId, {
-      currency: options.currency ?? 'INR',
-      fromDate: options.fromDate,
-      toDate: options.toDate,
+    return getInvestorFinancialSummary({
+      businessId,
+      actor,
+      options,
     });
   },
+};
+
+export const businessInvestorReadService = {
+  listApprovedDocuments: listInvestorApprovedDocuments,
+  readApprovedDocument: readInvestorApprovedDocument,
 };
