@@ -11,12 +11,13 @@ import {
   RevenueRecordModel,
   WorkOrderModel,
 } from '../models';
+import { EXPENSE_CATEGORIES, REVENUE_CATEGORIES } from '../constants/financial.constants';
 import {
   buildChartPayload,
   ChartPayloadDto,
   computePeriodComparison,
+  getComparablePriorPeriod,
   getPreviousFinancialYear,
-  paginateArray,
   resolveBiPeriod,
 } from '../utils/chart-response.util';
 import {
@@ -53,7 +54,7 @@ import {
 } from './financial-statements.service';
 import { getLowStockAlertsReport, getStockSummaryReport, getSupplierPurchaseSummaryReport } from './industrial-reports.service';
 import { getMaintenanceHistoryAndUpcomingReport } from './phase7-reports.service';
-import { getRevenueSummary, toRevenueRecordDto } from './revenue.service';
+import { toRevenueRecordDto } from './revenue.service';
 
 async function assertBusinessActive(businessId: string): Promise<void> {
   const business = await BusinessModel.findOne({ _id: businessId, isActive: true }).select('_id');
@@ -75,6 +76,190 @@ function buildPeriodArgsForStatements(
   return { fromDate: resolved.fromDate, toDate: resolved.toDate, currency };
 }
 
+type ProfitAndLossStatement = Awaited<ReturnType<typeof getProfitAndLossStatement>>;
+
+function calculatePeriodFinancialMetrics(
+  current: ProfitAndLossStatement,
+  previous: ProfitAndLossStatement,
+  comparisonPeriod: string
+) {
+  const currentRevenueMinor = parseSignedMoneyToMinorUnits(current.totals.totalRevenue);
+  const previousRevenueMinor = parseSignedMoneyToMinorUnits(previous.totals.totalRevenue);
+  const currentExpensesMinor = parseSignedMoneyToMinorUnits(current.totals.totalExpenses);
+  const previousExpensesMinor = parseSignedMoneyToMinorUnits(previous.totals.totalExpenses);
+  const currentOperatingProfitMinor = parseSignedMoneyToMinorUnits(
+    current.totals.operatingProfit
+  );
+  const previousOperatingProfitMinor = parseSignedMoneyToMinorUnits(
+    previous.totals.operatingProfit
+  );
+  const currentNetProfitMinor = parseSignedMoneyToMinorUnits(current.totals.netProfit);
+  const previousNetProfitMinor = parseSignedMoneyToMinorUnits(previous.totals.netProfit);
+  const totalsComplete = current.dataAvailability.financialTotalsComplete;
+  const comparisonTotalsComplete = previous.dataAvailability.financialTotalsComplete;
+  const hasRevenue = currentRevenueMinor > 0n;
+
+  const grossProfitMarginPercent =
+    totalsComplete && hasRevenue && current.totals.grossProfit !== null
+      ? calculatePercentageString(
+          parseSignedMoneyToMinorUnits(current.totals.grossProfit),
+          currentRevenueMinor
+        )
+      : null;
+  const operatingProfitMarginPercent =
+    totalsComplete && hasRevenue
+      ? calculatePercentageString(currentOperatingProfitMinor, currentRevenueMinor)
+      : null;
+  const netProfitMarginPercent =
+    totalsComplete && hasRevenue
+      ? calculatePercentageString(currentNetProfitMinor, currentRevenueMinor)
+      : null;
+  const previousGrossProfitMarginPercent =
+    comparisonTotalsComplete &&
+    previousRevenueMinor > 0n &&
+    previous.totals.grossProfit !== null
+      ? calculatePercentageString(
+          parseSignedMoneyToMinorUnits(previous.totals.grossProfit),
+          previousRevenueMinor
+        )
+      : null;
+  const previousOperatingProfitMarginPercent =
+    comparisonTotalsComplete && previousRevenueMinor > 0n
+      ? calculatePercentageString(previousOperatingProfitMinor, previousRevenueMinor)
+      : null;
+  const previousNetProfitMarginPercent =
+    comparisonTotalsComplete && previousRevenueMinor > 0n
+      ? calculatePercentageString(previousNetProfitMinor, previousRevenueMinor)
+      : null;
+
+  const unavailableMetrics = [...current.dataAvailability.unavailableFields];
+  if (!totalsComplete) unavailableMetrics.push('selected-period financial totals are incomplete');
+  if (!comparisonTotalsComplete) {
+    unavailableMetrics.push('comparison-period financial totals are incomplete');
+  }
+  if (!current.dataAvailability.hasTransactions) {
+    unavailableMetrics.push('No posted ledger transactions are available in the selected period.');
+  }
+  if (!previous.dataAvailability.hasTransactions) {
+    unavailableMetrics.push('No posted ledger transactions are available in the comparison period.');
+  }
+  if (!hasRevenue) unavailableMetrics.push('profit margins (zero revenue in selected period)');
+
+  return {
+    revenue: computePeriodComparison(
+      comparisonPeriod,
+      previousRevenueMinor,
+      currentRevenueMinor
+    ),
+    expenses: computePeriodComparison(
+      comparisonPeriod,
+      previousExpensesMinor,
+      currentExpensesMinor
+    ),
+    operatingProfit: computePeriodComparison(
+      comparisonPeriod,
+      previousOperatingProfitMinor,
+      currentOperatingProfitMinor
+    ),
+    netProfit: computePeriodComparison(
+      comparisonPeriod,
+      previousNetProfitMinor,
+      currentNetProfitMinor
+    ),
+    grossProfitMarginPercent,
+    operatingProfitMarginPercent,
+    netProfitMarginPercent,
+    marginComparison: {
+      grossProfitMarginPercent: {
+        current: grossProfitMarginPercent,
+        previous: previousGrossProfitMarginPercent,
+      },
+      operatingProfitMarginPercent: {
+        current: operatingProfitMarginPercent,
+        previous: previousOperatingProfitMarginPercent,
+      },
+      netProfitMarginPercent: {
+        current: netProfitMarginPercent,
+        previous: previousNetProfitMarginPercent,
+      },
+    },
+    financialTotalsComplete: totalsComplete,
+    comparisonFinancialTotalsComplete: comparisonTotalsComplete,
+    unavailableMetrics: Array.from(new Set(unavailableMetrics)),
+  };
+}
+
+function buildRecordPage<T>(items: T[], total: number, page: number, limit: number) {
+  const totalPages = Math.max(1, Math.ceil(total / limit));
+  return {
+    items,
+    pagination: {
+      page,
+      limit,
+      total,
+      totalPages,
+      hasNextPage: page < totalPages,
+      hasPrevPage: page > 1,
+    },
+  };
+}
+
+interface CategoryComparisonDto {
+  category: string;
+  previousTotal: string | null;
+  currentTotal: string | null;
+  absoluteChange: string | null;
+  percentageChange: string | null;
+  isAvailable: boolean;
+  missingReason?: string;
+}
+
+function buildCategoryComparisons(
+  currentBuckets: Map<string, bigint>,
+  previousBuckets: Map<string, bigint>,
+  currentRecordCount: number,
+  previousRecordCount: number,
+  comparisonPeriod: string,
+  recordType: 'revenue' | 'expense'
+): CategoryComparisonDto[] {
+  const categories = new Set([...currentBuckets.keys(), ...previousBuckets.keys()]);
+  const isAvailable = currentRecordCount > 0 && previousRecordCount > 0;
+  const missingReason =
+    currentRecordCount === 0
+      ? `No ${recordType} records are available for the selected period.`
+      : previousRecordCount === 0
+        ? `No ${recordType} records are available for the comparison period.`
+        : undefined;
+
+  return [...categories].sort().map((category) => {
+    if (!isAvailable) {
+      return {
+        category,
+        previousTotal: null,
+        currentTotal: null,
+        absoluteChange: null,
+        percentageChange: null,
+        isAvailable,
+        missingReason,
+      };
+    }
+
+    const comparison = computePeriodComparison(
+      comparisonPeriod,
+      previousBuckets.get(category) ?? 0n,
+      currentBuckets.get(category) ?? 0n
+    );
+    return {
+      category,
+      previousTotal: comparison.previousTotal,
+      currentTotal: comparison.currentTotal,
+      absoluteChange: comparison.absoluteChange,
+      percentageChange: comparison.percentageChange,
+      isAvailable,
+    };
+  });
+}
+
 /**
  * Unified Executive Dashboard Overview composing Phase 2-7 metrics & chart summaries.
  */
@@ -86,6 +271,7 @@ export async function getExecutiveDashboardOverview(
   const period = resolveBiPeriod(query);
   const targetFy = period.financialYear ?? getFinancialYearForDate(period.toDate);
   const stmtArgs = buildPeriodArgsForStatements(period, query.currency);
+  const comparablePeriod = getComparablePriorPeriod(period);
   const isCustomNarrowWindow =
     Boolean(period.quarter) || Boolean(period.month) || Boolean(query.fromDate) || Boolean(query.toDate);
 
@@ -100,6 +286,8 @@ export async function getExecutiveDashboardOverview(
     workOrders,
     batches,
     maintenanceReport,
+    previousPeriodPnl,
+    scopedBalanceSheet,
   ] = await Promise.all([
     getFinancialDashboard(businessId, { financialYear: targetFy, currency: query.currency }),
     isCustomNarrowWindow
@@ -118,10 +306,28 @@ export async function getExecutiveDashboardOverview(
       createdAt: { $gte: period.fromDate, $lte: period.toDate },
     }).select('status plannedQuantity actualOutputQuantity goodOutputQuantity scrapQuantity rejectedQuantity'),
     getMaintenanceHistoryAndUpcomingReport(businessId, { upcomingDays: query.upcomingDays }),
+    getProfitAndLossStatement(businessId, {
+      fromDate: comparablePeriod.fromDate,
+      toDate: comparablePeriod.toDate,
+      currency: query.currency,
+    }),
+    isCustomNarrowWindow
+      ? getBalanceSheetStatement(businessId, {
+          asOfDate: period.toDate,
+          currency: query.currency,
+        })
+      : Promise.resolve(null),
   ]);
 
   const effectivePnl = scopedPnl ?? fyDashboard.annualSummary.profitAndLoss;
   const effectiveCashFlow = scopedCashFlow ?? fyDashboard.annualSummary.cashFlow;
+  const effectiveBalanceSheet =
+    scopedBalanceSheet ?? fyDashboard.annualSummary.balanceSheet;
+  const periodFinancialMetrics = calculatePeriodFinancialMetrics(
+    effectivePnl,
+    previousPeriodPnl,
+    comparablePeriod.label
+  );
 
   const activeProjects = projects.filter(
     (p) => p.status === 'planning' || p.status === 'active' || p.status === 'on_hold'
@@ -147,7 +353,10 @@ export async function getExecutiveDashboardOverview(
     if (b.status === 'completed') completedBatches += 1;
   }
 
-  const unavailableMetrics = [...effectivePnl.dataAvailability.unavailableFields];
+  const unavailableMetrics = [
+    ...effectivePnl.dataAvailability.unavailableFields,
+    ...periodFinancialMetrics.unavailableMetrics,
+  ];
   if (batches.length === 0 || actualProdMilli <= 0n) {
     unavailableMetrics.push('productionYieldPercent (no completed production output in period)');
   }
@@ -227,6 +436,16 @@ export async function getExecutiveDashboardOverview(
       totalExpenses: effectivePnl.totals.totalExpenses,
       grossProfit: effectivePnl.totals.grossProfit,
       netProfit: effectivePnl.totals.netProfit,
+      grossProfitMarginPercent: periodFinancialMetrics.grossProfitMarginPercent,
+      operatingProfitMarginPercent: periodFinancialMetrics.operatingProfitMarginPercent,
+      netProfitMarginPercent: periodFinancialMetrics.netProfitMarginPercent,
+      workingCapital: minorUnitsToDecimalString(
+        parseSignedMoneyToMinorUnits(effectiveBalanceSheet.assets.currentAssets) -
+          parseSignedMoneyToMinorUnits(effectiveBalanceSheet.liabilities.currentLiabilities)
+      ),
+      revenueGrowthPercent: periodFinancialMetrics.revenue.percentageChange,
+      expenseGrowthPercent: periodFinancialMetrics.expenses.percentageChange,
+      netProfitGrowthPercent: periodFinancialMetrics.netProfit.percentageChange,
       cashBalance: effectiveCashFlow.closingCashBalance,
       netCashFlow: effectiveCashFlow.netChangeInCash,
       totalAssets: fyDashboard.kpis.totalAssets,
@@ -258,6 +477,23 @@ export async function getExecutiveDashboardOverview(
       monthlySeries: filteredMonthlySeries,
       quarterlySeries: fyDashboard.quarterlySeries,
     },
+    financialPeriodComparison: {
+      comparisonPeriod: comparablePeriod.label,
+      dataAvailability: {
+        selectedPeriodComplete: periodFinancialMetrics.financialTotalsComplete,
+        selectedPeriodHasTransactions: effectivePnl.dataAvailability.hasTransactions,
+        comparisonPeriodComplete:
+          periodFinancialMetrics.comparisonFinancialTotalsComplete,
+        comparisonPeriodHasTransactions:
+          previousPeriodPnl.dataAvailability.hasTransactions,
+        unavailableMetrics: periodFinancialMetrics.unavailableMetrics,
+      },
+      revenue: periodFinancialMetrics.revenue,
+      expenses: periodFinancialMetrics.expenses,
+      operatingProfit: periodFinancialMetrics.operatingProfit,
+      netProfit: periodFinancialMetrics.netProfit,
+      marginComparison: periodFinancialMetrics.marginComparison,
+    },
     alerts: {
       lowStockAlerts: lowStockReport.items.slice(0, 10),
       upcomingMaintenance: maintenanceReport.upcomingMaintenance.slice(0, 10),
@@ -269,9 +505,11 @@ export async function getExecutiveDashboardOverview(
     },
     dataAvailability: {
       hasFinancialData: effectivePnl.dataAvailability.hasTransactions,
+      valueBasis: 'actual_posted_ledger_entries',
+      financialTotalsComplete: periodFinancialMetrics.financialTotalsComplete,
       hasInventoryData: stockSummary.totalItems > 0,
       hasOperationsData: projects.length > 0 || workOrders.length > 0 || batches.length > 0,
-      unavailableMetrics,
+      unavailableMetrics: Array.from(new Set(unavailableMetrics)),
     },
   };
 }
@@ -289,6 +527,10 @@ export async function getFinancialAnalytics(
   const targetFy = period.financialYear ?? getFinancialYearForDate(period.toDate);
   const prevFy = getPreviousFinancialYear(targetFy);
   const fyBounds = parseFinancialYear(targetFy);
+  const comparablePeriod = getComparablePriorPeriod(period);
+  const isCustomNarrowWindow =
+    Boolean(period.quarter) || Boolean(period.month) || Boolean(query.fromDate) || Boolean(query.toDate);
+  const selectedPeriodArgs = buildPeriodArgsForStatements(period, query.currency);
 
   const [
     fyDashboard,
@@ -298,6 +540,11 @@ export async function getFinancialAnalytics(
     supplierSummary,
     activeLiabilities,
     cumulativeLedgerTxs,
+    cumulativeAccounts,
+    scopedPnl,
+    scopedPreviousPnl,
+    scopedBalanceSheet,
+    scopedCashFlow,
   ] = await Promise.all([
     getFinancialDashboard(businessId, { financialYear: targetFy, currency: query.currency }),
     getProfitAndLossStatement(businessId, { financialYear: prevFy, currency: query.currency }),
@@ -322,6 +569,28 @@ export async function getFinancialAnalytics(
     })
       .sort({ transactionDate: 1 })
       .select('transactionDate lines'),
+    FinancialAccountModel.find({ businessId, currency: query.currency }).select(
+      '_id accountType'
+    ),
+    isCustomNarrowWindow
+      ? getProfitAndLossStatement(businessId, selectedPeriodArgs)
+      : Promise.resolve(null),
+    isCustomNarrowWindow
+      ? getProfitAndLossStatement(businessId, {
+          fromDate: comparablePeriod.fromDate,
+          toDate: comparablePeriod.toDate,
+          currency: query.currency,
+        })
+      : Promise.resolve(null),
+    isCustomNarrowWindow
+      ? getBalanceSheetStatement(businessId, {
+          asOfDate: period.toDate,
+          currency: query.currency,
+        })
+      : Promise.resolve(null),
+    isCustomNarrowWindow
+      ? getCashFlowStatement(businessId, selectedPeriodArgs)
+      : Promise.resolve(null),
   ]);
 
   const seriesMonths = fyDashboard.monthlySeries.filter((m) => period.monthKeys.includes(m.period));
@@ -335,6 +604,9 @@ export async function getFinancialAnalytics(
 
   const assetTrendValues: string[] = [];
   const liabilityTrendValues: string[] = [];
+  const cumulativeAccountTypes = new Map(
+    cumulativeAccounts.map((account) => [account._id.toString(), account.accountType] as const)
+  );
   let runningAssetMinor = 0n;
   let runningLiabMinor = 0n;
   let txIdx = 0;
@@ -346,9 +618,11 @@ export async function getFinancialAnalytics(
     ) {
       for (const line of cumulativeLedgerTxs[txIdx].lines) {
         const amt = decimal128ToMinorUnits(line.amount);
-        if (line.accountType === 'asset') {
+        const accountType = cumulativeAccountTypes.get(line.accountId.toString());
+        if (!accountType) continue;
+        if (accountType === 'asset') {
           runningAssetMinor += line.side === 'debit' ? amt : -amt;
-        } else if (line.accountType === 'liability') {
+        } else if (accountType === 'liability') {
           runningLiabMinor += line.side === 'credit' ? amt : -amt;
         }
       }
@@ -358,45 +632,30 @@ export async function getFinancialAnalytics(
     liabilityTrendValues.push(minorUnitsToDecimalString(runningLiabMinor));
   }
 
-  const curPnl = fyDashboard.annualSummary.profitAndLoss;
-  const curBs = fyDashboard.annualSummary.balanceSheet;
-  const curRevMinor = parseMoneyToMinorUnits(curPnl.totals.totalRevenue, { allowZero: true });
-  const prevRevMinor = parseMoneyToMinorUnits(prevPnl.totals.totalRevenue, { allowZero: true });
-  const curExpMinor = parseMoneyToMinorUnits(curPnl.totals.totalExpenses, { allowZero: true });
-  const prevExpMinor = parseMoneyToMinorUnits(prevPnl.totals.totalExpenses, { allowZero: true });
-  const curProfitMinor = parseSignedMoneyToMinorUnits(curPnl.totals.netProfit);
-  const prevProfitMinor = parseSignedMoneyToMinorUnits(prevPnl.totals.netProfit);
-  const curOpProfitMinor = parseSignedMoneyToMinorUnits(curPnl.totals.operatingProfit);
-  const curAssetsMinor = parseMoneyToMinorUnits(curBs.assets.totalAssets, { allowZero: true });
-  const curCurrentAssetsMinor = parseMoneyToMinorUnits(curBs.assets.currentAssets, { allowZero: true });
-  const curLiabMinor = parseMoneyToMinorUnits(curBs.liabilities.totalLiabilities, {
-    allowZero: true,
-  });
-  const curCurrentLiabMinor = parseMoneyToMinorUnits(curBs.liabilities.currentLiabilities, {
-    allowZero: true,
-  });
-  const curCashMinor = parseSignedMoneyToMinorUnits(fyDashboard.kpis.closingCashBalance);
-
-  const unavailableMetrics: string[] = [...curPnl.dataAvailability.unavailableFields];
-
-  const netProfitMarginPercent = calculatePercentageString(curProfitMinor, curRevMinor);
-  if (netProfitMarginPercent === null) unavailableMetrics.push('netProfitMarginPercent (zero revenue)');
-
-  const operatingProfitMarginPercent = calculatePercentageString(curOpProfitMinor, curRevMinor);
-  if (operatingProfitMarginPercent === null) {
-    unavailableMetrics.push('operatingProfitMarginPercent (zero revenue)');
-  }
-
-  let grossProfitMarginPercent: string | null = null;
-  if (curPnl.totals.grossProfit !== null) {
-    grossProfitMarginPercent = calculatePercentageString(
-      parseSignedMoneyToMinorUnits(curPnl.totals.grossProfit),
-      curRevMinor
-    );
-  }
-  if (grossProfitMarginPercent === null) {
-    unavailableMetrics.push('grossProfitMarginPercent (requires COGS accounts and non-zero revenue)');
-  }
+  const annualPnl = fyDashboard.annualSummary.profitAndLoss;
+  const curPnl = scopedPnl ?? annualPnl;
+  const previousPeriodPnl = scopedPreviousPnl ?? prevPnl;
+  const curBs = scopedBalanceSheet ?? fyDashboard.annualSummary.balanceSheet;
+  const curCashFlow = scopedCashFlow ?? fyDashboard.annualSummary.cashFlow;
+  const periodFinancialMetrics = calculatePeriodFinancialMetrics(
+    curPnl,
+    previousPeriodPnl,
+    comparablePeriod.label
+  );
+  const annualRevenueMinor = parseSignedMoneyToMinorUnits(annualPnl.totals.totalRevenue);
+  const previousAnnualRevenueMinor = parseSignedMoneyToMinorUnits(prevPnl.totals.totalRevenue);
+  const annualExpensesMinor = parseSignedMoneyToMinorUnits(annualPnl.totals.totalExpenses);
+  const previousAnnualExpensesMinor = parseSignedMoneyToMinorUnits(prevPnl.totals.totalExpenses);
+  const annualNetProfitMinor = parseSignedMoneyToMinorUnits(annualPnl.totals.netProfit);
+  const previousAnnualNetProfitMinor = parseSignedMoneyToMinorUnits(prevPnl.totals.netProfit);
+  const curAssetsMinor = parseSignedMoneyToMinorUnits(curBs.assets.totalAssets);
+  const curCurrentAssetsMinor = parseSignedMoneyToMinorUnits(curBs.assets.currentAssets);
+  const curLiabMinor = parseSignedMoneyToMinorUnits(curBs.liabilities.totalLiabilities);
+  const curCurrentLiabMinor = parseSignedMoneyToMinorUnits(
+    curBs.liabilities.currentLiabilities
+  );
+  const curCashMinor = parseSignedMoneyToMinorUnits(curCashFlow.closingCashBalance);
+  const unavailableMetrics: string[] = [...periodFinancialMetrics.unavailableMetrics];
 
   const debtToAssetRatioPercent = calculatePercentageString(curLiabMinor, curAssetsMinor);
   if (debtToAssetRatioPercent === null) {
@@ -424,16 +683,25 @@ export async function getFinancialAnalytics(
 
   const pendingBillsMinor = parseMoneyToMinorUnits(expenseSummary.pendingTotal, { allowZero: true });
   const overdueBillsMinor = parseMoneyToMinorUnits(expenseSummary.overdueTotal, { allowZero: true });
-  const supplierOutstandingMinor = parseMoneyToMinorUnits(
-    supplierSummary.totals.totalOutstandingPayable,
-    { allowZero: true }
+
+  const revenueComparison = computePeriodComparison(
+    prevFy,
+    previousAnnualRevenueMinor,
+    annualRevenueMinor
   );
+  const expenseComparison = computePeriodComparison(
+    prevFy,
+    previousAnnualExpensesMinor,
+    annualExpensesMinor
+  );
+  const profitComparison = computePeriodComparison(
+    prevFy,
+    previousAnnualNetProfitMinor,
+    annualNetProfitMinor
+  );
+  const workingCapital = minorUnitsToDecimalString(curCurrentAssetsMinor - curCurrentLiabMinor);
 
-  const revenueComparison = computePeriodComparison(prevFy, prevRevMinor, curRevMinor);
-  const expenseComparison = computePeriodComparison(prevFy, prevExpMinor, curExpMinor);
-  const profitComparison = computePeriodComparison(prevFy, prevProfitMinor, curProfitMinor);
-
-  const hasData = curPnl.dataAvailability.hasTransactions || cumulativeLedgerTxs.length > 0;
+  const hasData = curPnl.dataAvailability.hasTransactions;
 
   return {
     businessId,
@@ -455,25 +723,47 @@ export async function getFinancialAnalytics(
       previousYearTotalAssets: prevBs.assets.totalAssets,
       previousYearTotalLiabilities: prevBs.liabilities.totalLiabilities,
     },
+    financialPeriodComparison: {
+      comparisonPeriod: comparablePeriod.label,
+      dataAvailability: {
+        selectedPeriodComplete: periodFinancialMetrics.financialTotalsComplete,
+        selectedPeriodHasTransactions: curPnl.dataAvailability.hasTransactions,
+        comparisonPeriodComplete:
+          periodFinancialMetrics.comparisonFinancialTotalsComplete,
+        comparisonPeriodHasTransactions:
+          previousPeriodPnl.dataAvailability.hasTransactions,
+        unavailableMetrics: periodFinancialMetrics.unavailableMetrics,
+      },
+      revenue: periodFinancialMetrics.revenue,
+      expenses: periodFinancialMetrics.expenses,
+      operatingProfit: periodFinancialMetrics.operatingProfit,
+      netProfit: periodFinancialMetrics.netProfit,
+      marginComparison: periodFinancialMetrics.marginComparison,
+    },
     outstandingPayments: {
       pendingBillsTotal: expenseSummary.pendingTotal,
       overdueBillsTotal: expenseSummary.overdueTotal,
       unpaidBillsTotal: minorUnitsToDecimalString(pendingBillsMinor + overdueBillsMinor),
       supplierPayablesOutstanding: supplierSummary.totals.totalOutstandingPayable,
       activeLoansPrincipalOutstanding: minorUnitsToDecimalString(activeLoansPrincipalMinor),
-      totalObligationsTracked: minorUnitsToDecimalString(
-        pendingBillsMinor + overdueBillsMinor + supplierOutstandingMinor + activeLoansPrincipalMinor
-      ),
+      totalObligationsTracked: null,
+      totalObligationsAvailability: 'unavailable_due_to_possible_overlap',
+      totalObligationsUnavailableReason:
+        'Expense records, supplier purchase orders, and liability records do not share a deduplication key.',
     },
     healthIndicators: {
-      netProfitMarginPercent,
-      operatingProfitMarginPercent,
-      grossProfitMarginPercent,
+      netProfitMarginPercent: periodFinancialMetrics.netProfitMarginPercent,
+      operatingProfitMarginPercent: periodFinancialMetrics.operatingProfitMarginPercent,
+      grossProfitMarginPercent: periodFinancialMetrics.grossProfitMarginPercent,
+      workingCapital,
       debtToAssetRatioPercent,
       currentRatio,
       cashToLiabilitiesPercent,
       reconciliationStatus: fyDashboard.reconciliationHealth.status,
       unavailableMetrics,
+      financialTotalsComplete: periodFinancialMetrics.financialTotalsComplete,
+      comparisonFinancialTotalsComplete:
+        periodFinancialMetrics.comparisonFinancialTotalsComplete,
     },
     charts: {
       monthlyRevenueAndExpenseTrend: buildChartPayload({
@@ -488,7 +778,7 @@ export async function getFinancialAnalytics(
         ],
         unit: 'currency',
         currency: query.currency,
-        comparison: revenueComparison,
+        comparison: periodFinancialMetrics.revenue,
         metadata: {
           source: 'LedgerTransactionModel',
           calculationMethod: 'Indian FY monthly revenue & expense account delta',
@@ -504,7 +794,7 @@ export async function getFinancialAnalytics(
         values: seriesMonths.map((m) => m.netProfit),
         unit: 'currency',
         currency: query.currency,
-        comparison: profitComparison,
+        comparison: periodFinancialMetrics.netProfit,
         metadata: {
           source: 'LedgerTransactionModel',
           calculationMethod: 'Revenue minus expenses per month (distinct from cash flow)',
@@ -577,8 +867,7 @@ export async function getRevenueAnalytics(
   await assertBusinessActive(businessId);
   const period = resolveBiPeriod(query);
   const targetFy = period.financialYear ?? getFinancialYearForDate(period.toDate);
-  const prevFy = getPreviousFinancialYear(targetFy);
-  const prevBounds = parseFinancialYear(prevFy);
+  const comparablePeriod = getComparablePriorPeriod(period);
 
   const filter: Record<string, unknown> = {
     businessId,
@@ -590,7 +879,7 @@ export async function getRevenueAnalytics(
     businessId,
     currency: query.currency,
     status: 'posted',
-    revenueDate: { $gte: prevBounds.startDate, $lte: prevBounds.endDate },
+    revenueDate: { $gte: comparablePeriod.fromDate, $lte: comparablePeriod.toDate },
   };
 
   if (query.revenueCategory) {
@@ -598,17 +887,14 @@ export async function getRevenueAnalytics(
     prevFilter.category = query.revenueCategory;
   }
 
-  const [baseSummary, currentRecords, prevRecords] = await Promise.all([
-    !query.revenueCategory
-      ? getRevenueSummary(businessId, {
-          currency: query.currency,
-          groupBy: 'month',
-          fromDate: period.fromDate,
-          toDate: period.toDate,
-        })
-      : Promise.resolve(null),
-    RevenueRecordModel.find(filter).sort({ revenueDate: -1 }),
-    RevenueRecordModel.find(prevFilter).select('amount'),
+  const [currentRecords, prevRecords, pageRecords, recordTotal] = await Promise.all([
+    RevenueRecordModel.find(filter).select('amount revenueDate source category'),
+    RevenueRecordModel.find(prevFilter).select('amount category'),
+    RevenueRecordModel.find(filter)
+      .sort({ revenueDate: -1, createdAt: -1 })
+      .skip((query.page - 1) * query.limit)
+      .limit(query.limit),
+    RevenueRecordModel.countDocuments(filter),
   ]);
 
   let currentTotalMinor = 0n;
@@ -618,6 +904,7 @@ export async function getRevenueAnalytics(
   );
   const sourceBuckets = new Map<string, bigint>();
   const categoryBuckets = new Map<string, bigint>();
+  const previousCategoryBuckets = new Map<string, bigint>();
 
   for (const rec of currentRecords) {
     const amt = decimal128ToMinorUnits(rec.amount);
@@ -637,13 +924,27 @@ export async function getRevenueAnalytics(
 
   let prevTotalMinor = 0n;
   for (const r of prevRecords) {
-    prevTotalMinor += decimal128ToMinorUnits(r.amount);
+    const amountMinor = decimal128ToMinorUnits(r.amount);
+    prevTotalMinor += amountMinor;
+    previousCategoryBuckets.set(
+      r.category,
+      (previousCategoryBuckets.get(r.category) ?? 0n) + amountMinor
+    );
   }
 
-  const comparison = computePeriodComparison(prevFy, prevTotalMinor, currentTotalMinor);
+  const comparison = computePeriodComparison(
+    comparablePeriod.label,
+    prevTotalMinor,
+    currentTotalMinor
+  );
   const hasData = currentRecords.length > 0;
-  const paginatedRecords = paginateArray(
-    currentRecords.map(toRevenueRecordDto),
+  const missingCategories = (query.revenueCategory
+    ? [query.revenueCategory]
+    : REVENUE_CATEGORIES
+  ).filter((category) => !categoryBuckets.has(category));
+  const paginatedRecords = buildRecordPage(
+    pageRecords.map(toRevenueRecordDto),
+    recordTotal,
     query.page,
     query.limit
   );
@@ -655,9 +956,17 @@ export async function getRevenueAnalytics(
     accountingNote:
       'Represents posted RevenueRecord entries (recognized revenue), strictly distinct from cash inflows.',
     summary: {
-      totalRevenue: baseSummary ? baseSummary.totalRevenue : minorUnitsToDecimalString(currentTotalMinor),
+      totalRevenue: minorUnitsToDecimalString(currentTotalMinor),
       recordCount: currentRecords.length,
       comparison,
+      categoryComparisons: buildCategoryComparisons(
+        categoryBuckets,
+        previousCategoryBuckets,
+        currentRecords.length,
+        prevRecords.length,
+        comparablePeriod.label,
+        'revenue'
+      ),
     },
     charts: {
       monthlyTrend: buildChartPayload({
@@ -670,7 +979,7 @@ export async function getRevenueAnalytics(
         currency: query.currency,
         comparison,
         metadata: {
-          source: 'RevenueRecordModel (reusing getRevenueSummary)',
+          source: 'RevenueRecordModel',
           calculationMethod: 'Posted revenue records aggregated by UTC month',
           accountingBasis: 'accrual_revenue_register',
           hasData,
@@ -720,6 +1029,12 @@ export async function getRevenueAnalytics(
         },
       }),
     },
+    dataAvailability: {
+      hasData,
+      valueBasis: 'actual_posted_revenue_records',
+      missingCategories,
+      unavailableMetrics: hasData ? [] : ['no posted revenue records in selected period'],
+    },
     records: paginatedRecords,
   };
 }
@@ -734,8 +1049,7 @@ export async function getExpenseAnalytics(
   await assertBusinessActive(businessId);
   const period = resolveBiPeriod(query);
   const targetFy = period.financialYear ?? getFinancialYearForDate(period.toDate);
-  const prevFy = getPreviousFinancialYear(targetFy);
-  const prevBounds = parseFinancialYear(prevFy);
+  const comparablePeriod = getComparablePriorPeriod(period);
 
   const filter: Record<string, unknown> = {
     businessId,
@@ -747,7 +1061,7 @@ export async function getExpenseAnalytics(
     businessId,
     currency: query.currency,
     paymentStatus: { $ne: 'cancelled' },
-    expenseDate: { $gte: prevBounds.startDate, $lte: prevBounds.endDate },
+    expenseDate: { $gte: comparablePeriod.fromDate, $lte: comparablePeriod.toDate },
   };
 
   if (query.expenseCategory) {
@@ -755,17 +1069,16 @@ export async function getExpenseAnalytics(
     prevFilter.category = query.expenseCategory;
   }
 
-  const [baseSummary, currentRecords, prevRecords] = await Promise.all([
-    !query.expenseCategory
-      ? getExpenseSummary(businessId, {
-          currency: query.currency,
-          groupBy: 'month',
-          fromDate: period.fromDate,
-          toDate: period.toDate,
-        })
-      : Promise.resolve(null),
-    ExpenseRecordModel.find(filter).sort({ expenseDate: -1 }),
-    ExpenseRecordModel.find(prevFilter).select('amount'),
+  const [currentRecords, prevRecords, pageRecords, recordTotal] = await Promise.all([
+    ExpenseRecordModel.find(filter).select(
+      'amount expenseDate dueDate paymentStatus isRecurring category'
+    ),
+    ExpenseRecordModel.find(prevFilter).select('amount category'),
+    ExpenseRecordModel.find(filter)
+      .sort({ expenseDate: -1, createdAt: -1 })
+      .skip((query.page - 1) * query.limit)
+      .limit(query.limit),
+    ExpenseRecordModel.countDocuments(filter),
   ]);
 
   let currentTotalMinor = 0n;
@@ -779,6 +1092,7 @@ export async function getExpenseAnalytics(
     FY_QUARTERS.map((q) => [q, 0n])
   );
   const categoryBuckets = new Map<string, bigint>();
+  const previousCategoryBuckets = new Map<string, bigint>();
   const now = Date.now();
 
   for (const rec of currentRecords) {
@@ -807,13 +1121,27 @@ export async function getExpenseAnalytics(
 
   let prevTotalMinor = 0n;
   for (const r of prevRecords) {
-    prevTotalMinor += decimal128ToMinorUnits(r.amount);
+    const amountMinor = decimal128ToMinorUnits(r.amount);
+    prevTotalMinor += amountMinor;
+    previousCategoryBuckets.set(
+      r.category,
+      (previousCategoryBuckets.get(r.category) ?? 0n) + amountMinor
+    );
   }
 
-  const comparison = computePeriodComparison(prevFy, prevTotalMinor, currentTotalMinor);
+  const comparison = computePeriodComparison(
+    comparablePeriod.label,
+    prevTotalMinor,
+    currentTotalMinor
+  );
   const hasData = currentRecords.length > 0;
-  const paginatedRecords = paginateArray(
-    currentRecords.map(toExpenseRecordDto),
+  const missingCategories = (query.expenseCategory
+    ? [query.expenseCategory]
+    : EXPENSE_CATEGORIES
+  ).filter((category) => !categoryBuckets.has(category));
+  const paginatedRecords = buildRecordPage(
+    pageRecords.map(toExpenseRecordDto),
+    recordTotal,
     query.page,
     query.limit
   );
@@ -825,15 +1153,21 @@ export async function getExpenseAnalytics(
     accountingNote:
       'Represents ExpenseRecord entries (incurred expenses including pending/overdue payables), distinct from cash outflows.',
     summary: {
-      totalExpenses: baseSummary
-        ? baseSummary.totalExpenses
-        : minorUnitsToDecimalString(currentTotalMinor),
-      paidTotal: baseSummary ? baseSummary.paidTotal : minorUnitsToDecimalString(paidMinor),
-      pendingTotal: baseSummary ? baseSummary.pendingTotal : minorUnitsToDecimalString(pendingMinor),
-      overdueTotal: baseSummary ? baseSummary.overdueTotal : minorUnitsToDecimalString(overdueMinor),
-      recurringCount: baseSummary ? baseSummary.recurringCount : recurringCount,
+      totalExpenses: minorUnitsToDecimalString(currentTotalMinor),
+      paidTotal: minorUnitsToDecimalString(paidMinor),
+      pendingTotal: minorUnitsToDecimalString(pendingMinor),
+      overdueTotal: minorUnitsToDecimalString(overdueMinor),
+      recurringCount,
       recordCount: currentRecords.length,
       comparison,
+      categoryComparisons: buildCategoryComparisons(
+        categoryBuckets,
+        previousCategoryBuckets,
+        currentRecords.length,
+        prevRecords.length,
+        comparablePeriod.label,
+        'expense'
+      ),
     },
     charts: {
       monthlyTrend: buildChartPayload({
@@ -846,7 +1180,7 @@ export async function getExpenseAnalytics(
         currency: query.currency,
         comparison,
         metadata: {
-          source: 'ExpenseRecordModel (reusing getExpenseSummary)',
+          source: 'ExpenseRecordModel',
           calculationMethod: 'Non-cancelled expenses aggregated by UTC month',
           accountingBasis: 'expense_register',
           hasData,
@@ -899,6 +1233,12 @@ export async function getExpenseAnalytics(
         },
       }),
     },
+    dataAvailability: {
+      hasData,
+      valueBasis: 'actual_incurred_expense_records',
+      missingCategories,
+      unavailableMetrics: hasData ? [] : ['no expense records in selected period'],
+    },
     records: paginatedRecords,
   };
 }
@@ -914,12 +1254,16 @@ export async function getCashFlowAnalytics(
   await assertBusinessActive(businessId);
   const period = resolveBiPeriod(query);
   const targetFy = period.financialYear ?? getFinancialYearForDate(period.toDate);
-  const prevFy = getPreviousFinancialYear(targetFy);
+  const comparablePeriod = getComparablePriorPeriod(period);
   const stmtArgs = buildPeriodArgsForStatements(period, query.currency);
 
   const [cashFlowStmt, prevCashFlowStmt, cashAccounts, periodTxs] = await Promise.all([
     getCashFlowStatement(businessId, stmtArgs),
-    getCashFlowStatement(businessId, { financialYear: prevFy, currency: query.currency }),
+    getCashFlowStatement(businessId, {
+      fromDate: comparablePeriod.fromDate,
+      toDate: comparablePeriod.toDate,
+      currency: query.currency,
+    }),
     FinancialAccountModel.find({
       businessId,
       currency: query.currency,
@@ -971,7 +1315,11 @@ export async function getCashFlowAnalytics(
 
   const curNetCashMinor = parseSignedMoneyToMinorUnits(cashFlowStmt.netChangeInCash);
   const prevNetCashMinor = parseSignedMoneyToMinorUnits(prevCashFlowStmt.netChangeInCash);
-  const comparison = computePeriodComparison(prevFy, prevNetCashMinor, curNetCashMinor);
+  const comparison = computePeriodComparison(
+    comparablePeriod.label,
+    prevNetCashMinor,
+    curNetCashMinor
+  );
   const hasData = periodTxs.length > 0;
 
   return {
@@ -1050,17 +1398,18 @@ export async function getCashFlowAnalytics(
         metricName: 'cash_flow_by_activity',
         chartType: 'bar',
         period,
-        labels: ['operating', 'investing', 'financing'],
+        labels: ['operating', 'investing', 'financing', 'unclassified'],
         values: [
           cashFlowStmt.activities.operating.netCashFlow,
           cashFlowStmt.activities.investing.netCashFlow,
           cashFlowStmt.activities.financing.netCashFlow,
+          cashFlowStmt.activities.unclassified.netCashFlow,
         ],
         unit: 'currency',
         currency: query.currency,
         metadata: {
           source: 'getCashFlowStatement',
-          calculationMethod: 'Classified into Operating, Investing, and Financing cash flows',
+          calculationMethod: 'Classified by ledger account/entry type; uncertain activity is reported separately',
           accountingBasis: 'cash_equivalent_movements',
           hasData,
         },

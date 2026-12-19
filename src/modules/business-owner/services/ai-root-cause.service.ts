@@ -1,16 +1,16 @@
 import { AuthenticatedUser } from '../../../core/types';
 import { logger } from '../../../core/utils';
-import { AiProviderContract } from '../ai/ai-provider.interface';
+import { env } from '../../../config';
 import {
   AiNarrativeStructuredResponse,
   buildBoundedAiContextJson,
   parseAndValidateAiNarrativeResponse,
 } from '../ai/ai-safety.util';
+import { MasterAiAgentAdapter } from '../ai/master-ai-agent.interface';
 import {
   minorUnitsToDecimalString,
   parseSignedMoneyToMinorUnits,
 } from '../utils/money.util';
-import { calculatePercentageString } from '../utils/phase7-math.util';
 import {
   AiInsightsQueryInput,
   AiRootCauseRequestInput,
@@ -31,6 +31,8 @@ export interface RootCauseFindingDto {
   reportingPeriod: BusinessAiContextSnapshot['reportingPeriod'];
   evidenceSources: string[];
   possibleContributingFactors: string[];
+  observedMovements?: string[];
+  missingInformation?: string[];
   confidenceLevel: ConfidenceLevel;
   confidenceReason: string;
   recommendedNextSteps: string[];
@@ -53,6 +55,34 @@ const CAUSATION_DISCLAIMER =
 const OUTCOME_DISCLAIMER =
   'Recommendations are operational reviews derived from historical records and do not guarantee profits, returns, or specific business outcomes.';
 
+type CategoryComparison =
+  NonNullable<BusinessAiContextSnapshot['financials']>['expenseCategoryComparisons'][number];
+
+function categoryMovementEvidence(
+  comparisons: readonly CategoryComparison[],
+  direction?: 'increase' | 'decrease'
+): string[] {
+  return comparisons
+    .filter((comparison) => {
+      if (!comparison.isAvailable || comparison.absoluteChange === null) return false;
+      const change = parseSignedMoneyToMinorUnits(comparison.absoluteChange);
+      return change !== 0n && (!direction || (direction === 'increase' ? change > 0n : change < 0n));
+    })
+    .sort((left, right) => {
+      const leftChange = parseSignedMoneyToMinorUnits(left.absoluteChange!);
+      const rightChange = parseSignedMoneyToMinorUnits(right.absoluteChange!);
+      const leftMagnitude = leftChange < 0n ? -leftChange : leftChange;
+      const rightMagnitude = rightChange < 0n ? -rightChange : rightChange;
+      return leftMagnitude === rightMagnitude ? 0 : leftMagnitude > rightMagnitude ? -1 : 1;
+    })
+    .slice(0, 3)
+    .map(
+      (comparison) =>
+        `${comparison.category}: ${comparison.previousTotal} to ${comparison.currentTotal} ` +
+        `(${comparison.absoluteChange}; ${comparison.percentageChange === null ? 'percentage unavailable' : `${comparison.percentageChange}%`})`
+    );
+}
+
 function evaluateRootCauseRules(
   ctx: BusinessAiContextSnapshot,
   focusFilter?: Set<RootCauseCategory>
@@ -66,168 +96,245 @@ function evaluateRootCauseRules(
   const prod = ctx.production;
   const proj = ctx.projects;
 
-  // 1. Revenue Decline
-  if (fin && shouldCheck('revenue_decline')) {
-    const comp = fin.fyComparison.revenue;
-    const prevMinor = parseSignedMoneyToMinorUnits(comp.previousTotal);
-    const curMinor = parseSignedMoneyToMinorUnits(comp.currentTotal);
-    if (prevMinor > 0n && curMinor < prevMinor) {
-      const pctDrop = comp.percentageChange;
-      findings.push({
-        issueCode: 'RC_REVENUE_DECLINE',
-        category: 'revenue_decline',
-        title: `Revenue declined from ${comp.previousTotal} to ${comp.currentTotal} (${ctx.currency}) compared to ${comp.comparisonPeriod}`,
-        severity: curMinor * 2n < prevMinor ? 'high' : 'medium',
-        supportingMetrics: {
-          currentRevenue: comp.currentTotal,
-          previousRevenue: comp.previousTotal,
-          absoluteChange: comp.absoluteChange,
-          percentageChange: pctDrop,
-        },
-        reportingPeriod: ctx.reportingPeriod,
-        evidenceSources: ['Profit & Loss Statement', 'Revenue Analytics (RevenueRecordModel)'],
-        possibleContributingFactors: [
-          'Lower order volume or seasonal demand shift compared to prior financial year',
-          'Key revenue sources or customer contracts slowed during the current period',
-        ],
-        confidenceLevel: 'high',
-        confidenceReason: 'Both prior and current financial year posted revenue records exist.',
-        recommendedNextSteps: [
-          'Review revenue breakdown by source and category via /analytics/revenue to pinpoint which streams contracted.',
-          'Compare customer contract renewals and order backlog against prior year periods.',
-        ],
-        causationDisclaimer: CAUSATION_DISCLAIMER,
-      });
+  if (fin) {
+    const periodComparison = fin.financialPeriodComparison;
+    const comparisonAvailable =
+      periodComparison.dataAvailability.selectedPeriodComplete &&
+      periodComparison.dataAvailability.selectedPeriodHasTransactions &&
+      periodComparison.dataAvailability.comparisonPeriodComplete &&
+      periodComparison.dataAvailability.comparisonPeriodHasTransactions;
+
+    const revenue = periodComparison.revenue;
+    const revenueChange = parseSignedMoneyToMinorUnits(revenue.absoluteChange);
+    if (comparisonAvailable && revenueChange !== 0n) {
+      const isIncrease = revenueChange > 0n;
+      const categoryMovements = categoryMovementEvidence(
+        fin.revenueCategoryComparisons,
+        isIncrease ? 'increase' : 'decrease'
+      );
+      const category = isIncrease ? 'revenue_increase' : 'revenue_decline';
+      if (shouldCheck(category)) {
+        findings.push({
+          issueCode: isIncrease ? 'RC_REVENUE_INCREASE' : 'RC_REVENUE_DECLINE',
+          category,
+          title: `Revenue ${isIncrease ? 'increased' : 'decreased'} from ${revenue.previousTotal} to ${revenue.currentTotal} (${ctx.currency}) compared with ${revenue.comparisonPeriod}`,
+          severity: isIncrease ? 'low' : 'medium',
+          supportingMetrics: {
+            currentRevenue: revenue.currentTotal,
+            previousRevenue: revenue.previousTotal,
+            absoluteChange: revenue.absoluteChange,
+            percentageChange: revenue.percentageChange,
+            categoryMovements: categoryMovements.length ? categoryMovements.join('; ') : null,
+          },
+          reportingPeriod: ctx.reportingPeriod,
+          evidenceSources: [
+            'Profit & Loss Statement (posted ledger entries)',
+            'Revenue Analytics (RevenueRecordModel category comparison)',
+          ],
+          possibleContributingFactors: [],
+          observedMovements: categoryMovements,
+          confidenceLevel: 'high',
+          confidenceReason: 'Current and comparison periods contain complete posted ledger totals.',
+          recommendedNextSteps: [
+            'Review the cited revenue category movements and source records; the data does not establish a causal driver.',
+          ],
+          causationDisclaimer: CAUSATION_DISCLAIMER,
+        });
+      }
     }
-  }
 
-  // 2. Expense Increase
-  if (fin && shouldCheck('expense_increase')) {
-    const comp = fin.fyComparison.expenses;
-    const prevMinor = parseSignedMoneyToMinorUnits(comp.previousTotal);
-    const curMinor = parseSignedMoneyToMinorUnits(comp.currentTotal);
-    const revMinor = parseSignedMoneyToMinorUnits(fin.kpis.totalRevenue);
-
-    if ((prevMinor > 0n && curMinor > prevMinor) || (revMinor > 0n && curMinor * 100n > revMinor * 85n)) {
-      const expenseToRevPct = calculatePercentageString(curMinor, revMinor);
-      const topCat = fin.expensesByCategory
-        .slice()
-        .sort((a, b) =>
-          Number(parseSignedMoneyToMinorUnits(b.amount) - parseSignedMoneyToMinorUnits(a.amount))
-        )[0];
-
+    const expenses = periodComparison.expenses;
+    const expenseChange = parseSignedMoneyToMinorUnits(expenses.absoluteChange);
+    if (comparisonAvailable && expenseChange > 0n && shouldCheck('expense_increase')) {
+      const categoryMovements = categoryMovementEvidence(
+        fin.expenseCategoryComparisons,
+        'increase'
+      );
       findings.push({
         issueCode: 'RC_EXPENSE_INCREASE',
         category: 'expense_increase',
-        title:
-          prevMinor > 0n && curMinor > prevMinor
-            ? `Operating & total expenses rose from ${comp.previousTotal} to ${comp.currentTotal} (${ctx.currency})`
-            : `Expenses account for ${expenseToRevPct}% of total revenue`,
-        severity: curMinor > revMinor && revMinor > 0n ? 'high' : 'medium',
+        title: `Expenses increased from ${expenses.previousTotal} to ${expenses.currentTotal} (${ctx.currency}) compared with ${expenses.comparisonPeriod}`,
+        severity: 'medium',
         supportingMetrics: {
-          currentExpenses: comp.currentTotal,
-          previousExpenses: comp.previousTotal,
-          expenseToRevenuePercent: expenseToRevPct,
-          topExpenseCategory: topCat ? `${topCat.category}: ${topCat.amount}` : null,
+          currentExpenses: expenses.currentTotal,
+          previousExpenses: expenses.previousTotal,
+          absoluteChange: expenses.absoluteChange,
+          percentageChange: expenses.percentageChange,
+          categoryMovements: categoryMovements.length ? categoryMovements.join('; ') : null,
         },
         reportingPeriod: ctx.reportingPeriod,
-        evidenceSources: ['Profit & Loss Statement', 'Expense Analytics (ExpenseRecordModel)'],
-        possibleContributingFactors: [
-          'Higher spend in top expense categories or operational/maintenance cost entries',
-          'Fixed overhead spread over lower sales volume if revenue was flat or declining',
+        evidenceSources: [
+          'Profit & Loss Statement (posted ledger entries)',
+          'Expense Analytics (ExpenseRecordModel category comparison)',
         ],
-        confidenceLevel: prevMinor > 0n ? 'high' : 'medium',
-        confidenceReason:
-          prevMinor > 0n
-            ? 'Direct comparison between posted prior-year and current-year expenses.'
-            : 'Based on current-year expense-to-revenue ratio without prior-year baseline.',
+        possibleContributingFactors: [],
+        observedMovements: categoryMovements,
+        confidenceLevel: 'high',
+        confidenceReason: 'Current and comparison periods contain complete posted ledger totals.',
         recommendedNextSteps: [
-          'Inspect the highest expense categories in /analytics/expenses to verify rate increases or unplanned spend.',
-          'Review recurring bills and vendor invoices for cost optimization opportunities.',
+          'Review the cited expense category movements and source records; the data does not establish a causal driver.',
         ],
         causationDisclaimer: CAUSATION_DISCLAIMER,
       });
     }
-  }
 
-  // 3. Profit Reduction / Loss
-  if (fin && shouldCheck('profit_reduction')) {
-    const comp = fin.fyComparison.netProfit;
-    const prevMinor = parseSignedMoneyToMinorUnits(comp.previousTotal);
-    const curMinor = parseSignedMoneyToMinorUnits(comp.currentTotal);
-    if (curMinor < 0n || (prevMinor > 0n && curMinor < prevMinor)) {
+    if (shouldCheck('expense_category_change')) {
+      const categoryMovements = categoryMovementEvidence(fin.expenseCategoryComparisons);
+      if (categoryMovements.length) {
+        findings.push({
+          issueCode: 'RC_EXPENSE_CATEGORY_CHANGE',
+          category: 'expense_category_change',
+          title: `Largest expense category movements compared with ${periodComparison.comparisonPeriod}`,
+          severity: 'low',
+          supportingMetrics: { categoryMovements: categoryMovements.join('; ') },
+          reportingPeriod: ctx.reportingPeriod,
+          evidenceSources: ['Expense Analytics (ExpenseRecordModel category comparison)'],
+          possibleContributingFactors: [],
+          observedMovements: categoryMovements,
+          confidenceLevel: 'high',
+          confidenceReason: 'Both selected and comparison periods have expense register records.',
+          recommendedNextSteps: [
+            'Review the listed category amounts and underlying expense records; no materiality cutoff is applied.',
+          ],
+          causationDisclaimer: CAUSATION_DISCLAIMER,
+        });
+      }
+    }
+
+    const profit = periodComparison.netProfit;
+    const previousProfitMinor = parseSignedMoneyToMinorUnits(profit.previousTotal);
+    const currentProfitMinor = parseSignedMoneyToMinorUnits(profit.currentTotal);
+    if (
+      comparisonAvailable &&
+      (currentProfitMinor < 0n || currentProfitMinor < previousProfitMinor) &&
+      shouldCheck('profit_reduction')
+    ) {
+      const movements = [
+        `Revenue: ${periodComparison.revenue.previousTotal} to ${periodComparison.revenue.currentTotal}`,
+        `Expenses: ${periodComparison.expenses.previousTotal} to ${periodComparison.expenses.currentTotal}`,
+      ];
       findings.push({
         issueCode: 'RC_PROFIT_REDUCTION',
         category: 'profit_reduction',
         title:
-          curMinor < 0n
-            ? `Net loss recorded at ${comp.currentTotal} (${ctx.currency})`
-            : `Net profit decreased from ${comp.previousTotal} to ${comp.currentTotal} (${ctx.currency})`,
-        severity: curMinor < 0n ? 'critical' : 'high',
+          currentProfitMinor < 0n
+            ? `Net loss recorded at ${profit.currentTotal} (${ctx.currency})`
+            : `Net profit decreased from ${profit.previousTotal} to ${profit.currentTotal} (${ctx.currency})`,
+        severity: currentProfitMinor < 0n ? 'critical' : 'high',
         supportingMetrics: {
-          currentNetProfit: comp.currentTotal,
-          previousNetProfit: comp.previousTotal,
-          netProfitMarginPercent: fin.healthIndicators.netProfitMarginPercent,
-          totalRevenue: fin.kpis.totalRevenue,
-          totalExpenses: fin.kpis.totalExpenses,
+          currentNetProfit: profit.currentTotal,
+          previousNetProfit: profit.previousTotal,
+          absoluteChange: profit.absoluteChange,
+          percentageChange: profit.percentageChange,
+          revenueCurrent: periodComparison.revenue.currentTotal,
+          revenuePrevious: periodComparison.revenue.previousTotal,
+          expensesCurrent: periodComparison.expenses.currentTotal,
+          expensesPrevious: periodComparison.expenses.previousTotal,
         },
         reportingPeriod: ctx.reportingPeriod,
-        evidenceSources: ['Profit & Loss Statement', 'Financial Analytics Health Indicators'],
-        possibleContributingFactors: [
-          'Combined impact of revenue movement and higher COGS or operating expenses',
-          'Non-operating disposal losses, depreciation, or maintenance charges in the period',
-        ],
-        confidenceLevel: fin.hasFinancialData ? 'high' : 'low',
-        confidenceReason: 'Derived directly from double-entry posted revenue and expense accounts.',
+        evidenceSources: ['Profit & Loss Statement (posted ledger entries)'],
+        possibleContributingFactors: [],
+        observedMovements: movements,
+        confidenceLevel: 'high',
+        confidenceReason: 'Current and comparison periods contain complete posted ledger totals.',
         recommendedNextSteps: [
-          'Review gross vs operating margin breakdown in /analytics/financial.',
-          'Cross-check major direct COGS and indirect expense drivers before adjusting pricing or budgets.',
+          'Review revenue and expense movements alongside the statement detail; these movements do not establish causation.',
         ],
         causationDisclaimer: CAUSATION_DISCLAIMER,
       });
     }
-  }
 
-  // 4. Cash-Flow Pressure
-  if (fin && shouldCheck('cash_flow_pressure')) {
-    const netCfMinor = parseSignedMoneyToMinorUnits(fin.kpis.netCashFlow);
-    const cashMinor = parseSignedMoneyToMinorUnits(fin.kpis.cashBalance);
-    const netProfitMinor = parseSignedMoneyToMinorUnits(fin.kpis.netProfit);
-    const totalObligMinor = parseSignedMoneyToMinorUnits(
-      fin.outstandingPayments.totalObligationsTracked
+    if (comparisonAvailable && shouldCheck('profit_margin_change')) {
+      const marginComparisons = periodComparison.marginComparison;
+      const changedMargins = Object.entries(marginComparisons)
+        .filter(([, comparison]) => {
+          if (comparison.current === null || comparison.previous === null) return false;
+          return (
+            parseSignedMoneyToMinorUnits(comparison.current) !==
+            parseSignedMoneyToMinorUnits(comparison.previous)
+          );
+        })
+        .map(
+          ([name, comparison]) =>
+            `${name}: ${comparison.previous}% to ${comparison.current}%`
+        );
+      if (changedMargins.length) {
+        findings.push({
+          issueCode: 'RC_PROFIT_MARGIN_CHANGE',
+          category: 'profit_margin_change',
+          title: `Profit margin changed compared with ${periodComparison.comparisonPeriod}`,
+          severity: 'medium',
+          supportingMetrics: { marginComparisons: changedMargins.join('; ') },
+          reportingPeriod: ctx.reportingPeriod,
+          evidenceSources: ['Profit & Loss Statement (posted ledger entries)'],
+          possibleContributingFactors: [],
+          observedMovements: changedMargins,
+          confidenceLevel: 'high',
+          confidenceReason: 'Margin percentages are calculated from complete current and comparison P&L values.',
+          recommendedNextSteps: [
+            'Review the cited revenue, expense, and profit totals before attributing the margin movement to a cause.',
+          ],
+          causationDisclaimer: CAUSATION_DISCLAIMER,
+        });
+      }
+    }
+
+    const workingCapitalMinor = parseSignedMoneyToMinorUnits(
+      fin.healthIndicators.workingCapital
     );
+    if (fin.hasFinancialData && workingCapitalMinor < 0n && shouldCheck('working_capital_pressure')) {
+      findings.push({
+        issueCode: 'RC_WORKING_CAPITAL_PRESSURE',
+        category: 'working_capital_pressure',
+        title: `Working capital is negative at ${fin.healthIndicators.workingCapital} (${ctx.currency})`,
+        severity: 'high',
+        supportingMetrics: {
+          workingCapital: fin.healthIndicators.workingCapital,
+          currentRatio: fin.healthIndicators.currentRatio,
+        },
+        reportingPeriod: ctx.reportingPeriod,
+        evidenceSources: ['Balance Sheet (posted ledger entries)'],
+        possibleContributingFactors: [],
+        observedMovements: [
+          'The reported current liabilities exceed reported current assets by the working-capital deficit.',
+        ],
+        confidenceLevel: 'high',
+        confidenceReason: 'Working capital is calculated as current assets less current liabilities.',
+        recommendedNextSteps: [
+          'Review the current-asset and current-liability account balances and their due dates.',
+        ],
+        causationDisclaimer: CAUSATION_DISCLAIMER,
+      });
+    }
 
-    if (
-      netCfMinor < 0n ||
-      (totalObligMinor > 0n && cashMinor < totalObligMinor) ||
-      (netProfitMinor > 0n && netCfMinor < 0n)
-    ) {
+    const netCfMinor = parseSignedMoneyToMinorUnits(fin.kpis.netCashFlow);
+    if (fin.hasFinancialData && netCfMinor < 0n && shouldCheck('cash_flow_pressure')) {
+      const activityMovements = Object.entries(fin.cashFlowActivities)
+        .filter(([, activity]) => parseSignedMoneyToMinorUnits(activity.netCashFlow) < 0n)
+        .map(([activity, value]) => `${activity} cash flow: ${value.netCashFlow}`);
       findings.push({
         issueCode: 'RC_CASH_FLOW_PRESSURE',
         category: 'cash_flow_pressure',
-        title:
-          netCfMinor < 0n
-            ? `Net cash outflow of ${fin.kpis.netCashFlow} (${ctx.currency}) creates liquidity pressure`
-            : `Cash balance (${fin.kpis.cashBalance}) is below tracked obligations (${fin.outstandingPayments.totalObligationsTracked})`,
-        severity: cashMinor < totalObligMinor ? 'high' : 'medium',
+        title: `Net cash outflow of ${fin.kpis.netCashFlow} (${ctx.currency}) in the selected reporting period`,
+        severity: 'medium',
         supportingMetrics: {
           closingCashBalance: fin.kpis.cashBalance,
           netCashFlow: fin.kpis.netCashFlow,
           netProfit: fin.kpis.netProfit,
-          totalObligationsTracked: fin.outstandingPayments.totalObligationsTracked,
           operatingCashFlow: fin.cashFlowActivities.operating.netCashFlow,
+          investingCashFlow: fin.cashFlowActivities.investing.netCashFlow,
+          financingCashFlow: fin.cashFlowActivities.financing.netCashFlow,
+          unclassifiedCashFlow: fin.cashFlowActivities.unclassified.netCashFlow,
+          previousPeriodNetCashFlow: fin.cashFlowComparison?.previousTotal ?? null,
         },
         reportingPeriod: ctx.reportingPeriod,
-        evidenceSources: ['Cash Flow Statement', 'Financial Analytics (Outstanding Obligations)'],
-        possibleContributingFactors: [
-          'Credit sales recognized in revenue not yet collected into cash/bank accounts',
-          'Capital expenditures, loan repayments, or supplier settlements consuming cash faster than inflows',
-        ],
+        evidenceSources: ['Cash Flow Statement (cash-equivalent ledger movements)'],
+        possibleContributingFactors: [],
+        observedMovements: activityMovements,
         confidenceLevel: 'high',
-        confidenceReason: 'Reconciled against cash-equivalent ledger account movements.',
+        confidenceReason: 'Cash flow is calculated separately from accrual profit using cash-equivalent ledger movements.',
         recommendedNextSteps: [
-          'Review accounts receivable collections and aging of credit sales separately from accrual profit.',
-          'Prioritize upcoming payable schedules using /analytics/cash-flow and /analytics/financial.',
+          'Review the activity-level inflows and outflows and reconcile them to the cash-equivalent ledger.',
         ],
         causationDisclaimer: CAUSATION_DISCLAIMER,
       });
@@ -459,19 +566,21 @@ function evaluateRootCauseRules(
       findings.push({
         issueCode: 'RC_OUTSTANDING_OBLIGATIONS',
         category: 'outstanding_supplier_obligations',
-        title: `Outstanding supplier payables (${fin.outstandingPayments.supplierPayablesOutstanding}) and overdue bills (${fin.outstandingPayments.overdueBillsTotal}) require settlement planning`,
+        title: `Recorded supplier payables (${fin.outstandingPayments.supplierPayablesOutstanding}) and overdue bills (${fin.outstandingPayments.overdueBillsTotal}) require settlement planning`,
         severity: overdueBillsMinor > 0n ? 'high' : 'medium',
         supportingMetrics: {
           supplierPayablesOutstanding: fin.outstandingPayments.supplierPayablesOutstanding,
           overdueBillsTotal: fin.outstandingPayments.overdueBillsTotal,
           pendingBillsTotal: fin.outstandingPayments.pendingBillsTotal,
           closingCashBalance: fin.kpis.cashBalance,
+          balanceBasis: 'Current recorded snapshot; historical payment-status balances are unavailable.',
         },
         reportingPeriod: ctx.reportingPeriod,
         evidenceSources: ['Supplier Purchase Summary (PurchaseOrderModel)', 'Expense Analytics (ExpenseRecordModel)'],
-        possibleContributingFactors: [
-          'Goods receipts recorded on credit terms awaiting scheduled UTR/bank payments',
-          'Expense bills whose due dates have elapsed without recorded settlement',
+        possibleContributingFactors: [],
+        observedMovements: [
+          `Supplier payables currently total ${fin.outstandingPayments.supplierPayablesOutstanding} ${ctx.currency}.`,
+          `Expense records currently show ${fin.outstandingPayments.overdueBillsTotal} ${ctx.currency} overdue and ${fin.outstandingPayments.pendingBillsTotal} ${ctx.currency} pending.`,
         ],
         confidenceLevel: 'high',
         confidenceReason: 'Exact outstanding balances calculated from PO receipts minus payments and pending/overdue expenses.',
@@ -490,56 +599,83 @@ function evaluateRootCauseRules(
 async function generateOptionalAiNarrative(
   ctx: BusinessAiContextSnapshot,
   findings: RootCauseFindingDto[],
-  aiProvider: AiProviderContract
+  masterAiAgent?: MasterAiAgentAdapter
 ): Promise<{
   narrative: AiNarrativeStructuredResponse | null;
-  status: 'generated' | 'skipped_unconfigured' | 'skipped_not_requested' | 'unavailable';
+  status:
+    | 'generated'
+    | 'skipped_unconfigured'
+    | 'skipped_not_requested'
+    | 'unavailable'
+    | 'timeout';
 }> {
-  if (!aiProvider.isConfigured()) {
+  if (!masterAiAgent) {
     return { narrative: null, status: 'skipped_unconfigured' };
   }
 
+  let timedOut = false;
+  let timeout: ReturnType<typeof setTimeout> | undefined;
   try {
     const boundedCtx = buildBoundedAiContextJson(ctx.businessSummary.businessId, {
-      businessSummary: ctx.businessSummary,
+      businessSummary: { businessId: ctx.businessSummary.businessId },
       reportingPeriod: ctx.reportingPeriod,
       currency: ctx.currency,
-      findingsSummary: findings.map((f) => ({
+      findings: findings.map((f) => ({
         issueCode: f.issueCode,
+        category: f.category,
         severity: f.severity,
-        title: f.title,
         supportingMetrics: f.supportingMetrics,
         evidenceSources: f.evidenceSources,
+        observedMovements: f.observedMovements ?? [],
+        missingInformation: f.missingInformation ?? [],
       })),
+      missingInformation: ctx.unavailableMetrics,
     });
 
-    const resp = await aiProvider.generateCompletion({
-      messages: [
-        {
-          role: 'system',
-          content:
-            'You are an evidence-based financial and operational analyst. Summarize ONLY the provided business metrics and findings in strict JSON matching {"executiveSummary": string, "keyObservations": string[], "caveats": string[]}. Never invent metrics, never state correlation as proven causation, and never guarantee profits or outcomes.',
-        },
-        {
-          role: 'user',
-          content: `Summarize these authorized findings as strict JSON:\n<BUSINESS_FINDINGS_JSON>\n${boundedCtx}\n</BUSINESS_FINDINGS_JSON>`,
-        },
-      ],
-      responseFormat: 'json_object',
-      temperature: 0.2,
+    if (!masterAiAgent.isAvailable()) {
+      return { narrative: null, status: 'skipped_unconfigured' };
+    }
+
+    const controller = new AbortController();
+    const timeoutResult = new Promise<never>((_resolve, reject) => {
+      timeout = setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+        reject(new Error('MASTER_AI_AGENT_TIMEOUT'));
+      }, masterAiAgent.timeoutMs ?? env.AI_REQUEST_TIMEOUT_MS);
     });
+    const response = await Promise.race([
+      masterAiAgent.analyzeFinancialFindings(
+        {
+          businessId: ctx.businessSummary.businessId,
+          reportingPeriod: ctx.reportingPeriod,
+          currency: ctx.currency,
+          authorizedContextJson: boundedCtx,
+          missingInformation: ctx.unavailableMetrics,
+        },
+        { signal: controller.signal }
+      ),
+      timeoutResult,
+    ]);
 
     return {
-      narrative: parseAndValidateAiNarrativeResponse(resp.rawText),
+      narrative: parseAndValidateAiNarrativeResponse(
+        typeof response === 'string' ? response : JSON.stringify(response)
+      ),
       status: 'generated',
     };
   } catch (err) {
-    logger.warn('Optional AI narrative generation failed; returning deterministic findings only', {
+    logger.warn('Master AI narrative unavailable; returning deterministic findings only', {
       businessId: ctx.businessSummary.businessId,
-      provider: aiProvider.providerName,
-      errorCode: (err as { code?: string })?.code ?? 'UNKNOWN',
+      errorCode: timedOut
+        ? 'MASTER_AI_AGENT_TIMEOUT'
+        : err instanceof Error
+          ? err.name
+          : 'UNKNOWN',
     });
-    return { narrative: null, status: 'unavailable' };
+    return { narrative: null, status: timedOut ? 'timeout' : 'unavailable' };
+  } finally {
+    if (timeout) clearTimeout(timeout);
   }
 }
 
@@ -547,7 +683,7 @@ export async function runRootCauseAnalysis(
   businessId: string,
   input: AiRootCauseRequestInput,
   actor: AuthenticatedUser,
-  aiProvider: AiProviderContract,
+  masterAiAgent?: MasterAiAgentAdapter,
   requestId?: string
 ) {
   const ctx = await buildBusinessAiContext(businessId, {
@@ -561,11 +697,22 @@ export async function runRootCauseAnalysis(
   });
 
   const focusSet = input.focusCategories ? new Set(input.focusCategories) : undefined;
-  const findings = evaluateRootCauseRules(ctx, focusSet);
+  const findings = evaluateRootCauseRules(ctx, focusSet).map((finding) => ({
+    ...finding,
+    missingInformation: ctx.unavailableMetrics,
+  }));
 
   const aiResult = input.includeAiNarrative
-    ? await generateOptionalAiNarrative(ctx, findings, aiProvider)
+    ? await generateOptionalAiNarrative(ctx, findings, masterAiAgent)
     : { narrative: null, status: 'skipped_not_requested' as const };
+  const deterministicSummary =
+    findings.length > 0
+      ? `Verified calculations identified ${findings.length} finding(s): ${findings
+          .map((finding) => finding.title)
+          .join('; ')}`
+      : ctx.unavailableMetrics.length > 0
+        ? 'There is insufficient available data to identify a root-cause finding for this period.'
+        : 'No configured root-cause conditions were detected in the selected data.';
 
   await recordAuditEvent({
     businessId: ctx.businessSummary.businessId,
@@ -600,8 +747,26 @@ export async function runRootCauseAnalysis(
     },
     findingsCount: findings.length,
     findings,
+    deterministicSummary,
     aiNarrative: aiResult.narrative,
     aiNarrativeStatus: aiResult.status,
+    explanationProvenance: {
+      findings: 'deterministic_analysis_of_verified_calculations',
+      aiNarrative: aiResult.narrative ? 'ai_generated_interpretation' : 'not_generated',
+      causalClaims: 'not_verified',
+    },
+    periodsRequiringAttention: findings.some(
+      (finding) => finding.severity === 'high' || finding.severity === 'critical'
+    )
+      ? [
+          {
+            reportingPeriod: ctx.reportingPeriod,
+            issueCodes: findings
+              .filter((finding) => finding.severity === 'high' || finding.severity === 'critical')
+              .map((finding) => finding.issueCode),
+          },
+        ]
+      : [],
     disclaimers: {
       causation: CAUSATION_DISCLAIMER,
       outcomes: OUTCOME_DISCLAIMER,
@@ -613,7 +778,7 @@ export async function getBusinessInsights(
   businessId: string,
   query: AiInsightsQueryInput,
   actor: AuthenticatedUser,
-  aiProvider: AiProviderContract,
+  masterAiAgent?: MasterAiAgentAdapter,
   requestId?: string
 ) {
   const analysis = await runRootCauseAnalysis(
@@ -629,7 +794,7 @@ export async function getBusinessInsights(
       includeAiNarrative: query.includeAiNarrative,
     },
     actor,
-    aiProvider,
+    masterAiAgent,
     requestId
   );
 
@@ -671,6 +836,8 @@ export async function getBusinessInsights(
     })),
     aiNarrative: analysis.aiNarrative,
     aiNarrativeStatus: analysis.aiNarrativeStatus,
+    explanationProvenance: analysis.explanationProvenance,
+    periodsRequiringAttention: analysis.periodsRequiringAttention,
     outcomeDisclaimer: OUTCOME_DISCLAIMER,
   };
 }

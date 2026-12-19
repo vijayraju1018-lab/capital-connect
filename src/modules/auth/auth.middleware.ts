@@ -52,10 +52,13 @@ export function createAuthenticateMiddleware(config?: SharedAuthConfig): Request
       if (user.status !== 'ACTIVE') {
         throw new UnauthorizedError(
           `Account is not active (status: ${user.status})`,
-          `AUTH_ACCOUNT_${user.status}`,
+          `AUTH_ACCOUNT_${user.status}`, 
         );
       }
       if (user.tokenVersion !== claims.tv) {
+        throw new UnauthorizedError('Session credentials have been revoked', 'AUTH_TOKEN_REVOKED');
+      }
+      if (user.role !== claims.role) {
         throw new UnauthorizedError('Session credentials have been revoked', 'AUTH_TOKEN_REVOKED');
       }
 

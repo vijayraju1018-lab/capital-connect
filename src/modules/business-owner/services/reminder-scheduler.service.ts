@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { AuthenticatedUser } from '../../../core/types';
 import { logger } from '../../../core/utils';
 import {
@@ -9,6 +10,7 @@ import {
   LedgerTransactionModel,
   ProjectModel,
   PurchaseOrderModel,
+  SchedulerLockModel,
 } from '../models';
 import { NotificationDeliveryProvider } from '../notifications/notification-delivery.interface';
 import { getFinancialYearForDate, parseFinancialYear } from '../utils/financial-year.util';
@@ -35,6 +37,94 @@ export function formatDateKeyInTimezone(date: Date, timezone: string): string {
     month: '2-digit',
     day: '2-digit',
   }).format(date);
+}
+
+const DEFAULT_DISTRIBUTED_LOCK_LEASE_MS = 5 * 60 * 1000;
+const MAX_DISTRIBUTED_LOCK_LEASE_MS = 15 * 60 * 1000;
+let lockIndexVerified = false;
+
+async function ensureDistributedLockIndex(): Promise<void> {
+  if (lockIndexVerified) {
+    return;
+  }
+
+  const indexes = await SchedulerLockModel.collection.indexes();
+  const uniqueLockNameIndex = indexes.some(
+    (index) => index.unique === true && index.key.lockName === 1
+  );
+  if (!uniqueLockNameIndex) {
+    throw new Error(
+      'Distributed scheduler lock requires the unique background_job_locks.lockName index'
+    );
+  }
+
+  lockIndexVerified = true;
+}
+
+/**
+ * Runs one job under a MongoDB lease lock. The unique lockName index is required;
+ * a duplicate-key race means another process currently owns the lease.
+ */
+export async function runWithDistributedJobLock(
+  lockName: string,
+  task: () => Promise<void>,
+  leaseMs = DEFAULT_DISTRIBUTED_LOCK_LEASE_MS
+): Promise<boolean> {
+  if (!lockName.trim() || lockName.length > 128) {
+    throw new Error('Distributed scheduler lock name must be between 1 and 128 characters');
+  }
+  if (!Number.isInteger(leaseMs) || leaseMs < 1000 || leaseMs > MAX_DISTRIBUTED_LOCK_LEASE_MS) {
+    throw new Error('Distributed scheduler lock lease must be between 1000 and 900000 ms');
+  }
+
+  await ensureDistributedLockIndex();
+
+  const ownerToken = crypto.randomUUID();
+  const now = new Date();
+  try {
+    await SchedulerLockModel.findOneAndUpdate(
+      { lockName, expiresAt: { $lte: now } },
+      {
+        $set: {
+          ownerToken,
+          expiresAt: new Date(now.getTime() + leaseMs),
+        },
+      },
+      { upsert: true, setDefaultsOnInsert: true }
+    );
+  } catch (error) {
+    if (
+      typeof error === 'object' &&
+      error !== null &&
+      'code' in error &&
+      error.code === 11000
+    ) {
+      return false;
+    }
+    throw error;
+  }
+
+  let taskFailed = false;
+  try {
+    await task();
+    return true;
+  } catch (error) {
+    taskFailed = true;
+    throw error;
+  } finally {
+    try {
+      await SchedulerLockModel.deleteOne({ lockName, ownerToken });
+    } catch (releaseError) {
+      logger.error('Failed to release distributed scheduler lock', {
+        lockName,
+        errorName:
+          releaseError instanceof Error ? releaseError.name : 'UnknownError',
+      });
+      if (!taskFailed) {
+        throw releaseError;
+      }
+    }
+  }
 }
 
 /**
@@ -291,6 +381,33 @@ export class SingleBackgroundScheduler {
         .catch((err) => {
           logger.error('Scheduled background task failed', {
             error: err instanceof Error ? err.message : 'Unknown error',
+          });
+        })
+        .finally(() => {
+          this.isRunning = false;
+        });
+    }, intervalMs);
+    this.timer.unref?.();
+    return true;
+  }
+
+  public startDistributed(
+    intervalMs: number,
+    lockName: string,
+    task: () => Promise<void>,
+    leaseMs = DEFAULT_DISTRIBUTED_LOCK_LEASE_MS
+  ): boolean {
+    if (this.timer) {
+      return false;
+    }
+    this.timer = setInterval(() => {
+      if (this.isRunning) return;
+      this.isRunning = true;
+      void runWithDistributedJobLock(lockName, task, leaseMs)
+        .catch((err) => {
+          logger.error('Distributed scheduled task failed', {
+            lockName,
+            errorName: err instanceof Error ? err.name : 'UnknownError',
           });
         })
         .finally(() => {

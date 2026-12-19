@@ -1,6 +1,8 @@
+import crypto from 'node:crypto';
 import { env } from '../../../config';
 import { ConflictError, NotFoundError } from '../../../core/errors';
 import { AuthenticatedUser } from '../../../core/types';
+import { logger } from '../../../core/utils';
 import {
   NOTIFICATION_CATEGORIES,
   NotificationCategory,
@@ -21,6 +23,37 @@ import {
 } from '../validators/phase10-reports-notifications.validators';
 import { recordAuditEvent } from './audit-log.service';
 
+const EMAIL_DELIVERY_MAX_ATTEMPTS = 3;
+
+function isDuplicateKeyError(error: unknown): boolean {
+  if (typeof error !== 'object' || error === null || !('code' in error) || error.code !== 11000) {
+    return false;
+  }
+
+  const containsDedupeKey = (value: unknown): boolean =>
+    typeof value === 'object' && value !== null && 'dedupeKey' in value;
+
+  return (
+    ('keyPattern' in error && containsDedupeKey(error.keyPattern)) ||
+    ('keyValue' in error && containsDedupeKey(error.keyValue))
+  );
+}
+
+function createEmailIdempotencyKey(
+  businessId: string,
+  recipientUserId: string,
+  dedupeKey: string
+): string {
+  return crypto
+    .createHash('sha256')
+    .update(`${businessId}:${recipientUserId}:${dedupeKey}`)
+    .digest('hex');
+}
+
+function wait(delayMs: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, delayMs));
+}
+
 export interface NotificationDto {
   id: string;
   businessId: string;
@@ -40,6 +73,7 @@ export interface NotificationDto {
     status: string;
     provider?: string;
     attemptedAt?: Date;
+    attemptCount?: number;
     failureReason?: string;
   };
   createdBy: string;
@@ -85,6 +119,7 @@ export function toNotificationDto(doc: NotificationDocument): NotificationDto {
       status: doc.emailDelivery.status,
       provider: doc.emailDelivery.provider,
       attemptedAt: doc.emailDelivery.attemptedAt,
+      attemptCount: doc.emailDelivery.attemptCount,
       failureReason: doc.emailDelivery.failureReason,
     },
     createdBy: doc.createdBy,
@@ -248,55 +283,114 @@ export async function createNotification(
     input.sendEmail ||
     Boolean(pref?.emailEnabled && pref.enabledCategories.includes(input.category));
 
+  const configuredEmailProvider = emailProvider.isConfigured();
+  const recipientEmail = pref?.emailAddress ?? business.contact?.email;
   let emailDelivery: NotificationDocument['emailDelivery'] = {
     status: 'not_requested',
   };
 
   if (shouldAttemptEmail) {
-    const recipientEmail = pref?.emailAddress ?? business.contact?.email;
-    if (!emailProvider.isConfigured() || !recipientEmail) {
+    if (!configuredEmailProvider || !recipientEmail) {
       emailDelivery = {
         status: 'unconfigured',
         provider: emailProvider.providerName,
-        attemptedAt: new Date(),
-        failureReason: !emailProvider.isConfigured()
+        failureReason: !configuredEmailProvider
           ? 'Email delivery provider is not configured'
           : 'No recipient email address configured',
       };
-    } else {
-      const result = await emailProvider.sendEmail({
-        to: recipientEmail,
-        subject: `[LBI] ${input.title}`,
-        textBody: input.message,
-        businessId,
-        category: input.category,
-        referenceId: input.entityId,
-      });
+    } else if (!input.dedupeKey) {
       emailDelivery = {
-        status: result.status,
-        provider: result.provider,
-        attemptedAt: new Date(),
-        failureReason: result.reason,
+        status: 'failed',
+        provider: emailProvider.providerName,
+        failureReason: 'Email delivery requires a dedupeKey to prevent duplicate sends',
       };
+    } else {
+      emailDelivery = { status: 'pending', provider: emailProvider.providerName };
     }
   }
 
-  const doc = await NotificationModel.create({
-    businessId: business._id,
-    ownerId: business.ownerId,
-    recipientUserId,
-    category: input.category,
-    severity: input.severity,
-    title: input.title,
-    message: input.message,
-    isRead: false,
-    dedupeKey: input.dedupeKey,
-    entityType: input.entityType,
-    entityId: input.entityId,
-    metadata: input.metadata,
-    emailDelivery,
-    createdBy: actor.userId,
-  });
+  let doc: NotificationDocument;
+  try {
+    doc = await NotificationModel.create({
+      businessId: business._id,
+      ownerId: business.ownerId,
+      recipientUserId,
+      category: input.category,
+      severity: input.severity,
+      title: input.title,
+      message: input.message,
+      isRead: false,
+      dedupeKey: input.dedupeKey,
+      entityType: input.entityType,
+      entityId: input.entityId,
+      metadata: input.metadata,
+      emailDelivery,
+      createdBy: actor.userId,
+    });
+  } catch (error) {
+    if (input.dedupeKey && isDuplicateKeyError(error)) {
+      throw new ConflictError(
+        `Notification with dedupeKey "${input.dedupeKey}" already exists`,
+        'DUPLICATE_NOTIFICATION'
+      );
+    }
+    throw error;
+  }
+
+  if (emailDelivery.status === 'pending' && recipientEmail && input.dedupeKey) {
+    const idempotencyKey = createEmailIdempotencyKey(
+      businessId,
+      recipientUserId,
+      input.dedupeKey
+    );
+    let deliveryStatus: NotificationDocument['emailDelivery']['status'] = 'failed';
+    let failureReason = 'Email provider request failed';
+    let attemptCount = 0;
+    let provider = emailProvider.providerName;
+
+    for (let attempt = 1; attempt <= EMAIL_DELIVERY_MAX_ATTEMPTS; attempt += 1) {
+      attemptCount = attempt;
+      try {
+        const result = await emailProvider.sendEmail({
+          idempotencyKey,
+          to: recipientEmail,
+          subject: `[LBI] ${input.title}`,
+          textBody: input.message,
+          businessId,
+          category: input.category,
+          referenceId: input.entityId,
+        });
+        provider = result.provider;
+        deliveryStatus = result.status;
+        failureReason = result.reason ?? failureReason;
+
+        if (result.status !== 'failed') {
+          break;
+        }
+      } catch (error) {
+        logger.warn('Notification email delivery attempt failed', {
+          businessId,
+          category: input.category,
+          provider: emailProvider.providerName,
+          attempt,
+          errorName: error instanceof Error ? error.name : 'UnknownError',
+        });
+      }
+
+      if (attempt < EMAIL_DELIVERY_MAX_ATTEMPTS) {
+        await wait(200 * 2 ** (attempt - 1));
+      }
+    }
+
+    doc.emailDelivery = {
+      status: deliveryStatus,
+      provider,
+      attemptedAt: new Date(),
+      attemptCount,
+      failureReason: deliveryStatus === 'delivered' ? undefined : failureReason,
+    };
+    await doc.save();
+  }
 
   await recordAuditEvent({
     businessId: business._id,
@@ -310,6 +404,7 @@ export async function createNotification(
       category: doc.category,
       severity: doc.severity,
       emailStatus: doc.emailDelivery.status,
+      emailAttempts: doc.emailDelivery.attemptCount,
     },
     requestId,
   });

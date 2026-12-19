@@ -19,6 +19,9 @@ import {
   UnconfiguredAiProvider,
   UnconfiguredEmailDeliveryProvider,
 } from '../../../src/modules/business-owner';
+import { SchedulerLockModel } from '../../../src/modules/business-owner/models';
+import { EmailDeliveryRequest } from '../../../src/modules/business-owner/notifications/notification-delivery.interface';
+import { runWithDistributedJobLock } from '../../../src/modules/business-owner/services/reminder-scheduler.service';
 
 process.env.NODE_ENV = 'test';
 process.env.MONGODB_DB_NAME = 'lbi_test';
@@ -63,11 +66,21 @@ class FailingStorageProvider implements DocumentStorageProvider {
 class MockEmailProvider implements NotificationDeliveryProvider {
   public readonly providerName = 'mock_smtp';
   public sentCount = 0;
+  public failuresRemaining = 0;
+  public idempotencyKeys: string[] = [];
+
   isConfigured(): boolean {
     return true;
   }
-  async sendEmail() {
+
+  async sendEmail(input: EmailDeliveryRequest) {
     this.sentCount += 1;
+    this.idempotencyKeys.push(input.idempotencyKey);
+    if (this.failuresRemaining > 0) {
+      this.failuresRemaining -= 1;
+      throw new Error('Simulated transient email failure');
+    }
+
     return {
       delivered: true,
       status: 'delivered' as const,
@@ -136,6 +149,8 @@ describe('Phase 10 PDF Reports, Scheduling & Notifications Integration (lbi_test
 
   beforeEach(async () => {
     mockEmailProvider.sentCount = 0;
+    mockEmailProvider.failuresRemaining = 0;
+    mockEmailProvider.idempotencyKeys = [];
     const collections = await mongoose.connection.db!.collections();
     await Promise.all(collections.map((collection) => collection.deleteMany({})));
 
@@ -501,11 +516,67 @@ describe('Phase 10 PDF Reports, Scheduling & Notifications Integration (lbi_test
         severity: 'info',
         title: 'Monthly Revenue Milestone',
         message: 'Revenue crossed 35,000.00 INR.',
+        dedupeKey: 'monthly-revenue-milestone',
         sendEmail: true,
       });
     expect(notifDelivered.status).toBe(201);
     expect(notifDelivered.body.data.emailDelivery.status).toBe('delivered');
     expect(mockEmailProvider.sentCount).toBe(1);
+    expect(notifDelivered.body.data.emailDelivery.attemptCount).toBe(1);
+
+    mockEmailProvider.sentCount = 0;
+    mockEmailProvider.idempotencyKeys = [];
+    mockEmailProvider.failuresRemaining = 1;
+    const retryableEmailBody = {
+      category: 'ai_business_insight',
+      title: 'Retryable Insight',
+      message: 'This message retries with the same provider idempotency key.',
+      dedupeKey: 'retryable-insight',
+      sendEmail: true,
+    };
+    const retriedEmail = await request(appWithMockEmail)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/notifications`)
+      .set(OWNER_A)
+      .send(retryableEmailBody);
+    expect(retriedEmail.status).toBe(201);
+    expect(retriedEmail.body.data.emailDelivery.status).toBe('delivered');
+    expect(retriedEmail.body.data.emailDelivery.attemptCount).toBe(2);
+    expect(mockEmailProvider.sentCount).toBe(2);
+    expect(mockEmailProvider.idempotencyKeys[0]).toBe(mockEmailProvider.idempotencyKeys[1]);
+
+    const duplicateEmail = await request(appWithMockEmail)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/notifications`)
+      .set(OWNER_A)
+      .send(retryableEmailBody);
+    expect(duplicateEmail.status).toBe(409);
+    expect(duplicateEmail.body.error.code).toBe('DUPLICATE_NOTIFICATION');
+    expect(mockEmailProvider.sentCount).toBe(2);
+
+    mockEmailProvider.sentCount = 0;
+    mockEmailProvider.failuresRemaining = 5;
+    const failedEmail = await request(appWithMockEmail)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/notifications`)
+      .set(OWNER_A)
+      .send({
+        ...retryableEmailBody,
+        title: 'Email failure must not block in-app notification',
+        dedupeKey: 'persistent-email-failure',
+      });
+    expect(failedEmail.status).toBe(201);
+    expect(failedEmail.body.data.emailDelivery.status).toBe('failed');
+    expect(failedEmail.body.data.emailDelivery.attemptCount).toBe(3);
+    expect(mockEmailProvider.sentCount).toBe(3);
+
+    const inAppAfterEmailFailure = await request(app)
+      .get(`/api/v1/business-owner/businesses/${businessAId}/notifications`)
+      .set(OWNER_A);
+    expect(inAppAfterEmailFailure.status).toBe(200);
+    expect(
+      inAppAfterEmailFailure.body.data.items.some(
+        (notification: { title: string }) =>
+          notification.title === 'Email failure must not block in-app notification'
+      )
+    ).toBe(true);
 
     // Preferences + Invalid timezone validation
     const badTz = await request(app)
@@ -594,5 +665,70 @@ describe('Phase 10 PDF Reports, Scheduling & Notifications Integration (lbi_test
       },
     });
     expect(auditCount).toBeGreaterThanOrEqual(8);
+  });
+
+  it('uses an atomic MongoDB lease to prevent concurrent job execution and releases failed jobs', async () => {
+    await SchedulerLockModel.init();
+
+    let firstJobRuns = 0;
+    let secondJobRuns = 0;
+    let resolveStarted: () => void = () => undefined;
+    let releaseFirstJob: () => void = () => undefined;
+    const firstStarted = new Promise<void>((resolve) => {
+      resolveStarted = resolve;
+    });
+    const firstJobGate = new Promise<void>((resolve) => {
+      releaseFirstJob = resolve;
+    });
+
+    const firstJob = runWithDistributedJobLock(
+      'test-reminder-job',
+      async () => {
+        firstJobRuns += 1;
+        resolveStarted();
+        await firstJobGate;
+      },
+      5000
+    );
+    await firstStarted;
+
+    const secondAcquired = await runWithDistributedJobLock(
+      'test-reminder-job',
+      async () => {
+        secondJobRuns += 1;
+      },
+      5000
+    );
+    expect(secondAcquired).toBe(false);
+    expect(firstJobRuns).toBe(1);
+    expect(secondJobRuns).toBe(0);
+
+    releaseFirstJob();
+    await expect(firstJob).resolves.toBe(true);
+
+    const acquiredAfterRelease = await runWithDistributedJobLock(
+      'test-reminder-job',
+      async () => {
+        secondJobRuns += 1;
+      },
+      5000
+    );
+    expect(acquiredAfterRelease).toBe(true);
+    expect(secondJobRuns).toBe(1);
+
+    const jobError = new Error('simulated scheduler task failure');
+    await expect(
+      runWithDistributedJobLock(
+        'test-reminder-job',
+        async () => {
+          throw jobError;
+        },
+        5000
+      )
+    ).rejects.toBe(jobError);
+
+    await expect(
+      runWithDistributedJobLock('test-reminder-job', async () => undefined, 5000)
+    ).resolves.toBe(true);
   });
 });

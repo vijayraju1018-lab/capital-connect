@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildChartPayload,
   computePeriodComparison,
+  getComparablePriorPeriod,
   getMonthDateRange,
   getPreviousFinancialYear,
   paginateArray,
@@ -62,6 +63,36 @@ describe('Phase 8 Chart & BI Period Utilities', () => {
     const zeroBase = computePeriodComparison('FY2025-26', 0n, 50000n);
     expect(zeroBase.absoluteChange).toBe('500.00');
     expect(zeroBase.percentageChange).toBeNull();
+  });
+
+  it('resolves equivalent prior month, quarter, fiscal year, and adjacent custom periods', () => {
+    const month = getComparablePriorPeriod(
+      resolveBiPeriod({ financialYear: 'FY2026-27', month: '2026-04' })
+    );
+    expect(month.label).toBe('2025-04');
+    expect(month.fromDate.toISOString()).toBe('2025-04-01T00:00:00.000Z');
+    expect(month.toDate.toISOString()).toBe('2025-04-30T23:59:59.999Z');
+
+    const quarter = getComparablePriorPeriod(
+      resolveBiPeriod({ financialYear: 'FY2026-27', quarter: 'Q1' })
+    );
+    expect(quarter.label).toBe('FY2025-26-Q1');
+    expect(quarter.fromDate.toISOString()).toBe('2025-04-01T00:00:00.000Z');
+
+    const financialYear = getComparablePriorPeriod(
+      resolveBiPeriod({ financialYear: 'FY2026-27' })
+    );
+    expect(financialYear.label).toBe('FY2025-26');
+    expect(financialYear.toDate.toISOString()).toBe('2026-03-31T23:59:59.999Z');
+
+    const custom = getComparablePriorPeriod(
+      resolveBiPeriod({
+        fromDate: new Date('2026-05-01T00:00:00.000Z'),
+        toDate: new Date('2026-05-10T23:59:59.999Z'),
+      })
+    );
+    expect(custom.fromDate.toISOString()).toBe('2026-04-21T00:00:00.000Z');
+    expect(custom.toDate.toISOString()).toBe('2026-04-30T23:59:59.999Z');
   });
 
   it('builds consistent chart payloads and deterministic pagination slices', () => {

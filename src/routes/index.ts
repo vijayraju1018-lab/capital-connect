@@ -9,7 +9,14 @@ import {
   SharedAuthConfig,
 } from '../modules/auth';
 import {
+  AuthEmailAdapter,
+  createAuthRouter,
+  SharedAuthConfig,
+} from '../modules/auth';
+import {
   AiProviderContract,
+  CentralRiskAssessmentAdapter,
+  MasterAiAgentAdapter,
   DocumentStorageProvider,
   NotificationDeliveryProvider,
   createBusinessOwnerRouter,
@@ -48,6 +55,8 @@ export interface ApiRouterOptions {
   aiProvider?: AiProviderContract;
   aiRateLimitMaxPerMinute?: number;
   documentUploadRateLimitMaxPerMinute?: number;
+  riskAssessmentAdapter?: CentralRiskAssessmentAdapter;
+  masterAiAgent?: MasterAiAgentAdapter;
   emailProvider?: NotificationDeliveryProvider;
   masterAiRegistry?: MasterAiAgentRegistry;
   masterAiProviderService?: MasterAiProviderService;
@@ -98,6 +107,15 @@ export function buildModuleRegistrations(
   }
 
   return [
+    {
+      name: 'auth',
+      owner: 'shared',
+      basePath: '/auth',
+      router: createAuthRouter({
+        config: options.authConfig,
+        emailAdapter: options.authEmailAdapter,
+      }),
+    },
     {
       name: 'health',
       owner: 'shared',

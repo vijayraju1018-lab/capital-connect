@@ -61,7 +61,7 @@ async function startServer(): Promise<void> {
     });
   } catch (err) {
     logger.error('Failed to start LBI backend server', {
-      message: err instanceof Error ? err.message : String(err),
+      errorName: err instanceof Error ? err.name : 'UnknownError',
     });
     process.exit(1);
   }

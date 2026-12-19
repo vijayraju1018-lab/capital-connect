@@ -8,6 +8,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { ForbiddenError, UnauthorizedError } from '../../../src/core/errors';
 import { AuthMiddlewareContract, UserRole } from '../../../src/core/types';
 import { createApp } from '../../../src/app';
+import { env } from '../../../src/config';
 import { LocalDocumentStorageProvider } from '../../../src/modules/business-owner';
 
 process.env.NODE_ENV = 'test';
@@ -258,6 +259,18 @@ describe('Phase 2 Business Owner Integration (lbi_test)', () => {
     expect(spoofedRes.status).toBe(400);
     expect(spoofedRes.body.error.code).toBe('INVALID_FILE_CONTENT');
 
+    const oversizedRes = await request(app)
+      .post(`/api/v1/business-owner/businesses/${businessId}/documents`)
+      .set(OWNER_A_HEADERS)
+      .field('documentType', 'cin_certificate')
+      .field('title', 'Oversized Certificate')
+      .attach('file', Buffer.alloc(env.MAX_DOCUMENT_SIZE_MB * 1024 * 1024 + 1), {
+        filename: 'oversized.pdf',
+        contentType: 'application/pdf',
+      });
+    expect(oversizedRes.status).toBe(400);
+    expect(oversizedRes.body.error.code).toBe('FILE_TOO_LARGE');
+
     // Upload valid PDF v1
     const uploadV1 = await request(app)
       .post(`/api/v1/business-owner/businesses/${businessId}/documents`)
@@ -313,6 +326,12 @@ describe('Phase 2 Business Owner Integration (lbi_test)', () => {
       .send(sampleBusinessPayload);
     const businessId = createRes.body.data.business._id;
 
+    const crossBusinessUpdate = await request(app)
+      .patch(`/api/v1/business-owner/businesses/${businessId}`)
+      .set(OWNER_B_HEADERS)
+      .send({ businessName: 'Unauthorized Update' });
+    expect(crossBusinessUpdate.status).toBe(403);
+
     // Submitting before owner profile & docs should fail with 422
     const incompleteSubmit = await request(app)
       .post(`/api/v1/business-owner/businesses/${businessId}/verification/submit`)
@@ -365,6 +384,39 @@ describe('Phase 2 Business Owner Integration (lbi_test)', () => {
       .set(OWNER_A_HEADERS);
     expect(submitRes.status).toBe(200);
     expect(submitRes.body.data.verificationStatus).toBe('submitted');
+
+    // Even an admin-role request is denied when the reviewer is the business owner.
+    const ownerAdminHeaders = {
+      'x-test-user-id': OWNER_A_HEADERS['x-test-user-id'],
+      'x-test-user-role': 'admin',
+    };
+    const selfReview = await request(app)
+      .patch(`/api/v1/business-owner/businesses/${businessId}/verification/review`)
+      .set(ownerAdminHeaders)
+      .send({ status: 'under_review' });
+    expect(selfReview.status).toBe(403);
+    expect(selfReview.body.error.code).toBe('SELF_VERIFICATION_FORBIDDEN');
+    const selfDocumentReview = await request(app)
+      .patch(
+        `/api/v1/business-owner/businesses/${businessId}/documents/${uploadedDocIds[0]}/verify`
+      )
+      .set(ownerAdminHeaders)
+      .send({ status: 'approved', remarks: 'Self-verification must be denied' });
+    expect(selfDocumentReview.status).toBe(403);
+    expect(selfDocumentReview.body.error.code).toBe('SELF_VERIFICATION_FORBIDDEN');
+
+    // Changing submitted details returns the business to draft and requires a fresh submission.
+    const editedSubmittedBusiness = await request(app)
+      .patch(`/api/v1/business-owner/businesses/${businessId}`)
+      .set(OWNER_A_HEADERS)
+      .send({ businessName: 'Deccan Precision Tools Updated' });
+    expect(editedSubmittedBusiness.status, JSON.stringify(editedSubmittedBusiness.body)).toBe(200);
+    expect(editedSubmittedBusiness.body.data.business.verificationStatus).toBe('draft');
+    const resubmitAfterEdit = await request(app)
+      .post(`/api/v1/business-owner/businesses/${businessId}/verification/submit`)
+      .set(OWNER_A_HEADERS);
+    expect(resubmitAfterEdit.status).toBe(200);
+    expect(resubmitAfterEdit.body.data.verificationStatus).toBe('submitted');
 
     // Non-admin owner cannot approve/review
     const nonAdminReview = await request(app)
@@ -421,6 +473,18 @@ describe('Phase 2 Business Owner Integration (lbi_test)', () => {
       .send({ status: 'approved' });
     expect(approveRes.status).toBe(200);
     expect(approveRes.body.data.verificationStatus).toBe('approved');
+
+    const editApprovedBusiness = await request(app)
+      .patch(`/api/v1/business-owner/businesses/${businessId}`)
+      .set(OWNER_A_HEADERS)
+      .send({ businessName: 'Edited After Approval' });
+    expect(editApprovedBusiness.status).toBe(200);
+    expect(editApprovedBusiness.body.data.business.verificationStatus).toBe('draft');
+    const resubmitApprovedEdit = await request(app)
+      .post(`/api/v1/business-owner/businesses/${businessId}/verification/submit`)
+      .set(OWNER_A_HEADERS);
+    expect(resubmitApprovedEdit.status).toBe(200);
+    expect(resubmitApprovedEdit.body.data.verificationStatus).toBe('submitted');
 
     // Audit history contains all events
     const auditRes = await request(app)

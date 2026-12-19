@@ -9,6 +9,7 @@ import {
   listInvestorApprovedDocuments,
   readInvestorApprovedDocument,
 } from './services/investor-integration.service';
+import { listInvestorOpenFundingRequirements } from './services/funding-requirement.service';
 
 export { createBusinessOwnerRouter } from './routes/business-owner.routes';
 export type { BusinessOwnerModuleOptions } from './routes/business-owner.routes';
@@ -27,6 +28,19 @@ export type {
   AiCompletionResponse,
   AiProviderContract,
 } from './ai/ai-provider.interface';
+export type {
+  CentralRiskAssessmentAdapter,
+  FinancialRiskAssessmentRequest,
+  FinancialRiskMetric,
+  FinancialRiskMetricAvailability,
+  FinancialRiskMetricBasis,
+  FinancialRiskDataSource,
+  NormalizedCentralRiskAssessment,
+} from './ai/central-risk-adapter.interface';
+export type {
+  MasterAiAgentAdapter,
+  MasterAiFinancialAnalysisRequest,
+} from './ai/master-ai-agent.interface';
 export {
   GeminiAiProvider,
 } from './ai/gemini-ai.provider';
@@ -81,6 +95,13 @@ export type {
 } from './constants/phase10-reports-notifications.constants';
 
 export {
+  FUNDING_REQUIREMENT_STATUSES,
+  OWNER_FUNDING_TRANSITIONS,
+  ADMIN_FUNDING_TRANSITIONS,
+} from './constants/funding.constants';
+export type { FundingRequirementStatus } from './constants/funding.constants';
+
+export {
   BUSINESS_CATEGORIES,
   BUSINESS_TYPES,
   OWNERSHIP_STRUCTURES,
@@ -92,6 +113,18 @@ export {
   MANDATORY_DOCUMENTS_BY_STRUCTURE,
   INVESTOR_DISCLOSABLE_DOCUMENT_TYPES,
 } from './constants/business.constants';
+
+export {
+  calculateWorkingCapitalBalances,
+  getWorkingCapitalBalances,
+} from './services/financial-intelligence.service';
+export type {
+  WorkingCapitalAccountInput,
+  WorkingCapitalAmountDto,
+  WorkingCapitalBalancesDto,
+  WorkingCapitalLineInput,
+  WorkingCapitalTransactionInput,
+} from './services/financial-intelligence.service';
 export type {
   BusinessCategory,
   BusinessType,
@@ -108,6 +141,7 @@ export {
   BusinessOwnerProfileModel,
   BusinessDocumentRecordModel,
   BusinessAuditLogModel,
+  FundingRequirementModel,
   FinancialAccountModel,
   LedgerTransactionModel,
   RevenueRecordModel,
@@ -201,6 +235,7 @@ export {
 export {
   CHART_TYPES,
   resolveBiPeriod,
+  getComparablePriorPeriod,
   computePeriodComparison,
   buildChartPayload,
 } from './utils/chart-response.util';
@@ -212,6 +247,7 @@ export type {
   ChartMetadataDto,
   BiReportingPeriodDto,
   ResolvedBiPeriod,
+  ComparablePriorPeriod,
 } from './utils/chart-response.util';
 
 export {
@@ -287,4 +323,17 @@ export const businessFinancialReadService = {
 export const businessInvestorReadService = {
   listApprovedDocuments: listInvestorApprovedDocuments,
   readApprovedDocument: readInvestorApprovedDocument,
+  listOpenFundingRequirements: listInvestorOpenFundingRequirements,
 };
+
+export type {
+  InvestorBusinessProfileDto,
+  OwnerInvestorDisclosureDto,
+  InvestorDocumentMetadataDto,
+  InvestorDocumentContentDto,
+  InvestorDisclosureHistoryEntryDto,
+} from './services/investor-integration.service';
+export type {
+  FundingRequirementDto,
+  InvestorFundingRequirementDto,
+} from './services/funding-requirement.service';

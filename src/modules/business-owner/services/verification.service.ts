@@ -1,4 +1,4 @@
-import { ConflictError, NotFoundError, ValidationError } from '../../../core/errors';
+import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '../../../core/errors';
 import { AuthenticatedUser } from '../../../core/types';
 import {
   ADMIN_ALLOWED_TRANSITIONS,
@@ -34,6 +34,18 @@ export interface VerificationOverview {
     version: number;
   }>;
   readiness: BusinessReadinessSummary;
+}
+
+function assertAdminIsNotBusinessOwner(
+  business: BusinessDocumentModel,
+  actor: AuthenticatedUser
+): void {
+  if (business.ownerId === actor.userId) {
+    throw new ForbiddenError(
+      'A business owner cannot review or verify their own business',
+      'SELF_VERIFICATION_FORBIDDEN'
+    );
+  }
 }
 
 export async function getVerificationStatus(businessId: string): Promise<VerificationOverview> {
@@ -149,6 +161,7 @@ export async function adminUpdateBusinessVerification(
   if (!business) {
     throw new NotFoundError('Business not found', 'BUSINESS_NOT_FOUND');
   }
+  assertAdminIsNotBusinessOwner(business, actor);
 
   const allowedTargets = ADMIN_ALLOWED_TRANSITIONS[business.verificationStatus];
   if (!allowedTargets.includes(input.status)) {
@@ -211,6 +224,7 @@ export async function adminVerifyDocument(
     throw new NotFoundError('Business not found', 'BUSINESS_NOT_FOUND');
   }
 
+  assertAdminIsNotBusinessOwner(business, actor);
   if (!doc) {
     throw new NotFoundError('Document not found', 'DOCUMENT_NOT_FOUND');
   }

@@ -80,6 +80,7 @@ export type NotificationSeverity = (typeof NOTIFICATION_SEVERITIES)[number];
 export const EMAIL_DELIVERY_STATUSES = [
   'not_requested',
   'unconfigured',
+  'pending',
   'delivered',
   'failed',
 ] as const;

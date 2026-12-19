@@ -7,9 +7,13 @@ import { financialYearStringSchema } from './phase5-financial.validators';
 
 export const ROOT_CAUSE_CATEGORIES = [
   'revenue_decline',
+  'revenue_increase',
   'expense_increase',
+  'expense_category_change',
   'profit_reduction',
+  'profit_margin_change',
   'cash_flow_pressure',
+  'working_capital_pressure',
   'inventory_shortage',
   'slow_moving_stock',
   'production_inefficiency',
@@ -129,7 +133,11 @@ export const aiRootCauseRequestSchema = z
     fromDate: anyValidDateSchema.optional(),
     toDate: anyValidDateSchema.optional(),
     currency: currencySchema,
-    focusCategories: z.array(z.enum(ROOT_CAUSE_CATEGORIES)).min(1).max(11).optional(),
+    focusCategories: z
+      .array(z.enum(ROOT_CAUSE_CATEGORIES))
+      .min(1)
+      .max(ROOT_CAUSE_CATEGORIES.length)
+      .optional(),
     upcomingDays: z.coerce.number().int().min(1).max(365).default(30),
     includeAiNarrative: z.boolean().default(false),
   })

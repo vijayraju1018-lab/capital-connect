@@ -19,6 +19,7 @@ import {
   computeBalancedTotals,
   decimal128ToMinorUnits,
   minorUnitsToDecimalString,
+  parseSignedMoneyToMinorUnits,
 } from '../utils/money.util';
 import { getFinancialPeriodStatus } from './financial-period.service';
 import {
@@ -177,6 +178,7 @@ export async function runFinancialReconciliation(
 
   // 1. Trial Balance & Per-Transaction Debit/Credit Consistency
   let unbalancedTransactionCount = 0;
+  let transactionImbalanceMinor = 0n;
   for (const tx of periodTxs) {
     const totals = computeBalancedTotals(
       tx.lines.map((l) => ({
@@ -186,18 +188,48 @@ export async function runFinancialReconciliation(
     );
     if (!totals.isBalanced) {
       unbalancedTransactionCount += 1;
+      const difference = totals.totalDebitMinor - totals.totalCreditMinor;
+      transactionImbalanceMinor += difference < 0n ? -difference : difference;
     }
   }
+
+  const aggregateDifference =
+    parseSignedMoneyToMinorUnits(trialBalance.totalDebits) -
+    parseSignedMoneyToMinorUnits(trialBalance.totalCredits);
+  const aggregateImbalanceMinor =
+    aggregateDifference < 0n ? -aggregateDifference : aggregateDifference;
+  const trialBalanceDifferenceMinor =
+    transactionImbalanceMinor > aggregateImbalanceMinor
+      ? transactionImbalanceMinor
+      : aggregateImbalanceMinor;
 
   if (!trialBalance.isBalanced || unbalancedTransactionCount > 0) {
     discrepancies.push({
       area: 'trial_balance',
       code: 'TRIAL_BALANCE_MISMATCH',
       severity: 'error',
-      difference: minorUnitsToDecimalString(
-        BigInt(Math.abs(Number(trialBalance.totalDebits === trialBalance.totalCredits ? 0 : 1)))
-      ),
+      difference: minorUnitsToDecimalString(trialBalanceDifferenceMinor),
       explanation: `Trial balance is unbalanced or ${unbalancedTransactionCount} transaction(s) have unequal debits/credits`,
+    });
+  }
+
+  let missingAccountLineCount = 0;
+  let missingAccountLineAmountMinor = 0n;
+  for (const tx of cumulativeTxs) {
+    for (const line of tx.lines) {
+      if (!accountMap.has(line.accountId.toString())) {
+        missingAccountLineCount += 1;
+        missingAccountLineAmountMinor += decimal128ToMinorUnits(line.amount);
+      }
+    }
+  }
+  if (missingAccountLineCount > 0) {
+    discrepancies.push({
+      area: 'trial_balance',
+      code: 'MISSING_LEDGER_ACCOUNT',
+      severity: 'error',
+      difference: minorUnitsToDecimalString(missingAccountLineAmountMinor),
+      explanation: `${missingAccountLineCount} ledger line(s) reference a financial account that is missing from this business and currency`,
     });
   }
 

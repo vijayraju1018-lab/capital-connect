@@ -15,6 +15,8 @@ import {
   AiProviderContract,
   BusinessAuditLogModel,
   LedgerTransactionModel,
+  MasterAiAgentAdapter,
+  MasterAiFinancialAnalysisRequest,
   UnconfiguredAiProvider,
 } from '../../../src/modules/business-owner';
 
@@ -109,6 +111,30 @@ class MockControllableAiProvider implements AiProviderContract {
   }
 }
 
+class MockMasterAiAgent implements MasterAiAgentAdapter {
+  public timeoutMs?: number;
+  public mode: 'ok' | 'failure' | 'unavailable' | 'timeout' = 'ok';
+  public capturedRequests: MasterAiFinancialAnalysisRequest[] = [];
+
+  isAvailable(): boolean {
+    return this.mode !== 'unavailable';
+  }
+
+  async analyzeFinancialFindings(
+    input: MasterAiFinancialAnalysisRequest,
+    _options: { signal: AbortSignal }
+  ): Promise<unknown> {
+    this.capturedRequests.push(input);
+    if (this.mode === 'failure') throw new Error('test agent outage');
+    if (this.mode === 'timeout') return new Promise<never>(() => {});
+    return {
+      executiveSummary: 'The selected-period financial indicators changed.',
+      keyObservations: ['Reported movements are calculated from authorized records.'],
+      caveats: ['The records show movements, not proven causes.'],
+    };
+  }
+}
+
 const OWNER_A = {
   'x-test-user-id': 'p9-owner-a',
   'x-test-user-role': 'business_owner',
@@ -122,6 +148,7 @@ const OWNER_B = {
 describe('Phase 9 AI Business Analyst & Root-Cause Analysis Integration (lbi_test)', () => {
   let replSet: MongoMemoryReplSet;
   let mockProvider: MockControllableAiProvider;
+  let mockMasterAiAgent: MockMasterAiAgent;
   let appWithAi: ReturnType<typeof createApp>;
   let appUnconfiguredAi: ReturnType<typeof createApp>;
   let businessAId: string;
@@ -133,10 +160,12 @@ describe('Phase 9 AI Business Analyst & Root-Cause Analysis Integration (lbi_tes
     expect(mongoose.connection.name).toBe('lbi_test');
 
     mockProvider = new MockControllableAiProvider();
+    mockMasterAiAgent = new MockMasterAiAgent();
     appWithAi = createApp({
       routerOptions: {
         auth: createTestAuthMiddleware(),
         aiProvider: mockProvider,
+        masterAiAgent: mockMasterAiAgent,
         aiRateLimitMaxPerMinute: 12,
       },
     });
@@ -151,6 +180,9 @@ describe('Phase 9 AI Business Analyst & Root-Cause Analysis Integration (lbi_tes
   beforeEach(async () => {
     mockProvider.mode = 'ok';
     mockProvider.capturedRequests = [];
+    mockMasterAiAgent.mode = 'ok';
+    mockMasterAiAgent.timeoutMs = undefined;
+    mockMasterAiAgent.capturedRequests = [];
     const collections = await mongoose.connection.db!.collections();
     await Promise.all(collections.map((collection) => collection.deleteMany({})));
 
@@ -478,6 +510,7 @@ describe('Phase 9 AI Business Analyst & Root-Cause Analysis Integration (lbi_tes
     expect(emptyRca.status).toBe(200);
     expect(emptyRca.body.data.findings).toEqual([]);
     expect(emptyRca.body.data.aiNarrativeStatus).toBe('skipped_unconfigured');
+    expect(emptyRca.body.data.deterministicSummary).toMatch(/insufficient available data/i);
     expect(emptyRca.body.data.dataAvailability.hasSufficientData).toBe(false);
 
     const chatUnconfigured = await request(appUnconfiguredAi)
@@ -500,7 +533,9 @@ describe('Phase 9 AI Business Analyst & Root-Cause Analysis Integration (lbi_tes
     const categories = rcaRes.body.data.findings.map((f: { category: string }) => f.category);
     expect(categories).toContain('revenue_decline');
     expect(categories).toContain('expense_increase');
+    expect(categories).toContain('expense_category_change');
     expect(categories).toContain('profit_reduction');
+    expect(categories).toContain('profit_margin_change');
     expect(categories).toContain('cash_flow_pressure');
     expect(categories).toContain('inventory_shortage');
     expect(categories).toContain('slow_moving_stock');
@@ -512,7 +547,10 @@ describe('Phase 9 AI Business Analyst & Root-Cause Analysis Integration (lbi_tes
 
     for (const f of rcaRes.body.data.findings) {
       expect(f.evidenceSources.length).toBeGreaterThan(0);
-      expect(f.possibleContributingFactors.length).toBeGreaterThan(0);
+      expect(
+        f.possibleContributingFactors.length + (f.observedMovements?.length ?? 0)
+      ).toBeGreaterThan(0);
+      expect(f.missingInformation).toBeDefined();
       expect(f.recommendedNextSteps.length).toBeGreaterThan(0);
       expect(f.causationDisclaimer).toMatch(/causation/i);
     }
@@ -536,6 +574,136 @@ describe('Phase 9 AI Business Analyst & Root-Cause Analysis Integration (lbi_tes
     expect(insightsRes.status).toBe(200);
     expect(insightsRes.body.data.recommendationsCount).toBeGreaterThanOrEqual(8);
     expect(insightsRes.body.data.outcomeDisclaimer).toMatch(/do not guarantee profits/i);
+  });
+
+  it('uses the Master AI adapter for interpretations and falls back to deterministic evidence on failure', async () => {
+    await seedStressTestBusinessData();
+
+    const generated = await request(appWithAi)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/ai/root-cause-analysis`)
+      .set(OWNER_A)
+      .send({ financialYear: 'FY2026-27', includeAiNarrative: true });
+
+    expect(generated.status).toBe(200);
+    expect(generated.body.data.aiNarrativeStatus).toBe('generated');
+    expect(generated.body.data.explanationProvenance.aiNarrative).toBe(
+      'ai_generated_interpretation'
+    );
+    expect(mockMasterAiAgent.capturedRequests[0].businessId).toBe(businessAId);
+    expect(mockMasterAiAgent.capturedRequests[0].authorizedContextJson).toContain(
+      'reportingPeriod'
+    );
+    expect(mockMasterAiAgent.capturedRequests[0].authorizedContextJson).not.toContain(
+      'analyst@cauveryagro.in'
+    );
+
+    mockMasterAiAgent.mode = 'failure';
+    const fallback = await request(appWithAi)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/ai/root-cause-analysis`)
+      .set(OWNER_A)
+      .send({ financialYear: 'FY2026-27', includeAiNarrative: true });
+
+    expect(fallback.status).toBe(200);
+    expect(fallback.body.data.findings.length).toBeGreaterThan(0);
+    expect(fallback.body.data.deterministicSummary).toContain(
+      `${fallback.body.data.findings.length} finding(s)`
+    );
+    expect(fallback.body.data.aiNarrative).toBeNull();
+    expect(fallback.body.data.aiNarrativeStatus).toBe('unavailable');
+    expect(fallback.body.data.explanationProvenance.findings).toBe(
+      'deterministic_analysis_of_verified_calculations'
+    );
+  });
+
+  it('times out a nonresponsive Master AI adapter and returns deterministic findings', async () => {
+    await seedStressTestBusinessData();
+    mockMasterAiAgent.mode = 'timeout';
+    mockMasterAiAgent.timeoutMs = 1000;
+
+    const response = await request(appWithAi)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/ai/root-cause-analysis`)
+      .set(OWNER_A)
+      .send({ financialYear: 'FY2026-27', includeAiNarrative: true });
+
+    expect(response.status).toBe(200);
+    expect(response.body.data.aiNarrativeStatus).toBe('timeout');
+    expect(response.body.data.findings.length).toBeGreaterThan(0);
+  });
+
+  it('explains revenue increases from period comparisons and reports negative working capital as a calculation', async () => {
+    await seedStressTestBusinessData();
+    const addedRevenue = await request(appWithAi)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/revenues`)
+      .set(OWNER_A)
+      .send({
+        source: 'direct_sales',
+        category: 'product_sales',
+        description: 'Additional current-period sales',
+        amount: '20000.00',
+        revenueDate: '2026-07-10T10:00:00.000Z',
+        paymentMethod: 'bank_transfer',
+        debitAccountId: accounts['BANK-1010'],
+        revenueAccountId: accounts['REV-4000'],
+      });
+    expect(addedRevenue.status).toBe(201);
+
+    const revenueAnalysis = await request(appWithAi)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/ai/root-cause-analysis`)
+      .set(OWNER_A)
+      .send({ financialYear: 'FY2026-27', focusCategories: ['revenue_increase'] });
+    expect(revenueAnalysis.status).toBe(200);
+    expect(revenueAnalysis.body.data.findings[0].category).toBe('revenue_increase');
+    expect(revenueAnalysis.body.data.findings[0].observedMovements).toEqual(
+      expect.arrayContaining([expect.stringContaining('product_sales')])
+    );
+
+    const negativeWorkingCapital = await request(appWithAi)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/ledger/transactions`)
+      .set(OWNER_A)
+      .send({
+        transactionDate: '2026-07-11T10:00:00.000Z',
+        description: 'Unpaid current liability for working-capital test',
+        category: 'general_journal',
+        paymentMethod: 'credit_account',
+        status: 'posted',
+        lines: [
+          { accountId: accounts['EXP-5200'], side: 'debit', amount: '300000.00' },
+          { accountId: accounts['AP-2000'], side: 'credit', amount: '300000.00' },
+        ],
+      });
+    expect(negativeWorkingCapital.status).toBe(201);
+
+    const workingCapitalAnalysis = await request(appWithAi)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/ai/root-cause-analysis`)
+      .set(OWNER_A)
+      .send({
+        financialYear: 'FY2026-27',
+        focusCategories: ['working_capital_pressure'],
+      });
+    expect(workingCapitalAnalysis.status).toBe(200);
+    expect(workingCapitalAnalysis.body.data.findings[0].supportingMetrics.workingCapital).toMatch(
+      /^-/
+    );
+  });
+
+  it('blocks root-cause analysis for another business before creating an AI request', async () => {
+    const response = await request(appWithAi)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/ai/root-cause-analysis`)
+      .set(OWNER_B)
+      .send({ financialYear: 'FY2026-27', includeAiNarrative: true });
+
+    expect(response.status).toBe(403);
+    expect(mockMasterAiAgent.capturedRequests).toHaveLength(0);
+  });
+
+  it('does not expose private financial context to investor-role requests', async () => {
+    const response = await request(appWithAi)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/ai/root-cause-analysis`)
+      .set({ 'x-test-user-id': 'p9-investor', 'x-test-user-role': 'investor' })
+      .send({ financialYear: 'FY2026-27', includeAiNarrative: true });
+
+    expect(response.status).toBe(403);
+    expect(mockMasterAiAgent.capturedRequests).toHaveLength(0);
   });
 
   it('supports AI chat with conversation history, safety blocking, secret redaction, timeout/malformed handling, rate limits, read-only guarantee, and cross-business isolation', async () => {

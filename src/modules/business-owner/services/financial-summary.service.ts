@@ -15,6 +15,7 @@ import {
   minorUnitsToDecimalString,
   parseSignedMoneyToMinorUnits,
 } from '../utils/money.util';
+import { classifyProfitLossLine } from '../utils/financial-classification.util';
 import { AssetSummaryDto, getAssetSummary } from './asset.service';
 import { ExpenseSummaryDto, getExpenseSummary } from './expense.service';
 import { LiabilitySummaryDto, getLiabilitySummary } from './liability.service';
@@ -188,31 +189,37 @@ export async function getFinancialSummary(
   const cashAccountIds = new Set<string>(
     accounts.filter((acc) => acc.isCashEquivalent).map((acc) => acc._id.toString())
   );
+  const accountMap = new Map(
+    accounts.map((account) => [account._id.toString(), account] as const)
+  );
 
   let totalRevenueMinor = 0n;
   let totalExpensesMinor = 0n;
   let cashInflowsMinor = 0n;
   let cashOutflowsMinor = 0n;
+  let unclassifiedLineCount = 0;
 
   for (const tx of periodTransactions) {
+    let transactionCashDeltaMinor = 0n;
     for (const line of tx.lines) {
       const amountMinor = decimal128ToMinorUnits(line.amount);
       const accountIdStr = line.accountId.toString();
+      const classification = classifyProfitLossLine(line, accountMap);
 
-      if (line.accountType === 'revenue') {
+      if (classification === 'unclassified') {
+        unclassifiedLineCount += 1;
+      } else if (classification === 'revenue') {
         totalRevenueMinor += line.side === 'credit' ? amountMinor : -amountMinor;
-      } else if (line.accountType === 'expense') {
+      } else if (classification === 'expense') {
         totalExpensesMinor += line.side === 'debit' ? amountMinor : -amountMinor;
       }
 
       if (cashAccountIds.has(accountIdStr)) {
-        if (line.side === 'debit') {
-          cashInflowsMinor += amountMinor;
-        } else {
-          cashOutflowsMinor += amountMinor;
-        }
+        transactionCashDeltaMinor += line.side === 'debit' ? amountMinor : -amountMinor;
       }
     }
+    if (transactionCashDeltaMinor > 0n) cashInflowsMinor += transactionCashDeltaMinor;
+    else if (transactionCashDeltaMinor < 0n) cashOutflowsMinor += -transactionCashDeltaMinor;
   }
 
   let closingCashBalanceMinor = 0n;
@@ -247,6 +254,10 @@ export async function getFinancialSummary(
       closingCashBalance: minorUnitsToDecimalString(closingCashBalanceMinor),
     },
     postedTransactionCount: periodTransactions.length,
+    dataAvailability: {
+      financialTotalsComplete: unclassifiedLineCount === 0,
+      unclassifiedLineCount,
+    },
   };
 }
 
@@ -260,6 +271,7 @@ export interface FinancialOverviewDto {
   };
   profitAndLoss: BusinessFinancialSummaryContract['profitAndLoss'];
   cashFlow: BusinessFinancialSummaryContract['cashFlow'];
+  dataAvailability: BusinessFinancialSummaryContract['dataAvailability'];
   balanceSheet: {
     totalAssets: string;
     totalLiabilities: string;
@@ -333,6 +345,7 @@ export async function getFinancialOverview(
     period: summary.period,
     profitAndLoss: summary.profitAndLoss,
     cashFlow: summary.cashFlow,
+    dataAvailability: summary.dataAvailability,
     balanceSheet: {
       totalAssets: minorUnitsToDecimalString(totalAssetsMinor),
       totalLiabilities: minorUnitsToDecimalString(totalLiabilitiesMinor),

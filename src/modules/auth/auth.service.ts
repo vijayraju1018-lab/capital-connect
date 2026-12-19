@@ -17,7 +17,7 @@ import {
   UserDoc,
   UserModel,
 } from './auth.models';
-import { getEffectivePermissions, Permission, Role, SelfRegisterRole } from './permissions';
+import { getEffectivePermissions, Permission, Role, ROLES, SelfRegisterRole } from './permissions';
 
 export interface EmailVerificationDispatch {
   toEmail: string;
@@ -221,15 +221,23 @@ export function verifyAccessToken(token: string, config: SharedAuthConfig): Acce
     algorithms: ['HS256'],
     issuer: config.jwtIssuer,
     audience: config.jwtAudience,
-  }) as Partial<AccessTokenClaims>;
+  }) as Partial<AccessTokenClaims> & { exp?: number; iat?: number };
 
   if (
     decoded.type !== 'access' ||
+    typeof decoded.sub !== 'string' ||
     !decoded.sub ||
-    !decoded.role ||
+    typeof decoded.role !== 'string' ||
+    !ROLES.includes(decoded.role as Role) ||
+    typeof decoded.sid !== 'string' ||
     !decoded.sid ||
-    typeof decoded.tv !== 'number' ||
-    !decoded.jti
+    !Number.isSafeInteger(decoded.tv) ||
+    (decoded.tv ?? -1) < 0 ||
+    typeof decoded.jti !== 'string' ||
+    !decoded.jti ||
+    !Number.isSafeInteger(decoded.iat) ||
+    !Number.isSafeInteger(decoded.exp) ||
+    (decoded.exp ?? 0) <= (decoded.iat ?? 0)
   ) {
     throw new UnauthorizedError('Invalid access token claims', 'INVALID_TOKEN');
   }
@@ -241,15 +249,23 @@ export function verifyRefreshToken(token: string, config: SharedAuthConfig): Ref
     algorithms: ['HS256'],
     issuer: config.jwtIssuer,
     audience: config.jwtAudience,
-  }) as Partial<RefreshTokenClaims>;
+  }) as Partial<RefreshTokenClaims> & { exp?: number; iat?: number };
 
   if (
     decoded.type !== 'refresh' ||
+    typeof decoded.sub !== 'string' ||
     !decoded.sub ||
+    typeof decoded.sid !== 'string' ||
     !decoded.sid ||
+    typeof decoded.fam !== 'string' ||
     !decoded.fam ||
-    typeof decoded.tv !== 'number' ||
-    !decoded.jti
+    !Number.isSafeInteger(decoded.tv) ||
+    (decoded.tv ?? -1) < 0 ||
+    typeof decoded.jti !== 'string' ||
+    !decoded.jti ||
+    !Number.isSafeInteger(decoded.iat) ||
+    !Number.isSafeInteger(decoded.exp) ||
+    (decoded.exp ?? 0) <= (decoded.iat ?? 0)
   ) {
     throw new UnauthorizedError('Invalid refresh token claims', 'INVALID_REFRESH_TOKEN');
   }

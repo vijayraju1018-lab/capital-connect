@@ -1,7 +1,6 @@
 import { env } from '../../../config';
 import { AppError, InternalServerError, NotFoundError } from '../../../core/errors';
 import { AuthenticatedUser, CurrencyCode } from '../../../core/types';
-import { AiProviderContract } from '../ai/ai-provider.interface';
 import {
   PdfReportType,
   REPORT_CATEGORY_BY_TYPE,
@@ -157,7 +156,6 @@ async function buildStructuredPdfDocument(
   businessName: string,
   input: GenerateReportInput,
   actor: AuthenticatedUser,
-  aiProvider: AiProviderContract,
   requestId?: string
 ): Promise<StructuredPdfDocument> {
   const period = resolveBiPeriod(input);
@@ -304,6 +302,7 @@ async function buildStructuredPdfDocument(
               { label: 'Operating Net Cash Flow', value: cf.activities.operating.netCashFlow },
               { label: 'Investing Net Cash Flow', value: cf.activities.investing.netCashFlow },
               { label: 'Financing Net Cash Flow', value: cf.activities.financing.netCashFlow },
+              { label: 'Unclassified Net Cash Flow', value: cf.activities.unclassified.netCashFlow },
               { label: 'Net Change in Cash', value: cf.netChangeInCash },
               { label: 'Closing Cash Balance', value: cf.closingCashBalance },
               { label: 'Reconciled', value: String(cf.reconciliation.isReconciled) },
@@ -335,12 +334,20 @@ async function buildStructuredPdfDocument(
                   cf.activities.financing.netCashFlow,
                   String(cf.activities.financing.transactionCount),
                 ],
+                [
+                  'Unclassified',
+                  cf.activities.unclassified.inflows,
+                  cf.activities.unclassified.outflows,
+                  cf.activities.unclassified.netCashFlow,
+                  String(cf.activities.unclassified.transactionCount),
+                ],
               ],
             },
           },
         ],
         notesAndDisclaimers: [
           'Cash Flow reflects actual movements on cash/bank equivalent ledger accounts and is strictly separate from accrual profit.',
+          'Cash movements without enough account or entry-type information are reported as unclassified, not assumed to be operating.',
         ],
       };
     }
@@ -968,7 +975,7 @@ async function buildStructuredPdfDocument(
           includeAiNarrative: false,
         },
         actor,
-        aiProvider,
+        undefined,
         requestId
       );
       return {
@@ -1007,7 +1014,7 @@ async function buildStructuredPdfDocument(
           includeAiNarrative: false,
         },
         actor,
-        aiProvider,
+        undefined,
         requestId
       );
       return {
@@ -1043,7 +1050,7 @@ export async function generateBusinessPdfReport(
   businessId: string,
   input: GenerateReportInput,
   actor: AuthenticatedUser,
-  deps: { storage: DocumentStorageProvider; aiProvider: AiProviderContract },
+  deps: { storage: DocumentStorageProvider },
   requestId?: string
 ): Promise<GeneratedReportDto> {
   const business = await BusinessModel.findOne({ _id: businessId, isActive: true }).select(
@@ -1089,7 +1096,6 @@ export async function generateBusinessPdfReport(
       business.businessName,
       input,
       actor,
-      deps.aiProvider,
       requestId
     );
 
