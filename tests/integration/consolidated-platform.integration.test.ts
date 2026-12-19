@@ -125,6 +125,7 @@ describe('Consolidated Authoritative Backend — Model Registry, Cross-Portal Au
       'InvestorDueDiligenceNote',
       'DocumentReviewAudit',
       'ComplianceCase',
+      'InvestmentOpportunity',
       'PlatformConfig',
     ];
     for (const name of requiredCanonicalModels) {

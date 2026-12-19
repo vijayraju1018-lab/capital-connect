@@ -51,6 +51,14 @@ export const InvestorProfileModel: Model<InvestorProfileDoc> =
   (mongoose.models.InvestorProfile as Model<InvestorProfileDoc> | undefined) ??
   mongoose.model<InvestorProfileDoc>('InvestorProfile', investorProfileSchema);
 
+export interface InvestorComplianceFlag {
+  flagType: string;
+  severity: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+  note: string;
+  flaggedByUserId: Types.ObjectId;
+  createdAt: Date;
+}
+
 export interface InvestorVerificationDoc extends Document {
   _id: Types.ObjectId;
   investorUserId: Types.ObjectId;
@@ -58,6 +66,7 @@ export interface InvestorVerificationDoc extends Document {
   panHash?: string;
   panMasked?: string;
   documentStorageKeys: string[];
+  complianceFlags: InvestorComplianceFlag[];
   reviewerUserId?: Types.ObjectId;
   decisionReason?: string;
   reviewedAt?: Date;
@@ -76,6 +85,18 @@ const investorVerificationSchema = new Schema<InvestorVerificationDoc>(
     panHash: { type: String, select: false },
     panMasked: { type: String, maxlength: 20 },
     documentStorageKeys: { type: [String], default: [] },
+    complianceFlags: {
+      type: [
+        {
+          flagType: { type: String, required: true, maxlength: 80 },
+          severity: { type: String, enum: ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'], required: true },
+          note: { type: String, required: true, maxlength: 500 },
+          flaggedByUserId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+          createdAt: { type: Date, default: () => new Date() },
+        },
+      ],
+      default: [],
+    },
     reviewerUserId: { type: Schema.Types.ObjectId, ref: 'User' },
     decisionReason: { type: String, maxlength: 500 },
     reviewedAt: { type: Date },

@@ -676,4 +676,27 @@ export class SharedAuthService {
     await this.revokeAllUserSessions(user._id.toString(), 'PASSWORD_RESET');
     return { message: 'Password updated successfully. Please sign in with your new password.' };
   }
+
+  async resendVerification(email: string): Promise<{ message: string }> {
+    const genericMsg =
+      'If an unverified account exists for that email, a fresh verification link has been sent.';
+    const user = await UserModel.findOne({ email: email.trim().toLowerCase() });
+    if (!user || user.emailVerified || user.status !== 'PENDING_VERIFICATION') {
+      return { message: genericMsg };
+    }
+    const rawToken = generateSecureToken(32);
+    const expiresAt = new Date(Date.now() + this.config.emailVerifyTtlMinutes * 60 * 1000);
+    await EmailVerificationTokenModel.create({
+      userId: user._id,
+      tokenHash: sha256Hex(rawToken),
+      expiresAt,
+    });
+    await this.emailAdapter.sendVerificationEmail({
+      toEmail: user.email,
+      fullName: user.fullName,
+      verificationToken: rawToken,
+      expiresAt,
+    });
+    return { message: genericMsg };
+  }
 }

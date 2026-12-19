@@ -23,10 +23,13 @@ import {
   toSafeUserView,
 } from './auth.service';
 import {
+  ACCOUNT_STATUSES,
+  ADMIN_ROLES,
   ALL_PERMISSIONS,
   isAdminRole,
   PERMISSIONS,
   Permission,
+  ROLE_PERMISSIONS,
   ROLES,
   Role,
   SELF_REGISTER_ROLES,
@@ -67,7 +70,16 @@ const resetPasswordSchema = z.object({
 
 const reasonSchema = z.object({ reason: z.string().trim().min(5).max(500) });
 
+const userStatusSchema = z.object({
+  status: z.enum(ACCOUNT_STATUSES),
+  reason: z.string().trim().min(5).max(500),
+});
+
 const roleAssignSchema = z.object({ role: z.enum(ROLES) });
+
+function escapeRegex(input: string): string {
+  return input.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
 const customPermissionsSchema = z.object({
   permissions: z.array(z.enum(ALL_PERMISSIONS as [Permission, ...Permission[]])).max(40),
@@ -132,6 +144,16 @@ export function createAuthRouter(options: AuthRouterOptions = {}): Router {
         userAgent: req.header('user-agent') ?? 'unknown',
         requestId: req.requestId,
       });
+      sendSuccess(res, { message: result.message, data: result });
+    }),
+  );
+
+  router.post(
+    '/resend-verification',
+    authRateLimiter,
+    asyncHandler(async (req, res) => {
+      const body = forgotPasswordSchema.parse(req.body);
+      const result = await service.resendVerification(body.email);
       sendSuccess(res, { message: result.message, data: result });
     }),
   );
@@ -233,7 +255,11 @@ export function createAuthRouter(options: AuthRouterOptions = {}): Router {
       res.clearCookie(REFRESH_COOKIE_NAME, { path: '/api/v1/auth' });
       sendSuccess(res, {
         message: 'All active sessions revoked',
-        data: { revokedSessions },
+        data: {
+          message: 'All active sessions revoked',
+          revokedSessions,
+          revokedCount: revokedSessions,
+        },
       });
     }),
   );
@@ -286,6 +312,7 @@ export function createAuthRouter(options: AuthRouterOptions = {}): Router {
       sendSuccess(res, {
         message: 'User sessions fetched',
         data: {
+          currentSessionId: req.auth!.sessionId,
           sessions: sessions.map((s) => ({
             id: s._id.toString(),
             deviceName: s.deviceName,
@@ -324,6 +351,61 @@ export function createCoreAdminRouter(options: AuthRouterOptions = {}): Router {
 
   const router = Router();
   router.use(authenticate);
+
+  router.get(
+    '/rbac/matrix',
+    requirePermissions(PERMISSIONS.ADMIN_DASHBOARD_READ),
+    asyncHandler(async (_req, res) => {
+      sendSuccess(res, {
+        message: 'RBAC permission matrix fetched',
+        data: {
+          roles: ROLES,
+          adminRoles: ADMIN_ROLES,
+          allPermissions: ALL_PERMISSIONS,
+          rolePermissions: ROLE_PERMISSIONS,
+        },
+      });
+    }),
+  );
+
+  router.get(
+    '/users/directory',
+    requirePermissions(PERMISSIONS.ADMIN_USERS_READ),
+    asyncHandler(async (req, res) => {
+      const page = Math.max(1, Number(req.query.page ?? 1));
+      const limit = Math.min(100, Math.max(1, Number(req.query.limit ?? 20)));
+      const skip = (page - 1) * limit;
+      const filter: Record<string, unknown> = {};
+      const role = typeof req.query.role === 'string' ? req.query.role.trim() : '';
+      const status = typeof req.query.status === 'string' ? req.query.status.trim() : '';
+      const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+
+      if (role && (ROLES as readonly string[]).includes(role)) {
+        filter.role = role;
+      }
+      if (status && (ACCOUNT_STATUSES as readonly string[]).includes(status)) {
+        filter.status = status;
+      }
+      if (q) {
+        const rx = new RegExp(escapeRegex(q), 'i');
+        filter.$or = [{ email: rx }, { fullName: rx }];
+      }
+
+      const [users, total] = await Promise.all([
+        UserModel.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
+        UserModel.countDocuments(filter),
+      ]);
+
+      const totalPages = Math.max(1, Math.ceil(total / limit));
+      sendSuccess(res, {
+        message: 'User directory fetched',
+        data: {
+          users: users.map(toSafeUserView),
+          pagination: { total, page, limit, totalPages },
+        },
+      });
+    }),
+  );
 
   router.get(
     '/users',
@@ -440,6 +522,96 @@ export function createCoreAdminRouter(options: AuthRouterOptions = {}): Router {
       sendSuccess(res, {
         message: 'User reactivated',
         data: { user: toSafeUserView(target) },
+      });
+    }),
+  );
+
+  router.patch(
+    '/users/:userId/status',
+    requirePermissions(PERMISSIONS.ADMIN_USERS_SUSPEND),
+    asyncHandler(async (req, res) => {
+      const targetId = String(req.params.userId ?? '');
+      if (!OBJECT_ID_REGEX.test(targetId)) {
+        throw new BadRequestError('Invalid userId', 'INVALID_IDENTIFIER');
+      }
+      if (targetId === req.auth!.userId) {
+        throw new ForbiddenError('Cannot modify your own account status', 'FORBIDDEN_SELF_ACTION');
+      }
+      const { status, reason } = userStatusSchema.parse(req.body);
+      const target = await UserModel.findById(targetId);
+      if (!target) throw new NotFoundError('User not found', 'USER_NOT_FOUND');
+      if (isAdminRole(target.role) && req.auth!.role !== 'SUPER_ADMIN') {
+        throw new ForbiddenError(
+          'Only SUPER_ADMIN may change status of administrative accounts',
+          'FORBIDDEN_ADMIN_BOUNDARY',
+        );
+      }
+
+      const prevStatus = target.status;
+      target.status = status;
+      if (status !== 'ACTIVE') {
+        target.tokenVersion += 1;
+      }
+      await target.save();
+      if (status === 'SUSPENDED' || status === 'DISABLED' || status === 'LOCKED') {
+        await service.revokeAllUserSessions(targetId, `STATUS_${status}`);
+      }
+
+      await AdminActionLogModel.create({
+        adminUserId: req.auth!.userId,
+        adminRole: req.auth!.role,
+        action: 'USER_STATUS_UPDATED',
+        targetType: 'User',
+        targetId,
+        reason,
+        beforeState: { status: prevStatus },
+        afterState: { status: target.status },
+        ipAddress: req.ip,
+        requestId: req.requestId,
+      });
+
+      sendSuccess(res, {
+        message: 'User account status updated',
+        data: { user: toSafeUserView(target) },
+      });
+    }),
+  );
+
+  router.post(
+    '/users/:userId/sessions/revoke',
+    requirePermissions(PERMISSIONS.ADMIN_USERS_SESSIONS_REVOKE),
+    asyncHandler(async (req, res) => {
+      const targetId = String(req.params.userId ?? '');
+      if (!OBJECT_ID_REGEX.test(targetId)) {
+        throw new BadRequestError('Invalid userId', 'INVALID_IDENTIFIER');
+      }
+      const { reason } = reasonSchema.parse(req.body);
+      const target = await UserModel.findById(targetId);
+      if (!target) throw new NotFoundError('User not found', 'USER_NOT_FOUND');
+      if (isAdminRole(target.role) && req.auth!.role !== 'SUPER_ADMIN') {
+        throw new ForbiddenError(
+          'Only SUPER_ADMIN may revoke administrative account sessions',
+          'FORBIDDEN_ADMIN_BOUNDARY',
+        );
+      }
+
+      const revokedSessions = await service.revokeAllUserSessions(targetId, 'ADMIN_REVOKED_SESSIONS');
+
+      await AdminActionLogModel.create({
+        adminUserId: req.auth!.userId,
+        adminRole: req.auth!.role,
+        action: 'USER_SESSIONS_REVOKED',
+        targetType: 'User',
+        targetId,
+        reason,
+        afterState: { revokedSessions },
+        ipAddress: req.ip,
+        requestId: req.requestId,
+      });
+
+      sendSuccess(res, {
+        message: 'User sessions revoked',
+        data: { userId: targetId, revokedSessions },
       });
     }),
   );

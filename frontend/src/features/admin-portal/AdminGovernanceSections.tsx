@@ -295,6 +295,19 @@ export function AdminComplianceSection({ accessToken, onFeedback, onError }: Sec
     }
   };
 
+  const updateCaseStatus = async (caseId: string, status: 'INVESTIGATING' | 'RESOLVED') => {
+    try {
+      await adminApi.updateComplianceCase(accessToken, caseId, {
+        status,
+        note: `Compliance case transitioned to ${status} via Admin Portal`,
+      });
+      onFeedback(`Compliance case marked ${status}.`);
+      await load();
+    } catch (e) {
+      onError(e instanceof Error ? e.message : 'Failed to update compliance case');
+    }
+  };
+
   return (
     <section className="lbi-card">
       <h3>Compliance Workspace</h3>
@@ -354,6 +367,7 @@ export function AdminComplianceSection({ accessToken, onFeedback, onError }: Sec
               <th>Severity</th>
               <th>Status</th>
               <th>Title</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -366,6 +380,22 @@ export function AdminComplianceSection({ accessToken, onFeedback, onError }: Sec
                   <span className="lbi-badge">{c.status}</span>
                 </td>
                 <td>{c.title}</td>
+                <td>
+                  <button
+                    type="button"
+                    className="lbi-btn lbi-btn-secondary"
+                    onClick={() => void updateCaseStatus(c._id, 'INVESTIGATING')}
+                  >
+                    Investigate
+                  </button>{' '}
+                  <button
+                    type="button"
+                    className="lbi-btn"
+                    onClick={() => void updateCaseStatus(c._id, 'RESOLVED')}
+                  >
+                    Resolve
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>

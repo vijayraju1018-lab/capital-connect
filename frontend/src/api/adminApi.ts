@@ -18,10 +18,12 @@ async function adminRequest<T>(
     credentials: 'include',
   });
   const json = (await res.json().catch(() => ({}))) as {
+    success?: boolean;
     status?: string;
     data?: T;
     code?: string;
     message?: string;
+    error?: { code?: string; message?: string; details?: Array<{ path: string; message: string }> };
   };
   if (!res.ok) {
     throw new ApiRequestError(res.status, json as Partial<ApiErrorBody>);
@@ -362,6 +364,16 @@ export const adminApi = {
   ) =>
     adminRequest('/api/v1/admin/compliance/cases', token, {
       method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  updateComplianceCase: (
+    token: string,
+    caseId: string,
+    payload: { status: string; note: string },
+  ) =>
+    adminRequest(`/api/v1/admin/compliance/cases/${caseId}`, token, {
+      method: 'PATCH',
       body: JSON.stringify(payload),
     }),
 

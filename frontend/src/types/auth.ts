@@ -52,10 +52,16 @@ export interface SessionItem {
 }
 
 export interface ApiErrorBody {
-  status: 'error';
-  code: string;
-  message: string;
+  success?: false;
+  status?: 'error';
+  code?: string;
+  message?: string;
   details?: Array<{ path: string; message: string }>;
+  error?: {
+    code?: string;
+    message?: string;
+    details?: Array<{ path: string; message: string }>;
+  };
   requestId?: string;
 }
 
@@ -65,10 +71,12 @@ export class ApiRequestError extends Error {
   public readonly details?: Array<{ path: string; message: string }>;
 
   constructor(statusCode: number, body: Partial<ApiErrorBody>) {
-    super(body.message ?? `Request failed with HTTP ${statusCode}`);
+    const resolvedMessage =
+      body.error?.message ?? body.message ?? `Request failed with HTTP ${statusCode}`;
+    super(resolvedMessage);
     this.name = 'ApiRequestError';
     this.statusCode = statusCode;
-    this.code = body.code ?? 'REQUEST_FAILED';
-    this.details = body.details;
+    this.code = body.error?.code ?? body.code ?? 'REQUEST_FAILED';
+    this.details = body.error?.details ?? body.details;
   }
 }

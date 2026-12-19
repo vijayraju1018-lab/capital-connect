@@ -208,4 +208,127 @@ describe('Phase 5 Admin Portal UI & Permission-Aware Navigation', () => {
     expect(screen.queryByRole('button', { name: /Platform Settings/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /Opportunity Governance/i })).toBeNull();
   });
+
+  it('parses authoritative root backend nested error envelope and exposes business suspend governance controls', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            success: true,
+            data: {
+              kpis: {
+                totalUsers: 4,
+                businessOwners: 1,
+                investors: 1,
+                customers: 1,
+                adminUsers: 1,
+                registeredBusinesses: 1,
+                verifiedBusinesses: 1,
+                pendingBusinessVerifications: 0,
+                pendingInvestorVerifications: 0,
+                activeOpportunities: 1,
+                pendingOpportunityReviews: 0,
+                investorEnquiries: 0,
+                openSupportTickets: 0,
+                openComplianceCases: 0,
+              },
+              verificationWorkload: {
+                businessPending: 0,
+                businessUnderReview: 0,
+                businessActionRequired: 0,
+                investorPending: 0,
+                investorUnderReview: 0,
+                investorActionRequired: 0,
+                opportunitiesPending: 0,
+              },
+              platformGrowthMonthly: [],
+              recentActivity: [],
+            },
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            success: true,
+            data: {
+              businesses: [
+                {
+                  id: 'biz-99',
+                  ownerUserId: 'u-owner',
+                  legalName: 'Krishna Precision Gears Pvt Ltd',
+                  categoryName: 'Precision CNC Machining',
+                  entityType: 'private_limited',
+                  state: 'Andhra Pradesh',
+                  district: 'NTR',
+                  city: 'Vijayawada',
+                  status: 'ACTIVE',
+                  visibilityTier: 'INVESTOR_DISCLOSED',
+                  verificationStatus: 'VERIFIED',
+                  createdAt: '2026-12-18T00:00:00.000Z',
+                },
+              ],
+              pagination: { total: 1, page: 1, totalPages: 1 },
+            },
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            success: false,
+            error: {
+              code: 'FORBIDDEN_PERMISSION',
+              message: 'Custom backend nested error verified',
+            },
+          }),
+          { status: 403, headers: { 'Content-Type': 'application/json' } },
+        ),
+      );
+
+    render(
+      <MemoryRouter initialEntries={['/admin']}>
+        <ThemeProvider>
+          <AuthProvider
+            skipInitialRefresh
+            initialState={{
+              status: 'authenticated',
+              accessToken: 'super-admin-token',
+              sessionId: 'sess-sa',
+              permissions: [
+                'admin:dashboard:read',
+                'admin:business:read',
+                'admin:business:verify',
+                'admin:business:manage',
+              ],
+              user: {
+                id: 'u-sa',
+                email: 'sa@lbi.test',
+                fullName: 'Super Admin',
+                role: 'SUPER_ADMIN',
+                status: 'ACTIVE',
+                emailVerified: true,
+                createdAt: '2026-12-18T00:00:00.000Z',
+              },
+            }}
+          >
+            <App />
+          </AuthProvider>
+        </ThemeProvider>
+      </MemoryRouter>,
+    );
+
+    await user.click(screen.getByRole('button', { name: /Businesses & Verification/i }));
+    await waitFor(() => {
+      expect(screen.getByText(/Krishna Precision Gears Pvt Ltd/i)).toBeVisible();
+    });
+
+    await user.click(screen.getByRole('button', { name: /^Suspend$/i }));
+    await waitFor(() => {
+      expect(screen.getByText(/Custom backend nested error verified/i)).toBeVisible();
+    });
+  });
 });

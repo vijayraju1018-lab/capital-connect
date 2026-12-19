@@ -215,6 +215,52 @@ export function AdminPortalPage() {
     }
   };
 
+  const handleRevokeUserSessions = async (userId: string) => {
+    try {
+      const res = await adminApi.revokeUserSessions(token, userId, userActionReason);
+      reportFeedback(`Revoked ${res.revokedSessions} active session(s).`);
+      await loadUsers();
+    } catch (e) {
+      reportError(e instanceof Error ? e.message : 'Unable to revoke user sessions');
+    }
+  };
+
+  const handleSuspendBusiness = async (businessId: string) => {
+    try {
+      await adminApi.suspendBusiness(token, businessId, bizReason);
+      reportFeedback('Business suspended and hidden from public/investor discovery.');
+      await loadBusinesses();
+    } catch (e) {
+      reportError(e instanceof Error ? e.message : 'Unable to suspend business');
+    }
+  };
+
+  const handleReactivateBusiness = async (businessId: string) => {
+    try {
+      await adminApi.reactivateBusiness(token, businessId, bizReason);
+      reportFeedback('Business reactivated.');
+      await loadBusinesses();
+    } catch (e) {
+      reportError(e instanceof Error ? e.message : 'Unable to reactivate business');
+    }
+  };
+
+  const handleFlagInvestorCompliance = async (userId: string) => {
+    try {
+      await adminApi.addInvestorComplianceFlag(
+        token,
+        userId,
+        'MANUAL_GOVERNANCE_REVIEW',
+        'MEDIUM',
+        invReason,
+      );
+      reportFeedback('Compliance flag recorded on investor account.');
+      await loadInvestors();
+    } catch (e) {
+      reportError(e instanceof Error ? e.message : 'Unable to flag investor');
+    }
+  };
+
   return (
     <div>
       <section className="lbi-card" style={{ marginBottom: '1rem' }}>
@@ -420,6 +466,24 @@ export function AdminPortalPage() {
                                 Reject
                               </button>
                             </>
+                          )}{' '}
+                          {hasPermission('admin:business:manage') && b.status !== 'SUSPENDED' && (
+                            <button
+                              type="button"
+                              className="lbi-btn lbi-btn-secondary"
+                              onClick={() => void handleSuspendBusiness(b.id)}
+                            >
+                              Suspend
+                            </button>
+                          )}
+                          {hasPermission('admin:business:manage') && b.status === 'SUSPENDED' && (
+                            <button
+                              type="button"
+                              className="lbi-btn"
+                              onClick={() => void handleReactivateBusiness(b.id)}
+                            >
+                              Reactivate
+                            </button>
                           )}
                         </td>
                       </tr>
@@ -502,6 +566,15 @@ export function AdminPortalPage() {
                                 Reject
                               </button>
                             </>
+                          )}{' '}
+                          {hasPermission('admin:investor:compliance') && (
+                            <button
+                              type="button"
+                              className="lbi-btn lbi-btn-secondary"
+                              onClick={() => void handleFlagInvestorCompliance(inv.user.id)}
+                            >
+                              Flag
+                            </button>
                           )}
                         </td>
                       </tr>
@@ -585,7 +658,16 @@ export function AdminPortalPage() {
                             >
                               Reactivate
                             </button>
-                          )}
+                          )}{' '}
+                        {u.id !== user?.id && hasPermission('admin:users:sessions:revoke') && (
+                          <button
+                            type="button"
+                            className="lbi-btn lbi-btn-secondary"
+                            onClick={() => void handleRevokeUserSessions(u.id)}
+                          >
+                            Revoke Sessions
+                          </button>
+                        )}
                       </td>
                     </tr>
                   ))}
