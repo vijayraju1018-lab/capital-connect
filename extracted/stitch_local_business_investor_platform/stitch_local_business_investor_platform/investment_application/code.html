@@ -1,0 +1,714 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investment Application — Coastal Agro Processing Pvt Ltd — LBI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE/TABLET SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/75 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (LBI Investor Portal Shell) -->
+    <aside id="app-sidebar" aria-label="Investor Portal Navigation" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 lg:static lg:z-auto shrink-0 min-h-[1024px] bg-dark-surface-container-low border-r border-dark-outline/25 flex flex-col transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-5 flex items-center justify-between border-b border-dark-outline/25 shrink-0">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Investor Portal</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" aria-label="Sidebar Menu" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../investor-dashboard/InvestorDashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../business-discovery/BusinessDiscovery.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+          <span>Discover Businesses</span>
+        </a>
+        <a href="../investor-watchlists/InvestorWatchlists.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+          <span>Watchlist</span>
+        </a>
+        <a href="../investor-business-comparison/BusinessComparison.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+          <span>Compare Businesses</span>
+        </a>
+        <a href="../investor-financial-research/InvestorFinancialResearch.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+          <span>Financial Research</span>
+        </a>
+        <a href="../investor-investment-application/InvestmentApplication.html" aria-current="page" class="flex items-center gap-2.5 px-3 py-2 rounded bg-dark-surface-container border border-dark-secondary/40 text-dark-tertiary font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+          <span>Investment Applications</span>
+        </a>
+        <a href="../investor-dashboard/InvestorDashboard.html#portfolio-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pie_chart</span>
+          <span>Portfolio</span>
+        </a>
+        <a href="../investor-dashboard/InvestorDashboard.html#ai-insights-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Investor Analyst</span>
+        </a>
+        <a href="../investor-profile/InvestorProfile.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline/25">
+        <div class="px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface shrink-0 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+
+            <a href="../lbi-landing/LbiLandingPage.html#home" class="lg:hidden flex items-center gap-2 shrink-0">
+              <div class="w-8 h-8 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                  <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+                </svg>
+              </div>
+              <span class="font-headline text-title-md text-dark-on-surface">LBI</span>
+            </a>
+
+            <div class="relative hidden md:block w-72 lg:w-80">
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="topbar-search" type="search" placeholder="Search applications or opportunities..." class="w-full rounded border border-dark-outline/35 bg-dark-surface-container-low pl-9 pr-3 py-2 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-dark-secondary"></span>
+              </button>
+              <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-72 rounded-lg bg-dark-surface-container border border-dark-outline/40 p-3 shadow-lg z-50 flex flex-col gap-2">
+                <span class="font-headline text-label-lg text-dark-on-surface">Notifications</span>
+                <div class="rounded bg-dark-surface p-2.5 text-body-sm font-body text-dark-on-surface-variant">
+                  Draft application saved for Coastal Agro Processing Tranche II.
+                </div>
+              </div>
+            </div>
+
+            <a href="../contact-lbi/ContactLbi.html" aria-label="Help" class="inline-flex items-center justify-center w-9 h-9 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+            </a>
+
+            <div class="relative">
+              <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="w-6 h-6 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm flex items-center justify-center">VR</span>
+                <span class="hidden sm:inline font-label text-label-sm">Venkata Ramana</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-lg bg-dark-surface-container border border-dark-outline/40 p-2 shadow-lg z-50 flex flex-col gap-1">
+                <a href="../investor-profile/InvestorProfile.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">Investor Profile</a>
+                <a href="../kyc-verification-status/KycVerificationStatus.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">KYC Verification</a>
+                <a href="../login-selection/LoginSelection.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN BODY -->
+      <main class="flex-1 px-4 sm:px-6 py-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- BREADCRUMB & DEMO DATA BADGE -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-label-sm font-label text-dark-on-surface-variant min-w-0">
+            <a href="../investor-opportunity-details/InvestmentOpportunityDetails.html" class="inline-flex items-center gap-1 hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span>Opportunity Details</span>
+            </a>
+            <span>/</span>
+            <span class="text-dark-on-surface truncate">Investment Application</span>
+          </div>
+          <span class="px-2.5 py-0.5 rounded bg-dark-surface-container border border-dark-outline/40 font-mono text-label-sm text-dark-tertiary shrink-0">DEMO DATA</span>
+        </div>
+
+        <!-- PAGE HEADER & 5-STEP PROGRESS INDICATOR -->
+        <section aria-label="Application Header and Progress" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 sm:p-6 flex flex-col gap-5">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 class="font-headline text-headline-lg-mobile sm:text-headline-md text-dark-on-surface">Investment Application</h1>
+                <span id="header-status-badge" class="px-2.5 py-0.5 rounded bg-dark-surface-container border border-dark-outline/40 text-dark-tertiary font-label text-label-sm whitespace-nowrap">Status: Draft</span>
+              </div>
+              <p class="text-body-sm text-dark-on-surface-variant">
+                <strong class="text-dark-on-surface">Coastal Agro Processing Pvt Ltd</strong> — Working Capital &amp; Silo Expansion (Tranche II)
+              </p>
+            </div>
+            <span class="font-mono text-label-sm text-dark-on-surface-variant shrink-0">Ref: APP-CAP-2026-0914</span>
+          </div>
+
+          <!-- 5-Step Progress Indicator -->
+          <nav aria-label="Application Steps" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <button type="button" data-step-nav="1" class="step-nav-btn text-left rounded-lg border border-dark-secondary/50 bg-dark-surface-container p-2.5 flex flex-col gap-0.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="font-mono text-label-sm text-dark-tertiary">Step 1</span>
+              <span class="font-label text-label-sm text-dark-on-surface truncate">Opportunity Review</span>
+            </button>
+            <button type="button" data-step-nav="2" class="step-nav-btn text-left rounded-lg border border-dark-outline/25 bg-dark-surface p-2.5 flex flex-col gap-0.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="font-mono text-label-sm text-dark-on-surface-variant">Step 2</span>
+              <span class="font-label text-label-sm text-dark-on-surface-variant truncate">Investor Information</span>
+            </button>
+            <button type="button" data-step-nav="3" class="step-nav-btn text-left rounded-lg border border-dark-outline/25 bg-dark-surface p-2.5 flex flex-col gap-0.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="font-mono text-label-sm text-dark-on-surface-variant">Step 3</span>
+              <span class="font-label text-label-sm text-dark-on-surface-variant truncate">Application Details</span>
+            </button>
+            <button type="button" data-step-nav="4" class="step-nav-btn text-left rounded-lg border border-dark-outline/25 bg-dark-surface p-2.5 flex flex-col gap-0.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="font-mono text-label-sm text-dark-on-surface-variant">Step 4</span>
+              <span class="font-label text-label-sm text-dark-on-surface-variant truncate">Review Application</span>
+            </button>
+            <button type="button" data-step-nav="5" class="step-nav-btn col-span-2 sm:col-span-1 text-left rounded-lg border border-dark-outline/25 bg-dark-surface p-2.5 flex flex-col gap-0.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="font-mono text-label-sm text-dark-on-surface-variant">Step 5</span>
+              <span class="font-label text-label-sm text-dark-on-surface-variant truncate">Confirmation</span>
+            </button>
+          </nav>
+        </section>
+
+        <!-- TWO-COLUMN APPLICATION WORKSPACE -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- LEFT STEP FORM COLUMN -->
+          <div class="lg:col-span-8 flex flex-col gap-6">
+
+            <!-- STEP 1: OPPORTUNITY REVIEW -->
+            <section id="step-1" aria-labelledby="step1-title" class="step-panel rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 sm:p-6 flex flex-col gap-5">
+              <div class="flex items-center justify-between gap-2 border-b border-dark-outline/20 pb-3">
+                <h2 id="step1-title" class="font-headline text-title-lg text-dark-on-surface">Step 1: Opportunity Review</h2>
+                <span class="px-2.5 py-0.5 rounded bg-dark-secondary/15 border border-dark-secondary/40 text-dark-tertiary font-label text-label-sm whitespace-nowrap">Applications Enabled</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="rounded-lg bg-dark-surface border border-dark-outline/20 p-3.5">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant block">Business Name</span>
+                  <span class="font-headline text-title-md text-dark-on-surface mt-1 block">Coastal Agro Processing Pvt Ltd</span>
+                </div>
+                <div class="rounded-lg bg-dark-surface border border-dark-outline/20 p-3.5">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant block">Funding Requirement</span>
+                  <span class="font-mono text-title-md text-dark-tertiary mt-1 block">₹1.20 Cr (Min ₹5.00 L)</span>
+                </div>
+                <div class="rounded-lg bg-dark-surface border border-dark-outline/20 p-3.5">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant block">Opportunity Details</span>
+                  <span class="text-body-sm text-dark-on-surface mt-1 block">Tranche II — 4,500 MT Silo &amp; Working Capital</span>
+                </div>
+                <div class="rounded-lg bg-dark-surface border border-dark-outline/20 p-3.5">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant block">Application Availability</span>
+                  <span class="text-body-sm text-dark-on-surface mt-1 block">Open until 31 Jan 2027 (65% Committed)</span>
+                </div>
+              </div>
+
+              <div class="rounded-lg bg-dark-surface-container border border-dark-outline/30 p-4 flex flex-col gap-1.5 text-body-sm">
+                <span class="font-headline text-dark-on-surface">Important Risk Disclosures</span>
+                <p class="text-dark-on-surface-variant text-balance">
+                  Private business funding opportunities are illiquid placements and are not publicly traded securities. Submitting an application does not transfer funds or guarantee acceptance, returns, or capital preservation.
+                </p>
+              </div>
+
+              <div class="flex justify-end pt-2 border-t border-dark-outline/20">
+                <button type="button" data-goto-step="2" class="px-5 py-2.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  Continue to Investor Information
+                </button>
+              </div>
+            </section>
+
+            <!-- STEP 2: INVESTOR INFORMATION -->
+            <section id="step-2" hidden aria-labelledby="step2-title" class="step-panel rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 sm:p-6 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-dark-outline/20 pb-3">
+                <h2 id="step2-title" class="font-headline text-title-lg text-dark-on-surface">Step 2: Investor Information</h2>
+                <span class="px-2.5 py-0.5 rounded bg-success text-on-success font-label text-label-sm whitespace-nowrap">KYC Verified</span>
+              </div>
+
+              <p class="text-body-sm text-dark-on-surface-variant">
+                Prefilled from your verified LBI Investor Profile. Confirm your contact details before proceeding.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="inv-name" class="font-label text-label-sm text-dark-on-surface-variant block mb-1">Investor Name</label>
+                  <input id="inv-name" type="text" value="Venkata Ramana" readonly class="w-full rounded border border-dark-outline/30 bg-dark-surface-container px-3 py-2 font-body text-body-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                </div>
+                <div>
+                  <label for="inv-id" class="font-label text-label-sm text-dark-on-surface-variant block mb-1">Investor ID</label>
+                  <input id="inv-id" type="text" value="LBI-INV-2026-0842" readonly class="w-full rounded border border-dark-outline/30 bg-dark-surface-container px-3 py-2 font-mono text-body-sm text-dark-tertiary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                </div>
+                <div>
+                  <label for="inv-email" class="font-label text-label-sm text-dark-on-surface-variant block mb-1">Email Address</label>
+                  <input id="inv-email" type="email" value="venkata.ramana@apcapital.in" class="w-full rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                </div>
+                <div>
+                  <label for="inv-phone" class="font-label text-label-sm text-dark-on-surface-variant block mb-1">Mobile Number</label>
+                  <input id="inv-phone" type="tel" value="+91 98480 41290" class="w-full rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-mono text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="inv-type" class="font-label text-label-sm text-dark-on-surface-variant block mb-1">Investor Type</label>
+                  <select id="inv-type" class="w-full rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                    <option value="Individual / HNI" selected>Individual / HNI</option>
+                    <option value="Business / Family Office">Business / Family Office</option>
+                    <option value="Institution">Institution</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-dark-outline/20">
+                <button type="button" data-goto-step="1" class="px-4 py-2 rounded border border-dark-outline/35 text-label-lg font-label text-dark-on-surface hover:bg-dark-surface">Back</button>
+                <button type="button" data-goto-step="3" class="px-5 py-2.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  Continue to Application Details
+                </button>
+              </div>
+            </section>
+
+            <!-- STEP 3: APPLICATION DETAILS -->
+            <section id="step-3" hidden aria-labelledby="step3-title" class="step-panel rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 sm:p-6 flex flex-col gap-5">
+              <div class="flex items-center justify-between gap-2 border-b border-dark-outline/20 pb-3">
+                <h2 id="step3-title" class="font-headline text-title-lg text-dark-on-surface">Step 3: Application Details</h2>
+                <span class="font-mono text-label-sm text-dark-on-surface-variant">Range: ₹5.00 L – ₹30.00 L</span>
+              </div>
+
+              <div class="flex flex-col gap-4">
+                <div>
+                  <label for="app-amount" class="font-label text-label-sm text-dark-on-surface-variant block mb-1">Proposed Application Amount (INR)</label>
+                  <input id="app-amount" type="text" value="₹10,00,000" class="w-full rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-mono text-title-md text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <div class="flex flex-wrap gap-2 mt-2">
+                    <button type="button" data-preset="₹5,00,000" class="amt-preset px-2.5 py-1 rounded border border-dark-outline/30 bg-dark-surface text-label-sm font-mono text-dark-on-surface-variant hover:text-dark-on-surface">₹5,00,000</button>
+                    <button type="button" data-preset="₹10,00,000" class="amt-preset px-2.5 py-1 rounded border border-dark-secondary/40 bg-dark-surface-container text-label-sm font-mono text-dark-tertiary">₹10,00,000</button>
+                    <button type="button" data-preset="₹15,00,000" class="amt-preset px-2.5 py-1 rounded border border-dark-outline/30 bg-dark-surface text-label-sm font-mono text-dark-on-surface-variant hover:text-dark-on-surface">₹15,00,000</button>
+                    <button type="button" data-preset="₹25,00,000" class="amt-preset px-2.5 py-1 rounded border border-dark-outline/30 bg-dark-surface text-label-sm font-mono text-dark-on-surface-variant hover:text-dark-on-surface">₹25,00,000</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="app-purpose" class="font-label text-label-sm text-dark-on-surface-variant block mb-1">Investment Purpose or Interest</label>
+                  <select id="app-purpose" class="w-full rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                    <option value="Agro-Processing Growth Allocation" selected>Agro-Processing Growth Allocation</option>
+                    <option value="Coastal AP Supply-Chain Diversification">Coastal AP Supply-Chain Diversification</option>
+                    <option value="Asset-Backed Term Facility Interest">Asset-Backed Term Facility Interest</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="app-message" class="font-label text-label-sm text-dark-on-surface-variant block mb-1">Optional Message to the Business</label>
+                  <textarea id="app-message" rows="3" class="w-full rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">Interested in reviewing Q3 grain-silo commissioning milestones prior to tranche drawdown.</textarea>
+                </div>
+
+                <div>
+                  <label for="app-doc-input" class="font-label text-label-sm text-dark-on-surface-variant block mb-1">Supporting Document Upload (If Required)</label>
+                  <div class="rounded-lg border border-dashed border-dark-outline/40 bg-dark-surface p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <span id="uploaded-doc-name" class="font-body text-body-sm text-dark-on-surface block truncate">Bank_Solvency_Declaration_2026.pdf</span>
+                      <span class="font-label text-label-sm text-dark-on-surface-variant block">PDF or JPG up to 10 MB</span>
+                    </div>
+                    <label for="app-doc-input" class="cursor-pointer px-3.5 py-2 rounded border border-dark-outline/40 bg-dark-surface-container text-label-sm font-label text-dark-on-surface hover:bg-dark-surface-container-low shrink-0 text-center">
+                      Choose File
+                    </label>
+                    <input id="app-doc-input" type="file" accept=".pdf,.jpg,.jpeg,.png" class="sr-only">
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-dark-outline/20">
+                <button type="button" data-goto-step="2" class="px-4 py-2 rounded border border-dark-outline/35 text-label-lg font-label text-dark-on-surface hover:bg-dark-surface">Back</button>
+                <button type="button" data-goto-step="4" class="px-5 py-2.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  Review Application
+                </button>
+              </div>
+            </section>
+
+            <!-- STEP 4: REVIEW APPLICATION -->
+            <section id="step-4" hidden aria-labelledby="step4-title" class="step-panel rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 sm:p-6 flex flex-col gap-5">
+              <div class="flex items-center justify-between gap-2 border-b border-dark-outline/20 pb-3">
+                <h2 id="step4-title" class="font-headline text-title-lg text-dark-on-surface">Step 4: Review Application</h2>
+                <span class="font-label text-label-sm text-dark-tertiary">Verify Before Submission</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-body-sm">
+                <div class="rounded-lg bg-dark-surface border border-dark-outline/20 p-4 flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm text-dark-tertiary">Business &amp; Opportunity</span>
+                  <span class="font-headline text-dark-on-surface">Coastal Agro Processing Pvt Ltd</span>
+                  <span class="text-dark-on-surface-variant">Tranche II — Silo &amp; Working Capital</span>
+                </div>
+                <div class="rounded-lg bg-dark-surface border border-dark-outline/20 p-4 flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm text-dark-tertiary">Proposed Application Amount</span>
+                  <span id="rev-amount" class="font-mono text-title-md text-dark-on-surface">₹10,00,000</span>
+                  <span id="rev-purpose" class="text-dark-on-surface-variant">Agro-Processing Growth Allocation</span>
+                </div>
+                <div class="rounded-lg bg-dark-surface border border-dark-outline/20 p-4 flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm text-dark-tertiary">Investor Details</span>
+                  <span id="rev-investor" class="font-headline text-dark-on-surface">Venkata Ramana (LBI-INV-2026-0842)</span>
+                  <span id="rev-contact" class="text-dark-on-surface-variant">venkata.ramana@apcapital.in · +91 98480 41290</span>
+                </div>
+                <div class="rounded-lg bg-dark-surface border border-dark-outline/20 p-4 flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm text-dark-tertiary">Submitted Documents</span>
+                  <span id="rev-doc" class="font-body text-dark-on-surface truncate">Bank_Solvency_Declaration_2026.pdf</span>
+                  <span class="text-dark-on-surface-variant">KYC Verification: Verified</span>
+                </div>
+              </div>
+
+              <div class="rounded-lg bg-dark-surface border border-dark-outline/20 p-4 text-body-sm">
+                <span class="font-label text-label-sm text-dark-on-surface-variant block mb-1">Terms &amp; Disclosures Summary</span>
+                <p class="text-dark-on-surface-variant text-balance">
+                  This application records your non-binding interest for review by LBI and the issuer. Final execution requires separate legal documentation, regulatory compliance checks, and authorized payment settlement.
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-dark-outline/20">
+                <button type="button" data-goto-step="3" class="px-4 py-2 rounded border border-dark-outline/35 text-label-lg font-label text-dark-on-surface hover:bg-dark-surface">Back</button>
+                <button type="button" data-goto-step="5" class="px-5 py-2.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  Proceed to Confirmation
+                </button>
+              </div>
+            </section>
+
+            <!-- STEP 5: CONFIRMATION -->
+            <section id="step-5" hidden aria-labelledby="step5-title" class="step-panel rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 sm:p-6 flex flex-col gap-5">
+              <div class="flex items-center justify-between gap-2 border-b border-dark-outline/20 pb-3">
+                <h2 id="step5-title" class="font-headline text-title-lg text-dark-on-surface">Step 5: Confirmation</h2>
+                <span class="font-mono text-label-sm text-dark-on-surface-variant">Final Authorization</span>
+              </div>
+
+              <div class="flex flex-col gap-3 text-body-sm">
+                <label class="rounded-lg bg-dark-surface border border-dark-outline/25 p-4 flex items-start gap-3 cursor-pointer">
+                  <input id="chk-terms" type="checkbox" class="mt-0.5 rounded border-dark-outline/50 bg-dark-surface text-dark-primary focus:ring-dark-secondary">
+                  <span class="text-dark-on-surface-variant">
+                    I accept the <strong class="text-dark-on-surface">LBI Investor Application Terms</strong> and confirm that all submitted investor details and supporting documents are accurate.
+                  </span>
+                </label>
+                <label class="rounded-lg bg-dark-surface border border-dark-outline/25 p-4 flex items-start gap-3 cursor-pointer">
+                  <input id="chk-risk" type="checkbox" class="mt-0.5 rounded border-dark-outline/50 bg-dark-surface text-dark-primary focus:ring-dark-secondary">
+                  <span class="text-dark-on-surface-variant">
+                    I acknowledge that <strong class="text-dark-on-surface">submitting this application does not execute an automatic transfer of money or confirm an investment</strong>. Execution requires separate legal, regulatory, and payment integrations.
+                  </span>
+                </label>
+              </div>
+
+              <div id="submit-error" hidden class="rounded-lg bg-error text-on-error px-4 py-2.5 text-body-sm font-label">
+                Please accept both the Terms and Risk Acknowledgment before submitting.
+              </div>
+
+              <div id="submit-success" hidden class="rounded-lg bg-dark-surface border border-success/50 p-4 flex flex-col gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-success text-on-success font-label text-label-sm">Submitted</span>
+                  <span class="font-headline text-title-md text-dark-on-surface">Application Recorded (Demo)</span>
+                </div>
+                <p class="text-body-sm text-dark-on-surface-variant">
+                  Reference <span class="font-mono text-dark-tertiary">APP-CAP-2026-0914</span> has been queued for LBI Deal Desk review. No funds have been debited.
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-dark-outline/20">
+                <button type="button" data-goto-step="4" class="px-4 py-2 rounded border border-dark-outline/35 text-label-lg font-label text-dark-on-surface hover:bg-dark-surface">Back</button>
+                <button id="submit-app-btn" type="button" class="px-5 py-2.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  Submit Application
+                </button>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- RIGHT-SIDE INFORMATION PANEL -->
+          <aside aria-label="Application Summary Panel" class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-4">
+            <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2 border-b border-dark-outline/20 pb-3">
+                <h2 class="font-headline text-title-md text-dark-on-surface min-w-0 truncate">Application Summary</h2>
+                <span id="panel-status-pill" class="px-2 py-0.5 rounded bg-dark-surface-container border border-dark-outline/40 text-dark-tertiary font-label text-label-sm shrink-0">Draft</span>
+              </div>
+
+              <div class="flex flex-col gap-2.5 text-body-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-dark-on-surface-variant">Business</span>
+                  <span class="font-headline text-dark-on-surface truncate">Coastal Agro Processing</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-dark-on-surface-variant">Target Raise</span>
+                  <span class="font-mono text-dark-on-surface whitespace-nowrap">₹1.20 Cr</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-dark-on-surface-variant">Your Commitment</span>
+                  <span id="panel-amount" class="font-mono text-dark-tertiary whitespace-nowrap">₹10,00,000</span>
+                </div>
+              </div>
+
+              <div class="border-t border-dark-outline/20 pt-3 flex flex-col gap-2">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Required Documents</span>
+                <div class="flex items-center justify-between gap-2 text-body-sm">
+                  <span class="text-dark-on-surface">KYC Identity &amp; PAN</span>
+                  <span class="px-2 py-0.5 rounded bg-success text-on-success font-label text-label-sm whitespace-nowrap">Verified</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 text-body-sm">
+                  <span class="text-dark-on-surface">Solvency Declaration</span>
+                  <span class="font-mono text-label-sm text-dark-tertiary whitespace-nowrap">Attached</span>
+                </div>
+              </div>
+
+              <div class="border-t border-dark-outline/20 pt-3 flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Application Status Stages</span>
+                <div class="flex flex-wrap gap-1.5 text-label-sm font-label">
+                  <span class="px-2 py-0.5 rounded bg-dark-surface border border-dark-outline/25 text-dark-on-surface-variant">Draft</span>
+                  <span class="px-2 py-0.5 rounded bg-dark-surface border border-dark-outline/25 text-dark-on-surface-variant">Submitted</span>
+                  <span class="px-2 py-0.5 rounded bg-dark-surface border border-dark-outline/25 text-dark-on-surface-variant">Under Review</span>
+                  <span class="px-2 py-0.5 rounded bg-dark-surface border border-dark-outline/25 text-dark-on-surface-variant">Info Required</span>
+                  <span class="px-2 py-0.5 rounded bg-dark-surface border border-dark-outline/25 text-dark-on-surface-variant">Accepted</span>
+                  <span class="px-2 py-0.5 rounded bg-dark-surface border border-dark-outline/25 text-dark-on-surface-variant">Declined</span>
+                  <span class="px-2 py-0.5 rounded bg-dark-surface border border-dark-outline/25 text-dark-on-surface-variant">Withdrawn</span>
+                </div>
+              </div>
+
+              <div class="border-t border-dark-outline/20 pt-3 flex flex-col gap-2">
+                <a href="../contact-lbi/ContactLbi.html" class="w-full py-2 px-4 rounded border border-dark-outline/35 bg-dark-surface text-center text-dark-tertiary font-label text-label-sm hover:bg-dark-surface-container inline-flex items-center justify-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">support_agent</span>
+                  <span>Contact LBI Deal Support</span>
+                </a>
+                <p class="text-label-sm font-body text-dark-on-surface-variant text-balance">
+                  No automatic fund transfer occurs on submission. Execution requires legal, regulatory, and payment integrations.
+                </p>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('sidebar-open-btn');
+      const closeBtn = document.getElementById('sidebar-close-btn');
+      const openSidebar = () => { sidebar.classList.remove('-translate-x-full'); backdrop.hidden = false; };
+      const closeSidebar = () => { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; };
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      const notifBtn = document.getElementById('notif-btn');
+      const notifDropdown = document.getElementById('notif-dropdown');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      notifBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileDropdown.hidden = true;
+        notifDropdown.hidden = !notifDropdown.hidden;
+      });
+      profileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        notifDropdown.hidden = true;
+        profileDropdown.hidden = !profileDropdown.hidden;
+      });
+      document.addEventListener('click', () => {
+        notifDropdown.hidden = true;
+        profileDropdown.hidden = true;
+      });
+
+      const panels = document.querySelectorAll('.step-panel');
+      const navBtns = document.querySelectorAll('.step-nav-btn');
+
+      function syncSummary() {
+        const amt = document.getElementById('app-amount').value.trim() || '₹10,00,000';
+        const purpose = document.getElementById('app-purpose').value;
+        const name = document.getElementById('inv-name').value;
+        const id = document.getElementById('inv-id').value;
+        const email = document.getElementById('inv-email').value;
+        const phone = document.getElementById('inv-phone').value;
+        const docName = document.getElementById('uploaded-doc-name').textContent;
+
+        document.getElementById('panel-amount').textContent = amt;
+        document.getElementById('rev-amount').textContent = amt;
+        document.getElementById('rev-purpose').textContent = purpose;
+        document.getElementById('rev-investor').textContent = `${name} (${id})`;
+        document.getElementById('rev-contact').textContent = `${email} · ${phone}`;
+        document.getElementById('rev-doc').textContent = docName;
+      }
+
+      function goToStep(stepNum) {
+        syncSummary();
+        panels.forEach(p => { p.hidden = p.id !== `step-${stepNum}`; });
+        navBtns.forEach(b => {
+          const isCurrent = b.getAttribute('data-step-nav') === String(stepNum);
+          b.className = isCurrent
+            ? 'step-nav-btn text-left rounded-lg border border-dark-secondary/50 bg-dark-surface-container p-2.5 flex flex-col gap-0.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary'
+            : 'step-nav-btn text-left rounded-lg border border-dark-outline/25 bg-dark-surface p-2.5 flex flex-col gap-0.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+          const spans = b.querySelectorAll('span');
+          if (spans[0]) spans[0].className = isCurrent ? 'font-mono text-label-sm text-dark-tertiary' : 'font-mono text-label-sm text-dark-on-surface-variant';
+          if (spans[1]) spans[1].className = isCurrent ? 'font-label text-label-sm text-dark-on-surface truncate' : 'font-label text-label-sm text-dark-on-surface-variant truncate';
+        });
+      }
+
+      navBtns.forEach(btn => {
+        btn.addEventListener('click', () => goToStep(btn.getAttribute('data-step-nav')));
+      });
+      document.querySelectorAll('[data-goto-step]').forEach(btn => {
+        btn.addEventListener('click', () => goToStep(btn.getAttribute('data-goto-step')));
+      });
+
+      document.querySelectorAll('.amt-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('app-amount').value = btn.getAttribute('data-preset');
+          syncSummary();
+        });
+      });
+
+      document.getElementById('app-doc-input').addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          document.getElementById('uploaded-doc-name').textContent = e.target.files[0].name;
+          syncSummary();
+        }
+      });
+
+      document.getElementById('submit-app-btn').addEventListener('click', () => {
+        const terms = document.getElementById('chk-terms').checked;
+        const risk = document.getElementById('chk-risk').checked;
+        const err = document.getElementById('submit-error');
+        const ok = document.getElementById('submit-success');
+        if (!terms || !risk) {
+          err.hidden = false;
+          ok.hidden = true;
+          return;
+        }
+        err.hidden = true;
+        ok.hidden = false;
+        document.getElementById('header-status-badge').textContent = 'Status: Submitted';
+        document.getElementById('header-status-badge').className = 'px-2.5 py-0.5 rounded bg-success text-on-success font-label text-label-sm whitespace-nowrap';
+        document.getElementById('panel-status-pill').textContent = 'Submitted';
+        document.getElementById('panel-status-pill').className = 'px-2 py-0.5 rounded bg-success text-on-success font-label text-label-sm shrink-0';
+      });
+    })();
+  </script>
+
+
+</body></html>

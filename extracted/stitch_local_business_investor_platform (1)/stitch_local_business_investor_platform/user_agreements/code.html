@@ -1,0 +1,808 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Agreements — LBI – Local Business Investor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 0.9s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/80 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT NAVIGATION SIDEBAR -->
+    <aside id="settings-sidebar" aria-label="Account Settings Navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-surface-container-low border-r border-dark-outline/25 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-200" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <!-- BRAND LOGO -->
+        <div class="flex items-center justify-between">
+          <a href="../lbi-landing/LbiLandingPage.html" class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded-lg p-1">
+            <div class="w-9 h-9 rounded-lg bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant leading-none mt-1">Account &amp; Legal</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden p-1.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- SETTINGS NAV ITEMS -->
+        <nav class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant px-3 pb-1">Account Settings</span>
+
+          <a href="../customer-account-settings/CustomerAccountSettings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Profile &amp; Identity</span>
+          </a>
+
+          <a href="../lbi-mfa-setup/MfaSetup.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_lock</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Multi-Factor Auth</span>
+          </a>
+
+          <a href="../lbi-active-sessions/ActiveSessions.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">devices</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Active Sessions</span>
+          </a>
+
+          <a href="../lbi-login-history/LoginHistory.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Login History</span>
+          </a>
+
+          <a href="../lbi-security-alerts/SecurityAlerts.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications_active</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Security Alerts</span>
+          </a>
+
+          <a href="#user-agreements" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-dark-primary text-dark-on-primary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contract</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">User Agreements</span>
+          </a>
+
+          <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant px-3 pt-3 pb-1">Legal Documents</span>
+
+          <a href="../lbi-terms-and-conditions/TermsAndConditions.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">gavel</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Terms &amp; Conditions</span>
+          </a>
+
+          <a href="../lbi-privacy-policy/PrivacyPolicy.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Privacy Policy</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- SIDEBAR FOOTER -->
+      <div class="p-5 border-t border-dark-outline/20 flex flex-col gap-2">
+        <a href="../lbi-login/LbiLogin.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Login</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP BAR -->
+      <header class="sticky top-0 z-30 h-16 bg-dark-surface/95 backdrop-blur border-b border-dark-outline/20 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden p-2 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface truncate">User Agreements</span>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning text-on-warning">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit_document</span>
+            <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Draft Placeholders</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- MAIN BODY -->
+      <main id="user-agreements" class="flex-1 px-4 sm:px-6 lg:px-8 py-8 max-w-6xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- PAGE HEADING -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">
+              User Agreements
+            </h1>
+            <p data-design-text-token="body-md" class="mt-2 text-body-md text-dark-on-surface-variant">
+              Review the agreements relevant to your LBI account and role.
+            </p>
+          </div>
+          <a href="../contact-lbi/ContactLbi.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container text-dark-on-surface font-label text-label-lg hover:border-dark-secondary hover:text-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="label-lg">Legal Support</span>
+          </a>
+        </div>
+
+        <!-- ROLE SCOPE & BACKEND NOTICE -->
+        <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">badge</span>
+            <div>
+              <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface">
+                <strong class="font-medium">Role-Scoped Access:</strong> In production, LBI displays only agreements assigned to your authenticated account role. Use the role preview filter to inspect each role&#39;s agreements.
+              </p>
+              <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant mt-1">
+                All document text below is draft placeholder content pending counsel approval. Acceptance is recorded only after backend confirmation.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0" role="group" aria-label="Filter agreements by account role">
+            <button type="button" data-role-filter="all" aria-pressed="true" class="role-filter-btn px-3 py-1.5 rounded-lg bg-dark-primary text-dark-on-primary font-label font-medium text-label-sm transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              All Roles (Preview)
+            </button>
+            <button type="button" data-role-filter="business" aria-pressed="false" class="role-filter-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface-variant hover:text-dark-on-surface font-label font-medium text-label-sm transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              Business Owner
+            </button>
+            <button type="button" data-role-filter="investor" aria-pressed="false" class="role-filter-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface-variant hover:text-dark-on-surface font-label font-medium text-label-sm transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              Investor
+            </button>
+            <button type="button" data-role-filter="customer" aria-pressed="false" class="role-filter-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface-variant hover:text-dark-on-surface font-label font-medium text-label-sm transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              Customer
+            </button>
+          </div>
+        </div>
+
+        <!-- PDF SERVICE NOTICE (GLOBAL) -->
+        <div id="pdf-service-banner" hidden role="status" class="p-4 rounded-xl bg-dark-surface-container border border-dark-outline/30 flex items-start justify-between gap-3">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">picture_as_pdf</span>
+            <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant">
+              <strong class="text-dark-on-surface font-medium" id="pdf-banner-title">Document PDF:</strong> Verified PDF copies are served from the LBI legal document service once counsel-approved agreements are published.
+            </p>
+          </div>
+          <button id="close-pdf-banner" type="button" aria-label="Dismiss PDF notice" class="text-dark-on-surface-variant hover:text-dark-on-surface rounded p-1 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- AGREEMENT CARDS GRID -->
+        <section aria-label="Agreement Categories" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- 1. Business Owner Agreement -->
+          <article data-agreement-id="business-owner" data-roles="all business" class="agreement-card rounded-xl bg-dark-surface-container border border-dark-outline/25 p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Business Owner Agreement</h2>
+                </div>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning text-on-warning shrink-0">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Pending</span>
+                </span>
+              </div>
+
+              <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant leading-relaxed">
+                Governs business profile listings, operational disclosures, document submissions, and merchant responsibilities on LBI.
+              </p>
+
+              <div class="grid grid-cols-2 gap-3 pt-2 border-t border-dark-outline/15">
+                <div>
+                  <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Version</p>
+                  <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface tabular-nums mt-0.5">v1.0-draft</p>
+                </div>
+                <div>
+                  <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Last Updated</p>
+                  <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface tabular-nums mt-0.5">Pending Review</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 pt-2">
+              <button type="button" data-open-agreement="business-owner" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                <span data-design-text-token="label-lg">View Agreement</span>
+              </button>
+              <button type="button" data-download-agreement="Business Owner Agreement" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface font-label text-label-lg hover:border-dark-secondary hover:text-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+                <span data-design-text-token="label-lg">Download PDF</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 2. Investor Agreement -->
+          <article data-agreement-id="investor" data-roles="all investor" class="agreement-card rounded-xl bg-dark-surface-container border border-dark-outline/25 p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Investor Agreement</h2>
+                </div>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline/40 text-dark-secondary shrink-0">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Updated</span>
+                </span>
+              </div>
+
+              <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant leading-relaxed">
+                Outlines investor eligibility, independent due-diligence obligations, risk acknowledgments, and portal usage terms.
+              </p>
+
+              <div class="grid grid-cols-2 gap-3 pt-2 border-t border-dark-outline/15">
+                <div>
+                  <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Version</p>
+                  <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface tabular-nums mt-0.5">v1.1-draft</p>
+                </div>
+                <div>
+                  <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Last Updated</p>
+                  <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface tabular-nums mt-0.5">Pending Review</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 pt-2">
+              <button type="button" data-open-agreement="investor" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                <span data-design-text-token="label-lg">View Agreement</span>
+              </button>
+              <button type="button" data-download-agreement="Investor Agreement" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface font-label text-label-lg hover:border-dark-secondary hover:text-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+                <span data-design-text-token="label-lg">Download PDF</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 3. Customer Agreement -->
+          <article data-agreement-id="customer" data-roles="all customer" class="agreement-card rounded-xl bg-dark-surface-container border border-dark-outline/25 p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_check</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Customer Agreement</h2>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success text-on-success shrink-0">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Accepted</span>
+                </span>
+              </div>
+
+              <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant leading-relaxed">
+                Covers local business discovery, customer inquiries, honest review guidelines, and merchant interaction standards.
+              </p>
+
+              <div class="grid grid-cols-2 gap-3 pt-2 border-t border-dark-outline/15">
+                <div>
+                  <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Version</p>
+                  <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface tabular-nums mt-0.5">v1.0-draft</p>
+                </div>
+                <div>
+                  <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Acceptance Record</p>
+                  <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-secondary tabular-nums mt-0.5">Recorded by backend</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 pt-2">
+              <button type="button" data-open-agreement="customer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                <span data-design-text-token="label-lg">View Agreement</span>
+              </button>
+              <button type="button" data-download-agreement="Customer Agreement" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface font-label text-label-lg hover:border-dark-secondary hover:text-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+                <span data-design-text-token="label-lg">Download PDF</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. Platform Usage Agreement -->
+          <article data-agreement-id="platform-usage" data-roles="all business investor customer" class="agreement-card rounded-xl bg-dark-surface-container border border-dark-outline/25 p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dns</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Platform Usage Agreement</h2>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success text-on-success shrink-0">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Accepted</span>
+                </span>
+              </div>
+
+              <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant leading-relaxed">
+                Establishes acceptable use, account security responsibilities, and prohibited conduct across all LBI portals.
+              </p>
+
+              <div class="grid grid-cols-2 gap-3 pt-2 border-t border-dark-outline/15">
+                <div>
+                  <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Version</p>
+                  <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface tabular-nums mt-0.5">v1.0-draft</p>
+                </div>
+                <div>
+                  <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Acceptance Record</p>
+                  <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-secondary tabular-nums mt-0.5">Recorded by backend</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 pt-2">
+              <button type="button" data-open-agreement="platform-usage" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                <span data-design-text-token="label-lg">View Agreement</span>
+              </button>
+              <button type="button" data-download-agreement="Platform Usage Agreement" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface font-label text-label-lg hover:border-dark-secondary hover:text-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+                <span data-design-text-token="label-lg">Download PDF</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 5. Data Processing Agreement -->
+          <article data-agreement-id="data-processing" data-roles="all business investor" class="agreement-card rounded-xl bg-dark-surface-container border border-dark-outline/25 p-6 flex flex-col justify-between gap-5 md:col-span-2">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">database</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Data Processing Agreement</h2>
+                </div>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning text-on-warning shrink-0">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Pending</span>
+                </span>
+              </div>
+
+              <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant leading-relaxed max-w-3xl">
+                Defines data-handling roles, processing instructions, sub-processor safeguards, and retention terms for business and investor records submitted on LBI.
+              </p>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 border-t border-dark-outline/15 max-w-xl">
+                <div>
+                  <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Version</p>
+                  <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface tabular-nums mt-0.5">v1.0-draft</p>
+                </div>
+                <div>
+                  <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Last Updated</p>
+                  <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface tabular-nums mt-0.5">Pending Review</p>
+                </div>
+                <div class="col-span-2 sm:col-span-1">
+                  <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">PDF Availability</p>
+                  <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant mt-0.5">Pending Publication</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-2">
+              <button type="button" data-open-agreement="data-processing" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                <span data-design-text-token="label-lg">View Agreement</span>
+              </button>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- AGREEMENT DETAILS PANEL (INLINE / EXPANDABLE DRAWER PANEL) -->
+        <section id="agreement-details-panel" hidden aria-labelledby="detail-title" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/40 p-6 sm:p-8 flex flex-col gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-dark-outline/20">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary uppercase tracking-wider">Agreement Details</span>
+                <span id="detail-status-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning text-on-warning">
+                  <span id="detail-status-text" data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Pending</span>
+                </span>
+              </div>
+              <h2 id="detail-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">
+                Agreement Title
+              </h2>
+              <div class="flex flex-wrap items-center gap-x-6 gap-y-1 mt-2">
+                <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant tabular-nums">
+                  Version: <span id="detail-version" class="text-dark-on-surface font-medium">v1.0-draft</span>
+                </p>
+                <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant tabular-nums">
+                  Effective Date: <span id="detail-effective-date" class="text-dark-on-surface font-medium">Pending Legal Publication</span>
+                </p>
+              </div>
+            </div>
+
+            <button id="close-details-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-dark-outline/30 bg-dark-surface-container text-dark-on-surface font-label text-label-lg hover:border-dark-secondary hover:text-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+              <span data-design-text-token="label-lg">Close</span>
+            </button>
+          </div>
+
+          <!-- Full Document Content Placeholder -->
+          <div class="rounded-xl bg-dark-surface-container border border-dark-outline/20 p-5 sm:p-6 max-h-96 overflow-y-auto space-y-4">
+            <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary uppercase tracking-wider">
+              Draft Placeholder Legal Content
+            </p>
+            <p id="detail-body-1" data-design-text-token="body-md" class="text-body-md text-dark-on-surface-variant leading-relaxed">
+              Placeholder agreement text.
+            </p>
+            <p id="detail-body-2" data-design-text-token="body-md" class="text-body-md text-dark-on-surface-variant leading-relaxed">
+              Placeholder terms and responsibilities.
+            </p>
+            <p id="detail-body-3" data-design-text-token="body-md" class="text-body-md text-dark-on-surface-variant leading-relaxed">
+              Placeholder version and audit notice.
+            </p>
+          </div>
+
+          <!-- Acceptance Section -->
+          <div id="acceptance-section" class="pt-4 border-t border-dark-outline/20 flex flex-col gap-4">
+            <div id="already-accepted-notice" hidden class="p-4 rounded-lg bg-dark-surface-container border border-dark-outline/30 flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0" aria-hidden="true">task_alt</span>
+              <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant">
+                Backend confirmation recorded for <strong id="recorded-version" class="text-dark-on-surface font-medium">v1.0-draft</strong>. Acceptance timestamp is stored in your account audit log.
+              </p>
+            </div>
+
+            <div id="acceptance-form-wrap" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <label for="accept-checkbox" class="flex items-start gap-3 cursor-pointer select-none">
+                <input id="accept-checkbox" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-dark-outline/40 bg-dark-surface-container text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                <span data-design-text-token="body-md" class="text-body-md text-dark-on-surface">
+                  I have read and agree to this document.
+                </span>
+              </label>
+
+              <button id="accept-agreement-btn" type="button" disabled data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg disabled:opacity-45 disabled:cursor-not-allowed hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-dark-secondary shrink-0">
+                <span id="accept-btn-spinner" hidden class="material-symbols-outlined text-[18px] animate-spin-slow" aria-hidden="true">progress_activity</span>
+                <span id="accept-btn-label" data-design-text-token="label-lg">Accept Agreement</span>
+              </button>
+            </div>
+
+            <div id="acceptance-pending-notice" hidden role="status" class="p-4 rounded-lg bg-dark-surface-container border border-dark-outline/30 flex items-start gap-3">
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">hourglass_top</span>
+              <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant">
+                Acceptance request prepared for <strong id="pending-version-label" class="text-dark-on-surface font-medium">v1.0-draft</strong>. Final acceptance status and timestamp are displayed only after the backend confirms and records your agreement.
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('settings-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function toggleSidebar(open) {
+        if (!sidebar || !backdrop) return;
+        if (open) {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.removeAttribute('hidden');
+        } else {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.setAttribute('hidden', '');
+        }
+      }
+
+      if (openBtn) openBtn.addEventListener('click', () => toggleSidebar(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggleSidebar(false));
+      if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
+
+      const agreements = {
+        'business-owner': {
+          title: 'Business Owner Agreement',
+          version: 'v1.0-draft',
+          effectiveDate: 'Pending Legal Publication',
+          status: 'Pending',
+          badgeClass: 'bg-warning text-on-warning',
+          paragraphs: [
+            '[Draft Placeholder] This Business Owner Agreement governs the relationship between LBI — Local Business Investor and verified business owners listing enterprises on the LBI platform.',
+            '[Draft Placeholder] Business owners confirm that submitted business registration records, operational summaries, and financial disclosures are accurate and authorized for review.',
+            '[Draft Placeholder] Acceptance of this agreement records the active agreement version and backend-verified acceptance timestamp in your account audit log.'
+          ]
+        },
+        'investor': {
+          title: 'Investor Agreement',
+          version: 'v1.1-draft',
+          effectiveDate: 'Pending Legal Publication',
+          status: 'Updated',
+          badgeClass: 'bg-dark-primary text-dark-on-primary',
+          paragraphs: [
+            '[Draft Placeholder] This Investor Agreement sets forth the terms governing investor access to business profiles, financial research tools, and private opportunity workflows on LBI.',
+            '[Draft Placeholder] Investors acknowledge that LBI operates as a technology platform and does not provide investment advice or guarantee business outcomes. Independent due diligence is required.',
+            '[Draft Placeholder] Because this agreement was updated to v1.1-draft, renewed acceptance is required and recorded only upon backend confirmation.'
+          ]
+        },
+        'customer': {
+          title: 'Customer Agreement',
+          version: 'v1.0-draft',
+          effectiveDate: 'Pending Legal Publication',
+          status: 'Accepted',
+          badgeClass: 'bg-success text-on-success',
+          paragraphs: [
+            '[Draft Placeholder] This Customer Agreement applies to customers browsing local businesses, submitting inquiries, and posting reviews on LBI.',
+            '[Draft Placeholder] Customers agree to provide truthful feedback and abide by applicable merchant terms when engaging with listed businesses.',
+            '[Draft Placeholder] Your acceptance of v1.0-draft is reflected from backend records.'
+          ]
+        },
+        'platform-usage': {
+          title: 'Platform Usage Agreement',
+          version: 'v1.0-draft',
+          effectiveDate: 'Pending Legal Publication',
+          status: 'Accepted',
+          badgeClass: 'bg-success text-on-success',
+          paragraphs: [
+            '[Draft Placeholder] This Platform Usage Agreement establishes baseline acceptable-use rules, credential protection duties, and system integrity requirements across all LBI portals.',
+            '[Draft Placeholder] Users may not attempt unauthorized access, automated scraping, or misuse of platform services.',
+            '[Draft Placeholder] Your acceptance of v1.0-draft is reflected from backend records.'
+          ]
+        },
+        'data-processing': {
+          title: 'Data Processing Agreement',
+          version: 'v1.0-draft',
+          effectiveDate: 'Pending Legal Publication',
+          status: 'Pending',
+          badgeClass: 'bg-warning text-on-warning',
+          paragraphs: [
+            '[Draft Placeholder] This Data Processing Agreement describes how LBI processes business, customer, and investor records submitted through platform workflows.',
+            '[Draft Placeholder] Processing activities, sub-processor safeguards, and data-retention schedules are subject to final legal review and applicable privacy law.',
+            '[Draft Placeholder] Acceptance version and timestamp are recorded only after backend confirmation.'
+          ]
+        }
+      };
+
+      const filterBtns = Array.from(document.querySelectorAll('.role-filter-btn'));
+      const cards = Array.from(document.querySelectorAll('.agreement-card'));
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const role = btn.getAttribute('data-role-filter');
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) {
+              b.classList.add('bg-dark-primary', 'text-dark-on-primary');
+              b.classList.remove('bg-dark-surface-container', 'border', 'border-dark-outline/25', 'text-dark-on-surface-variant');
+            } else {
+              b.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+              b.classList.add('bg-dark-surface-container', 'border', 'border-dark-outline/25', 'text-dark-on-surface-variant');
+            }
+          });
+          cards.forEach((card) => {
+            const roles = (card.getAttribute('data-roles') || '').split(' ');
+            if (role === 'all' || roles.includes(role)) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      const detailsPanel = document.getElementById('agreement-details-panel');
+      const detailTitle = document.getElementById('detail-title');
+      const detailVersion = document.getElementById('detail-version');
+      const detailEffective = document.getElementById('detail-effective-date');
+      const detailStatusBadge = document.getElementById('detail-status-badge');
+      const detailStatusText = document.getElementById('detail-status-text');
+      const detailBody1 = document.getElementById('detail-body-1');
+      const detailBody2 = document.getElementById('detail-body-2');
+      const detailBody3 = document.getElementById('detail-body-3');
+      const alreadyAcceptedNotice = document.getElementById('already-accepted-notice');
+      const recordedVersion = document.getElementById('recorded-version');
+      const acceptanceFormWrap = document.getElementById('acceptance-form-wrap');
+      const acceptCheckbox = document.getElementById('accept-checkbox');
+      const acceptBtn = document.getElementById('accept-agreement-btn');
+      const acceptBtnSpinner = document.getElementById('accept-btn-spinner');
+      const acceptBtnLabel = document.getElementById('accept-btn-label');
+      const acceptancePendingNotice = document.getElementById('acceptance-pending-notice');
+      const pendingVersionLabel = document.getElementById('pending-version-label');
+      const closeDetailsBtn = document.getElementById('close-details-btn');
+
+      document.querySelectorAll('[data-open-agreement]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-open-agreement');
+          const item = agreements[id];
+          if (!item || !detailsPanel) return;
+
+          detailTitle.textContent = item.title;
+          detailVersion.textContent = item.version;
+          detailEffective.textContent = item.effectiveDate;
+          detailStatusText.textContent = item.status;
+          detailStatusBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full ' + item.badgeClass;
+          detailBody1.textContent = item.paragraphs[0];
+          detailBody2.textContent = item.paragraphs[1];
+          detailBody3.textContent = item.paragraphs[2];
+
+          acceptCheckbox.checked = false;
+          acceptBtn.disabled = true;
+          acceptBtnSpinner.setAttribute('hidden', '');
+          acceptBtnLabel.textContent = 'Accept Agreement';
+          acceptancePendingNotice.setAttribute('hidden', '');
+          pendingVersionLabel.textContent = item.version;
+
+          if (item.status === 'Accepted') {
+            recordedVersion.textContent = item.version;
+            alreadyAcceptedNotice.removeAttribute('hidden');
+            acceptanceFormWrap.setAttribute('hidden', '');
+          } else {
+            alreadyAcceptedNotice.setAttribute('hidden', '');
+            acceptanceFormWrap.removeAttribute('hidden');
+          }
+
+          detailsPanel.removeAttribute('hidden');
+          detailsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+
+      if (closeDetailsBtn && detailsPanel) {
+        closeDetailsBtn.addEventListener('click', () => {
+          detailsPanel.setAttribute('hidden', '');
+        });
+      }
+
+      if (acceptCheckbox && acceptBtn) {
+        acceptCheckbox.addEventListener('change', () => {
+          acceptBtn.disabled = !acceptCheckbox.checked;
+        });
+      }
+
+      if (acceptBtn) {
+        acceptBtn.addEventListener('click', () => {
+          if (!acceptCheckbox.checked) return;
+          acceptBtn.disabled = true;
+          acceptBtnSpinner.removeAttribute('hidden');
+          acceptBtnLabel.textContent = 'Awaiting Backend...';
+          acceptancePendingNotice.removeAttribute('hidden');
+        });
+      }
+
+      const pdfBanner = document.getElementById('pdf-service-banner');
+      const pdfBannerTitle = document.getElementById('pdf-banner-title');
+      const closePdfBanner = document.getElementById('close-pdf-banner');
+
+      document.querySelectorAll('[data-download-agreement]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const name = btn.getAttribute('data-download-agreement');
+          if (pdfBanner && pdfBannerTitle) {
+            pdfBannerTitle.textContent = name + ' PDF:';
+            pdfBanner.removeAttribute('hidden');
+          }
+        });
+      });
+
+      if (closePdfBanner && pdfBanner) {
+        closePdfBanner.addEventListener('click', () => {
+          pdfBanner.setAttribute('hidden', '');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

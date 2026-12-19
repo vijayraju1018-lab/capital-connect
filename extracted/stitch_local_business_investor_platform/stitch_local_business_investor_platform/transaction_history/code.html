@@ -1,0 +1,593 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction History — LBI Investor Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE/TABLET SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/75 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (LBI Investor Portal Shell) -->
+    <aside id="app-sidebar" aria-label="Investor Portal Navigation" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 lg:static lg:z-auto shrink-0 min-h-[1024px] bg-dark-surface-container-low border-r border-dark-outline/25 flex flex-col transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-5 flex items-center justify-between border-b border-dark-outline/25 shrink-0">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Investor Portal</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" aria-label="Sidebar Menu" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../investor-dashboard/InvestorDashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../business-discovery/BusinessDiscovery.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+          <span>Discover Businesses</span>
+        </a>
+        <a href="../investor-watchlists/InvestorWatchlists.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+          <span>Watchlist</span>
+        </a>
+        <a href="../investor-investment-application/InvestmentApplication.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+          <span>Investment Applications</span>
+        </a>
+        <a href="../investor-portfolio/InvestorPortfolio.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pie_chart</span>
+          <span>Portfolio</span>
+        </a>
+        <a href="../investor-transaction-history/TransactionHistory.html" aria-current="page" class="flex items-center gap-2.5 px-3 py-2 rounded bg-dark-surface-container border border-dark-secondary/40 text-dark-tertiary font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+          <span>Transaction History</span>
+        </a>
+        <a href="../investor-paper-ticket/PaperInvestmentTicket.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+          <span>Paper Ticket (Virtual)</span>
+        </a>
+        <a href="../investor-financial-research/InvestorFinancialResearch.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+          <span>Financial Research</span>
+        </a>
+        <a href="../investor-profile/InvestorProfile.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline/25">
+        <div class="px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface shrink-0 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+
+            <a href="../lbi-landing/LbiLandingPage.html#home" class="lg:hidden flex items-center gap-2 shrink-0">
+              <div class="w-8 h-8 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                  <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+                </svg>
+              </div>
+              <span class="font-headline text-title-md text-dark-on-surface">LBI</span>
+            </a>
+
+            <div class="relative hidden md:block w-72 lg:w-80">
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="topbar-search" type="search" placeholder="Search transaction or application ID..." class="w-full rounded border border-dark-outline/35 bg-dark-surface-container-low pl-9 pr-3 py-2 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-dark-secondary"></span>
+              </button>
+              <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-72 rounded-lg bg-dark-surface-container border border-dark-outline/40 p-3 shadow-lg z-50 flex flex-col gap-2">
+                <span class="font-headline text-label-lg text-dark-on-surface">Ledger Notifications</span>
+                <div class="rounded bg-dark-surface p-2.5 text-body-sm font-body text-dark-on-surface-variant">
+                  Application APP-GAF-2026-0902 moved to Processing under Deal Desk review.
+                </div>
+              </div>
+            </div>
+
+            <a href="../contact-lbi/ContactLbi.html" aria-label="Help" class="inline-flex items-center justify-center w-9 h-9 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+            </a>
+
+            <div class="relative">
+              <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="w-6 h-6 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm flex items-center justify-center">VR</span>
+                <span class="hidden sm:inline font-label text-label-sm">Venkata Ramana</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-lg bg-dark-surface-container border border-dark-outline/40 p-2 shadow-lg z-50 flex flex-col gap-1">
+                <a href="../investor-profile/InvestorProfile.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">Investor Profile</a>
+                <a href="../kyc-verification-status/KycVerificationStatus.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">KYC Verification</a>
+                <a href="../login-selection/LoginSelection.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN BODY -->
+      <main class="flex-1 px-4 sm:px-6 py-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- PAGE HEADER -->
+        <section aria-label="Transaction History Header" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="font-headline text-headline-lg-mobile sm:text-headline-md text-dark-on-surface">Transaction History</h1>
+              <span class="px-2.5 py-0.5 rounded bg-dark-surface border border-dark-outline/40 font-mono text-label-sm text-dark-tertiary whitespace-nowrap">DEMO DATA</span>
+            </div>
+            <p class="text-body-sm text-dark-on-surface-variant">
+              Review your investment activity and application records. Real and virtual paper records are strictly separated.
+            </p>
+          </div>
+          <button id="export-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary shrink-0 self-start sm:self-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ios_share</span>
+            <span>Export History</span>
+          </button>
+        </section>
+
+        <!-- SUMMARY CARDS (4 CARDS) -->
+        <section aria-label="Transaction Summary Cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Total Recorded Investments</span>
+            <span class="font-mono text-headline-md text-dark-tertiary">₹25.50 L</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">3 Confirmed Real Records</span>
+          </article>
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Total Applications</span>
+            <span class="font-mono text-headline-md text-dark-on-surface">2</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Non-Transfer Submissions</span>
+          </article>
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Completed Records</span>
+            <span class="font-mono text-headline-md text-dark-on-surface">3</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Backend Confirmed</span>
+          </article>
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Pending Records</span>
+            <span class="font-mono text-headline-md text-dark-on-surface">2</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Awaiting Review / Execution</span>
+          </article>
+        </section>
+
+        <!-- FILTER SECTION -->
+        <section aria-label="Transaction Filters" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-4 flex flex-col gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <input id="flt-biz" type="search" placeholder="Filter by business name..." class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+            <select id="flt-date" aria-label="Date range" class="rounded border border-dark-outline/35 bg-dark-surface px-2.5 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+              <option value>All Dates</option>
+              <option value="dec">Dec 2026</option>
+              <option value="q4">Oct – Dec 2026</option>
+              <option value="q3">Aug – Sep 2026</option>
+            </select>
+            <select id="flt-type" aria-label="Transaction type" class="rounded border border-dark-outline/35 bg-dark-surface px-2.5 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+              <option value>All Types</option>
+              <option value="Investment Record">Investment Record</option>
+              <option value="Investment Application">Investment Application</option>
+              <option value="Application Update">Application Update</option>
+              <option value="Virtual Paper Transaction">Virtual Paper Transaction</option>
+            </select>
+            <select id="flt-status" aria-label="Transaction status" class="rounded border border-dark-outline/35 bg-dark-surface px-2.5 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+              <option value>All Statuses</option>
+              <option value="Completed">Completed</option>
+              <option value="Processing">Processing</option>
+              <option value="Pending">Pending</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Cancelled">Cancelled</option>
+              <option value="Failed">Failed</option>
+            </select>
+            <select id="flt-port" aria-label="Portfolio type" class="rounded border border-dark-outline/35 bg-dark-surface px-2.5 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+              <option value>Portfolio: All</option>
+              <option value="Real">Real Only</option>
+              <option value="Paper">Paper (Virtual) Only</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-label-sm">
+            <span class="text-dark-on-surface-variant">Note: Application submissions do not imply money movement; only backend-confirmed records show Completed.</span>
+            <button id="clear-flt-btn" type="button" class="text-dark-tertiary hover:underline font-label shrink-0">Clear Filters</button>
+          </div>
+        </section>
+
+        <!-- MASTER-DETAIL WORKSPACE -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- TRANSACTION TABLE -->
+          <section aria-label="Transaction Table" class="lg:col-span-8 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[740px]">
+                <thead>
+                  <tr class="border-b border-dark-outline/25 bg-dark-surface-container/60 font-label text-label-sm uppercase text-dark-on-surface-variant">
+                    <th class="px-3 py-3">ID</th>
+                    <th class="px-3 py-3">Date</th>
+                    <th class="px-3 py-3">Business</th>
+                    <th class="px-3 py-3">Type</th>
+                    <th class="px-3 py-3">Amount</th>
+                    <th class="px-3 py-3">Portfolio</th>
+                    <th class="px-3 py-3">Status</th>
+                    <th class="px-3 py-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tx-tbody" class="divide-y divide-dark-outline/15 text-body-sm"></tbody>
+              </table>
+            </div>
+            <div id="tx-empty" hidden class="p-8 text-center text-body-sm text-dark-on-surface-variant">
+              No transaction records match the selected filters.
+            </div>
+          </section>
+
+          <!-- TRANSACTION DETAILS PANEL -->
+          <aside aria-label="Transaction Details Panel" class="lg:col-span-4 lg:sticky lg:top-24 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2 border-b border-dark-outline/20 pb-3">
+              <h2 class="font-headline text-title-md text-dark-on-surface min-w-0 truncate">Transaction Details</h2>
+              <span id="det-status-badge" class="px-2 py-0.5 rounded bg-success text-on-success font-label text-label-sm shrink-0">Completed</span>
+            </div>
+
+            <div class="flex flex-col gap-2.5 text-body-sm">
+              <div class="flex justify-between gap-2">
+                <span class="text-dark-on-surface-variant">Transaction ID</span>
+                <span id="det-id" class="font-mono text-dark-tertiary whitespace-nowrap">TXN-2026-0814</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-dark-on-surface-variant">Date</span>
+                <span id="det-date" class="font-mono text-dark-on-surface whitespace-nowrap">14 Aug 2026</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-dark-on-surface-variant">Type</span>
+                <span id="det-type" class="font-label text-dark-on-surface text-right">Investment Record</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-dark-on-surface-variant">Amount</span>
+                <span id="det-amt" class="font-mono text-dark-on-surface whitespace-nowrap">₹12,00,000</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-dark-on-surface-variant">Related App ID</span>
+                <span id="det-app-id" class="font-mono text-dark-on-surface-variant whitespace-nowrap">APP-CAP-2026-0801</span>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-dark-surface border border-dark-outline/20 p-3.5 text-body-sm flex flex-col gap-1">
+              <span class="font-label text-label-sm text-dark-tertiary">Business Details</span>
+              <span id="det-biz-name" class="font-headline text-dark-on-surface">Coastal Agro Processing Pvt Ltd</span>
+              <span id="det-biz-meta" class="text-label-sm text-dark-on-surface-variant">Agro Processing · Kakinada, AP</span>
+            </div>
+
+            <div class="rounded-lg bg-dark-surface border border-dark-outline/20 p-3.5 text-body-sm flex flex-col gap-1">
+              <span class="font-label text-label-sm text-dark-tertiary">Supporting Documents</span>
+              <span id="det-doc" class="text-dark-on-surface truncate">CAP_Placement_Receipt_0814.pdf</span>
+            </div>
+
+            <div class="border-t border-dark-outline/20 pt-3 flex flex-col gap-2">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Status History</span>
+              <div id="det-history" class="flex flex-col gap-2 text-label-sm"></div>
+            </div>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- EXPORT MODAL -->
+  <div id="export-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="export-modal-title" class="w-full max-w-md rounded-xl bg-dark-surface-container border border-dark-outline/40 p-6 flex flex-col gap-4 shadow-2xl">
+      <h2 id="export-modal-title" class="font-headline text-title-lg text-dark-on-surface">Export Transaction History</h2>
+      <p class="text-body-sm text-dark-on-surface-variant text-balance">
+        Your filtered transaction ledger (with real and virtual records separated) has been prepared. Use the canvas toolbar Export option to save a copy.
+      </p>
+      <div class="flex justify-end">
+        <button id="export-close-btn" type="button" class="px-4 py-2 rounded bg-dark-primary text-dark-on-primary text-label-lg font-label">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('sidebar-open-btn');
+      const closeBtn = document.getElementById('sidebar-close-btn');
+      const openSidebar = () => { sidebar.classList.remove('-translate-x-full'); backdrop.hidden = false; };
+      const closeSidebar = () => { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; };
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      const notifBtn = document.getElementById('notif-btn');
+      const notifDropdown = document.getElementById('notif-dropdown');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      notifBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileDropdown.hidden = true;
+        notifDropdown.hidden = !notifDropdown.hidden;
+      });
+      profileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        notifDropdown.hidden = true;
+        profileDropdown.hidden = !profileDropdown.hidden;
+      });
+      document.addEventListener('click', () => {
+        notifDropdown.hidden = true;
+        profileDropdown.hidden = true;
+      });
+
+      const records = [
+        {
+          id: 'TXN-2026-0814', date: '14 Aug 2026', period: 'q3',
+          biz: 'Coastal Agro Processing Pvt Ltd', bizMeta: 'Agro Processing · Kakinada, AP',
+          type: 'Investment Record', amount: '₹12,00,000', portfolio: 'Real',
+          status: 'Completed', tone: 'bg-success text-on-success',
+          appId: 'APP-CAP-2026-0801', doc: 'CAP_Placement_Receipt_0814.pdf',
+          history: ['14 Aug 2026 — Completed (Backend Confirmed)', '12 Aug 2026 — Processing (Escrow Verified)', '10 Aug 2026 — Application Accepted']
+        },
+        {
+          id: 'TXN-2026-0902', date: '02 Sep 2026', period: 'q3',
+          biz: 'Vizag Cold Chain Logistics', bizMeta: 'Cold Chain & Logistics · Visakhapatnam, AP',
+          type: 'Investment Record', amount: '₹8,50,000', portfolio: 'Real',
+          status: 'Completed', tone: 'bg-success text-on-success',
+          appId: 'APP-VCC-2026-0889', doc: 'VCC_Term_Note_Executed.pdf',
+          history: ['02 Sep 2026 — Completed (Backend Confirmed)', '30 Aug 2026 — Processing']
+        },
+        {
+          id: 'TXN-2026-1019', date: '19 Oct 2026', period: 'q4',
+          biz: 'Kakinada Solar Microgrids', bizMeta: 'Renewable Energy · Kakinada, AP',
+          type: 'Investment Record', amount: '₹5,00,000', portfolio: 'Real',
+          status: 'Completed', tone: 'bg-success text-on-success',
+          appId: 'APP-KSM-2026-1004', doc: 'KSM_Facility_Confirmation.pdf',
+          history: ['19 Oct 2026 — Completed (Backend Confirmed)', '17 Oct 2026 — Processing']
+        },
+        {
+          id: 'APP-GAF-2026-0902', date: '11 Dec 2026', period: 'dec',
+          biz: 'Godavari Aqua Feed & Hatcheries', bizMeta: 'Marine & Aquaculture · Bhimavaram, AP',
+          type: 'Investment Application', amount: '₹3,00,000 (No Transfer)', portfolio: 'Real',
+          status: 'Processing', tone: 'bg-warning text-on-warning',
+          appId: 'APP-GAF-2026-0902', doc: 'Bank_Solvency_Declaration_2026.pdf',
+          history: ['12 Dec 2026 — Processing (Deal Desk Review)', '11 Dec 2026 — Pending (Application Submitted)']
+        },
+        {
+          id: 'APP-CAP-2026-0914', date: '18 Dec 2026', period: 'dec',
+          biz: 'Coastal Agro Processing Pvt Ltd', bizMeta: 'Agro Processing · Kakinada, AP',
+          type: 'Application Update', amount: '₹10,00,000 (No Transfer)', portfolio: 'Real',
+          status: 'Pending', tone: 'bg-dark-surface-container border border-dark-outline/40 text-dark-tertiary',
+          appId: 'APP-CAP-2026-0914', doc: 'Tranche_II_Interest_Form.pdf',
+          history: ['18 Dec 2026 — Pending (Draft / Awaiting Confirmation)']
+        },
+        {
+          id: 'VPAP-2026-104', date: '16 Dec 2026', period: 'dec',
+          biz: 'Coastal Agro Processing Pvt Ltd', bizMeta: 'Agro Processing · Kakinada, AP',
+          type: 'Virtual Paper Transaction', amount: '₹7,50,000 (Virtual)', portfolio: 'Paper',
+          status: 'Completed', tone: 'bg-dark-secondary text-dark-on-secondary',
+          appId: 'VIRTUAL-SANDBOX', doc: 'Simulated Paper Ticket (No Document)',
+          history: ['16 Dec 2026 — Simulated (Paper Sandbox)']
+        }
+      ];
+
+      let selectedId = records[0].id;
+
+      function selectRecord(id) {
+        const r = records.find(x => x.id === id) || records[0];
+        selectedId = r.id;
+        document.getElementById('det-id').textContent = r.id;
+        document.getElementById('det-date').textContent = r.date;
+        document.getElementById('det-type').textContent = r.type;
+        document.getElementById('det-amt').textContent = r.amount;
+        document.getElementById('det-app-id').textContent = r.appId;
+        document.getElementById('det-biz-name').textContent = r.biz;
+        document.getElementById('det-biz-meta').textContent = r.bizMeta;
+        document.getElementById('det-doc').textContent = r.doc;
+        const badge = document.getElementById('det-status-badge');
+        badge.textContent = r.status;
+        badge.className = `px-2 py-0.5 rounded font-label text-label-sm shrink-0 ${r.tone}`;
+        document.getElementById('det-history').innerHTML = r.history.map(h => `
+          <div class="rounded bg-dark-surface border border-dark-outline/20 px-3 py-2 text-dark-on-surface-variant">${h}</div>
+        `).join('');
+        renderTable();
+      }
+
+      function renderTable() {
+        const q = document.getElementById('flt-biz').value.trim().toLowerCase();
+        const dt = document.getElementById('flt-date').value;
+        const tp = document.getElementById('flt-type').value;
+        const st = document.getElementById('flt-status').value;
+        const pt = document.getElementById('flt-port').value;
+
+        const filtered = records.filter(r => {
+          if (q && !`${r.biz} ${r.id}`.toLowerCase().includes(q)) return false;
+          if (dt && r.period !== dt) return false;
+          if (tp && r.type !== tp) return false;
+          if (st && r.status !== st) return false;
+          if (pt && r.portfolio !== pt) return false;
+          return true;
+        });
+
+        const tbody = document.getElementById('tx-tbody');
+        const empty = document.getElementById('tx-empty');
+        if (!filtered.length) {
+          tbody.innerHTML = '';
+          empty.hidden = false;
+          return;
+        }
+        empty.hidden = true;
+        tbody.innerHTML = filtered.map(r => {
+          const isSel = r.id === selectedId;
+          const portBadge = r.portfolio === 'Paper'
+            ? '<span class="px-2 py-0.5 rounded bg-dark-secondary text-dark-on-secondary font-mono text-label-sm whitespace-nowrap">PAPER</span>'
+            : '<span class="px-2 py-0.5 rounded bg-dark-surface border border-dark-outline/30 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap">Real</span>';
+          return `
+            <tr class="${isSel ? 'bg-dark-surface-container/70' : 'hover:bg-dark-surface-container/40'}">
+              <td class="px-3 py-3 font-mono text-dark-on-surface whitespace-nowrap">${r.id}</td>
+              <td class="px-3 py-3 font-mono text-dark-on-surface-variant whitespace-nowrap">${r.date}</td>
+              <td class="px-3 py-3 font-headline text-dark-on-surface">${r.biz}</td>
+              <td class="px-3 py-3 text-dark-on-surface-variant">${r.type}</td>
+              <td class="px-3 py-3 font-mono text-dark-tertiary whitespace-nowrap">${r.amount}</td>
+              <td class="px-3 py-3">${portBadge}</td>
+              <td class="px-3 py-3"><span class="px-2 py-0.5 rounded font-label text-label-sm whitespace-nowrap ${r.tone}">${r.status}</span></td>
+              <td class="px-3 py-3 text-right whitespace-nowrap">
+                <button type="button" data-tx-id="${r.id}" class="tx-sel-btn font-label text-label-sm text-dark-tertiary hover:underline">Details</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.tx-sel-btn').forEach(btn => {
+          btn.addEventListener('click', () => selectRecord(btn.getAttribute('data-tx-id')));
+        });
+      }
+
+      ['flt-biz', 'flt-date', 'flt-type', 'flt-status', 'flt-port'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderTable);
+        document.getElementById(id).addEventListener('change', renderTable);
+      });
+      document.getElementById('clear-flt-btn').addEventListener('click', () => {
+        ['flt-biz', 'flt-date', 'flt-type', 'flt-status', 'flt-port'].forEach(id => { document.getElementById(id).value = ''; });
+        renderTable();
+      });
+
+      const expModal = document.getElementById('export-modal');
+      document.getElementById('export-btn').addEventListener('click', () => { expModal.hidden = false; });
+      document.getElementById('export-close-btn').addEventListener('click', () => { expModal.hidden = true; });
+
+      selectRecord(selectedId);
+    })();
+  </script>
+
+
+</body></html>

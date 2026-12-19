@@ -1,0 +1,882 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login History — LBI – Local Business Investor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 0.9s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/80 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT NAVIGATION SIDEBAR FOR ACCOUNT SETTINGS -->
+    <aside id="settings-sidebar" aria-label="Account Settings Navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-surface-container-low border-r border-dark-outline/25 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-200" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <!-- BRAND LOGO -->
+        <div class="flex items-center justify-between">
+          <a href="../lbi-landing/LbiLandingPage.html" class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded-lg p-1">
+            <div class="w-9 h-9 rounded-lg bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Account Security</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden p-1.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- SETTINGS NAV ITEMS -->
+        <nav class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant px-3 pb-1">Account Settings</span>
+
+          <a href="../customer-account-settings/CustomerAccountSettings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Profile &amp; Identity</span>
+          </a>
+
+          <a href="../lbi-mfa-setup/MfaSetup.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_lock</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Multi-Factor Auth</span>
+          </a>
+
+          <a href="../lbi-active-sessions/ActiveSessions.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">devices</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Active Sessions</span>
+          </a>
+
+          <a href="#login-history" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-dark-primary text-dark-on-primary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Login History</span>
+          </a>
+
+          <a href="../lbi-reset-password/ResetPassword.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Password &amp; Access</span>
+          </a>
+
+          <a href="../kyc-verification-status/KycVerificationStatus.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Verification Status</span>
+          </a>
+
+          <a href="../security-trust/SecurityAndTrust.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">policy</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Security &amp; Trust</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- SIDEBAR FOOTER -->
+      <div class="p-5 border-t border-dark-outline/20 flex flex-col gap-2">
+        <a href="../lbi-login/LbiLogin.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Login</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- STICKY TOP BAR -->
+      <header class="sticky top-0 z-30 h-16 bg-dark-surface/95 backdrop-blur-sm border-b border-dark-outline/25 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open account settings menu" class="lg:hidden p-2 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2 min-w-0">
+            <span data-design-text-token="body-sm" class="hidden sm:inline font-body text-body-sm text-dark-on-surface-variant">Account Settings</span>
+            <span class="hidden sm:inline text-dark-on-surface-variant">/</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface truncate">Login History</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="../customer-account-settings/CustomerAccountSettings.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Back to Security Settings</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT AREA -->
+      <main id="login-history" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- PAGE HEADER -->
+        <section aria-label="Login History Header" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
+              Login History
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              Review recent sign-in activity on your account.
+            </p>
+          </div>
+
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-dark-surface-container border border-dark-outline/25 self-start sm:self-center">
+            <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">IP addresses partially masked for privacy</span>
+          </div>
+        </section>
+
+        <!-- SUMMARY CARDS (computed strictly from authentication logs) -->
+        <section aria-label="Login History Summary" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total Login Attempts</span>
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">history</span>
+            </div>
+            <p id="summary-total-attempts" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">4</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Recorded authentication events</p>
+          </div>
+
+          <div class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Successful Logins</span>
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">check_circle</span>
+            </div>
+            <p id="summary-successful" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">3</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Verified account sign-ins</p>
+          </div>
+
+          <div class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Failed Login Attempts</span>
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">gpp_maybe</span>
+            </div>
+            <p id="summary-failed" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">1</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Rejected sign-in attempts</p>
+          </div>
+        </section>
+
+        <!-- DYNAMIC STATE BANNERS -->
+
+        <!-- 1. SUSPICIOUS ACTIVITY REPORTED (only after backend confirmation) -->
+        <div id="banner-reported" hidden role="status" class="p-4 rounded-xl bg-dark-surface-container border border-dark-secondary/50 flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-success text-on-success shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+            </span>
+            <div class="flex flex-col gap-0.5">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Suspicious Activity Reported</p>
+              <p id="banner-reported-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+                Our security team has logged your report. Consider updating your password and reviewing active sessions.
+              </p>
+            </div>
+          </div>
+          <button id="dismiss-reported-btn" type="button" aria-label="Dismiss notification" class="p-1 rounded text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- 2. FAILED TO LOAD LOGS -->
+        <div id="banner-load-failed" hidden role="alert" class="p-4 rounded-xl bg-error text-on-error flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <div class="flex flex-col gap-0.5">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg">Failed to Load Login History</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm">
+                Authentication logs could not be retrieved from the security service. Please try again.
+              </p>
+            </div>
+          </div>
+          <button id="retry-load-btn" type="button" class="px-4 py-2 rounded-xl bg-dark-surface text-dark-on-surface hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary shrink-0 self-start sm:self-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Retry</span>
+          </button>
+        </div>
+
+        <!-- FILTER BAR -->
+        <section aria-label="Filter Login History" class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="filter-search" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Search</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="filter-search" type="text" placeholder="Device, browser, or event..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 text-dark-on-surface placeholder:text-dark-on-surface-variant/60 font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary focus:border-dark-secondary">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="filter-date-range" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Date Range</label>
+            <select id="filter-date-range" class="w-full px-3 py-2 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 text-dark-on-surface font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary focus:border-dark-secondary">
+              <option value="all">All Recorded Dates</option>
+              <option value="24h">Last 24 Hours</option>
+              <option value="7d">Last 7 Days</option>
+              <option value="30d">Last 30 Days</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="filter-status" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Login Status</label>
+            <select id="filter-status" class="w-full px-3 py-2 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 text-dark-on-surface font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary focus:border-dark-secondary">
+              <option value="all">All Statuses</option>
+              <option value="Successful">Successful</option>
+              <option value="Failed">Failed</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="filter-device" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Device Type</label>
+            <select id="filter-device" class="w-full px-3 py-2 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 text-dark-on-surface font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary focus:border-dark-secondary">
+              <option value="all">All Devices</option>
+              <option value="Desktop">Desktop</option>
+              <option value="Mobile Device">Mobile Device</option>
+              <option value="Tablet">Tablet</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- LOADING STATE -->
+        <section id="logs-loading-state" hidden aria-label="Loading Login History" class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl p-6 flex flex-col gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-4 h-4 rounded-full border-2 border-dark-secondary/30 border-t-dark-secondary animate-spin-slow" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Loading authentication logs...</span>
+          </div>
+          <div class="flex flex-col gap-2.5">
+            <div class="h-12 rounded-xl bg-dark-surface-container-low border border-dark-outline/20 animate-pulse"></div>
+            <div class="h-12 rounded-xl bg-dark-surface-container-low border border-dark-outline/20 animate-pulse"></div>
+            <div class="h-12 rounded-xl bg-dark-surface-container-low border border-dark-outline/20 animate-pulse"></div>
+          </div>
+        </section>
+
+        <!-- LOGIN HISTORY TABLE -->
+        <section id="logs-table-section" aria-label="Login History Table" class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl overflow-hidden flex flex-col">
+          <div class="px-5 py-4 border-b border-dark-outline/20 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0" aria-hidden="true">shield</span>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface truncate">Sign-In Activity Log</h2>
+            </div>
+            <span id="logs-count-label" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap tabular-nums shrink-0">4 events</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-dark-surface-container-low border-b border-dark-outline/20">
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm">Date &amp; Time</span>
+                  </th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm">Device</span>
+                  </th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm">Browser</span>
+                  </th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm">Approximate Location</span>
+                  </th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm">IP Address</span>
+                  </th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-sm">Login Status</span>
+                  </th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap text-right">
+                    <span data-design-text-token="label-sm">Action</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="logs-table-body" class="divide-y divide-dark-outline/15">
+                <!-- Rendered from backend authentication logs -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- EMPTY FILTER / NO LOGS STATE -->
+          <div id="logs-empty-state" hidden class="p-8 flex flex-col items-center text-center gap-2">
+            <span class="material-symbols-outlined text-[28px] text-dark-secondary" aria-hidden="true">search_off</span>
+            <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">No Matching Login Events</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant max-w-md">
+              No recorded authentication events match your current filter selection.
+            </p>
+            <button id="clear-filters-btn" type="button" class="mt-2 px-4 py-2 rounded-xl border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Reset Filters</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- STATE PREVIEW CONTROLS (for QA of all states) -->
+        <section aria-label="Preview Login History States" class="p-4 rounded-2xl bg-dark-surface-container-low border border-dark-outline/20 flex flex-col gap-2.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Preview Log States:</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-preview-state="available" class="preview-state-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-secondary text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Logs Available</span>
+            </button>
+            <button type="button" data-preview-state="loading" class="preview-state-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Loading Logs</span>
+            </button>
+            <button type="button" data-preview-state="empty" class="preview-state-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">No Matching Logs</span>
+            </button>
+            <button type="button" data-preview-state="reported" class="preview-state-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Activity Reported</span>
+            </button>
+            <button type="button" data-preview-state="failed" class="preview-state-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Failed to Load</span>
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- VIEW LOGIN DETAILS MODAL -->
+  <div id="login-details-modal" hidden role="dialog" aria-modal="true" aria-labelledby="login-details-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/80 backdrop-blur-sm">
+    <div class="max-w-md w-full bg-dark-surface-container border border-dark-outline/35 rounded-2xl p-6 flex flex-col gap-5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[22px] text-dark-secondary" aria-hidden="true">fact_check</span>
+          <h3 id="login-details-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Login Event Details</h3>
+        </div>
+        <button id="close-details-modal-btn" type="button" aria-label="Close login details" class="p-1 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <dl class="grid grid-cols-1 gap-3 p-4 rounded-xl bg-dark-surface-container-low border border-dark-outline/25">
+        <div class="flex items-center justify-between gap-3">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Event ID</dt>
+          <dd id="detail-event-id" data-design-text-token="body-sm" class="font-mono text-body-sm text-dark-on-surface tabular-nums text-right">—</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Date &amp; Time</dt>
+          <dd id="detail-timestamp" data-design-text-token="body-sm" class="font-mono text-body-sm text-dark-on-surface tabular-nums text-right">—</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Device</dt>
+          <dd id="detail-device" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface text-right">—</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Browser</dt>
+          <dd id="detail-browser" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface text-right">—</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Approximate Location</dt>
+          <dd id="detail-location" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-right">—</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Masked IP Address</dt>
+          <dd id="detail-ip" data-design-text-token="body-sm" class="font-mono text-body-sm text-dark-on-surface tabular-nums text-right">—</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3 pt-2 border-t border-dark-outline/20">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Status</dt>
+          <dd id="detail-status" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary text-right">—</dd>
+        </div>
+      </dl>
+
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="details-close-footer-btn" type="button" class="px-4 py-2 rounded-xl border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Close</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORT SUSPICIOUS ACTIVITY MODAL -->
+  <div id="report-modal" hidden role="dialog" aria-modal="true" aria-labelledby="report-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/80 backdrop-blur-sm">
+    <div class="max-w-md w-full bg-dark-surface-container border border-dark-outline/35 rounded-2xl p-6 flex flex-col gap-5">
+      <div class="flex items-start gap-3">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-warning text-on-warning shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">report_problem</span>
+        </span>
+        <div class="flex flex-col gap-1">
+          <h3 id="report-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Report Suspicious Activity</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+            Flag this sign-in event for review by LBI Security. We recommend changing your password if you do not recognize it.
+          </p>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 flex flex-col gap-1">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Selected Event</span>
+        <span id="report-selected-event" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">—</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <a href="../lbi-reset-password/ResetPassword.html" class="font-label text-label-sm text-dark-secondary hover:text-dark-tertiary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded px-1">
+          <span data-design-text-token="label-sm">Reset Password</span>
+        </a>
+        <div class="flex items-center gap-2.5 ml-auto">
+          <button id="cancel-report-btn" type="button" class="px-4 py-2.5 rounded-xl border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </button>
+          <button id="confirm-report-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-dark-primary text-dark-on-primary hover:bg-dark-primary/90 disabled:opacity-60 disabled:cursor-not-allowed transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span id="report-spinner" hidden class="w-4 h-4 rounded-full border-2 border-dark-on-primary/30 border-t-dark-on-primary animate-spin-slow" aria-hidden="true"></span>
+            <span id="report-btn-label" data-design-text-token="label-lg" class="font-label text-label-lg">Submit Report</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('settings-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openSidebarBtn = document.getElementById('open-sidebar-btn');
+      const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      openSidebarBtn.addEventListener('click', openSidebar);
+      closeSidebarBtn.addEventListener('click', closeSidebar);
+      backdrop.addEventListener('click', closeSidebar);
+
+      // Authentication log records supplied by backend (partially masked IPs, null when location unavailable)
+      const backendAuthLogs = [
+        {
+          id: 'AUTH-9042',
+          timestamp: '19 Dec 2026, 04:58 UTC',
+          ageBucket: '24h',
+          device: 'Desktop',
+          browser: 'Chrome 131',
+          location: null,
+          maskedIp: 'Not available',
+          status: 'Successful'
+        },
+        {
+          id: 'AUTH-9038',
+          timestamp: '18 Dec 2026, 19:22 UTC',
+          ageBucket: '24h',
+          device: 'Mobile Device',
+          browser: 'Chrome Mobile 131',
+          location: null,
+          maskedIp: 'Not available',
+          status: 'Successful'
+        },
+        {
+          id: 'AUTH-9019',
+          timestamp: '17 Dec 2026, 11:05 UTC',
+          ageBucket: '7d',
+          device: 'Tablet',
+          browser: 'Safari 18',
+          location: null,
+          maskedIp: 'Not available',
+          status: 'Successful'
+        },
+        {
+          id: 'AUTH-8994',
+          timestamp: '14 Dec 2026, 22:41 UTC',
+          ageBucket: '7d',
+          device: 'Desktop',
+          browser: 'Firefox 133',
+          location: null,
+          maskedIp: 'Not available',
+          status: 'Failed'
+        }
+      ];
+
+      const summaryTotal = document.getElementById('summary-total-attempts');
+      const summarySuccess = document.getElementById('summary-successful');
+      const summaryFailed = document.getElementById('summary-failed');
+
+      const bannerReported = document.getElementById('banner-reported');
+      const dismissReportedBtn = document.getElementById('dismiss-reported-btn');
+      const bannerLoadFailed = document.getElementById('banner-load-failed');
+      const retryLoadBtn = document.getElementById('retry-load-btn');
+
+      const filterSearch = document.getElementById('filter-search');
+      const filterDateRange = document.getElementById('filter-date-range');
+      const filterStatus = document.getElementById('filter-status');
+      const filterDevice = document.getElementById('filter-device');
+      const clearFiltersBtn = document.getElementById('clear-filters-btn');
+
+      const loadingState = document.getElementById('logs-loading-state');
+      const tableSection = document.getElementById('logs-table-section');
+      const tableBody = document.getElementById('logs-table-body');
+      const logsCountLabel = document.getElementById('logs-count-label');
+      const emptyState = document.getElementById('logs-empty-state');
+
+      const detailsModal = document.getElementById('login-details-modal');
+      const closeDetailsModalBtn = document.getElementById('close-details-modal-btn');
+      const detailsCloseFooterBtn = document.getElementById('details-close-footer-btn');
+      const detailEventId = document.getElementById('detail-event-id');
+      const detailTimestamp = document.getElementById('detail-timestamp');
+      const detailDevice = document.getElementById('detail-device');
+      const detailBrowser = document.getElementById('detail-browser');
+      const detailLocation = document.getElementById('detail-location');
+      const detailIp = document.getElementById('detail-ip');
+      const detailStatus = document.getElementById('detail-status');
+
+      const reportModal = document.getElementById('report-modal');
+      const reportSelectedEvent = document.getElementById('report-selected-event');
+      const cancelReportBtn = document.getElementById('cancel-report-btn');
+      const confirmReportBtn = document.getElementById('confirm-report-btn');
+      const reportSpinner = document.getElementById('report-spinner');
+      const reportBtnLabel = document.getElementById('report-btn-label');
+
+      const previewButtons = document.querySelectorAll('.preview-state-btn');
+
+      function updateSummary(logs) {
+        if (!logs) {
+          summaryTotal.textContent = '—';
+          summarySuccess.textContent = '—';
+          summaryFailed.textContent = '—';
+          return;
+        }
+        const okCount = logs.filter(function (l) { return l.status === 'Successful'; }).length;
+        const failCount = logs.filter(function (l) { return l.status === 'Failed'; }).length;
+        summaryTotal.textContent = String(logs.length);
+        summarySuccess.textContent = String(okCount);
+        summaryFailed.textContent = String(failCount);
+      }
+
+      function getFilteredLogs() {
+        const q = filterSearch.value.trim().toLowerCase();
+        const range = filterDateRange.value;
+        const status = filterStatus.value;
+        const device = filterDevice.value;
+
+        return backendAuthLogs.filter(function (log) {
+          if (status !== 'all' && log.status !== status) return false;
+          if (device !== 'all' && log.device !== device) return false;
+          if (range === '24h' && log.ageBucket !== '24h') return false;
+          if (range === '7d' && log.ageBucket !== '24h' && log.ageBucket !== '7d') return false;
+          if (q) {
+            const hay = (log.id + ' ' + log.device + ' ' + log.browser + ' ' + log.timestamp + ' ' + log.status).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderTable(logs) {
+        tableBody.innerHTML = '';
+        logsCountLabel.textContent = logs.length + (logs.length === 1 ? ' event' : ' events');
+        emptyState.hidden = logs.length > 0;
+
+        logs.forEach(function (log) {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-dark-surface-container-low/70 transition-colors';
+
+          const tdTime = document.createElement('td');
+          tdTime.className = 'px-2.5 py-3 font-mono text-body-sm text-dark-on-surface tabular-nums';
+          const timeSpan = document.createElement('span');
+          timeSpan.setAttribute('data-design-text-token', 'body-sm');
+          timeSpan.textContent = log.timestamp;
+          tdTime.appendChild(timeSpan);
+
+          const tdDevice = document.createElement('td');
+          tdDevice.className = 'px-2.5 py-3 font-body text-body-sm text-dark-on-surface';
+          const devSpan = document.createElement('span');
+          devSpan.setAttribute('data-design-text-token', 'body-sm');
+          devSpan.textContent = log.device;
+          tdDevice.appendChild(devSpan);
+
+          const tdBrowser = document.createElement('td');
+          tdBrowser.className = 'px-2.5 py-3 font-body text-body-sm text-dark-on-surface-variant';
+          const brSpan = document.createElement('span');
+          brSpan.setAttribute('data-design-text-token', 'body-sm');
+          brSpan.textContent = log.browser;
+          tdBrowser.appendChild(brSpan);
+
+          const tdLoc = document.createElement('td');
+          tdLoc.className = 'px-2.5 py-3 font-body text-body-sm text-dark-on-surface-variant';
+          const locSpan = document.createElement('span');
+          locSpan.setAttribute('data-design-text-token', 'body-sm');
+          locSpan.textContent = log.location || 'Not available';
+          tdLoc.appendChild(locSpan);
+
+          const tdIp = document.createElement('td');
+          tdIp.className = 'px-2.5 py-3 font-mono text-body-sm text-dark-on-surface-variant tabular-nums';
+          const ipSpan = document.createElement('span');
+          ipSpan.setAttribute('data-design-text-token', 'body-sm');
+          ipSpan.textContent = log.maskedIp;
+          tdIp.appendChild(ipSpan);
+
+          const tdStatus = document.createElement('td');
+          tdStatus.className = 'px-2.5 py-3 whitespace-nowrap';
+          const statusBadge = document.createElement('span');
+          const isOk = log.status === 'Successful';
+          statusBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full ' + (isOk ? 'bg-success text-on-success' : 'bg-error text-on-error');
+          const statusText = document.createElement('span');
+          statusText.setAttribute('data-design-text-token', 'label-sm');
+          statusText.className = 'font-label text-label-sm';
+          statusText.textContent = log.status;
+          statusBadge.appendChild(statusText);
+          tdStatus.appendChild(statusBadge);
+
+          const tdAction = document.createElement('td');
+          tdAction.className = 'px-2.5 py-3 whitespace-nowrap text-right';
+          const btnGroup = document.createElement('div');
+          btnGroup.className = 'inline-flex flex-col items-end gap-1.5';
+
+          const viewBtn = document.createElement('button');
+          viewBtn.type = 'button';
+          viewBtn.className = 'px-3 py-1.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+          const viewLabel = document.createElement('span');
+          viewLabel.setAttribute('data-design-text-token', 'label-sm');
+          viewLabel.className = 'font-label text-label-sm';
+          viewLabel.textContent = 'View Login Details';
+          viewBtn.appendChild(viewLabel);
+          viewBtn.addEventListener('click', function () {
+            openDetailsModal(log);
+          });
+
+          const reportBtn = document.createElement('button');
+          reportBtn.type = 'button';
+          reportBtn.className = 'px-3 py-1.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-secondary hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+          const reportLabel = document.createElement('span');
+          reportLabel.setAttribute('data-design-text-token', 'label-sm');
+          reportLabel.className = 'font-label text-label-sm';
+          reportLabel.textContent = 'Report Suspicious Activity';
+          reportBtn.appendChild(reportLabel);
+          reportBtn.addEventListener('click', function () {
+            openReportModal(log);
+          });
+
+          btnGroup.appendChild(viewBtn);
+          btnGroup.appendChild(reportBtn);
+          tdAction.appendChild(btnGroup);
+
+          tr.appendChild(tdTime);
+          tr.appendChild(tdDevice);
+          tr.appendChild(tdBrowser);
+          tr.appendChild(tdLoc);
+          tr.appendChild(tdIp);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdAction);
+          tableBody.appendChild(tr);
+        });
+      }
+
+      function openDetailsModal(log) {
+        detailEventId.textContent = log.id;
+        detailTimestamp.textContent = log.timestamp;
+        detailDevice.textContent = log.device;
+        detailBrowser.textContent = log.browser;
+        detailLocation.textContent = log.location || 'Not available';
+        detailIp.textContent = log.maskedIp;
+        detailStatus.textContent = log.status;
+        detailsModal.hidden = false;
+      }
+
+      function closeDetailsModal() {
+        detailsModal.hidden = true;
+      }
+
+      function openReportModal(log) {
+        reportSpinner.hidden = true;
+        confirmReportBtn.disabled = false;
+        reportBtnLabel.textContent = 'Submit Report';
+        reportSelectedEvent.textContent = log.id + ' · ' + log.device + ' (' + log.timestamp + ')';
+        reportModal.hidden = false;
+      }
+
+      function closeReportModal() {
+        reportModal.hidden = true;
+      }
+
+      function setPageState(state) {
+        bannerReported.hidden = true;
+        bannerLoadFailed.hidden = true;
+        loadingState.hidden = true;
+        tableSection.hidden = false;
+
+        previewButtons.forEach(function (btn) {
+          const isActive = btn.getAttribute('data-preview-state') === state;
+          btn.classList.toggle('border-dark-secondary', isActive);
+          btn.classList.toggle('border-dark-outline/25', !isActive);
+        });
+
+        if (state === 'loading') {
+          loadingState.hidden = false;
+          tableSection.hidden = true;
+          updateSummary(null);
+        } else if (state === 'failed') {
+          bannerLoadFailed.hidden = false;
+          tableSection.hidden = true;
+          updateSummary(null);
+        } else if (state === 'empty') {
+          updateSummary(backendAuthLogs);
+          renderTable([]);
+        } else if (state === 'reported') {
+          updateSummary(backendAuthLogs);
+          renderTable(getFilteredLogs());
+          bannerReported.hidden = false;
+        } else {
+          updateSummary(backendAuthLogs);
+          renderTable(getFilteredLogs());
+        }
+      }
+
+      [filterSearch, filterDateRange, filterStatus, filterDevice].forEach(function (el) {
+        el.addEventListener('input', function () {
+          renderTable(getFilteredLogs());
+        });
+        el.addEventListener('change', function () {
+          renderTable(getFilteredLogs());
+        });
+      });
+
+      clearFiltersBtn.addEventListener('click', function () {
+        filterSearch.value = '';
+        filterDateRange.value = 'all';
+        filterStatus.value = 'all';
+        filterDevice.value = 'all';
+        renderTable(getFilteredLogs());
+      });
+
+      closeDetailsModalBtn.addEventListener('click', closeDetailsModal);
+      detailsCloseFooterBtn.addEventListener('click', closeDetailsModal);
+      cancelReportBtn.addEventListener('click', closeReportModal);
+
+      confirmReportBtn.addEventListener('click', function () {
+        reportSpinner.hidden = false;
+        confirmReportBtn.disabled = true;
+        reportBtnLabel.textContent = 'Submitting...';
+        // Wait for backend confirmation before marking the activity as reported.
+      });
+
+      dismissReportedBtn.addEventListener('click', function () {
+        bannerReported.hidden = true;
+      });
+
+      retryLoadBtn.addEventListener('click', function () {
+        setPageState('available');
+      });
+
+      previewButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setPageState(btn.getAttribute('data-preview-state'));
+        });
+      });
+
+      setPageState('available');
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,646 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investor Dashboard — LBI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'main-bg': '#19120F',
+        'secondary-bg': '#211813',
+        'card-bg': '#2B1D18',
+        'input-bg': '#30231D',
+        'selected-nav': '#493027',
+        'hover-surface': '#382A20',
+        'primary': '#A98245',
+        'on-primary': '#19120F',
+        'primary-hover': '#C09A5B',
+        'on-primary-hover': '#19120F',
+        'secondary': '#B8955E',
+        'on-secondary': '#19120F',
+        'accent': '#D5B77E',
+        'on-accent': '#19120F',
+        'heading-text': '#F0DFC5',
+        'body-text': '#C0AD96',
+        'border': '#49382D',
+        'verified-bg': '#A98245',
+        'on-verified': '#19120F',
+        'pending-bg': '#382A20',
+        'on-pending': '#F0DFC5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Hubot Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-main-bg text-body-text font-body antialiased selection:bg-secondary/30">
+  <div class="min-h-[1024px] flex bg-main-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE/TABLET SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-main-bg/75 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (LBI Investor Portal Shell) -->
+    <aside id="app-sidebar" aria-label="Investor Portal Navigation" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 lg:static lg:z-auto shrink-0 min-h-[1024px] bg-secondary-bg border-r border-border flex flex-col transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-5 flex items-center justify-between border-b border-border shrink-0">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <div class="w-9 h-9 rounded bg-primary flex items-center justify-center text-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-heading-text leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-body-text leading-none mt-1">Investor Portal</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded text-body-text hover:bg-hover-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" aria-label="Sidebar Menu" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="#dashboard-top" aria-current="page" class="flex items-center gap-2.5 px-3 py-2 rounded bg-selected-nav border border-primary/50 text-accent font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#opportunities-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-body-text hover:bg-hover-surface hover:text-heading-text font-label text-body-sm transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+          <span>Discover Businesses</span>
+        </a>
+        <a href="#watchlist-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-body-text hover:bg-hover-surface hover:text-heading-text font-label text-body-sm transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+          <span>Watchlist</span>
+        </a>
+        <a href="#activity-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-body-text hover:bg-hover-surface hover:text-heading-text font-label text-body-sm transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+          <span>Investment Applications</span>
+        </a>
+        <a href="#portfolio-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-body-text hover:bg-hover-surface hover:text-heading-text font-label text-body-sm transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pie_chart</span>
+          <span>Portfolio</span>
+        </a>
+        <a href="#performance-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-body-text hover:bg-hover-surface hover:text-heading-text font-label text-body-sm transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+          <span>Transaction History</span>
+        </a>
+        <a href="#ai-insights-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-body-text hover:bg-hover-surface hover:text-heading-text font-label text-body-sm transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Investor Analyst</span>
+        </a>
+        <a href="#risk-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-body-text hover:bg-hover-surface hover:text-heading-text font-label text-body-sm transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">summarize</span>
+          <span>Reports</span>
+        </a>
+        <a href="#activity-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-body-text hover:bg-hover-surface hover:text-heading-text font-label text-body-sm transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          <span>Notifications</span>
+        </a>
+        <a href="../investor-profile/InvestorProfile.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-body-text hover:bg-hover-surface hover:text-heading-text font-label text-body-sm transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-30 bg-secondary-bg border-b border-border">
+        <div class="px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border bg-input-bg text-heading-text shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+
+            <a href="../lbi-landing/LbiLandingPage.html#home" class="lg:hidden flex items-center gap-2 shrink-0">
+              <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                  <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+                </svg>
+              </div>
+              <span class="font-headline text-title-md text-heading-text">LBI</span>
+            </a>
+
+            <div class="relative hidden md:block w-72 lg:w-80">
+              <span class="material-symbols-outlined text-[18px] text-body-text absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="search-businesses" type="search" placeholder="Search businesses..." class="w-full rounded border border-border bg-input-bg pl-9 pr-3 py-2 font-body text-body-sm text-heading-text placeholder:text-body-text/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-input-bg text-heading-text hover:bg-hover-surface transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-accent"></span>
+              </button>
+              <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-72 rounded-lg bg-card-bg border border-border p-3 shadow-lg z-50 flex flex-col gap-2">
+                <span class="font-headline text-label-lg text-heading-text">Notifications</span>
+                <div class="rounded bg-secondary-bg p-2.5 text-body-sm font-body text-body-text">
+                  Coastal Agro Processing published Q2 FY27 audited financial disclosures.
+                </div>
+              </div>
+            </div>
+
+            <a href="../contact-lbi/ContactLbi.html" aria-label="Help" class="inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-input-bg text-heading-text hover:bg-hover-surface transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+            </a>
+
+            <div class="relative">
+              <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-border bg-input-bg text-heading-text hover:bg-hover-surface transition-colors">
+                <span class="w-6 h-6 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center">VR</span>
+                <span class="hidden sm:inline font-label text-label-sm text-heading-text">Venkata Ramana</span>
+                <span class="material-symbols-outlined text-[16px] text-body-text" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-lg bg-card-bg border border-border p-2 shadow-lg z-50 flex flex-col gap-1">
+                <a href="../investor-profile/InvestorProfile.html" class="px-3 py-2 rounded text-body-sm font-body text-heading-text hover:bg-hover-surface">Investor Profile</a>
+                <a href="../kyc-verification-status/KycVerificationStatus.html" class="px-3 py-2 rounded text-body-sm font-body text-heading-text hover:bg-hover-surface">KYC Verification</a>
+                <a href="../login-selection/LoginSelection.html" class="px-3 py-2 rounded text-body-sm font-body text-heading-text hover:bg-hover-surface">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN WORKSPACE -->
+      <main id="dashboard-top" class="flex-1 px-4 sm:px-6 py-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- WELCOME SECTION -->
+        <section class="rounded-xl bg-card-bg border border-border p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-md text-heading-text">Welcome back, Venkata Ramana</h1>
+              <a href="../kyc-verification-status/KycVerificationStatus.html" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-verified-bg text-on-verified font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                <span>KYC Verified</span>
+              </a>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-secondary-bg border border-border font-mono text-label-sm text-accent">DEMO DATA</span>
+            </div>
+            <p class="font-body text-body-sm text-body-text text-balance">
+              Friday, 18 December 2026 · Portfolio figures reflect disclosed records and clearly separate actual capital from paper commitments.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a href="#opportunities-sec" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors focus:outline-none focus:ring-2 focus:ring-accent/40">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+              <span>Explore Businesses</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- TOP SUMMARY CARDS -->
+        <section aria-label="Portfolio Summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <article class="rounded-xl bg-card-bg border border-border p-5 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-body-text">Total Invested Amount</span>
+              <span class="font-mono text-label-sm text-accent">DEMO DATA</span>
+            </div>
+            <p class="font-mono text-headline-md text-heading-text">₹42,50,000</p>
+            <p class="font-body text-label-sm text-body-text">Actual: ₹35,00,000 · Virtual/Paper: ₹7,50,000</p>
+          </article>
+
+          <article class="rounded-xl bg-card-bg border border-border p-5 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-body-text">Number of Investments</span>
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">storefront</span>
+            </div>
+            <p class="font-mono text-headline-md text-heading-text">6 Businesses</p>
+            <p class="font-body text-label-sm text-body-text">4 Actual Active · 2 Virtual Watchlist</p>
+          </article>
+
+          <article class="rounded-xl bg-card-bg border border-border p-5 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-body-text">Portfolio Allocation</span>
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">pie_chart</span>
+            </div>
+            <p class="font-mono text-headline-md text-heading-text">74% Deployed</p>
+            <p class="font-body text-label-sm text-body-text">26% Unallocated Reserve (₹15,00,000)</p>
+          </article>
+
+          <article class="rounded-xl bg-card-bg border border-border p-5 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-body-text">Active Applications</span>
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">assignment</span>
+            </div>
+            <p class="font-mono text-headline-md text-heading-text">2 Pending</p>
+            <p class="font-body text-label-sm text-body-text">1 Under Due Diligence · 1 Term Review</p>
+          </article>
+        </section>
+
+        <!-- PORTFOLIO OVERVIEW (ALLOCATION + INDUSTRY + STATUS) -->
+        <section id="portfolio-sec" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Portfolio Allocation Chart -->
+          <div class="lg:col-span-5 rounded-xl bg-card-bg border border-border p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-heading-text">Portfolio Allocation</h2>
+                <p class="font-body text-label-sm text-body-text text-balance">Actual deployed vs. virtual/paper &amp; reserve (DEMO DATA)</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-6 py-2">
+              <svg viewBox="0 0 140 140" class="w-36 h-36 shrink-0" role="img" aria-label="Portfolio allocation donut chart">
+                <circle cx="70" cy="70" r="52" fill="none" stroke="#211813" stroke-width="18"></circle>
+                <!-- Actual Deployed 61% -->
+                <circle cx="70" cy="70" r="52" fill="none" stroke="#A98245" stroke-width="18" stroke-dasharray="199 327" stroke-dashoffset="0" transform="rotate(-90 70 70)"></circle>
+                <!-- Virtual/Paper 13% -->
+                <circle cx="70" cy="70" r="52" fill="none" stroke="#D5B77E" stroke-width="18" stroke-dasharray="43 327" stroke-dashoffset="-199" transform="rotate(-90 70 70)"></circle>
+                <!-- Cash Reserve 26% -->
+                <circle cx="70" cy="70" r="52" fill="none" stroke="#49382D" stroke-width="18" stroke-dasharray="85 327" stroke-dashoffset="-242" transform="rotate(-90 70 70)"></circle>
+                <text x="70" y="66" text-anchor="middle" fill="#F0DFC5" font-family="Reddit Mono, monospace" font-size="14" font-weight="600">₹57.5L</text>
+                <text x="70" y="82" text-anchor="middle" fill="#C0AD96" font-family="Commissioner, sans-serif" font-size="9">Total Pool</text>
+              </svg>
+
+              <div class="flex-1 w-full flex flex-col gap-2.5 text-body-sm">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2 text-heading-text"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span>Actual Deployed</span>
+                  <span class="font-mono text-heading-text">₹35,00,000</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2 text-heading-text"><span class="w-2.5 h-2.5 rounded-full bg-accent"></span>Virtual / Paper</span>
+                  <span class="font-mono text-accent">₹7,50,000</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2 text-body-text"><span class="w-2.5 h-2.5 rounded-full border border-border bg-secondary-bg"></span>Cash Reserve</span>
+                  <span class="font-mono text-body-text">₹15,00,000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Distribution by Industry & Status Breakdown -->
+          <div class="lg:col-span-7 rounded-xl bg-card-bg border border-border p-5 flex flex-col gap-5">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-heading-text truncate">Industry Distribution &amp; Status</h2>
+              <p class="font-body text-label-sm text-body-text">Sector exposure across ₹42,50,000 committed &amp; paper allocations</p>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div>
+                <div class="flex justify-between text-label-sm mb-1">
+                  <span class="text-heading-text">Agro-Processing</span>
+                  <span class="font-mono text-accent">42% · ₹17,85,000</span>
+                </div>
+                <div class="h-2 rounded-full bg-secondary-bg overflow-hidden"><div class="h-full bg-primary" style="width:42%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-label-sm mb-1">
+                  <span class="text-heading-text">Cold Chain &amp; Logistics</span>
+                  <span class="font-mono text-accent">28% · ₹11,90,000</span>
+                </div>
+                <div class="h-2 rounded-full bg-secondary-bg overflow-hidden"><div class="h-full bg-secondary" style="width:28%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-label-sm mb-1">
+                  <span class="text-heading-text">Clean Energy</span>
+                  <span class="font-mono text-accent">18% · ₹7,65,000</span>
+                </div>
+                <div class="h-2 rounded-full bg-secondary-bg overflow-hidden"><div class="h-full bg-accent" style="width:18%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-label-sm mb-1">
+                  <span class="text-heading-text">Healthcare &amp; Diagnostics</span>
+                  <span class="font-mono text-accent">12% · ₹5,10,000</span>
+                </div>
+                <div class="h-2 rounded-full bg-secondary-bg overflow-hidden"><div class="h-full bg-body-text/70" style="width:12%"></div></div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-border grid grid-cols-3 gap-3 text-center">
+              <div class="rounded bg-secondary-bg p-2.5">
+                <span class="font-label text-label-sm text-body-text block">Active Disbursed</span>
+                <span class="font-mono text-title-md text-heading-text">4</span>
+              </div>
+              <div class="rounded bg-secondary-bg p-2.5">
+                <span class="font-label text-label-sm text-body-text block">Virtual / Paper</span>
+                <span class="font-mono text-title-md text-accent">2</span>
+              </div>
+              <div class="rounded bg-secondary-bg p-2.5">
+                <span class="font-label text-label-sm text-body-text block">Applications</span>
+                <span class="font-mono text-title-md text-heading-text">2</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BUSINESS PERFORMANCE (NO LIVE STOCK PRICES, ONLY DISCLOSED METRICS) -->
+        <section id="performance-sec" class="rounded-xl bg-card-bg border border-border p-5 sm:p-6 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-heading-text">Business Performance</h2>
+              <p class="font-body text-body-sm text-body-text">Disclosed operational indicators only. Private businesses are not priced as live equities.</p>
+            </div>
+            <span class="font-mono text-label-sm text-accent">DEMO DATA</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border font-label text-label-sm uppercase text-body-text">
+                  <th class="py-2.5 pr-4">Business</th>
+                  <th class="py-2.5 pr-4">Commitment</th>
+                  <th class="py-2.5 pr-4">Revenue Growth</th>
+                  <th class="py-2.5 pr-4">Profitability</th>
+                  <th class="py-2.5 text-right">Disclosure</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border font-body text-body-sm">
+                <tr>
+                  <td class="py-3 pr-4 font-medium text-heading-text">Coastal Agro Processing</td>
+                  <td class="py-3 pr-4 font-mono text-heading-text">₹15,00,000 <span class="text-label-sm text-body-text">(Actual)</span></td>
+                  <td class="py-3 pr-4 font-mono text-accent">+14.2% YoY</td>
+                  <td class="py-3 pr-4 font-mono text-heading-text">16.8% EBITDA</td>
+                  <td class="py-3 text-right"><span class="px-2 py-0.5 rounded bg-verified-bg text-on-verified font-label text-label-sm">Q2 Disclosed</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-medium text-heading-text">Vizag Cold Chain Logistics</td>
+                  <td class="py-3 pr-4 font-mono text-heading-text">₹11,90,000 <span class="text-label-sm text-body-text">(Actual)</span></td>
+                  <td class="py-3 pr-4 font-mono text-accent">+9.6% YoY</td>
+                  <td class="py-3 pr-4 font-mono text-heading-text">12.4% Net Margin</td>
+                  <td class="py-3 text-right"><span class="px-2 py-0.5 rounded bg-verified-bg text-on-verified font-label text-label-sm">Q2 Disclosed</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-medium text-heading-text">Godavari Solar Microgrids</td>
+                  <td class="py-3 pr-4 font-mono text-heading-text">₹8,10,000 <span class="text-label-sm text-body-text">(Actual)</span></td>
+                  <td class="py-3 pr-4 text-body-text">Not Disclosed</td>
+                  <td class="py-3 pr-4 text-body-text">Pending Q3 Filing</td>
+                  <td class="py-3 text-right"><span class="px-2 py-0.5 rounded bg-pending-bg text-on-pending border border-border font-label text-label-sm">Pending</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-medium text-heading-text">Kakinada Diagnostics</td>
+                  <td class="py-3 pr-4 font-mono text-accent">₹5,10,000 <span class="text-label-sm text-body-text">(Paper)</span></td>
+                  <td class="py-3 pr-4 font-mono text-accent">+18.0% YoY</td>
+                  <td class="py-3 pr-4 text-body-text">Not Disclosed</td>
+                  <td class="py-3 text-right"><span class="px-2 py-0.5 rounded bg-secondary-bg border border-border font-label text-label-sm text-accent">Partial</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- WATCHLIST & INVESTMENT OPPORTUNITIES -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Watchlist -->
+          <div id="watchlist-sec" class="rounded-xl bg-card-bg border border-border p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-border pb-3">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-heading-text">Watchlist</h2>
+              <span class="font-label text-label-sm text-body-text">3 Saved Businesses</span>
+            </div>
+            <div class="flex flex-col gap-3">
+              <div class="rounded-lg bg-secondary-bg border border-border p-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-headline text-title-md text-heading-text">Sri Sai Rice Mills</h3>
+                  <p class="font-body text-label-sm text-body-text">Agro-Processing · Kakinada, AP</p>
+                  <p class="font-mono text-label-sm text-accent mt-1">Latest: FY26 Audited P&amp;L Available</p>
+                </div>
+                <button type="button" class="px-3 py-1.5 rounded border border-primary/50 bg-card-bg text-accent font-label text-label-sm hover:bg-hover-surface transition-colors">View Details</button>
+              </div>
+              <div class="rounded-lg bg-secondary-bg border border-border p-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-headline text-title-md text-heading-text">Andhra Bio-Packaging</h3>
+                  <p class="font-body text-label-sm text-body-text">Manufacturing · Vijayawada, AP</p>
+                  <p class="font-mono text-label-sm text-accent mt-1">Latest: Q2 FY27 Cash-flow Disclosed</p>
+                </div>
+                <button type="button" class="px-3 py-1.5 rounded border border-primary/50 bg-card-bg text-accent font-label text-label-sm hover:bg-hover-surface transition-colors">View Details</button>
+              </div>
+              <div class="rounded-lg bg-secondary-bg border border-border p-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-headline text-title-md text-heading-text">Nellore Aquaculture Co.</h3>
+                  <p class="font-body text-label-sm text-body-text">Food Exports · Nellore, AP</p>
+                  <p class="font-body text-label-sm text-body-text mt-1">Latest: Financials Not Disclosed</p>
+                </div>
+                <button type="button" class="px-3 py-1.5 rounded border border-primary/50 bg-card-bg text-accent font-label text-label-sm hover:bg-hover-surface transition-colors">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Investment Opportunities -->
+          <div id="opportunities-sec" class="rounded-xl bg-card-bg border border-border p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-border pb-3">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-heading-text">Investment Opportunities</h2>
+              <span class="font-mono text-label-sm text-accent">DEMO DATA</span>
+            </div>
+            <div class="flex flex-col gap-3">
+              <div class="rounded-lg bg-secondary-bg border border-border p-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-headline text-title-md text-heading-text">Amaravati Cold Storage</h3>
+                  <p class="font-body text-label-sm text-body-text">Cold Chain · Guntur, AP</p>
+                  <p class="font-mono text-label-sm text-accent mt-1">Funding Target: ₹85,00,000</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded bg-verified-bg text-on-verified font-label text-label-sm">Verified</span>
+              </div>
+              <div class="rounded-lg bg-secondary-bg border border-border p-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-headline text-title-md text-heading-text">Guntur Spice Exports</h3>
+                  <p class="font-body text-label-sm text-body-text">Agro-Processing · Guntur, AP</p>
+                  <p class="font-mono text-label-sm text-accent mt-1">Funding Target: ₹40,00,000</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded bg-verified-bg text-on-verified font-label text-label-sm">Verified</span>
+              </div>
+              <div class="rounded-lg bg-secondary-bg border border-border p-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-headline text-title-md text-heading-text">Tirupati Solar Pumps</h3>
+                  <p class="font-body text-label-sm text-body-text">Clean Energy · Tirupati, AP</p>
+                  <p class="font-body text-label-sm text-body-text mt-1">Funding Target: Not Disclosed</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded bg-card-bg border border-border font-label text-label-sm text-accent">Under Review</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RECENT ACTIVITY, RISK OVERVIEW & AI RESEARCH INSIGHTS -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Recent Activity -->
+          <div id="activity-sec" class="lg:col-span-4 rounded-xl bg-card-bg border border-border p-5 flex flex-col gap-3">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-heading-text border-b border-border pb-3">Recent Activity</h2>
+            <div class="flex flex-col gap-3 text-body-sm">
+              <div class="rounded bg-secondary-bg p-3">
+                <span class="font-label text-label-sm text-accent block">Application Update</span>
+                <p class="text-heading-text mt-0.5">Amaravati Cold Storage term sheet entered review.</p>
+                <span class="font-mono text-label-sm text-body-text">18 Dec 2026</span>
+              </div>
+              <div class="rounded bg-secondary-bg p-3">
+                <span class="font-label text-label-sm text-secondary block">Document Verification</span>
+                <p class="text-heading-text mt-0.5 text-balance">Address proof queued for compliance check.</p>
+                <span class="font-mono text-label-sm text-body-text">16 Dec 2026</span>
+              </div>
+              <div class="rounded bg-secondary-bg p-3">
+                <span class="font-label text-label-sm text-body-text block">Watchlist Update</span>
+                <p class="text-heading-text mt-0.5 text-balance">Sri Sai Rice Mills uploaded FY26 audited P&amp;L.</p>
+                <span class="font-mono text-label-sm text-body-text">14 Dec 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Risk Overview -->
+          <div id="risk-sec" class="lg:col-span-4 rounded-xl bg-card-bg border border-border p-5 flex flex-col gap-3">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-heading-text border-b border-border pb-3">Risk Overview</h2>
+            <div class="flex flex-col gap-3 text-body-sm">
+              <div class="rounded bg-secondary-bg p-3 flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium text-heading-text">Coastal Agro Processing</span>
+                  <span class="px-2 py-0.5 rounded bg-verified-bg text-on-verified font-label text-label-sm">Low Risk</span>
+                </div>
+                <span class="text-label-sm text-body-text">Disclosure: Audited Q2 · Freshness: 16 Dec 2026</span>
+              </div>
+              <div class="rounded bg-secondary-bg p-3 flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium text-heading-text">Godavari Solar Microgrids</span>
+                  <span class="px-2 py-0.5 rounded bg-pending-bg text-on-pending border border-border font-label text-label-sm">Moderate</span>
+                </div>
+                <span class="text-label-sm text-body-text">Disclosure: Pending Q3 · Freshness: 02 Nov 2026</span>
+              </div>
+              <div class="rounded bg-secondary-bg p-3 flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium text-heading-text">Kakinada Diagnostics</span>
+                  <span class="px-2 py-0.5 rounded bg-card-bg border border-border font-label text-label-sm text-accent">Paper / Watch</span>
+                </div>
+                <span class="text-label-sm text-body-text">Disclosure: Partial · Freshness: 10 Dec 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Research Insights -->
+          <div id="ai-insights-sec" class="lg:col-span-4 rounded-xl bg-card-bg border border-primary/50 p-5 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center gap-2 border-b border-border pb-3 min-w-0">
+                <span class="material-symbols-outlined text-[20px] text-accent shrink-0" aria-hidden="true">auto_awesome</span>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-heading-text truncate">AI Research Insights</h2>
+              </div>
+              <div class="rounded bg-secondary-bg p-3.5 text-body-sm">
+                <p class="text-heading-text">Coastal Agro Processing&#39;s cold-storage utilization rose 11% in Q2 FY27, supporting stable operating cash flow.</p>
+                <span class="font-label text-label-sm text-body-text block mt-1.5">Source: Disclosed Q2 P&amp;L &amp; Cash-flow Statement</span>
+              </div>
+              <div class="rounded bg-secondary-bg p-3.5 text-body-sm">
+                <p class="text-heading-text">Godavari Solar Microgrids has not yet filed Q3 receivables; avoid increasing exposure until updated filings publish.</p>
+                <span class="font-label text-label-sm text-body-text block mt-1.5">Source: LBI Disclosure Freshness Check</span>
+              </div>
+            </div>
+
+            <a href="../ai-financial-analyst/AiFinancialAnalyst.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors focus:outline-none focus:ring-2 focus:ring-accent/40">
+              <span>Open AI Investor Analyst</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('sidebar-open-btn')?.addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.hidden = false;
+    });
+    const closeSidebar = () => {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.hidden = true;
+    };
+    document.getElementById('sidebar-close-btn')?.addEventListener('click', closeSidebar);
+    backdrop?.addEventListener('click', closeSidebar);
+
+    const notifBtn = document.getElementById('notif-btn');
+    const notifDropdown = document.getElementById('notif-dropdown');
+    const profileBtn = document.getElementById('profile-btn');
+    const profileDropdown = document.getElementById('profile-dropdown');
+
+    notifBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notifDropdown.hidden = !notifDropdown.hidden;
+      profileDropdown.hidden = true;
+    });
+    profileBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      profileDropdown.hidden = !profileDropdown.hidden;
+      notifDropdown.hidden = true;
+    });
+    document.addEventListener('click', () => {
+      if (notifDropdown) notifDropdown.hidden = true;
+      if (profileDropdown) profileDropdown.hidden = true;
+    });
+  </script>
+
+
+</body></html>

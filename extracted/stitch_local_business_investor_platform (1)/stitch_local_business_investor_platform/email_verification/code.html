@@ -1,0 +1,504 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Your Email — LBI – Local Business Investor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 0.9s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col justify-between py-6 sm:py-10 px-4 sm:px-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP BRAND MARK -->
+    <header class="max-w-lg w-full mx-auto flex items-center justify-between pb-4">
+      <a href="../lbi-landing/LbiLandingPage.html" class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded-lg p-1">
+        <div class="w-9 h-9 rounded-lg bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+            <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Local Business Investor</span>
+        </div>
+      </a>
+
+      <a href="../contact-lbi/ContactLbi.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">help_outline</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Help</span>
+      </a>
+    </header>
+
+    <!-- CENTERED VERIFICATION CARD -->
+    <main class="flex-1 flex items-center justify-center py-4">
+      <div class="max-w-lg w-full mx-auto flex flex-col gap-5">
+
+        <section aria-label="Email Verification Card" class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl p-6 sm:p-8 flex flex-col gap-6">
+
+          <!-- ILLUSTRATION -->
+          <div class="rounded-xl overflow-hidden border border-dark-outline/25 bg-dark-surface-container-low">
+            <img src="images/image_1.png" alt="Secure email verification envelope and shield illustration" class="w-full h-40 sm:h-44 object-cover block">
+          </div>
+
+          <!-- STATUS BADGE + HEADING + MESSAGE -->
+          <div class="flex flex-col items-center text-center gap-2.5">
+            <span id="status-pill" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-primary/15 border border-dark-primary/40 text-dark-secondary">
+              <span id="status-pill-icon" class="material-symbols-outlined text-[15px]" aria-hidden="true">mark_email_unread</span>
+              <span id="status-pill-text" data-design-text-token="label-sm" class="font-label text-label-sm">Waiting for Verification</span>
+            </span>
+
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface text-balance">
+              Verify Your Email
+            </h1>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty max-w-md">
+              We have sent a verification link to your registered email address.
+            </p>
+
+            <!-- MASKED EMAIL CHIP -->
+            <div class="mt-1 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-dark-surface-container-low border border-dark-outline/30">
+              <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">alternate_email</span>
+              <span id="masked-email-display" data-design-text-token="label-lg" class="font-mono text-label-lg text-dark-on-surface tabular-nums">su*****@gmail.com</span>
+            </div>
+          </div>
+
+          <!-- DYNAMIC STATE BANNERS (only shown when triggered/confirmed) -->
+
+          <!-- 1. VERIFICATION SUCCESSFUL (only after backend confirmation) -->
+          <div id="banner-success" hidden role="status" class="p-4 rounded-xl bg-dark-surface-container-low border border-dark-secondary/50 flex flex-col gap-3">
+            <div class="flex items-start gap-2.5">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-success text-on-success shrink-0 mt-0.5">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+              </span>
+              <div class="flex flex-col gap-0.5">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Email Verified Successfully</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+                  Your LBI account email has been confirmed by our verification service. You may now proceed to sign in.
+                </p>
+              </div>
+            </div>
+            <a href="../lbi-login/LbiLogin.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-dark-primary text-dark-on-primary hover:bg-dark-primary/90 transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue to Sign In</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- 2. VERIFICATION LINK EXPIRED -->
+          <div id="banner-expired" hidden role="alert" class="p-3.5 rounded-xl bg-warning text-on-warning flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">schedule</span>
+            <div class="flex flex-col gap-0.5">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg">Verification Link Expired</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm">
+                This verification link has expired after 15 minutes. Request a new verification email below.
+              </p>
+            </div>
+          </div>
+
+          <!-- 3. VERIFICATION FAILED -->
+          <div id="banner-failed" hidden role="alert" class="p-3.5 rounded-xl bg-error text-on-error flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <div class="flex flex-col gap-0.5">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg">Verification Failed</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm">
+                We could not confirm your verification token. Please resend the email or contact LBI Support.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4. RESEND CONFIRMED BY EMAIL SERVICE -->
+          <div id="banner-resent" hidden role="status" class="p-3.5 rounded-xl bg-dark-surface-container-low border border-dark-secondary/40 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[18px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">send</span>
+            <div class="flex flex-col gap-0.5">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Verification Email Dispatched</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+                Our mail service confirmed delivery of a fresh link to <span id="resent-target-email" data-design-text-token="body-sm" class="text-dark-secondary font-mono">su*****@gmail.com</span>.
+              </p>
+            </div>
+          </div>
+
+          <!-- PRIMARY & SECONDARY ACTIONS -->
+          <div class="flex flex-col gap-3">
+            <button id="verify-email-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-dark-primary text-dark-on-primary hover:bg-dark-primary/90 disabled:opacity-70 disabled:cursor-not-allowed transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span id="verify-spinner" hidden class="w-4 h-4 rounded-full border-2 border-dark-on-primary/30 border-t-dark-on-primary animate-spin-slow" aria-hidden="true"></span>
+              <span id="verify-btn-label" data-design-text-token="label-lg" class="font-label text-label-lg">Verify Email</span>
+            </button>
+
+            <button id="resend-email-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface disabled:opacity-60 disabled:cursor-not-allowed transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span id="resend-spinner" hidden class="w-4 h-4 rounded-full border-2 border-dark-secondary/30 border-t-dark-secondary animate-spin-slow" aria-hidden="true"></span>
+              <span id="resend-btn-label" data-design-text-token="label-lg" class="font-label text-label-lg">Resend Verification Email</span>
+            </button>
+
+            <!-- COOLDOWN INDICATOR -->
+            <p id="cooldown-indicator" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-center tabular-nums">
+              Resend available in <span id="cooldown-seconds" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-secondary">45s</span>
+            </p>
+          </div>
+
+          <!-- INLINE CHANGE EMAIL ADDRESS FORM (toggled by Change Email Address link) -->
+          <form id="change-email-form" hidden novalidate class="p-4 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <label for="new-email-input" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Update Email Address</label>
+              <button type="button" id="cancel-change-email-btn" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded px-1">Cancel</button>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="new-email-input" type="email" placeholder="new.email@company.in" class="flex-1 px-3.5 py-2 rounded-xl bg-dark-surface-container border border-dark-outline/30 text-dark-on-surface placeholder:text-dark-on-surface-variant/70 font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary focus:border-dark-secondary">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-dark-primary text-dark-on-primary hover:bg-dark-primary/90 transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Update &amp; Send</span>
+              </button>
+            </div>
+            <p id="change-email-error" hidden data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded bg-error text-on-error self-start">
+              Enter a valid email address.
+            </p>
+          </form>
+
+          <!-- FOOTER LINKS: CHANGE EMAIL ADDRESS & BACK TO LOGIN -->
+          <div class="pt-2 border-t border-dark-outline/20 flex flex-wrap items-center justify-between gap-3">
+            <button id="change-email-link" type="button" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-secondary hover:text-dark-tertiary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded px-1">
+              Change Email Address
+            </button>
+
+            <a href="../lbi-login/LbiLogin.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded px-1">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg">Back to Login</span>
+            </a>
+          </div>
+
+          <!-- STATE PREVIEW CONTROLS (for QA of all 5 verification states) -->
+          <div class="p-3 rounded-xl bg-dark-surface-container-low border border-dark-outline/20 flex flex-col gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Preview Verification States:</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-preview-state="waiting" class="preview-state-btn px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Waiting</span>
+              </button>
+              <button type="button" data-preview-state="success" class="preview-state-btn px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Success</span>
+              </button>
+              <button type="button" data-preview-state="expired" class="preview-state-btn px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Expired</span>
+              </button>
+              <button type="button" data-preview-state="failed" class="preview-state-btn px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Failed</span>
+              </button>
+              <button type="button" data-preview-state="resending" class="preview-state-btn px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Resending</span>
+              </button>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+    <!-- COMPACT FOOTER -->
+    <footer class="max-w-lg w-full mx-auto pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+        © 2026 LBI – Local Business Investor
+      </p>
+      <a href="../security-trust/SecurityAndTrust.html" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant hover:text-dark-secondary transition-colors">
+        Security &amp; Trust
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var statusPill = document.getElementById('status-pill');
+      var statusPillIcon = document.getElementById('status-pill-icon');
+      var statusPillText = document.getElementById('status-pill-text');
+      var maskedEmailDisplay = document.getElementById('masked-email-display');
+      var resentTargetEmail = document.getElementById('resent-target-email');
+
+      var bannerSuccess = document.getElementById('banner-success');
+      var bannerExpired = document.getElementById('banner-expired');
+      var bannerFailed = document.getElementById('banner-failed');
+      var bannerResent = document.getElementById('banner-resent');
+
+      var verifyBtn = document.getElementById('verify-email-btn');
+      var verifySpinner = document.getElementById('verify-spinner');
+      var verifyBtnLabel = document.getElementById('verify-btn-label');
+
+      var resendBtn = document.getElementById('resend-email-btn');
+      var resendSpinner = document.getElementById('resend-spinner');
+      var resendBtnLabel = document.getElementById('resend-btn-label');
+
+      var cooldownIndicator = document.getElementById('cooldown-indicator');
+      var cooldownSeconds = document.getElementById('cooldown-seconds');
+
+      var changeEmailLink = document.getElementById('change-email-link');
+      var changeEmailForm = document.getElementById('change-email-form');
+      var cancelChangeEmailBtn = document.getElementById('cancel-change-email-btn');
+      var newEmailInput = document.getElementById('new-email-input');
+      var changeEmailError = document.getElementById('change-email-error');
+      var previewButtons = document.querySelectorAll('.preview-state-btn');
+
+      var cooldownTimer = null;
+
+      function maskEmail(email) {
+        var parts = email.split('@');
+        if (parts.length !== 2) return email;
+        var local = parts[0];
+        var prefix = local.slice(0, Math.min(2, local.length));
+        return prefix + '*****@' + parts[1];
+      }
+
+      function hideAllBanners() {
+        bannerSuccess.hidden = true;
+        bannerExpired.hidden = true;
+        bannerFailed.hidden = true;
+        bannerResent.hidden = true;
+      }
+
+      function stopCooldown() {
+        if (cooldownTimer) {
+          window.clearInterval(cooldownTimer);
+          cooldownTimer = null;
+        }
+        cooldownIndicator.hidden = true;
+        resendBtn.disabled = false;
+      }
+
+      function startCooldown(seconds) {
+        stopCooldown();
+        var remaining = seconds;
+        cooldownSeconds.textContent = remaining + 's';
+        cooldownIndicator.hidden = false;
+        resendBtn.disabled = true;
+
+        cooldownTimer = window.setInterval(function () {
+          remaining -= 1;
+          if (remaining <= 0) {
+            stopCooldown();
+            return;
+          }
+          cooldownSeconds.textContent = remaining + 's';
+        }, 1000);
+      }
+
+      function applyState(state) {
+        hideAllBanners();
+        verifySpinner.hidden = true;
+        verifyBtn.disabled = false;
+        verifyBtnLabel.textContent = 'Verify Email';
+        resendSpinner.hidden = true;
+        resendBtnLabel.textContent = 'Resend Verification Email';
+
+        if (state === 'waiting') {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-primary/15 border border-dark-primary/40 text-dark-secondary';
+          statusPillIcon.textContent = 'mark_email_unread';
+          statusPillText.textContent = 'Waiting for Verification';
+          stopCooldown();
+        } else if (state === 'success') {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success text-on-success';
+          statusPillIcon.textContent = 'verified';
+          statusPillText.textContent = 'Verification Successful';
+          bannerSuccess.hidden = false;
+          verifyBtn.disabled = true;
+          stopCooldown();
+        } else if (state === 'expired') {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning text-on-warning';
+          statusPillIcon.textContent = 'schedule';
+          statusPillText.textContent = 'Verification Link Expired';
+          bannerExpired.hidden = false;
+          stopCooldown();
+        } else if (state === 'failed') {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error text-on-error';
+          statusPillIcon.textContent = 'error';
+          statusPillText.textContent = 'Verification Failed';
+          bannerFailed.hidden = false;
+          stopCooldown();
+        } else if (state === 'resending') {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-primary/15 border border-dark-primary/40 text-dark-secondary';
+          statusPillIcon.textContent = 'sync';
+          statusPillText.textContent = 'Resending Email';
+          resendBtn.disabled = true;
+          resendSpinner.hidden = false;
+          resendBtnLabel.textContent = 'Resending Email...';
+        }
+      }
+
+      verifyBtn.addEventListener('click', function () {
+        hideAllBanners();
+        verifyBtn.disabled = true;
+        verifySpinner.hidden = false;
+        verifyBtnLabel.textContent = 'Confirming Verification...';
+
+        window.setTimeout(function () {
+          applyState('success');
+        }, 800);
+      });
+
+      resendBtn.addEventListener('click', function () {
+        applyState('resending');
+        window.setTimeout(function () {
+          applyState('waiting');
+          bannerResent.hidden = false;
+          startCooldown(45);
+        }, 900);
+      });
+
+      changeEmailLink.addEventListener('click', function () {
+        changeEmailForm.hidden = !changeEmailForm.hidden;
+        changeEmailError.hidden = true;
+        if (!changeEmailForm.hidden) {
+          newEmailInput.focus();
+        }
+      });
+
+      cancelChangeEmailBtn.addEventListener('click', function () {
+        changeEmailForm.hidden = true;
+        changeEmailError.hidden = true;
+      });
+
+      changeEmailForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        changeEmailError.hidden = true;
+        var val = newEmailInput.value.trim();
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!val || !emailPattern.test(val)) {
+          changeEmailError.hidden = false;
+          return;
+        }
+        var masked = maskEmail(val);
+        changeEmailForm.hidden = true;
+        newEmailInput.value = '';
+        applyState('resending');
+
+        window.setTimeout(function () {
+          maskedEmailDisplay.textContent = masked;
+          resentTargetEmail.textContent = masked;
+          applyState('waiting');
+          bannerResent.hidden = false;
+          startCooldown(45);
+        }, 850);
+      });
+
+      previewButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyState(btn.getAttribute('data-preview-state'));
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

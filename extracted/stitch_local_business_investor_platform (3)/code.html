@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barely Working — Colour Palette &amp; Design System Board</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'main-bg': '#E7E9ED',
+        'secondary-bg': '#F5F6F8',
+        'card-bg': '#FFFFFF',
+        'charcoal': '#343A40',
+        'on-charcoal': '#FFFFFF',
+        'deep-charcoal': '#292D32',
+        'on-deep-charcoal': '#FFFFFF',
+        'slate-grey': '#41464D',
+        'on-slate-grey': '#FFFFFF',
+        'medium-charcoal': '#555B63',
+        'on-medium-charcoal': '#FFFFFF',
+        'primary-blue': '#5B7FA8',
+        'on-primary-blue': '#0E1217',
+        'soft-blue': '#8EACCC',
+        'on-soft-blue': '#14181D',
+        'light-blue': '#DCE6F0',
+        'on-light-blue': '#1E2936',
+        'light-grey': '#D5D9DF',
+        'border-grey': '#C8CDD4',
+        'primary-text': '#24282D',
+        'secondary-text': '#737B85',
+        'muted-text': '#9299A2',
+        'surface': '#FFFFFF',
+        'on-surface': '#24282D',
+        'on-surface-muted': '#586069',
+        'success': '#2E6F40',
+        'on-success': '#FFFFFF',
+        'success-tint': '#E6F2E9',
+        'on-success-tint': '#1C4728',
+        'warning': '#8A6116',
+        'on-warning': '#FFFFFF',
+        'warning-tint': '#F7EFE0',
+        'on-warning-tint': '#5C400D',
+        'error': '#9E2A2B',
+        'on-error': '#FFFFFF',
+        'error-tint': '#F8E5E5',
+        'on-error-tint': '#6B1B1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-main-bg text-primary-text font-body antialiased p-8">
+  <div class="max-w-[1440px] mx-auto flex flex-col gap-8">
+
+    <!-- EDITORIAL BOARD HEADER -->
+    <header class="bg-card-bg border border-border-grey rounded-md px-8 py-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-charcoal text-on-charcoal font-headline text-label-sm tracking-wider uppercase">LBI</span>
+          <span class="font-label text-label-sm uppercase text-on-surface-muted">Local Business Investor • Design System Specification</span>
+        </div>
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-primary-text">
+          Barely Working — Colour Palette Board
+        </h1>
+        <p class="font-body text-body-md text-on-surface-muted max-w-2xl">
+          A grey- and charcoal-dominant visual identity engineered for calm corporate clarity. White surfaces establish hierarchy, while muted steel blue is reserved strictly for minimal interactive accents.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <span class="px-3 py-1.5 rounded bg-secondary-bg border border-border-grey font-mono text-mono-sm text-primary-text">Theme: Light Neutral</span>
+        <span class="px-3 py-1.5 rounded bg-charcoal text-on-charcoal font-mono text-mono-sm">11 Core Tokens</span>
+      </div>
+    </header>
+
+    <!-- 1. COLOUR DISTRIBUTION PROPORTION BAR + MAIN PALETTE OVERVIEW -->
+    <section aria-label="Colour Distribution and Overview" class="bg-card-bg border border-border-grey rounded-md p-6 flex flex-col gap-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="font-headline text-title-lg text-primary-text">Exact Visual Proportion &amp; Palette Overview</h2>
+          <p class="font-body text-body-sm text-on-surface-muted">Target surface area distribution across LBI interfaces — 90% neutral grey, charcoal, and white; 10% muted blue.</p>
+        </div>
+        <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums">45% / 25% / 20% / 10%</span>
+      </div>
+
+      <!-- Visual Proportion Bar -->
+      <div class="w-full h-10 rounded overflow-hidden border border-border-grey flex" role="img" aria-label="Colour distribution bar: 45% Light Grey, 25% Charcoal, 20% White, 10% Muted Blue">
+        <div class="h-full bg-light-grey flex items-center justify-center border-r border-border-grey" style="width: 45%;">
+          <span class="font-mono text-mono-sm text-primary-text tabular-nums">45% Light Grey</span>
+        </div>
+        <div class="h-full bg-charcoal flex items-center justify-center border-r border-deep-charcoal" style="width: 25%;">
+          <span class="font-mono text-mono-sm text-on-charcoal tabular-nums">25% Charcoal</span>
+        </div>
+        <div class="h-full bg-card-bg flex items-center justify-center border-r border-border-grey" style="width: 20%;">
+          <span class="font-mono text-mono-sm text-primary-text tabular-nums">20% White</span>
+        </div>
+        <div class="h-full bg-primary-blue flex items-center justify-center" style="width: 10%;">
+          <span class="font-mono text-mono-sm text-on-primary-blue tabular-nums">10% Blue</span>
+        </div>
+      </div>
+
+      <!-- Large Overview Swatch Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-11 gap-3 pt-1">
+        <div class="flex flex-col gap-1.5">
+          <div class="h-14 rounded bg-main-bg border border-border-grey"></div>
+          <span class="font-mono text-mono-sm text-primary-text">#E7E9ED</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="h-14 rounded bg-light-grey border border-border-grey"></div>
+          <span class="font-mono text-mono-sm text-primary-text">#D5D9DF</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="h-14 rounded bg-border-grey border border-medium-charcoal/30"></div>
+          <span class="font-mono text-mono-sm text-primary-text">#C8CDD4</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="h-14 rounded bg-secondary-bg border border-border-grey"></div>
+          <span class="font-mono text-mono-sm text-primary-text">#F5F6F8</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="h-14 rounded bg-deep-charcoal"></div>
+          <span class="font-mono text-mono-sm text-primary-text">#292D32</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="h-14 rounded bg-charcoal"></div>
+          <span class="font-mono text-mono-sm text-primary-text">#343A40</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="h-14 rounded bg-slate-grey"></div>
+          <span class="font-mono text-mono-sm text-primary-text">#41464D</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="h-14 rounded bg-medium-charcoal"></div>
+          <span class="font-mono text-mono-sm text-primary-text">#555B63</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="h-14 rounded bg-card-bg border border-border-grey"></div>
+          <span class="font-mono text-mono-sm text-primary-text">#FFFFFF</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="h-14 rounded bg-primary-blue"></div>
+          <span class="font-mono text-mono-sm text-primary-text">#5B7FA8</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="h-14 rounded bg-soft-blue"></div>
+          <span class="font-mono text-mono-sm text-primary-text">#8EACCC</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HORIZONTAL COLOUR FAMILIES GRID -->
+    <section aria-label="Colour Families" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- Primary Greys (4 cols) -->
+      <article class="lg:col-span-4 bg-card-bg border border-border-grey rounded-md p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-light-grey pb-3">
+          <div>
+            <h2 class="font-headline text-title-lg text-primary-text">Primary Greys</h2>
+            <p class="font-body text-body-sm text-on-surface-muted">Canvas ground, dividers &amp; structural borders</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-secondary-bg border border-light-grey font-mono text-mono-sm text-primary-text">45%</span>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded border border-border-grey overflow-hidden bg-card-bg">
+            <div class="h-24 bg-main-bg border-b border-light-grey"></div>
+            <div class="p-3 flex flex-col gap-0.5">
+              <span class="font-label text-label-lg text-primary-text">Main Grey</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted">#E7E9ED</span>
+            </div>
+          </div>
+          <div class="rounded border border-border-grey overflow-hidden bg-card-bg">
+            <div class="h-24 bg-light-grey border-b border-light-grey"></div>
+            <div class="p-3 flex flex-col gap-0.5">
+              <span class="font-label text-label-lg text-primary-text">Light Grey</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted">#D5D9DF</span>
+            </div>
+          </div>
+          <div class="rounded border border-border-grey overflow-hidden bg-card-bg">
+            <div class="h-24 bg-border-grey border-b border-light-grey"></div>
+            <div class="p-3 flex flex-col gap-0.5">
+              <span class="font-label text-label-lg text-primary-text">Border Grey</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted">#C8CDD4</span>
+            </div>
+          </div>
+          <div class="rounded border border-border-grey overflow-hidden bg-card-bg">
+            <div class="h-24 bg-secondary-bg border-b border-light-grey"></div>
+            <div class="p-3 flex flex-col gap-0.5">
+              <span class="font-label text-label-lg text-primary-text">Soft Off-white</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted">#F5F6F8</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Charcoal Family (4 cols) -->
+      <article class="lg:col-span-4 bg-card-bg border border-border-grey rounded-md p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-light-grey pb-3">
+          <div>
+            <h2 class="font-headline text-title-lg text-primary-text">Charcoal &amp; Dark Grey</h2>
+            <p class="font-body text-body-sm text-on-surface-muted">Navigation anchors, headers &amp; primary ink</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-charcoal font-mono text-mono-sm text-on-charcoal">25%</span>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded border border-border-grey overflow-hidden bg-card-bg">
+            <div class="h-24 bg-deep-charcoal"></div>
+            <div class="p-3 flex flex-col gap-0.5">
+              <span class="font-label text-label-lg text-primary-text">Deep Charcoal</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted">#292D32</span>
+            </div>
+          </div>
+          <div class="rounded border border-border-grey overflow-hidden bg-card-bg">
+            <div class="h-24 bg-charcoal"></div>
+            <div class="p-3 flex flex-col gap-0.5">
+              <span class="font-label text-label-lg text-primary-text">Primary Charcoal</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted">#343A40</span>
+            </div>
+          </div>
+          <div class="rounded border border-border-grey overflow-hidden bg-card-bg">
+            <div class="h-24 bg-slate-grey"></div>
+            <div class="p-3 flex flex-col gap-0.5">
+              <span class="font-label text-label-lg text-primary-text">Slate Grey</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted">#41464D</span>
+            </div>
+          </div>
+          <div class="rounded border border-border-grey overflow-hidden bg-card-bg">
+            <div class="h-24 bg-medium-charcoal"></div>
+            <div class="p-3 flex flex-col gap-0.5">
+              <span class="font-label text-label-lg text-primary-text">Medium Charcoal</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted">#555B63</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- White & Minimal Blue Accents (4 cols stacked cleanly) -->
+      <div class="lg:col-span-4 flex flex-col gap-6">
+
+        <!-- White & Neutral Surface -->
+        <article class="bg-card-bg border border-border-grey rounded-md p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between border-b border-light-grey pb-3">
+            <div>
+              <h2 class="font-headline text-title-lg text-primary-text">White &amp; Neutral</h2>
+              <p class="font-body text-body-sm text-on-surface-muted">Elevated card surfaces &amp; content panels</p>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-secondary-bg border border-light-grey font-mono text-mono-sm text-primary-text">20%</span>
+          </div>
+          <div class="rounded border border-border-grey overflow-hidden bg-card-bg flex items-center">
+            <div class="w-28 h-20 bg-card-bg border-r border-light-grey shrink-0"></div>
+            <div class="p-3 flex flex-col gap-0.5">
+              <span class="font-label text-label-lg text-primary-text">Pure White</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted">#FFFFFF</span>
+              <span class="font-body text-body-sm text-on-surface-muted">Primary card &amp; table surface</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Minimal Blue Accents (Restrained 10%) -->
+        <article class="flex-1 bg-card-bg border border-border-grey rounded-md p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between border-b border-light-grey pb-3">
+            <div>
+              <h2 class="font-headline text-title-lg text-primary-text">Minimal Blue Accents</h2>
+              <p class="font-body text-body-sm text-on-surface-muted">Sparingly applied interactive emphasis</p>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-primary-blue font-mono text-mono-sm text-on-primary-blue">10% Max</span>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded border border-border-grey overflow-hidden bg-card-bg">
+              <div class="h-16 bg-primary-blue"></div>
+              <div class="p-3 flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-primary-text">Muted Blue</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted">#5B7FA8</span>
+              </div>
+            </div>
+            <div class="rounded border border-border-grey overflow-hidden bg-card-bg">
+              <div class="h-16 bg-soft-blue"></div>
+              <div class="p-3 flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-primary-text">Soft Blue</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted">#8EACCC</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 3. TYPOGRAPHY COLOUR EXAMPLES + COMPONENT RELATIONSHIP SAMPLES -->
+    <section aria-label="Typography and Component Samples" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- Typography Colour Examples (6 cols) -->
+      <article class="lg:col-span-6 bg-card-bg border border-border-grey rounded-md p-6 flex flex-col gap-5">
+        <div class="border-b border-light-grey pb-3">
+          <h2 class="font-headline text-title-lg text-primary-text">Typography Colour Pairings</h2>
+          <p class="font-body text-body-sm text-on-surface-muted">High-contrast ink pairings across light grey, white, and charcoal surfaces</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Light Surface Pairing -->
+          <div class="rounded bg-main-bg border border-border-grey p-4 flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-on-surface-muted">ON MAIN GREY (#E7E9ED)</span>
+            <h3 class="font-headline text-headline-md text-primary-text">Primary Ink #24282D</h3>
+            <p class="font-body text-body-sm text-on-surface-muted">
+              Secondary muted copy (#586069) maintains crisp readability for subtitles and metadata.
+            </p>
+          </div>
+
+          <!-- Charcoal Surface Pairing -->
+          <div class="rounded bg-charcoal p-4 flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-light-grey">ON CHARCOAL (#343A40)</span>
+            <h3 class="font-headline text-headline-md text-on-charcoal">Inverted Ink #FFFFFF</h3>
+            <p class="font-body text-body-sm text-light-grey">
+              Light grey (#D5D9DF) labels sit cleanly on charcoal structural panels.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tabular Mono Specimen -->
+        <div class="rounded bg-secondary-bg border border-light-grey px-4 py-3 flex items-center justify-between gap-4">
+          <span class="font-label text-label-lg text-primary-text">Tabular Financial Figures (Spline Sans Mono)</span>
+          <span class="font-mono text-mono-md text-primary-text tabular-nums">₹48,60,000 • 18 Dec 2026</span>
+        </div>
+      </article>
+
+      <!-- Surface, Border & Button Relationship Samples (6 cols) -->
+      <article class="lg:col-span-6 bg-card-bg border border-border-grey rounded-md p-6 flex flex-col gap-5">
+        <div class="border-b border-light-grey pb-3">
+          <h2 class="font-headline text-title-lg text-primary-text">Surface, Border &amp; Button Relationships</h2>
+          <p class="font-body text-body-sm text-on-surface-muted">Design-system specimens demonstrating neutral layering and restrained blue accents</p>
+        </div>
+
+        <!-- Button Samples -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm uppercase text-on-surface-muted">Button Hierarchy</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" class="px-4 py-2 rounded bg-charcoal text-on-charcoal font-label text-label-lg">
+              Primary Charcoal
+            </button>
+            <button type="button" class="px-4 py-2 rounded bg-primary-blue text-on-primary-blue font-label text-label-lg">
+              Muted Blue Accent
+            </button>
+            <button type="button" class="px-4 py-2 rounded bg-card-bg border border-border-grey text-primary-text font-label text-label-lg">
+              Secondary Bordered
+            </button>
+            <button type="button" disabled class="px-4 py-2 rounded bg-light-grey text-on-surface-muted font-label text-label-lg cursor-not-allowed">
+              Muted Disabled
+            </button>
+          </div>
+        </div>
+
+        <!-- Card Surface & Border Layering Specimen -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm uppercase text-on-surface-muted">Surface &amp; Border Layering</span>
+          <div class="rounded bg-main-bg border border-border-grey p-4">
+            <div class="rounded bg-card-bg border border-light-grey p-3 flex items-center justify-between gap-3">
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-primary-text">White Card (#FFFFFF) on Main Grey (#E7E9ED)</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Hairline divider #D5D9DF • Structural border #C8CDD4</span>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-secondary-bg border border-border-grey font-mono text-mono-sm text-primary-text">Specimen</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+  </div>
+
+
+</body></html>

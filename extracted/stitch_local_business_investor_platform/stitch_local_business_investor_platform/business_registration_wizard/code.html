@@ -1,0 +1,938 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Owner Registration — LBI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 1s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP NAVIGATION: LBI logo, Business Owner Registration, Help and Support, Theme indicator, Save and Exit -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-low dark:bg-dark-surface border-b border-light-surface-container dark:border-dark-outline/25">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary rounded">
+            <div class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">LBI</span>
+              <span data-design-text-token="label-sm" class="hidden sm:block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-1">Local Business Investor</span>
+            </div>
+          </a>
+
+          <span aria-hidden="true" class="hidden md:inline text-light-outline/40 dark:text-dark-outline/40">|</span>
+          <span data-design-text-token="title-md" class="hidden md:inline font-headline text-title-md text-light-on-surface dark:text-dark-tertiary truncate">Business Owner Registration</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <a href="../contact-lbi/ContactLbi.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded border border-light-outline/40 dark:border-dark-outline/35 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm transition-colors hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline">Help and Support</span>
+          </a>
+
+          <div role="status" aria-label="Active theme: Midnight Crisis" class="inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-2 rounded border border-light-outline/40 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" aria-hidden="true">dark_mode</span>
+            <span data-design-text-token="label-sm" class="hidden lg:inline whitespace-nowrap">Midnight Crisis</span>
+          </div>
+
+          <button type="button" id="save-exit-btn" class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded border border-light-outline/40 dark:border-dark-secondary/50 bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-tertiary font-label text-label-sm transition-colors hover:bg-light-surface-container dark:hover:bg-dark-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">save</span>
+            <span data-design-text-token="label-sm">Save and Exit</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- WIZARD WORKSPACE -->
+    <main class="flex-1 py-8 md:py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+
+        <!-- Status & State Bar -->
+        <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <span id="global-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/40 font-label text-label-sm text-light-on-surface dark:text-dark-tertiary">
+              <span id="global-status-dot" class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-secondary"></span>
+              <span id="global-status-label">In Progress</span>
+            </span>
+            <span id="draft-saved-note" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Draft auto-saved locally. Complete all 6 steps to submit for verification.
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Registration status preview">
+            <button type="button" data-reg-state="not-started" class="reg-state-btn px-2.5 py-1 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Not Started</button>
+            <button type="button" data-reg-state="in-progress" class="reg-state-btn px-2.5 py-1 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors">In Progress</button>
+            <button type="button" data-reg-state="completed" class="reg-state-btn px-2.5 py-1 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Completed</button>
+            <button type="button" data-reg-state="pending-verification" class="reg-state-btn px-2.5 py-1 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Pending Verification</button>
+            <button type="button" data-reg-state="rejected" class="reg-state-btn px-2.5 py-1 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Rejected / Requires Correction</button>
+          </div>
+        </div>
+
+        <!-- Rejected / Requires Correction Banner -->
+        <div id="rejected-banner" hidden role="alert" class="rounded-lg bg-error/15 border border-error/50 p-4 flex items-start gap-3">
+          <span class="material-symbols-outlined text-[20px] text-error shrink-0 mt-0.5" aria-hidden="true">report</span>
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Correction Required Before Verification</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              The Business Registration Certificate in Step 5 could not be matched to the Legal Business Name in Step 4. Please review Step 4 and re-upload a clear document in Step 5.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pending Verification Banner (Post-Submission State) -->
+        <div id="pending-banner" hidden role="status" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-secondary/50 p-5 flex items-start gap-4">
+          <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface flex items-center justify-center text-warning shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">hourglass_top</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Application Submitted — Pending Verification</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">Pending Verification</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Your business registration has been received and queued for review by the LBI verification team. Your business is not marked verified until backend document and legal checks are confirmed.
+            </p>
+            <p class="font-mono text-mono-md text-light-primary dark:text-dark-tertiary">
+              Reference ID: LBI-REG-2026-4821
+            </p>
+          </div>
+        </div>
+
+        <!-- 3-COLUMN WIZARD GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- LEFT SIDEBAR: Vertical Progress Indicator (6 Steps) -->
+          <aside aria-label="Registration Steps" class="lg:col-span-3 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-light-surface-container dark:border-dark-outline/25">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Registration Steps</h2>
+              <span id="step-fraction" class="font-mono text-mono-md text-light-primary dark:text-dark-secondary">1 / 6</span>
+            </div>
+
+            <nav aria-label="Wizard Step Navigation" class="flex flex-col gap-2" id="vertical-stepper">
+              <!-- Populated/updated via script and static markup for resilience -->
+              <button type="button" data-step-nav="1" class="step-nav-btn w-full text-left rounded p-3 border border-light-primary dark:border-dark-secondary bg-light-surface-container dark:bg-dark-surface-container flex items-start gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+                <span class="step-num w-7 h-7 rounded-full bg-light-primary dark:bg-dark-secondary text-light-on-primary dark:text-dark-on-secondary font-mono text-mono-md flex items-center justify-center shrink-0">1</span>
+                <span class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-tertiary">STEP 1</span>
+                  <span class="font-headline text-body-md text-light-on-surface dark:text-dark-on-surface truncate">Owner Information</span>
+                </span>
+              </button>
+
+              <button type="button" data-step-nav="2" class="step-nav-btn w-full text-left rounded p-3 border border-transparent hover:border-light-outline/30 dark:hover:border-dark-outline/35 flex items-start gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+                <span class="step-num w-7 h-7 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline/40 dark:border-dark-outline/40 text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-md flex items-center justify-center shrink-0">2</span>
+                <span class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">STEP 2</span>
+                  <span class="font-headline text-body-md text-light-on-surface dark:text-dark-on-surface truncate">Business Information</span>
+                </span>
+              </button>
+
+              <button type="button" data-step-nav="3" class="step-nav-btn w-full text-left rounded p-3 border border-transparent hover:border-light-outline/30 dark:hover:border-dark-outline/35 flex items-start gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+                <span class="step-num w-7 h-7 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline/40 dark:border-dark-outline/40 text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-md flex items-center justify-center shrink-0">3</span>
+                <span class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">STEP 3</span>
+                  <span class="font-headline text-body-md text-light-on-surface dark:text-dark-on-surface truncate">Business Location</span>
+                </span>
+              </button>
+
+              <button type="button" data-step-nav="4" class="step-nav-btn w-full text-left rounded p-3 border border-transparent hover:border-light-outline/30 dark:hover:border-dark-outline/35 flex items-start gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+                <span class="step-num w-7 h-7 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline/40 dark:border-dark-outline/40 text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-md flex items-center justify-center shrink-0">4</span>
+                <span class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">STEP 4</span>
+                  <span class="font-headline text-body-md text-light-on-surface dark:text-dark-on-surface truncate">Legal Information</span>
+                </span>
+              </button>
+
+              <button type="button" data-step-nav="5" class="step-nav-btn w-full text-left rounded p-3 border border-transparent hover:border-light-outline/30 dark:hover:border-dark-outline/35 flex items-start gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+                <span class="step-num w-7 h-7 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline/40 dark:border-dark-outline/40 text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-md flex items-center justify-center shrink-0">5</span>
+                <span class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">STEP 5</span>
+                  <span class="font-headline text-body-md text-light-on-surface dark:text-dark-on-surface truncate">Document Upload</span>
+                </span>
+              </button>
+
+              <button type="button" data-step-nav="6" class="step-nav-btn w-full text-left rounded p-3 border border-transparent hover:border-light-outline/30 dark:hover:border-dark-outline/35 flex items-start gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+                <span class="step-num w-7 h-7 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline/40 dark:border-dark-outline/40 text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-md flex items-center justify-center shrink-0">6</span>
+                <span class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">STEP 6</span>
+                  <span class="font-headline text-body-md text-light-on-surface dark:text-dark-on-surface truncate">Agreements and Consent</span>
+                </span>
+              </button>
+            </nav>
+          </aside>
+
+          <!-- MAIN AREA: Large Dark Navy Form Card -->
+          <section aria-label="Registration Form Step" class="lg:col-span-6 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-6 sm:p-8 flex flex-col gap-6">
+            <!-- Progress Bar -->
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span id="step-eyebrow" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-secondary">Step 1 of 6 — Owner Information</span>
+                <span id="step-percent" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">17%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface dark:bg-dark-surface overflow-hidden">
+                <div id="wizard-progress-bar" class="h-full rounded-full bg-light-primary dark:bg-dark-secondary transition-all duration-300" style="width: 17%;"></div>
+              </div>
+            </div>
+
+            <!-- Inline Validation Error Banner -->
+            <div id="form-error-banner" hidden role="alert" class="rounded bg-error/15 border border-error/50 p-3.5 flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+              <p id="form-error-text" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                Please complete all required fields before continuing.
+              </p>
+            </div>
+
+            <!-- Save Draft Success Toast -->
+            <div id="draft-toast" hidden role="status" class="rounded bg-success/15 border border-success/50 p-3.5 flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-success shrink-0" aria-hidden="true">check_circle</span>
+              <p id="draft-toast-text" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                Draft saved successfully. You can resume anytime.
+              </p>
+            </div>
+
+            <form id="wizard-form" class="flex flex-col gap-6" novalidate>
+
+              <!-- STEP 1: Owner Information -->
+              <div data-step-panel="1" class="step-panel flex flex-col gap-4">
+                <div>
+                  <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Owner Information</h1>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Primary contact details for the authorized business representative.</p>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="owner-name" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Full Name *</label>
+                  <input id="owner-name" type="text" required placeholder="e.g., Srinivas Rao" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:border-light-primary dark:focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-light-secondary/30 dark:focus:ring-dark-secondary/30">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="owner-email" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Email *</label>
+                    <input id="owner-email" type="email" required placeholder="owner@enterprise.in" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:border-light-primary dark:focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-light-secondary/30 dark:focus:ring-dark-secondary/30">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="owner-mobile" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Mobile Number *</label>
+                    <input id="owner-mobile" type="tel" required placeholder="+91 98XXX XXXXX" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:border-light-primary dark:focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-light-secondary/30 dark:focus:ring-dark-secondary/30">
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="owner-address" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Address *</label>
+                  <textarea id="owner-address" rows="3" required placeholder="Residential or correspondence address" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:border-light-primary dark:focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-light-secondary/30 dark:focus:ring-dark-secondary/30"></textarea>
+                </div>
+              </div>
+
+              <!-- STEP 2: Business Information -->
+              <div data-step-panel="2" hidden class="step-panel flex flex-col gap-4">
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Business Information</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Core operating profile visible on your verified business listing.</p>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="biz-name" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Business Name *</label>
+                  <input id="biz-name" type="text" required placeholder="e.g., Coastal Agro Processing Pvt Ltd" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="biz-category" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Business Category *</label>
+                    <select id="biz-category" required class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                      <option value>Select category</option>
+                      <option value="Manufacturing">Manufacturing &amp; Industrial</option>
+                      <option value="Agro">Agro &amp; Food Processing</option>
+                      <option value="Retail">Retail &amp; Wholesale</option>
+                      <option value="Healthcare">Healthcare &amp; Clinics</option>
+                      <option value="Logistics">Logistics &amp; Cold Chain</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="biz-type" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Business Type *</label>
+                    <select id="biz-type" required class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                      <option value>Select type</option>
+                      <option value="B2B">B2B Enterprise</option>
+                      <option value="B2C">B2C Local Commerce</option>
+                      <option value="Hybrid">B2B &amp; B2C Hybrid</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="conditional-category-wrap" hidden class="flex flex-col gap-1.5">
+                  <label for="biz-category-other" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Specify Category *</label>
+                  <input id="biz-category-other" type="text" placeholder="Enter your business sector" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="biz-year" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Year Established *</label>
+                    <input id="biz-year" type="number" min="1900" max="2026" required placeholder="e.g., 2018" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="biz-website" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Business Website (optional)</label>
+                    <input id="biz-website" type="url" placeholder="https://example.in" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="biz-desc" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Business Description *</label>
+                  <textarea id="biz-desc" rows="3" required placeholder="Describe your products, services, and regional operations" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface"></textarea>
+                </div>
+              </div>
+
+              <!-- STEP 3: Business Location -->
+              <div data-step-panel="3" hidden class="step-panel flex flex-col gap-4">
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Business Location</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Primary operating location for regional discovery and verification.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="loc-country" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Country *</label>
+                    <input id="loc-country" type="text" required value="India" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="loc-state" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">State *</label>
+                    <input id="loc-state" type="text" required value="Andhra Pradesh" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="loc-district" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">District *</label>
+                    <input id="loc-district" type="text" required placeholder="e.g., Visakhapatnam" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="loc-city" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">City *</label>
+                    <input id="loc-city" type="text" required placeholder="e.g., Visakhapatnam" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="loc-postal" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Postal Code *</label>
+                    <input id="loc-postal" type="text" required placeholder="e.g., 530001" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="loc-address" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Full Business Address *</label>
+                  <textarea id="loc-address" rows="3" required placeholder="Street, industrial estate or commercial complex, landmark" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface"></textarea>
+                </div>
+              </div>
+
+              <!-- STEP 4: Legal Information (with conditional fields) -->
+              <div data-step-panel="4" hidden class="step-panel flex flex-col gap-4">
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Legal Information</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Entity registration and applicable tax identification details.</p>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="legal-reg-type" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Registration Type *</label>
+                  <select id="legal-reg-type" required class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                    <option value>Select registration structure</option>
+                    <option value="Sole Proprietorship">Sole Proprietorship</option>
+                    <option value="Partnership">Partnership Firm</option>
+                    <option value="LLP">Limited Liability Partnership (LLP)</option>
+                    <option value="Private Limited">Private Limited Company</option>
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="legal-reg-num" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Registration Number *</label>
+                    <input id="legal-reg-num" type="text" required placeholder="e.g., UDYAM-AP-01-0000000" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="legal-tax-id" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Tax Identification (GSTIN / PAN) *</label>
+                    <input id="legal-tax-id" type="text" required placeholder="e.g., 37AAAAA0000A1Z5" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                  </div>
+                </div>
+
+                <!-- Conditional CIN field for Private Limited / LLP -->
+                <div id="conditional-cin-wrap" hidden class="flex flex-col gap-1.5">
+                  <label for="legal-cin" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Corporate / LLP Identification Number (CIN / LLPIN) *</label>
+                  <input id="legal-cin" type="text" placeholder="e.g., U15100AP2018PTC000000" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="legal-biz-name" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Legal Business Name *</label>
+                  <input id="legal-biz-name" type="text" required placeholder="Exact legal name as on registration certificate" class="wizard-input w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                </div>
+              </div>
+
+              <!-- STEP 5: Document Upload -->
+              <div data-step-panel="5" hidden class="step-panel flex flex-col gap-4">
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Document Upload</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Upload clear PDF or image copies (max 10 MB per file) for administrative review.</p>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                  <!-- Doc 1 -->
+                  <div class="rounded border border-light-outline/30 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Business Registration Certificate *</span>
+                      <span id="doc-status-1" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">No file uploaded</span>
+                    </div>
+                    <label class="cursor-pointer shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded border border-light-outline/40 dark:border-dark-secondary/50 bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-sm text-light-on-surface dark:text-dark-tertiary hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
+                      <span>Upload</span>
+                      <input type="file" data-doc-slot="1" accept=".pdf,.png,.jpg,.jpeg" class="sr-only doc-upload-input">
+                    </label>
+                  </div>
+
+                  <!-- Doc 2 -->
+                  <div class="rounded border border-light-outline/30 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Identity Documents *</span>
+                      <span id="doc-status-2" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">No file uploaded</span>
+                    </div>
+                    <label class="cursor-pointer shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded border border-light-outline/40 dark:border-dark-secondary/50 bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-sm text-light-on-surface dark:text-dark-tertiary hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
+                      <span>Upload</span>
+                      <input type="file" data-doc-slot="2" accept=".pdf,.png,.jpg,.jpeg" class="sr-only doc-upload-input">
+                    </label>
+                  </div>
+
+                  <!-- Doc 3 -->
+                  <div class="rounded border border-light-outline/30 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Address Proof *</span>
+                      <span id="doc-status-3" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">No file uploaded</span>
+                    </div>
+                    <label class="cursor-pointer shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded border border-light-outline/40 dark:border-dark-secondary/50 bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-sm text-light-on-surface dark:text-dark-tertiary hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
+                      <span>Upload</span>
+                      <input type="file" data-doc-slot="3" accept=".pdf,.png,.jpg,.jpeg" class="sr-only doc-upload-input">
+                    </label>
+                  </div>
+
+                  <!-- Doc 4 -->
+                  <div class="rounded border border-light-outline/30 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Other Supporting Documents (optional)</span>
+                      <span id="doc-status-4" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Optional</span>
+                    </div>
+                    <label class="cursor-pointer shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
+                      <span>Upload</span>
+                      <input type="file" data-doc-slot="4" accept=".pdf,.png,.jpg,.jpeg" class="sr-only doc-upload-input">
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 6: Agreements and Consent -->
+              <div data-step-panel="6" hidden class="step-panel flex flex-col gap-4">
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Agreements and Consent</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Review and confirm each governance agreement before submitting for verification.</p>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                  <label class="flex items-start gap-3 rounded border border-light-outline/25 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface p-3.5 cursor-pointer">
+                    <input type="checkbox" class="consent-check mt-0.5 rounded border-light-outline/50 dark:border-dark-outline/50 bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary focus:ring-dark-secondary">
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">I accept the <a href="../security-trust/SecurityAndTrust.html#terms" class="text-light-primary dark:text-dark-tertiary underline">Terms and Conditions</a>. *</span>
+                  </label>
+
+                  <label class="flex items-start gap-3 rounded border border-light-outline/25 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface p-3.5 cursor-pointer">
+                    <input type="checkbox" class="consent-check mt-0.5 rounded border-light-outline/50 dark:border-dark-outline/50 bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary focus:ring-dark-secondary">
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">I acknowledge the <a href="../security-trust/SecurityAndTrust.html#privacy" class="text-light-primary dark:text-dark-tertiary underline">Privacy Policy</a> and data handling practices. *</span>
+                  </label>
+
+                  <label class="flex items-start gap-3 rounded border border-light-outline/25 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface p-3.5 cursor-pointer">
+                    <input type="checkbox" class="consent-check mt-0.5 rounded border-light-outline/50 dark:border-dark-outline/50 bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary focus:ring-dark-secondary">
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">I agree to the LBI Business Owner Agreement and verification standards. *</span>
+                  </label>
+
+                  <label class="flex items-start gap-3 rounded border border-light-outline/25 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface p-3.5 cursor-pointer">
+                    <input type="checkbox" class="consent-check mt-0.5 rounded border-light-outline/50 dark:border-dark-outline/50 bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary focus:ring-dark-secondary">
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">I provide Financial Information Consent for permission-based investor disclosures. *</span>
+                  </label>
+
+                  <label class="flex items-start gap-3 rounded border border-light-outline/25 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface p-3.5 cursor-pointer">
+                    <input type="checkbox" class="consent-check mt-0.5 rounded border-light-outline/50 dark:border-dark-outline/50 bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary focus:ring-dark-secondary">
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Electronic Agreement Confirmation: I confirm all submitted records are accurate. *</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- BOTTOM NAVIGATION: Previous, Save Draft, Continue, Submit for Verification -->
+              <div class="pt-4 border-t border-light-surface-container dark:border-dark-outline/25 flex flex-wrap items-center justify-between gap-3">
+                <button type="button" id="prev-step-btn" disabled class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors hover:bg-light-surface-container dark:hover:bg-dark-surface-container disabled:opacity-40 disabled:cursor-not-allowed">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                  <span>Previous</span>
+                </button>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button type="button" id="save-draft-btn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded border border-light-outline/40 dark:border-dark-secondary/40 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-tertiary font-label text-label-lg transition-colors hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+                    <span>Save Draft</span>
+                  </button>
+
+                  <button type="button" id="continue-step-btn" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity hover:opacity-90">
+                    <span>Continue</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </button>
+
+                  <button type="button" id="submit-verification-btn" hidden class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity hover:opacity-90">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+                    <span>Submit for Verification</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <!-- RIGHT SIDEBAR: Checklist, Document Progress, Verification Info, Help -->
+          <aside aria-label="Registration Summary and Help" class="lg:col-span-3 flex flex-col gap-5">
+
+            <!-- Registration Checklist -->
+            <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-5 flex flex-col gap-3">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Registration Checklist</h2>
+              <ul id="checklist-items" class="flex flex-col gap-2 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <li data-check-step="1" class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" aria-hidden="true">radio_button_unchecked</span><span>Owner Information</span></li>
+                <li data-check-step="2" class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-light-outline dark:text-dark-outline/60" aria-hidden="true">radio_button_unchecked</span><span>Business Information</span></li>
+                <li data-check-step="3" class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-light-outline dark:text-dark-outline/60" aria-hidden="true">radio_button_unchecked</span><span>Business Location</span></li>
+                <li data-check-step="4" class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-light-outline dark:text-dark-outline/60" aria-hidden="true">radio_button_unchecked</span><span>Legal Information</span></li>
+                <li data-check-step="5" class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-light-outline dark:text-dark-outline/60" aria-hidden="true">radio_button_unchecked</span><span>Document Upload</span></li>
+                <li data-check-step="6" class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-light-outline dark:text-dark-outline/60" aria-hidden="true">radio_button_unchecked</span><span>Agreements &amp; Consent</span></li>
+              </ul>
+            </div>
+
+            <!-- Document Upload Progress -->
+            <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Document Progress</h2>
+                <span id="doc-progress-count" class="font-mono text-mono-md text-light-primary dark:text-dark-secondary">0 / 3</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface dark:bg-dark-surface overflow-hidden">
+                <div id="doc-progress-bar" class="h-full rounded-full bg-light-primary dark:bg-dark-secondary transition-all duration-300" style="width: 0%;"></div>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Required: Registration Certificate, Identity Document, and Address Proof.
+              </p>
+            </div>
+
+            <!-- Verification Information -->
+            <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-5 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-secondary" aria-hidden="true">verified_user</span>
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Verification Process</h2>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Submitted registrations enter <strong>Pending Verification</strong> while the LBI compliance team reviews legal and document records. Verification is never granted automatically.
+              </p>
+            </div>
+
+            <!-- Help Section -->
+            <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-5 flex flex-col gap-2.5">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Need Assistance?</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Questions about GST, registration numbers, or document formats?
+              </p>
+              <a href="../contact-lbi/ContactLbi.html" class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-primary dark:text-dark-tertiary hover:underline">
+                <span>Contact Registration Support</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+          </aside>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- CONFIRMATION MODAL -->
+    <div id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 bg-dark-surface/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="max-w-md w-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/40 dark:border-dark-secondary/50 p-6 flex flex-col gap-5">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fact_check</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h3 id="modal-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Submit Business for Verification?</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Your application will enter <strong>Pending Verification</strong> until the LBI team reviews your legal details and uploaded documents.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-light-surface-container dark:border-dark-outline/25">
+          <button type="button" id="modal-cancel-btn" class="px-4 py-2 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">Cancel</button>
+          <button type="button" id="modal-confirm-btn" class="inline-flex items-center gap-2 px-5 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span id="modal-spinner" hidden class="material-symbols-outlined text-[18px] animate-spin-slow" aria-hidden="true">progress_activity</span>
+            <span id="modal-confirm-text">Confirm Submission</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const stepTitles = {
+        1: 'Owner Information',
+        2: 'Business Information',
+        3: 'Business Location',
+        4: 'Legal Information',
+        5: 'Document Upload',
+        6: 'Agreements and Consent'
+      };
+
+      let currentStep = 1;
+      const completedSteps = new Set();
+      const uploadedDocs = new Set();
+
+      const stepNavBtns = document.querySelectorAll('.step-nav-btn');
+      const stepPanels = document.querySelectorAll('.step-panel');
+      const stepEyebrow = document.getElementById('step-eyebrow');
+      const stepPercent = document.getElementById('step-percent');
+      const stepFraction = document.getElementById('step-fraction');
+      const progressBar = document.getElementById('wizard-progress-bar');
+
+      const prevBtn = document.getElementById('prev-step-btn');
+      const continueBtn = document.getElementById('continue-step-btn');
+      const submitBtn = document.getElementById('submit-verification-btn');
+      const saveDraftBtn = document.getElementById('save-draft-btn');
+      const saveExitBtn = document.getElementById('save-exit-btn');
+
+      const errorBanner = document.getElementById('form-error-banner');
+      const errorText = document.getElementById('form-error-text');
+      const draftToast = document.getElementById('draft-toast');
+      const draftToastText = document.getElementById('draft-toast-text');
+
+      const regStateBtns = document.querySelectorAll('.reg-state-btn');
+      const globalStatusLabel = document.getElementById('global-status-label');
+      const rejectedBanner = document.getElementById('rejected-banner');
+      const pendingBanner = document.getElementById('pending-banner');
+
+      const bizCategory = document.getElementById('biz-category');
+      const conditionalCategoryWrap = document.getElementById('conditional-category-wrap');
+      const legalRegType = document.getElementById('legal-reg-type');
+      const conditionalCinWrap = document.getElementById('conditional-cin-wrap');
+
+      const confirmModal = document.getElementById('confirm-modal');
+      const modalCancelBtn = document.getElementById('modal-cancel-btn');
+      const modalConfirmBtn = document.getElementById('modal-confirm-btn');
+      const modalSpinner = document.getElementById('modal-spinner');
+      const modalConfirmText = document.getElementById('modal-confirm-text');
+
+      function updateChecklist() {
+        document.querySelectorAll('#checklist-items li').forEach((li) => {
+          const step = Number(li.getAttribute('data-check-step'));
+          const icon = li.querySelector('.material-symbols-outlined');
+          if (completedSteps.has(step)) {
+            icon.textContent = 'check_circle';
+            icon.className = 'material-symbols-outlined text-[16px] text-success';
+          } else if (step === currentStep) {
+            icon.textContent = 'pending';
+            icon.className = 'material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary';
+          } else {
+            icon.textContent = 'radio_button_unchecked';
+            icon.className = 'material-symbols-outlined text-[16px] text-light-outline dark:text-dark-outline/60';
+          }
+        });
+      }
+
+      function goToStep(step) {
+        currentStep = step;
+        errorBanner.hidden = true;
+
+        stepPanels.forEach((panel) => {
+          panel.hidden = Number(panel.getAttribute('data-step-panel')) !== step;
+        });
+
+        stepNavBtns.forEach((btn) => {
+          const s = Number(btn.getAttribute('data-step-nav'));
+          const numBadge = btn.querySelector('.step-num');
+          const isActive = s === step;
+          const isDone = completedSteps.has(s);
+
+          if (isActive) {
+            btn.className = 'step-nav-btn w-full text-left rounded p-3 border border-light-primary dark:border-dark-secondary bg-light-surface-container dark:bg-dark-surface-container flex items-start gap-3 transition-colors';
+            numBadge.className = 'step-num w-7 h-7 rounded-full bg-light-primary dark:bg-dark-secondary text-light-on-primary dark:text-dark-on-secondary font-mono text-mono-md flex items-center justify-center shrink-0';
+            numBadge.textContent = String(s);
+          } else if (isDone) {
+            btn.className = 'step-nav-btn w-full text-left rounded p-3 border border-light-outline/25 dark:border-dark-outline/25 flex items-start gap-3 transition-colors';
+            numBadge.className = 'step-num w-7 h-7 rounded-full bg-success/20 text-success font-mono text-mono-md flex items-center justify-center shrink-0';
+            numBadge.textContent = '✓';
+          } else {
+            btn.className = 'step-nav-btn w-full text-left rounded p-3 border border-transparent hover:border-light-outline/30 dark:hover:border-dark-outline/35 flex items-start gap-3 transition-colors';
+            numBadge.className = 'step-num w-7 h-7 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline/40 dark:border-dark-outline/40 text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-md flex items-center justify-center shrink-0';
+            numBadge.textContent = String(s);
+          }
+        });
+
+        const pct = Math.round((step / 6) * 100);
+        stepEyebrow.textContent = 'Step ' + step + ' of 6 — ' + stepTitles[step];
+        stepPercent.textContent = pct + '%';
+        stepFraction.textContent = step + ' / 6';
+        progressBar.style.width = pct + '%';
+
+        prevBtn.disabled = step === 1;
+        continueBtn.hidden = step === 6;
+        submitBtn.hidden = step !== 6;
+
+        updateChecklist();
+      }
+
+      function setGlobalState(state) {
+        const labels = {
+          'not-started': 'Not Started',
+          'in-progress': 'In Progress',
+          'completed': 'Completed (Ready to Submit)',
+          'pending-verification': 'Pending Verification',
+          'rejected': 'Rejected / Requires Correction'
+        };
+        globalStatusLabel.textContent = labels[state] || 'In Progress';
+        rejectedBanner.hidden = state !== 'rejected';
+        pendingBanner.hidden = state !== 'pending-verification';
+
+        regStateBtns.forEach((btn) => {
+          const active = btn.getAttribute('data-reg-state') === state;
+          btn.className = active
+            ? 'reg-state-btn px-2.5 py-1 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors'
+            : 'reg-state-btn px-2.5 py-1 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors';
+        });
+      }
+
+      stepNavBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          goToStep(Number(btn.getAttribute('data-step-nav')));
+        });
+      });
+
+      regStateBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setGlobalState(btn.getAttribute('data-reg-state'));
+        });
+      });
+
+      if (bizCategory) {
+        bizCategory.addEventListener('change', () => {
+          conditionalCategoryWrap.hidden = bizCategory.value !== 'Other';
+        });
+      }
+
+      if (legalRegType) {
+        legalRegType.addEventListener('change', () => {
+          const needsCin = legalRegType.value === 'Private Limited' || legalRegType.value === 'LLP';
+          conditionalCinWrap.hidden = !needsCin;
+        });
+      }
+
+      document.querySelectorAll('.doc-upload-input').forEach((input) => {
+        input.addEventListener('change', () => {
+          const slot = input.getAttribute('data-doc-slot');
+          const statusEl = document.getElementById('doc-status-' + slot);
+          if (input.files && input.files.length > 0) {
+            statusEl.textContent = input.files[0].name;
+            if (slot === '1' || slot === '2' || slot === '3') {
+              uploadedDocs.add(slot);
+            }
+          }
+          const count = uploadedDocs.size;
+          document.getElementById('doc-progress-count').textContent = count + ' / 3';
+          document.getElementById('doc-progress-bar').style.width = Math.round((count / 3) * 100) + '%';
+        });
+      });
+
+      prevBtn.addEventListener('click', () => {
+        if (currentStep > 1) goToStep(currentStep - 1);
+      });
+
+      continueBtn.addEventListener('click', () => {
+        const panel = document.querySelector('[data-step-panel="' + currentStep + '"]');
+        const requiredInputs = panel ? panel.querySelectorAll('[required]') : [];
+        let missing = false;
+        requiredInputs.forEach((el) => {
+          if (!el.value || !el.value.trim()) missing = true;
+        });
+
+        if (missing) {
+          errorText.textContent = 'Please fill in all required fields in Step ' + currentStep + ' before continuing.';
+          errorBanner.hidden = false;
+          return;
+        }
+
+        completedSteps.add(currentStep);
+        if (currentStep < 6) goToStep(currentStep + 1);
+      });
+
+      function showDraftToast(msg) {
+        draftToastText.textContent = msg;
+        draftToast.hidden = false;
+        setTimeout(() => {
+          draftToast.hidden = true;
+        }, 3000);
+      }
+
+      saveDraftBtn.addEventListener('click', () => {
+        showDraftToast('Draft saved at ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '.');
+      });
+
+      saveExitBtn.addEventListener('click', () => {
+        showDraftToast('Progress saved. Returning to Registration Selection...');
+      });
+
+      submitBtn.addEventListener('click', () => {
+        const checks = document.querySelectorAll('.consent-check');
+        const allChecked = Array.from(checks).every((c) => c.checked);
+        if (!allChecked) {
+          errorText.textContent = 'Please accept all five agreements and electronic confirmation before submitting.';
+          errorBanner.hidden = false;
+          return;
+        }
+        errorBanner.hidden = true;
+        confirmModal.hidden = false;
+      });
+
+      modalCancelBtn.addEventListener('click', () => {
+        confirmModal.hidden = true;
+      });
+
+      modalConfirmBtn.addEventListener('click', () => {
+        modalSpinner.hidden = false;
+        modalConfirmText.textContent = 'Submitting...';
+        modalConfirmBtn.disabled = true;
+        setTimeout(() => {
+          confirmModal.hidden = true;
+          modalSpinner.hidden = true;
+          modalConfirmText.textContent = 'Confirm Submission';
+          modalConfirmBtn.disabled = false;
+          completedSteps.add(6);
+          updateChecklist();
+          setGlobalState('pending-verification');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 700);
+      });
+
+      goToStep(1);
+    })();
+  </script>
+
+
+</body></html>

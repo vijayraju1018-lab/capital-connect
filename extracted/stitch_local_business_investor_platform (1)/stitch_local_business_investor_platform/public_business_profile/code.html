@@ -1,0 +1,959 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Godavari Coastal Kitchen — Public Business Profile — LBI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- PAGE HEADER (Customer Shell) -->
+    <header class="sticky top-0 z-40 bg-dark-surface border-b border-dark-outline/25">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <!-- LBI Logo -->
+        <a href="../customer-home/CustomerHome.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Local Business Investor</span>
+          </div>
+        </a>
+
+        <!-- Navigation Menu -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6">
+          <a href="../customer-home/CustomerHome.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Home</a>
+          <a href="../customer-business-discovery/CustomerBusinessDiscovery.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Explore Businesses</a>
+          <a href="../business-category-listing/BusinessCategoryListing.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Categories</a>
+          <a href="../contact-lbi/ContactLbi.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Contact</a>
+        </nav>
+
+        <!-- Customer Profile Icon & Mobile Toggle -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Customer profile menu" aria-expanded="false" class="inline-flex items-center gap-1.5 px-2 py-1.5 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="w-7 h-7 rounded-full bg-dark-primary text-dark-on-primary flex items-center justify-center font-headline text-label-sm">SK</span>
+              <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-dark-on-surface whitespace-nowrap">Sai Kiran</span>
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-52 rounded-lg bg-dark-surface-container border border-dark-outline/35 shadow-lg py-2 z-50">
+              <div class="px-4 py-2 border-b border-dark-outline/20">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Sai Kiran</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Visakhapatnam, AP</p>
+              </div>
+              <a href="../customer-home/CustomerHome.html" data-design-text-token="body-sm" class="block px-4 py-2 font-body text-body-sm text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Customer Home</a>
+              <a href="../customer-business-discovery/CustomerBusinessDiscovery.html" data-design-text-token="body-sm" class="block px-4 py-2 font-body text-body-sm text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Explore Businesses</a>
+              <a href="../login-selection/LoginSelection.html" data-design-text-token="body-sm" class="block px-4 py-2 font-body text-body-sm text-dark-tertiary hover:bg-dark-surface-container-low">Switch Account</a>
+            </div>
+          </div>
+
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface transition-colors duration-state-change hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" hidden class="lg:hidden border-t border-dark-outline/20 bg-dark-surface-container-low px-4 py-4">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-3">
+          <a href="../customer-home/CustomerHome.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Home</a>
+          <a href="../customer-business-discovery/CustomerBusinessDiscovery.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Explore Businesses</a>
+          <a href="../business-category-listing/BusinessCategoryListing.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Categories</a>
+          <a href="../contact-lbi/ContactLbi.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- BREADCRUMB -->
+      <div class="border-b border-dark-outline/20 bg-dark-surface-container-low/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-2 text-dark-on-surface-variant overflow-x-auto">
+          <a href="../customer-home/CustomerHome.html" data-design-text-token="label-sm" class="font-label text-label-sm hover:text-dark-on-surface whitespace-nowrap">Home</a>
+          <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">chevron_right</span>
+          <a href="../customer-business-discovery/CustomerBusinessDiscovery.html" data-design-text-token="label-sm" class="font-label text-label-sm hover:text-dark-on-surface whitespace-nowrap">Restaurants and Food</a>
+          <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface whitespace-nowrap">Godavari Coastal Kitchen</span>
+        </div>
+      </div>
+
+      <!-- BUSINESS PROFILE HEADER -->
+      <section class="border-b border-dark-outline/25 bg-dark-surface-container-low/60">
+        <!-- Cover Image -->
+        <div class="relative h-48 sm:h-64 lg:h-72 w-full overflow-hidden bg-dark-surface-container">
+          <img src="images/image_1.png" alt="Godavari Coastal Kitchen dining room and culinary showcase" class="w-full h-full object-cover object-center">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/55 to-transparent"></div>
+        </div>
+
+        <!-- Profile Identity Bar -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 -mt-14 sm:-mt-16 relative z-10">
+          <div class="rounded-xl bg-dark-surface-container border border-dark-outline/35 p-5 sm:p-6 shadow-xl">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
+                <!-- Business Logo -->
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-dark-primary border-2 border-dark-secondary/60 flex items-center justify-center text-dark-on-primary shrink-0 shadow-md">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md tracking-tight">GC</span>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface text-balance">Godavari Coastal Kitchen</h1>
+                    <!-- Verification Badge -->
+                    <span data-component-id="badge-verified" data-component-type="badge" data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified</span>
+                      Verified Business
+                    </span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-dark-on-surface-variant">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[17px] text-dark-secondary" aria-hidden="true">restaurant</span>
+                      <span data-design-text-token="body-sm" class="font-label text-body-sm">Restaurants and Food</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[17px] text-dark-secondary" aria-hidden="true">location_on</span>
+                      <span data-design-text-token="body-sm" class="font-label text-body-sm">Kakinada, East Godavari, Andhra Pradesh</span>
+                    </span>
+                  </div>
+
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty max-w-3xl mt-1">
+                    Authentic Andhra coastal dining, traditional banana leaf thalis, and regional event catering crafted with locally sourced Godavari spices and fresh catch.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
+                <button id="header-contact-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                  <span data-design-text-token="label-lg">Contact Business</span>
+                </button>
+                <button id="share-profile-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-dark-outline/40 bg-dark-surface-container-low text-dark-on-surface font-label text-label-lg hover:bg-dark-surface transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">share</span>
+                  <span data-design-text-token="label-lg">Share Profile</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE NAVIGATION TABS -->
+      <div class="sticky top-20 z-30 bg-dark-surface border-b border-dark-outline/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div role="tablist" aria-label="Business profile sections" class="flex items-center gap-2 overflow-x-auto py-3">
+            <button type="button" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" data-tab="overview" class="profile-tab inline-flex items-center gap-2 px-4 py-2 rounded-lg font-label text-label-lg bg-dark-primary text-dark-on-primary whitespace-nowrap transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+              <span data-design-text-token="label-lg">Overview</span>
+            </button>
+            <button type="button" role="tab" id="tab-products" aria-selected="false" aria-controls="panel-products" data-tab="products" class="profile-tab inline-flex items-center gap-2 px-4 py-2 rounded-lg font-label text-label-lg bg-dark-surface-container-low text-dark-on-surface-variant border border-dark-outline/25 hover:text-dark-on-surface hover:bg-dark-surface-container whitespace-nowrap transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg">Products and Services</span>
+            </button>
+            <button type="button" role="tab" id="tab-about" aria-selected="false" aria-controls="panel-about" data-tab="about" class="profile-tab inline-flex items-center gap-2 px-4 py-2 rounded-lg font-label text-label-lg bg-dark-surface-container-low text-dark-on-surface-variant border border-dark-outline/25 hover:text-dark-on-surface hover:bg-dark-surface-container whitespace-nowrap transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
+              <span data-design-text-token="label-lg">About Business</span>
+            </button>
+            <button type="button" role="tab" id="tab-location" aria-selected="false" aria-controls="panel-location" data-tab="location" class="profile-tab inline-flex items-center gap-2 px-4 py-2 rounded-lg font-label text-label-lg bg-dark-surface-container-low text-dark-on-surface-variant border border-dark-outline/25 hover:text-dark-on-surface hover:bg-dark-surface-container whitespace-nowrap transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+              <span data-design-text-token="label-lg">Location</span>
+            </button>
+            <button type="button" role="tab" id="tab-contact" aria-selected="false" aria-controls="panel-contact" data-tab="contact" class="profile-tab inline-flex items-center gap-2 px-4 py-2 rounded-lg font-label text-label-lg bg-dark-surface-container-low text-dark-on-surface-variant border border-dark-outline/25 hover:text-dark-on-surface hover:bg-dark-surface-container whitespace-nowrap transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contact_phone</span>
+              <span data-design-text-token="label-lg">Contact</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB PANELS CONTAINER -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+        <!-- PANEL 1: OVERVIEW -->
+        <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" class="space-y-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left Column: Introduction & Highlights & Main Services -->
+            <div class="lg:col-span-8 space-y-6">
+              <!-- Business Introduction -->
+              <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface mb-3">Business Introduction</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty leading-relaxed">
+                  Godavari Coastal Kitchen is a family-run culinary destination in Kakinada celebrating the rich flavours of East Godavari and Konaseema cuisine. From daily banana leaf lunches to freshly prepared coastal seafood curries and full-scale event catering, the kitchen combines heritage recipes with clean, modern dining standards.
+                </p>
+              </div>
+
+              <!-- Business Highlights -->
+              <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface mb-4">Business Highlights</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex items-start gap-3 p-4 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                    <span class="material-symbols-outlined text-[22px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">eco</span>
+                    <div>
+                      <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Local Farm Sourcing</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty mt-1">Fresh coastal produce and single-origin spices from East Godavari farms.</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-3 p-4 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                    <span class="material-symbols-outlined text-[22px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+                    <div>
+                      <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">FSSAI Compliant</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty mt-1">Registered food business with verified public identity and hygiene standards.</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-3 p-4 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                    <span class="material-symbols-outlined text-[22px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">groups</span>
+                    <div>
+                      <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Family Dining &amp; Private Seating</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty mt-1">72-seat air-conditioned dining hall suitable for families and business lunches.</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-3 p-4 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                    <span class="material-symbols-outlined text-[22px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">celebration</span>
+                    <div>
+                      <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Regional Event Catering</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty mt-1">Custom menus for weddings, corporate gatherings, and family functions across Kakinada.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Main Services Preview -->
+              <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Main Services</h2>
+                  <button type="button" data-switch-tab="products" class="inline-flex items-center gap-1.5 font-label text-label-lg text-dark-tertiary hover:text-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded px-2 py-1">
+                    <span data-design-text-token="label-lg">Explore all products &amp; services</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="rounded-lg bg-dark-surface-container border border-dark-outline/25 overflow-hidden flex flex-col">
+                    <img src="images/image_2.png" alt="Godavari Banana Leaf Thali" class="w-full h-32 object-cover">
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+                      <div>
+                        <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Banana Leaf Thali</h3>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-balance mt-1">Traditional 12-item coastal Andhra lunch platter.</p>
+                      </div>
+                      <span data-design-text-token="label-lg" class="font-mono text-label-lg text-dark-secondary">₹320</span>
+                    </div>
+                  </div>
+                  <div class="rounded-lg bg-dark-surface-container border border-dark-outline/25 overflow-hidden flex flex-col">
+                    <img src="images/image_3.png" alt="Kakinada Prawn Roast" class="w-full h-32 object-cover">
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+                      <div>
+                        <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Kakinada Prawn Roast</h3>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-balance mt-1">Slow-roasted coastal prawns in signature spice blend.</p>
+                      </div>
+                      <span data-design-text-token="label-lg" class="font-mono text-label-lg text-dark-secondary">₹480</span>
+                    </div>
+                  </div>
+                  <div class="rounded-lg bg-dark-surface-container border border-dark-outline/25 overflow-hidden flex flex-col">
+                    <img src="images/image_4.png" alt="Event &amp; Corporate Catering" class="w-full h-32 object-cover">
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+                      <div>
+                        <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Event Catering</h3>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-1">Full-service coastal buffet for 50 to 500 guests.</p>
+                      </div>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Quote on request</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Business Operating Information & Quick Location -->
+            <div class="lg:col-span-4 space-y-6">
+              <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface mb-4">Operating Information</h2>
+                <dl class="space-y-4">
+                  <div class="flex items-start justify-between gap-3 pb-3 border-b border-dark-outline/20">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Status</dt>
+                    <dd class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success text-on-success">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Open Today</span>
+                    </dd>
+                  </div>
+                  <div class="pb-3 border-b border-dark-outline/20">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Business Hours</dt>
+                    <dd data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface mt-1">Monday – Sunday: 11:00 AM – 10:30 PM</dd>
+                  </div>
+                  <div class="pb-3 border-b border-dark-outline/20">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Service Modes</dt>
+                    <dd data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface mt-1">Dine-In, Takeaway, Local Delivery, Event Catering</dd>
+                  </div>
+                  <div class="pb-3 border-b border-dark-outline/20">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Accepted Payments</dt>
+                    <dd data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface mt-1">UPI, Debit &amp; Credit Cards, Cash</dd>
+                  </div>
+                  <div>
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Facility Notes</dt>
+                    <dd data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface mt-1">Dedicated customer parking &amp; wheelchair accessible entrance</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <!-- Quick Location & Contact Card -->
+              <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-4">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Visit or Reach Out</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                  Door No. 4-12-8, Main Road, Suryaraopeta, Kakinada, East Godavari, Andhra Pradesh 533001
+                </p>
+                <div class="flex flex-col gap-2.5">
+                  <button type="button" data-switch-tab="location" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-dark-outline/35 bg-dark-surface-container text-dark-on-surface font-label text-label-lg hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">directions</span>
+                    <span data-design-text-token="label-lg">View Location &amp; Directions</span>
+                  </button>
+                  <button type="button" class="open-enquiry-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+                    <span data-design-text-token="label-lg">Send Business Enquiry</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 2: PRODUCTS AND SERVICES -->
+        <section id="panel-products" role="tabpanel" aria-labelledby="tab-products" hidden class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Products and Services</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty mt-1">
+                Explore signature dishes, takeaway packs, and catering services offered by Godavari Coastal Kitchen.
+              </p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Showing 4 offerings</span>
+          </div>
+
+          <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Rendered by JS from public offerings array -->
+          </div>
+        </section>
+
+        <!-- PANEL 3: ABOUT BUSINESS -->
+        <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden class="space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-5">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">About Godavari Coastal Kitchen</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty leading-relaxed">
+                Founded in 2018 in the heart of Kakinada, Godavari Coastal Kitchen began as a neighbourhood dining room focused on preserving authentic East Godavari coastal recipes. Over the years, the business has grown to serve daily dine-in guests, regional takeaway orders, and bespoke catering for community celebrations and corporate events across the Godavari districts.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty leading-relaxed">
+                Every dish is prepared fresh to order using traditional stone-ground spice blends, locally harvested rice varieties, and responsibly sourced seafood from Kakinada&#39;s coastal fisheries.
+              </p>
+              <div class="p-4 rounded-lg bg-dark-surface-container border border-dark-outline/25 flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">shield</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                  This public profile displays only verified, business-authorized customer information. Confidential financial filings and internal records are never shown on public pages.
+                </p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface mb-4">Public Business Details</h3>
+              <dl class="space-y-4">
+                <div class="pb-3 border-b border-dark-outline/20">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Industry</dt>
+                  <dd data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface mt-0.5">Restaurants, Food &amp; Hospitality</dd>
+                </div>
+                <div class="pb-3 border-b border-dark-outline/20">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Year Established</dt>
+                  <dd data-design-text-token="body-md" class="font-mono text-body-md text-dark-on-surface mt-0.5">2018</dd>
+                </div>
+                <div class="pb-3 border-b border-dark-outline/20">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Public Business Address</dt>
+                  <dd data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface mt-0.5">Door No. 4-12-8, Main Road, Suryaraopeta, Kakinada, East Godavari, Andhra Pradesh 533001</dd>
+                </div>
+                <div>
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Authorized Contact</dt>
+                  <dd data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface mt-0.5">+91 884 236 4810 • hello@godavaricoastal.in</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 4: LOCATION -->
+        <section id="panel-location" role="tabpanel" aria-labelledby="tab-location" hidden class="space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Map Preview Card -->
+            <div class="lg:col-span-7 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 overflow-hidden flex flex-col">
+              <div class="p-4 border-b border-dark-outline/20 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">location_on</span>
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Map Preview — Kakinada, Andhra Pradesh</h2>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">16.9891° N, 82.2475° E</span>
+              </div>
+              <div class="relative h-72 sm:h-80 bg-dark-surface-container flex items-center justify-center p-6">
+                <!-- Stylized dark vector map grid -->
+                <svg viewBox="0 0 600 320" class="w-full h-full rounded-lg border border-dark-outline/25 bg-dark-surface" role="img" aria-label="Stylized map showing Godavari Coastal Kitchen in Suryaraopeta, Kakinada">
+                  <defs>
+                    <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#19C8F2" stroke-opacity="0.1" stroke-width="1"></path>
+                    </pattern>
+                  </defs>
+                  <rect width="600" height="320" fill="url(#map-grid)"></rect>
+                  <!-- Roads -->
+                  <path d="M 0 180 Q 180 165 320 170 T 600 140" fill="none" stroke="#0877D1" stroke-opacity="0.45" stroke-width="6"></path>
+                  <path d="M 280 0 L 295 320" fill="none" stroke="#19C8F2" stroke-opacity="0.28" stroke-width="4"></path>
+                  <path d="M 110 40 L 490 280" fill="none" stroke="#19C8F2" stroke-opacity="0.18" stroke-width="2.5"></path>
+                  <!-- Bay of Bengal coastline hint -->
+                  <path d="M 490 0 Q 520 150 470 320 L 600 320 L 600 0 Z" fill="#0877D1" fill-opacity="0.14"></path>
+                  <!-- Pin -->
+                  <circle cx="292" cy="168" r="24" fill="#19C8F2" fill-opacity="0.18"></circle>
+                  <circle cx="292" cy="168" r="10" fill="#0877D1" stroke="#F4F8FF" stroke-width="2.5"></circle>
+                  <!-- Labels -->
+                  <rect x="310" y="138" width="185" height="34" rx="6" fill="#082B5B" stroke="#19C8F2" stroke-opacity="0.5"></rect>
+                  <text x="322" y="159" fill="#F4F8FF" font-size="12" font-family="Commissioner, sans-serif" font-weight="600">Godavari Coastal Kitchen</text>
+                  <text x="145" y="155" fill="#AFC3DC" font-size="11" font-family="Commissioner, sans-serif">Main Road, Suryaraopeta</text>
+                  <text x="512" y="190" fill="#65DFFF" font-size="10" font-family="Commissioner, sans-serif">Kakinada Coast</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Address & Directions -->
+            <div class="lg:col-span-5 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Business Address</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">
+                  Door No. 4-12-8, Main Road, Suryaraopeta<br>
+                  Kakinada, East Godavari District<br>
+                  Andhra Pradesh — 533001
+                </p>
+                <div class="space-y-2 pt-2 border-t border-dark-outline/20">
+                  <div class="flex items-center gap-2 text-dark-on-surface-variant">
+                    <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">signpost</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Landmark: Near Bhanugudi Junction</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-dark-on-surface-variant">
+                    <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">local_parking</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">On-site two-wheeler &amp; car parking available</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-3">
+                <a href="https://maps.google.com/?q=16.9891,82.2475" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions</span>
+                  <span data-design-text-token="label-lg">Get Directions</span>
+                </a>
+                <button id="copy-address-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-dark-outline/35 bg-dark-surface-container text-dark-on-surface font-label text-label-lg hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-lg">Copy Address</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 5: CONTACT -->
+        <section id="panel-contact" role="tabpanel" aria-labelledby="tab-contact" hidden class="space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-5 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-5">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Contact Information</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                Reach out directly for table reservations, takeaway orders, or catering enquiries.
+              </p>
+
+              <div class="space-y-4 pt-2">
+                <div class="flex items-start gap-3 p-3.5 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                  <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">call</span>
+                  <div>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Phone Number</p>
+                    <a href="tel:+918842364810" data-design-text-token="body-md" class="font-mono text-body-md text-dark-on-surface hover:text-dark-secondary">+91 884 236 4810</a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3 p-3.5 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                  <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">mail</span>
+                  <div>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Email Address</p>
+                    <a href="mailto:hello@godavaricoastal.in" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface hover:text-dark-secondary">hello@godavaricoastal.in</a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3 p-3.5 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                  <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">language</span>
+                  <div>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Website</p>
+                    <a href="https://godavaricoastal.in" target="_blank" rel="noopener noreferrer" data-design-text-token="body-md" class="font-body text-body-md text-dark-tertiary hover:text-dark-secondary">https://godavaricoastal.in</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Business Enquiry Form Card -->
+            <div class="lg:col-span-7 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-5">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Business Enquiry</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-0.5">Send a message directly to the business team.</p>
+                </div>
+                <button type="button" class="open-enquiry-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-dark-outline/35 bg-dark-surface-container text-dark-on-surface font-label text-label-sm hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">open_in_new</span>
+                  <span data-design-text-token="label-sm">Quick Modal</span>
+                </button>
+              </div>
+
+              <form id="inline-enquiry-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="inline-name" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1.5">Your Name</label>
+                    <input id="inline-name" type="text" required value="Sai Kiran" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  </div>
+                  <div>
+                    <label for="inline-phone" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1.5">Phone or Email</label>
+                    <input id="inline-phone" type="text" required placeholder="+91 98480 00000" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-sm px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  </div>
+                </div>
+                <div>
+                  <label for="inline-topic" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1.5">Enquiry Type</label>
+                  <select id="inline-topic" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <option value="Table Reservation">Table Reservation</option>
+                    <option value="Event Catering Quote">Event Catering Quote</option>
+                    <option value="Bulk Takeaway Order">Bulk Takeaway Order</option>
+                    <option value="General Business Enquiry">General Business Enquiry</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="inline-msg" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1.5">Message</label>
+                  <textarea id="inline-msg" rows="3" required placeholder="Share your preferred date, guest count, or question..." class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-sm px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary"></textarea>
+                </div>
+                <div class="flex items-center justify-end">
+                  <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                    <span data-design-text-token="label-lg">Business Enquiry</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-dark-outline/25 bg-dark-surface-container-low py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">© 2026 LBI — Local Business Investor. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">Andhra Pradesh Regional Launch</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- PRODUCT / SERVICE DETAILS MODAL -->
+  <div id="product-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-dark-surface/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="w-full max-w-lg rounded-xl bg-dark-surface-container border border-dark-outline/40 shadow-2xl overflow-hidden">
+      <div class="relative h-52 bg-dark-surface-container-low">
+        <img id="pm-img" src="images/image_2.png" alt class="w-full h-full object-cover">
+        <button id="pm-close" type="button" aria-label="Close details modal" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-dark-surface/85 text-dark-on-surface flex items-center justify-center hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 id="pm-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface"></h3>
+            <p id="pm-availability" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary mt-1"></p>
+          </div>
+          <span id="pm-price" data-design-text-token="title-md" class="font-mono text-title-md text-dark-on-surface shrink-0"></span>
+        </div>
+        <p id="pm-desc" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty"></p>
+        <div class="pt-3 border-t border-dark-outline/20 flex items-center justify-end gap-3">
+          <button id="pm-enquire" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-lg">Enquire About This</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUSINESS ENQUIRY MODAL -->
+  <div id="enquiry-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-dark-surface/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="em-title">
+    <div class="w-full max-w-md rounded-xl bg-dark-surface-container border border-dark-outline/40 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="em-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Business Enquiry</h3>
+        <button id="em-close" type="button" aria-label="Close enquiry modal" class="w-8 h-8 rounded-full bg-dark-surface-container-low text-dark-on-surface flex items-center justify-center hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Send an enquiry directly to Godavari Coastal Kitchen.</p>
+      <form id="modal-enquiry-form" class="space-y-3.5">
+        <div>
+          <label for="em-name" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Your Name</label>
+          <input id="em-name" type="text" required value="Sai Kiran" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+        </div>
+        <div>
+          <label for="em-contact" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Phone or Email</label>
+          <input id="em-contact" type="text" required placeholder="+91 98480 00000" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+        </div>
+        <div>
+          <label for="em-msg" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Message</label>
+          <textarea id="em-msg" rows="3" required placeholder="How can Godavari Coastal Kitchen help you?" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button id="em-cancel" type="button" class="px-4 py-2 rounded-lg border border-dark-outline/35 text-dark-on-surface font-label text-label-lg hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">Send Enquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-lg bg-dark-surface-container border border-dark-secondary/60 text-dark-on-surface shadow-xl">
+    <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" data-design-text-token="body-sm" class="font-label text-body-sm"></span>
+  </div>
+
+  <script data-stitch-original-script="9b1f49e0c04aa7a2===../../images/prod_coastal_thali.jpg|||b67a76f1f7f7d184===../../images/prod_prawn_curry.jpg|||7f0115d2224dcedf===../../images/prod_catering_platter.jpg|||7e02b1e6bbf62dfb===../../images/biz_godavari_spice.jpg">
+    (function () {
+      // Profile & Mobile Menus
+      var profileBtn = document.getElementById('profile-menu-btn');
+      var profileDropdown = document.getElementById('profile-dropdown');
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+
+      profileBtn.addEventListener('click', function () {
+        var expanded = profileBtn.getAttribute('aria-expanded') === 'true';
+        profileBtn.setAttribute('aria-expanded', String(!expanded));
+        if (expanded) profileDropdown.setAttribute('hidden', '');
+        else profileDropdown.removeAttribute('hidden');
+      });
+
+      mobileBtn.addEventListener('click', function () {
+        var expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+        mobileBtn.setAttribute('aria-expanded', String(!expanded));
+        if (expanded) mobileMenu.setAttribute('hidden', '');
+        else mobileMenu.removeAttribute('hidden');
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!profileBtn.contains(e.target) && !profileDropdown.contains(e.target)) {
+          profileBtn.setAttribute('aria-expanded', 'false');
+          profileDropdown.setAttribute('hidden', '');
+        }
+      });
+
+      // Toast helper
+      var toast = document.getElementById('toast');
+      var toastMsg = document.getElementById('toast-msg');
+      var toastTimer = null;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.removeAttribute('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.setAttribute('hidden', ''); }, 3000);
+      }
+
+      // Tabs
+      var tabs = document.querySelectorAll('.profile-tab');
+      var panels = {
+        overview: document.getElementById('panel-overview'),
+        products: document.getElementById('panel-products'),
+        about: document.getElementById('panel-about'),
+        location: document.getElementById('panel-location'),
+        contact: document.getElementById('panel-contact')
+      };
+
+      function activateTab(tabKey) {
+        tabs.forEach(function (t) {
+          var isSelected = t.getAttribute('data-tab') === tabKey;
+          t.setAttribute('aria-selected', String(isSelected));
+          if (isSelected) {
+            t.className = 'profile-tab inline-flex items-center gap-2 px-4 py-2 rounded-lg font-label text-label-lg bg-dark-primary text-dark-on-primary whitespace-nowrap transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+          } else {
+            t.className = 'profile-tab inline-flex items-center gap-2 px-4 py-2 rounded-lg font-label text-label-lg bg-dark-surface-container-low text-dark-on-surface-variant border border-dark-outline/25 hover:text-dark-on-surface hover:bg-dark-surface-container whitespace-nowrap transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+          }
+        });
+        Object.keys(panels).forEach(function (key) {
+          if (key === tabKey) panels[key].removeAttribute('hidden');
+          else panels[key].setAttribute('hidden', '');
+        });
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          activateTab(t.getAttribute('data-tab'));
+        });
+      });
+
+      document.querySelectorAll('[data-switch-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activateTab(btn.getAttribute('data-switch-tab'));
+          window.scrollTo({ top: 260, behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('header-contact-btn').addEventListener('click', function () {
+        activateTab('contact');
+        window.scrollTo({ top: 260, behavior: 'smooth' });
+      });
+
+      document.getElementById('share-profile-btn').addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(window.location.href).catch(function () {});
+        }
+        showToast('Public profile link copied to clipboard.');
+      });
+
+      document.getElementById('copy-address-btn').addEventListener('click', function () {
+        var addr = 'Door No. 4-12-8, Main Road, Suryaraopeta, Kakinada, East Godavari, Andhra Pradesh 533001';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addr).catch(function () {});
+        }
+        showToast('Business address copied.');
+      });
+
+      // Products & Services Data
+      var offerings = [
+        {
+          id: 'thali',
+          name: 'Godavari Banana Leaf Thali',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCn_1NWzlLIeVcVmsdYVAobmLS1XwgftC_RA2nuakvF01UbAXuD3gE0LYBmsb7RYpP5TDHyYw7AEcGxzLYwZbwruMEf9pjOIP_S0Y4fRMsB3m2N4-CEA6DJb2LppjW2ErEW_uVuw4ZYRbkLblR_vCyh84OUZiPdH1VVM12lWxSF67D3zpsZ_HCc2a5RzaxUzGInKDC9C8eT3vM47tQlGYdLV5tfvyynsRPalaA6T3RnQXWgBNZIbxAClf5orbY',
+          desc: 'Traditional 12-item coastal Andhra lunch featuring steamed rice, gongura pappu, fish pulusu, spiced prawns, sambar, curd, and crisp papad.',
+          price: '₹320',
+          availability: 'Available Daily (11:30 AM – 3:30 PM)'
+        },
+        {
+          id: 'prawns',
+          name: 'Kakinada Spiced Prawn Roast',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrA0CC77bW1Gz1p7Gen6jjUJtcArVf2bLdpOTop0fop8EJ4H5DoRX4hPpGXdhdoTAnjU3ZjC_AO7P8jo_8yFtzQ00_u0apLIDRGHZYMZLyPiB91Bu7h4f4vUQ-xzgA0pvMzu0TByqj2b2vF-I31vxYy234oDgfd5ZxAXM4aSLQbC7TBhkXnBQYq4DKq3QvnrCQLc4cki9hBCWCY0zonE-cPXMoZyv_KwYgCFLKDGYcJECzLZoRT9CLX-few',
+          desc: 'Freshly caught coastal prawns slow-roasted with curry leaves, green chillies, and house-ground East Godavari spice masala.',
+          price: '₹480',
+          availability: 'Available Daily (Dine-In & Takeaway)'
+        },
+        {
+          id: 'catering',
+          name: 'Custom Event & Wedding Catering',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBj0B8H45LHxaxkhdJYQmiTBfBiyD-bgBahnonjQK8w_6Xo_IJ0g9C_a8w3yajYXURwMa55_qBgzT5F3HVdFwmLAj7iwdVBKZZvRMUkv5xeBupPSOrXRPHTNjZcOzNkO-Yy1nyEmjdi5LB1AYjeF3ZO_9p8auJWs1CAtOHgHP89sbkNxmbC6NCmEIsj6pSNxs7rr6slSMWcm7SWnWgrgZXxxhs-sOGHwRZTx6KSMHREW1gtwL9bSfsYhWka-gKXYsM',
+          desc: 'Full-service coastal Andhra buffet catering for weddings, housewarmings, and corporate events for 50 to 500 guests.',
+          price: null,
+          availability: 'By Advance Booking'
+        },
+        {
+          id: 'spice',
+          name: 'House-Blend Coastal Spice & Pickle Pack',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDV2BuCi3JCDMR_8g5BN3OTuixZZ_O8zjaGodZjj8hZrJjIrP7eNzt73ivRkKvKShfJqdDdY5SguYpjBvS4ddsl0YzO0AUkvHFqV8gbo7-2xVbQJzTP8VBcQZr49TUoMMo10psM0upXuPMv-HlkAE7ut6PgDGNyacUKeExGxCZ2tYvo4qk10qONf7Bp_wlKuKNPrZwrYkoZAzqM-lafL7h5QngpHv7CadCpS2aIvh2rUDHpaSVLYmOKhwdFYZ8',
+          desc: 'Take-home gift box of Godavari prawn pickle, avakaya mango pickle, and roasted coastal curry powder.',
+          price: '₹650',
+          availability: 'In Stock at Counter'
+        }
+      ];
+
+      var productsGrid = document.getElementById('products-grid');
+      var productModal = document.getElementById('product-modal');
+      var pmImg = document.getElementById('pm-img');
+      var pmTitle = document.getElementById('pm-title');
+      var pmPrice = document.getElementById('pm-price');
+      var pmAvail = document.getElementById('pm-availability');
+      var pmDesc = document.getElementById('pm-desc');
+
+      offerings.forEach(function (item) {
+        var card = document.createElement('article');
+        card.className = 'rounded-xl bg-dark-surface-container-low border border-dark-outline/30 overflow-hidden flex flex-col';
+
+        var priceHtml = item.price
+          ? '<span data-design-text-token="title-md" class="font-mono text-title-md text-dark-secondary">' + item.price + '</span>'
+          : '<span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Price on request</span>';
+
+        var availHtml = item.availability
+          ? '<p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-tertiary">' + item.availability + '</p>'
+          : '';
+
+        card.innerHTML =
+          '<img src="' + item.img + '" alt="' + item.name + '" class="w-full h-44 object-cover" />' +
+          '<div class="p-5 flex-1 flex flex-col justify-between gap-4">' +
+            '<div class="space-y-2">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">' + item.name + '</h3>' +
+              '</div>' +
+              availHtml +
+              '<p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">' + item.desc + '</p>' +
+            '</div>' +
+            '<div class="pt-3 border-t border-dark-outline/20 flex items-center justify-between gap-3">' +
+              priceHtml +
+              '<button type="button" data-offer-id="' + item.id + '" class="view-offer-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-dark-surface-container border border-dark-outline/35 text-dark-on-surface font-label text-label-sm hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-dark-secondary">' +
+                '<span data-design-text-token="label-sm">View Details</span>' +
+              '</button>' +
+            '</div>' +
+          '</div>';
+        productsGrid.appendChild(card);
+      });
+
+      productsGrid.addEventListener('click', function (e) {
+        var btn = e.target.closest('.view-offer-btn');
+        if (!btn) return;
+        var id = btn.getAttribute('data-offer-id');
+        var item = offerings.find(function (o) { return o.id === id; });
+        if (!item) return;
+        pmImg.src = item.img;
+        pmImg.alt = item.name;
+        pmTitle.textContent = item.name;
+        pmPrice.textContent = item.price ? item.price : 'Quote on request';
+        pmAvail.textContent = item.availability || '';
+        pmDesc.textContent = item.desc;
+        productModal.removeAttribute('hidden');
+      });
+
+      document.getElementById('pm-close').addEventListener('click', function () {
+        productModal.setAttribute('hidden', '');
+      });
+
+      // Enquiry Modal
+      var enquiryModal = document.getElementById('enquiry-modal');
+      function openEnquiryModal() {
+        enquiryModal.removeAttribute('hidden');
+      }
+      document.querySelectorAll('.open-enquiry-btn').forEach(function (btn) {
+        btn.addEventListener('click', openEnquiryModal);
+      });
+      document.getElementById('pm-enquire').addEventListener('click', function () {
+        productModal.setAttribute('hidden', '');
+        document.getElementById('em-msg').value = 'Enquiring about: ' + pmTitle.textContent;
+        openEnquiryModal();
+      });
+      document.getElementById('em-close').addEventListener('click', function () {
+        enquiryModal.setAttribute('hidden', '');
+      });
+      document.getElementById('em-cancel').addEventListener('click', function () {
+        enquiryModal.setAttribute('hidden', '');
+      });
+
+      document.getElementById('modal-enquiry-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        enquiryModal.setAttribute('hidden', '');
+        showToast('Your enquiry has been sent to Godavari Coastal Kitchen.');
+      });
+
+      document.getElementById('inline-enquiry-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('inline-msg').value = '';
+        showToast('Your enquiry has been sent to Godavari Coastal Kitchen.');
+      });
+    })();
+  </script>
+
+
+</body></html>

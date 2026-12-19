@@ -1,0 +1,1142 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Businesses — LBI Investor Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE/TABLET SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/75 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (LBI Investor Portal Shell) -->
+    <aside id="app-sidebar" aria-label="Investor Portal Navigation" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 lg:static lg:z-auto shrink-0 min-h-[1024px] bg-dark-surface-container-low border-r border-dark-outline/25 flex flex-col transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-5 flex items-center justify-between border-b border-dark-outline/25 shrink-0">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Investor Portal</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" aria-label="Sidebar Menu" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../investor-dashboard/InvestorDashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#discover-top" aria-current="page" class="flex items-center gap-2.5 px-3 py-2 rounded bg-dark-surface-container border border-dark-secondary/40 text-dark-tertiary font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+          <span>Discover Businesses</span>
+        </a>
+        <a href="../investor-dashboard/InvestorDashboard.html#watchlist-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+          <span>Watchlist</span>
+        </a>
+        <a href="../investor-dashboard/InvestorDashboard.html#activity-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+          <span>Investment Applications</span>
+        </a>
+        <a href="../investor-dashboard/InvestorDashboard.html#portfolio-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pie_chart</span>
+          <span>Portfolio</span>
+        </a>
+        <a href="../investor-dashboard/InvestorDashboard.html#performance-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+          <span>Transaction History</span>
+        </a>
+        <a href="../investor-dashboard/InvestorDashboard.html#ai-insights-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Investor Analyst</span>
+        </a>
+        <a href="../investor-dashboard/InvestorDashboard.html#risk-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">summarize</span>
+          <span>Reports</span>
+        </a>
+        <a href="../investor-dashboard/InvestorDashboard.html#activity-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          <span>Notifications</span>
+        </a>
+        <a href="../investor-profile/InvestorProfile.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline/25">
+        <div class="px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface shrink-0 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+
+            <a href="../lbi-landing/LbiLandingPage.html#home" class="lg:hidden flex items-center gap-2 shrink-0">
+              <div class="w-8 h-8 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                  <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+                </svg>
+              </div>
+              <span class="font-headline text-title-md text-dark-on-surface">LBI</span>
+            </a>
+
+            <div class="relative hidden md:block w-72 lg:w-80">
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="topbar-search" type="search" placeholder="Quick jump to business..." class="w-full rounded border border-dark-outline/35 bg-dark-surface-container-low pl-9 pr-3 py-2 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-dark-secondary"></span>
+              </button>
+              <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-72 rounded-lg bg-dark-surface-container border border-dark-outline/40 p-3 shadow-lg z-50 flex flex-col gap-2">
+                <span class="font-headline text-label-lg text-dark-on-surface">Notifications</span>
+                <div class="rounded bg-dark-surface p-2.5 text-body-sm font-body text-dark-on-surface-variant">
+                  Coastal Agro Processing published Q2 FY27 audited financial disclosures.
+                </div>
+              </div>
+            </div>
+
+            <a href="../contact-lbi/ContactLbi.html" aria-label="Help" class="inline-flex items-center justify-center w-9 h-9 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+            </a>
+
+            <div class="relative">
+              <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="w-6 h-6 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm flex items-center justify-center">VR</span>
+                <span class="hidden sm:inline font-label text-label-sm">Venkata Ramana</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-lg bg-dark-surface-container border border-dark-outline/40 p-2 shadow-lg z-50 flex flex-col gap-1">
+                <a href="../investor-profile/InvestorProfile.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">Investor Profile</a>
+                <a href="../kyc-verification-status/KycVerificationStatus.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">KYC Verification</a>
+                <a href="../login-selection/LoginSelection.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN WORKSPACE -->
+      <main id="discover-top" class="flex-1 px-4 sm:px-6 py-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- PAGE HEADER & SEARCH SECTION -->
+        <section class="rounded-xl bg-dark-surface-container border border-dark-outline/35 p-5 sm:p-6 flex flex-col gap-5">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div class="flex flex-col gap-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-md text-dark-on-surface">Discover Businesses</h1>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-dark-surface border border-dark-secondary/60 font-mono text-label-sm text-dark-tertiary">DEMO DATA</span>
+              </div>
+              <p class="font-body text-body-sm text-dark-on-surface-variant text-balance">
+                Explore local businesses, understand their financial performance, and research potential opportunities.
+              </p>
+            </div>
+
+            <!-- View State Preview Controls -->
+            <div class="flex flex-wrap items-center gap-2 shrink-0" role="group" aria-label="Preview state">
+              <span class="font-label text-label-sm text-dark-on-surface-variant mr-1">State:</span>
+              <button type="button" data-state-btn="results" class="state-preview-btn px-2.5 py-1.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">Results</button>
+              <button type="button" data-state-btn="loading" class="state-preview-btn px-2.5 py-1.5 rounded border border-dark-outline/35 bg-dark-surface text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">Loading</button>
+              <button type="button" data-state-btn="empty" class="state-preview-btn px-2.5 py-1.5 rounded border border-dark-outline/35 bg-dark-surface text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">No Results</button>
+            </div>
+          </div>
+
+          <!-- Large Search Bar -->
+          <form id="discovery-search-form" class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="main-search-input" type="search" placeholder="Search by business name, industry, or location (e.g. Agro, Visakhapatnam, Solar)..." class="w-full rounded-lg border border-dark-outline/40 bg-dark-surface pl-11 pr-4 py-3 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+            </div>
+            <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 shrink-0 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+              <span>Search</span>
+            </button>
+          </form>
+
+          <!-- Recently Searched Businesses -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Recently searched:</span>
+            <button type="button" data-quick-search="Coastal Agro Processing" class="quick-search-chip px-2.5 py-1 rounded-full border border-dark-outline/30 bg-dark-surface-container-low hover:border-dark-secondary/60 font-label text-label-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Coastal Agro Processing</button>
+            <button type="button" data-quick-search="Visakhapatnam" class="quick-search-chip px-2.5 py-1 rounded-full border border-dark-outline/30 bg-dark-surface-container-low hover:border-dark-secondary/60 font-label text-label-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Visakhapatnam</button>
+            <button type="button" data-quick-search="Renewable Energy" class="quick-search-chip px-2.5 py-1 rounded-full border border-dark-outline/30 bg-dark-surface-container-low hover:border-dark-secondary/60 font-label text-label-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Renewable Energy</button>
+            <button type="button" data-quick-search="Guntur" class="quick-search-chip px-2.5 py-1 rounded-full border border-dark-outline/30 bg-dark-surface-container-low hover:border-dark-secondary/60 font-label text-label-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Guntur</button>
+          </div>
+        </section>
+
+        <!-- DISCOVERY WORKSPACE: FILTER SIDEBAR + RESULTS -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+          <!-- FILTER SIDEBAR -->
+          <aside aria-label="Business Filters" class="xl:col-span-3 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-dark-outline/25">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">tune</span>
+                <h2 class="font-headline text-title-md text-dark-on-surface">Research Filters</h2>
+              </div>
+              <button id="mobile-filter-toggle" type="button" class="xl:hidden font-label text-label-sm text-dark-tertiary hover:underline focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded px-1">
+                Toggle
+              </button>
+            </div>
+
+            <div id="filter-fields-wrap" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-3.5">
+              <div class="flex flex-col gap-1">
+                <label for="filter-industry" class="font-label text-label-sm text-dark-on-surface-variant">Industry</label>
+                <select id="filter-industry" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value>All Industries</option>
+                  <option value="Agro Processing">Agro Processing</option>
+                  <option value="Cold Chain &amp; Logistics">Cold Chain &amp; Logistics</option>
+                  <option value="Agro Exports">Agro Exports</option>
+                  <option value="Renewable Energy">Renewable Energy</option>
+                  <option value="Marine &amp; Aquaculture">Marine &amp; Aquaculture</option>
+                  <option value="Healthcare &amp; Diagnostics">Healthcare &amp; Diagnostics</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="flex flex-col gap-1">
+                  <label for="filter-state" class="font-label text-label-sm text-dark-on-surface-variant">State</label>
+                  <select id="filter-state" class="rounded border border-dark-outline/35 bg-dark-surface px-2.5 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                    <option value>All States</option>
+                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                    <option value="Telangana">Telangana</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="filter-city" class="font-label text-label-sm text-dark-on-surface-variant">City</label>
+                  <select id="filter-city" class="rounded border border-dark-outline/35 bg-dark-surface px-2.5 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                    <option value>All Cities</option>
+                    <option value="Kakinada">Kakinada</option>
+                    <option value="Visakhapatnam">Visakhapatnam</option>
+                    <option value="Guntur">Guntur</option>
+                    <option value="Bhimavaram">Bhimavaram</option>
+                    <option value="Tirupati">Tirupati</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="filter-stage" class="font-label text-label-sm text-dark-on-surface-variant">Business Stage</label>
+                <select id="filter-stage" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value>All Stages</option>
+                  <option value="Early Growth">Early Growth</option>
+                  <option value="Established">Established</option>
+                  <option value="Expansion">Expansion</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="filter-revenue" class="font-label text-label-sm text-dark-on-surface-variant">Revenue Range (Annual)</label>
+                <select id="filter-revenue" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value>Any Revenue</option>
+                  <option value="1-5">₹1 Cr – ₹5 Cr</option>
+                  <option value="5-15">₹5 Cr – ₹15 Cr</option>
+                  <option value="not-disclosed">Not Disclosed</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="filter-profitability" class="font-label text-label-sm text-dark-on-surface-variant">Profitability Status</label>
+                <select id="filter-profitability" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value>All Statuses</option>
+                  <option value="Profitable">Profitable</option>
+                  <option value="Break-even">Break-even</option>
+                  <option value="Not Disclosed">Not Disclosed</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="filter-funding" class="font-label text-label-sm text-dark-on-surface-variant">Funding Requirement</label>
+                <select id="filter-funding" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value>Any Amount</option>
+                  <option value="under-75l">Under ₹75 Lakh</option>
+                  <option value="75l-2cr">₹75 Lakh – ₹2 Cr</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="filter-verification" class="font-label text-label-sm text-dark-on-surface-variant">Verification Status</label>
+                <select id="filter-verification" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value>All Verification Levels</option>
+                  <option value="Verified">KYC &amp; Financials Verified</option>
+                  <option value="Registration Verified">Registration Verified</option>
+                  <option value="Under Review">Under Review</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="filter-growth" class="font-label text-label-sm text-dark-on-surface-variant">Growth Indicators</label>
+                <select id="filter-growth" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value>Any Growth Profile</option>
+                  <option value="15-plus">Revenue Growth &gt; 15% YoY</option>
+                  <option value="export">Export-Oriented</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="filter-disclosure" class="font-label text-label-sm text-dark-on-surface-variant">Financial Info Availability</label>
+                <select id="filter-disclosure" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value>All Disclosure Tiers</option>
+                  <option value="Audited Statements">Audited Statements</option>
+                  <option value="Provisional Statements">Provisional Statements</option>
+                  <option value="Limited Disclosures">Limited Disclosures</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 pt-2 border-t border-dark-outline/25">
+              <button id="apply-filters-btn" type="button" class="flex-1 px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                Apply Filters
+              </button>
+              <button id="clear-filters-btn" type="button" class="px-3.5 py-2 rounded border border-dark-outline/35 bg-dark-surface text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                Clear Filters
+              </button>
+            </div>
+          </aside>
+
+          <!-- RESULTS AREA -->
+          <section aria-label="Business Discovery Results" class="xl:col-span-9 flex flex-col gap-4 min-w-0">
+
+            <!-- Results Toolbar -->
+            <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="results-count-label" class="font-headline text-title-md text-dark-on-surface">Showing 6 of 6 businesses</span>
+                  <span class="font-mono text-label-sm text-dark-tertiary">DEMO DATA</span>
+                </div>
+                <p class="font-body text-label-sm text-dark-on-surface-variant text-balance">
+                  Metrics reflect disclosed records only. Undisclosed figures are marked <span class="text-dark-on-surface">Not Disclosed</span>.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <div class="flex items-center gap-2">
+                  <label for="sort-select" class="font-label text-label-sm text-dark-on-surface-variant">Sort:</label>
+                  <select id="sort-select" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-1.5 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                    <option value="recent">Recently Added</option>
+                    <option value="name">Business Name (A–Z)</option>
+                    <option value="growth">Revenue Growth (Disclosed)</option>
+                    <option value="funding">Funding Requirement</option>
+                  </select>
+                </div>
+
+                <div class="inline-flex rounded border border-dark-outline/35 bg-dark-surface p-0.5" role="group" aria-label="Layout view">
+                  <button id="view-grid-btn" type="button" aria-label="Grid view" aria-pressed="true" class="p-1.5 rounded bg-dark-primary text-dark-on-primary focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+                  </button>
+                  <button id="view-list-btn" type="button" aria-label="List view" aria-pressed="false" class="p-1.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_list</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Filter Chips -->
+            <div id="active-chips-bar" hidden class="flex flex-wrap items-center gap-2"></div>
+
+            <!-- RESULTS CONTAINER -->
+            <div id="results-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+            <!-- LOADING SKELETONS STATE -->
+            <div id="loading-skeletons" hidden class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-label="Loading business results">
+              <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col gap-4 animate-pulse">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-lg bg-dark-surface-container"></div>
+                  <div class="flex-1 flex flex-col gap-2">
+                    <div class="h-4 w-44 rounded bg-dark-surface-container"></div>
+                    <div class="h-3 w-32 rounded bg-dark-surface-container"></div>
+                  </div>
+                </div>
+                <div class="h-10 w-full rounded bg-dark-surface-container"></div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="h-14 rounded bg-dark-surface-container"></div>
+                  <div class="h-14 rounded bg-dark-surface-container"></div>
+                  <div class="h-14 rounded bg-dark-surface-container"></div>
+                  <div class="h-14 rounded bg-dark-surface-container"></div>
+                </div>
+              </div>
+              <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col gap-4 animate-pulse">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-lg bg-dark-surface-container"></div>
+                  <div class="flex-1 flex flex-col gap-2">
+                    <div class="h-4 w-48 rounded bg-dark-surface-container"></div>
+                    <div class="h-3 w-28 rounded bg-dark-surface-container"></div>
+                  </div>
+                </div>
+                <div class="h-10 w-full rounded bg-dark-surface-container"></div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="h-14 rounded bg-dark-surface-container"></div>
+                  <div class="h-14 rounded bg-dark-surface-container"></div>
+                  <div class="h-14 rounded bg-dark-surface-container"></div>
+                  <div class="h-14 rounded bg-dark-surface-container"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- EMPTY / NO RESULTS STATE -->
+            <div id="empty-state" hidden class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-10 flex flex-col items-center text-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-dark-surface-container border border-dark-outline/30 flex items-center justify-center text-dark-secondary">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">search_off</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-dark-on-surface">No matching businesses found</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant max-w-md text-balance">
+                No verified or disclosed businesses match your current search and filter criteria. Try broadening your location or revenue filters.
+              </p>
+              <button id="empty-reset-btn" type="button" class="mt-1 px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                Reset All Filters
+              </button>
+            </div>
+
+            <!-- PAGINATION -->
+            <nav id="pagination-bar" aria-label="Results Pagination" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <span id="pagination-summary" class="font-body text-body-sm text-dark-on-surface-variant">Showing 1–6 of 6 opportunities</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" disabled class="px-3 py-1.5 rounded border border-dark-outline/25 bg-dark-surface text-dark-on-surface-variant/50 font-label text-label-sm cursor-not-allowed">Previous</button>
+                <button type="button" aria-current="page" class="px-3 py-1.5 rounded bg-dark-primary text-dark-on-primary font-mono text-label-sm">1</button>
+                <button type="button" disabled class="px-3 py-1.5 rounded border border-dark-outline/25 bg-dark-surface text-dark-on-surface-variant/50 font-label text-label-sm cursor-not-allowed">Next</button>
+              </div>
+            </nav>
+
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- BUSINESS RESEARCH DETAIL DRAWER/MODAL -->
+  <div id="detail-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-biz-name" class="w-full max-w-xl rounded-xl bg-dark-surface-container border border-dark-outline/40 p-6 flex flex-col gap-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex flex-col gap-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 id="modal-biz-name" class="font-headline text-title-lg text-dark-on-surface">Business Name</h2>
+            <span class="font-mono text-label-sm text-dark-tertiary">DEMO DATA</span>
+          </div>
+          <p id="modal-biz-meta" class="font-body text-body-sm text-dark-on-surface-variant">Industry · Location</p>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close details" class="p-1.5 rounded border border-dark-outline/30 text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="modal-biz-desc" class="font-body text-body-sm text-dark-on-surface text-balance"></p>
+      <div class="grid grid-cols-2 gap-3 rounded-lg bg-dark-surface p-4 border border-dark-outline/25">
+        <div>
+          <span class="font-label text-label-sm text-dark-on-surface-variant">Annual Revenue</span>
+          <p id="modal-biz-rev" class="font-mono text-title-md text-dark-on-surface mt-0.5"></p>
+        </div>
+        <div>
+          <span class="font-label text-label-sm text-dark-on-surface-variant">Profitability</span>
+          <p id="modal-biz-prof" class="font-mono text-title-md text-dark-on-surface mt-0.5"></p>
+        </div>
+        <div>
+          <span class="font-label text-label-sm text-dark-on-surface-variant">Funding Sought</span>
+          <p id="modal-biz-fund" class="font-mono text-title-md text-dark-on-surface mt-0.5"></p>
+        </div>
+        <div>
+          <span class="font-label text-label-sm text-dark-on-surface-variant">Financial Disclosures</span>
+          <p id="modal-biz-disc" class="font-body text-body-sm text-dark-on-surface mt-0.5"></p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+        <button id="modal-watchlist-btn" type="button" class="px-4 py-2 rounded border border-dark-outline/35 bg-dark-surface text-dark-on-surface font-label text-label-lg hover:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          Add to Watchlist
+        </button>
+        <a href="../investor-dashboard/InvestorDashboard.html#opportunities-sec" class="px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          Open Full Dossier
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const businesses = [
+        {
+          id: 'cap',
+          initials: 'CAP',
+          name: 'Coastal Agro Processing Pvt Ltd',
+          industry: 'Agro Processing',
+          city: 'Kakinada',
+          state: 'Andhra Pradesh',
+          stage: 'Expansion',
+          revenueLabel: '₹8.40 Cr',
+          revenueBucket: '5-15',
+          growthPct: 22,
+          growthLabel: '+22% YoY',
+          growthTag: '15-plus',
+          profitability: 'Profitable',
+          profitabilityDetail: 'Profitable (14.2% EBITDA)',
+          fundingLabel: '₹1.20 Cr',
+          fundingValue: 120,
+          fundingBucket: '75l-2cr',
+          verification: 'Verified',
+          verificationTone: 'success',
+          disclosure: 'Audited Statements',
+          risk: 'Moderate Risk',
+          description: 'Automated paddy parboiling and rice bran oil extraction facility serving coastal Andhra Pradesh cooperatives.',
+          watchlisted: true
+        },
+        {
+          id: 'vcc',
+          initials: 'VCC',
+          name: 'Vizag Cold Chain Logistics',
+          industry: 'Cold Chain & Logistics',
+          city: 'Visakhapatnam',
+          state: 'Andhra Pradesh',
+          stage: 'Established',
+          revenueLabel: '₹5.80 Cr',
+          revenueBucket: '5-15',
+          growthPct: 18,
+          growthLabel: '+18% YoY',
+          growthTag: '15-plus',
+          profitability: 'Profitable',
+          profitabilityDetail: 'Profitable (11.8% EBITDA)',
+          fundingLabel: '₹85.00 L',
+          fundingValue: 85,
+          fundingBucket: '75l-2cr',
+          verification: 'Verified',
+          verificationTone: 'success',
+          disclosure: 'Audited Statements',
+          risk: 'Low-Moderate Risk',
+          description: 'Temperature-controlled warehousing and port-linked reefer fleet supporting seafood and pharma exporters.',
+          watchlisted: false
+        },
+        {
+          id: 'gse',
+          initials: 'GSE',
+          name: 'Guntur Spice & Chilli Exports',
+          industry: 'Agro Exports',
+          city: 'Guntur',
+          state: 'Andhra Pradesh',
+          stage: 'Established',
+          revenueLabel: '₹12.60 Cr',
+          revenueBucket: '5-15',
+          growthPct: 14,
+          growthLabel: '+14% YoY (Export)',
+          growthTag: 'export',
+          profitability: 'Profitable',
+          profitabilityDetail: 'Profitable (9.4% EBITDA)',
+          fundingLabel: '₹1.50 Cr',
+          fundingValue: 150,
+          fundingBucket: '75l-2cr',
+          verification: 'Registration Verified',
+          verificationTone: 'warning',
+          disclosure: 'Provisional Statements',
+          risk: 'Moderate Risk',
+          description: 'Direct-sourced Guntur chilli grading, steam sterilization, and oleoresin export unit with APEDA compliance.',
+          watchlisted: false
+        },
+        {
+          id: 'ksm',
+          initials: 'KSM',
+          name: 'Kakinada Solar Microgrids',
+          industry: 'Renewable Energy',
+          city: 'Kakinada',
+          state: 'Andhra Pradesh',
+          stage: 'Early Growth',
+          revenueLabel: '₹3.20 Cr',
+          revenueBucket: '1-5',
+          growthPct: 28,
+          growthLabel: '+28% YoY',
+          growthTag: '15-plus',
+          profitability: 'Break-even',
+          profitabilityDetail: 'Break-even (Reinvesting)',
+          fundingLabel: '₹60.00 L',
+          fundingValue: 60,
+          fundingBucket: 'under-75l',
+          verification: 'Verified',
+          verificationTone: 'success',
+          disclosure: 'Audited Statements',
+          risk: 'Moderate Risk',
+          description: 'Commercial rooftop solar and battery microgrid developer for MSME industrial estates across East Godavari.',
+          watchlisted: true
+        },
+        {
+          id: 'gaf',
+          initials: 'GAF',
+          name: 'Godavari Aqua Feed & Hatcheries',
+          industry: 'Marine & Aquaculture',
+          city: 'Bhimavaram',
+          state: 'Andhra Pradesh',
+          stage: 'Early Growth',
+          revenueLabel: 'Not Disclosed',
+          revenueBucket: 'not-disclosed',
+          growthPct: null,
+          growthLabel: 'Not Disclosed',
+          growthTag: '',
+          profitability: 'Not Disclosed',
+          profitabilityDetail: 'Not Disclosed',
+          fundingLabel: '₹95.00 L',
+          fundingValue: 95,
+          fundingBucket: '75l-2cr',
+          verification: 'Under Review',
+          verificationTone: 'warning',
+          disclosure: 'Limited Disclosures',
+          risk: 'Elevated (Limited Disclosure)',
+          description: 'Probiotic aquaculture feed mill and shrimp hatchery seeking working capital expansion; FY26 audit pending.',
+          watchlisted: false
+        },
+        {
+          id: 'tdi',
+          initials: 'TDI',
+          name: 'Tirupati Diagnostic & Imaging',
+          industry: 'Healthcare & Diagnostics',
+          city: 'Tirupati',
+          state: 'Andhra Pradesh',
+          stage: 'Established',
+          revenueLabel: '₹4.50 Cr',
+          revenueBucket: '1-5',
+          growthPct: 19,
+          growthLabel: '+19% YoY',
+          growthTag: '15-plus',
+          profitability: 'Profitable',
+          profitabilityDetail: 'Profitable (16.5% EBITDA)',
+          fundingLabel: '₹50.00 L',
+          fundingValue: 50,
+          fundingBucket: 'under-75l',
+          verification: 'Verified',
+          verificationTone: 'success',
+          disclosure: 'Audited Statements',
+          risk: 'Low-Moderate Risk',
+          description: 'NABL-accredited regional pathology lab and MRI diagnostic network serving Rayalaseema clinics.',
+          watchlisted: false
+        }
+      ];
+
+      let viewMode = 'grid';
+      let previewState = 'results';
+      let activeModalBizId = null;
+
+      const els = {
+        sidebar: document.getElementById('app-sidebar'),
+        backdrop: document.getElementById('sidebar-backdrop'),
+        openSidebarBtn: document.getElementById('sidebar-open-btn'),
+        closeSidebarBtn: document.getElementById('sidebar-close-btn'),
+        notifBtn: document.getElementById('notif-btn'),
+        notifDropdown: document.getElementById('notif-dropdown'),
+        profileBtn: document.getElementById('profile-btn'),
+        profileDropdown: document.getElementById('profile-dropdown'),
+        searchForm: document.getElementById('discovery-search-form'),
+        searchInput: document.getElementById('main-search-input'),
+        topbarSearch: document.getElementById('topbar-search'),
+        filterIndustry: document.getElementById('filter-industry'),
+        filterState: document.getElementById('filter-state'),
+        filterCity: document.getElementById('filter-city'),
+        filterStage: document.getElementById('filter-stage'),
+        filterRevenue: document.getElementById('filter-revenue'),
+        filterProfitability: document.getElementById('filter-profitability'),
+        filterFunding: document.getElementById('filter-funding'),
+        filterVerification: document.getElementById('filter-verification'),
+        filterGrowth: document.getElementById('filter-growth'),
+        filterDisclosure: document.getElementById('filter-disclosure'),
+        applyFiltersBtn: document.getElementById('apply-filters-btn'),
+        clearFiltersBtn: document.getElementById('clear-filters-btn'),
+        emptyResetBtn: document.getElementById('empty-reset-btn'),
+        sortSelect: document.getElementById('sort-select'),
+        viewGridBtn: document.getElementById('view-grid-btn'),
+        viewListBtn: document.getElementById('view-list-btn'),
+        resultsGrid: document.getElementById('results-grid'),
+        loadingSkeletons: document.getElementById('loading-skeletons'),
+        emptyState: document.getElementById('empty-state'),
+        paginationBar: document.getElementById('pagination-bar'),
+        paginationSummary: document.getElementById('pagination-summary'),
+        resultsCountLabel: document.getElementById('results-count-label'),
+        activeChipsBar: document.getElementById('active-chips-bar'),
+        filterFieldsWrap: document.getElementById('filter-fields-wrap'),
+        mobileFilterToggle: document.getElementById('mobile-filter-toggle'),
+        detailModal: document.getElementById('detail-modal'),
+        modalCloseBtn: document.getElementById('modal-close-btn'),
+        modalWatchlistBtn: document.getElementById('modal-watchlist-btn')
+      };
+
+      // Sidebar drawer
+      function toggleSidebar(open) {
+        if (open) {
+          els.sidebar.classList.remove('-translate-x-full');
+          els.backdrop.hidden = false;
+        } else {
+          els.sidebar.classList.add('-translate-x-full');
+          els.backdrop.hidden = true;
+        }
+      }
+      els.openSidebarBtn.addEventListener('click', () => toggleSidebar(true));
+      els.closeSidebarBtn.addEventListener('click', () => toggleSidebar(false));
+      els.backdrop.addEventListener('click', () => toggleSidebar(false));
+
+      // Dropdowns
+      els.notifBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        els.profileDropdown.hidden = true;
+        els.notifDropdown.hidden = !els.notifDropdown.hidden;
+      });
+      els.profileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        els.notifDropdown.hidden = true;
+        els.profileDropdown.hidden = !els.profileDropdown.hidden;
+      });
+      document.addEventListener('click', () => {
+        els.notifDropdown.hidden = true;
+        els.profileDropdown.hidden = true;
+      });
+
+      // Mobile filter toggle
+      els.mobileFilterToggle.addEventListener('click', () => {
+        els.filterFieldsWrap.classList.toggle('hidden');
+      });
+
+      function getFilters() {
+        return {
+          query: els.searchInput.value.trim().toLowerCase(),
+          industry: els.filterIndustry.value,
+          state: els.filterState.value,
+          city: els.filterCity.value,
+          stage: els.filterStage.value,
+          revenue: els.filterRevenue.value,
+          profitability: els.filterProfitability.value,
+          funding: els.filterFunding.value,
+          verification: els.filterVerification.value,
+          growth: els.filterGrowth.value,
+          disclosure: els.filterDisclosure.value
+        };
+      }
+
+      function badgeClass(tone) {
+        if (tone === 'success') return 'bg-success text-on-success';
+        if (tone === 'warning') return 'bg-warning text-on-warning';
+        return 'bg-error text-on-error';
+      }
+
+      function renderActiveChips(f) {
+        const chips = [];
+        if (f.query) chips.push({ key: 'query', label: `Search: "${f.query}"` });
+        if (f.industry) chips.push({ key: 'industry', label: `Industry: ${f.industry}` });
+        if (f.state) chips.push({ key: 'state', label: `State: ${f.state}` });
+        if (f.city) chips.push({ key: 'city', label: `City: ${f.city}` });
+        if (f.stage) chips.push({ key: 'stage', label: `Stage: ${f.stage}` });
+        if (f.revenue) chips.push({ key: 'revenue', label: `Revenue: ${f.revenue}` });
+        if (f.profitability) chips.push({ key: 'profitability', label: `Profitability: ${f.profitability}` });
+        if (f.funding) chips.push({ key: 'funding', label: `Funding: ${f.funding}` });
+        if (f.verification) chips.push({ key: 'verification', label: `Status: ${f.verification}` });
+        if (f.growth) chips.push({ key: 'growth', label: `Growth: ${f.growth}` });
+        if (f.disclosure) chips.push({ key: 'disclosure', label: `Disclosures: ${f.disclosure}` });
+
+        if (!chips.length) {
+          els.activeChipsBar.hidden = true;
+          els.activeChipsBar.innerHTML = '';
+          return;
+        }
+        els.activeChipsBar.hidden = false;
+        els.activeChipsBar.innerHTML = chips.map(c => `
+          <button type="button" data-clear-key="${c.key}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-secondary/40 font-label text-label-sm text-dark-tertiary hover:bg-dark-surface-container-low focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span>${c.label}</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+          </button>
+        `).join('');
+
+        els.activeChipsBar.querySelectorAll('[data-clear-key]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const k = btn.getAttribute('data-clear-key');
+            if (k === 'query') els.searchInput.value = '';
+            if (k === 'industry') els.filterIndustry.value = '';
+            if (k === 'state') els.filterState.value = '';
+            if (k === 'city') els.filterCity.value = '';
+            if (k === 'stage') els.filterStage.value = '';
+            if (k === 'revenue') els.filterRevenue.value = '';
+            if (k === 'profitability') els.filterProfitability.value = '';
+            if (k === 'funding') els.filterFunding.value = '';
+            if (k === 'verification') els.filterVerification.value = '';
+            if (k === 'growth') els.filterGrowth.value = '';
+            if (k === 'disclosure') els.filterDisclosure.value = '';
+            render();
+          });
+        });
+      }
+
+      function render() {
+        const f = getFilters();
+        renderActiveChips(f);
+
+        if (previewState === 'loading') {
+          els.resultsGrid.hidden = true;
+          els.emptyState.hidden = true;
+          els.loadingSkeletons.hidden = false;
+          els.paginationBar.hidden = true;
+          els.resultsCountLabel.textContent = 'Loading opportunities...';
+          return;
+        }
+        if (previewState === 'empty') {
+          els.resultsGrid.hidden = true;
+          els.loadingSkeletons.hidden = true;
+          els.emptyState.hidden = false;
+          els.paginationBar.hidden = true;
+          els.resultsCountLabel.textContent = 'Showing 0 of 6 businesses';
+          return;
+        }
+
+        let filtered = businesses.filter(b => {
+          if (f.query) {
+            const hay = `${b.name} ${b.industry} ${b.city} ${b.state}`.toLowerCase();
+            if (!hay.includes(f.query)) return false;
+          }
+          if (f.industry && b.industry !== f.industry) return false;
+          if (f.state && b.state !== f.state) return false;
+          if (f.city && b.city !== f.city) return false;
+          if (f.stage && b.stage !== f.stage) return false;
+          if (f.revenue && b.revenueBucket !== f.revenue) return false;
+          if (f.profitability && b.profitability !== f.profitability) return false;
+          if (f.funding && b.fundingBucket !== f.funding) return false;
+          if (f.verification && b.verification !== f.verification) return false;
+          if (f.growth && b.growthTag !== f.growth) return false;
+          if (f.disclosure && b.disclosure !== f.disclosure) return false;
+          return true;
+        });
+
+        const sortBy = els.sortSelect.value;
+        filtered = [...filtered].sort((a, b) => {
+          if (sortBy === 'name') return a.name.localeCompare(b.name);
+          if (sortBy === 'growth') return (b.growthPct ?? -1) - (a.growthPct ?? -1);
+          if (sortBy === 'funding') return b.fundingValue - a.fundingValue;
+          return 0;
+        });
+
+        els.loadingSkeletons.hidden = true;
+        if (!filtered.length) {
+          els.resultsGrid.hidden = true;
+          els.emptyState.hidden = false;
+          els.paginationBar.hidden = true;
+          els.resultsCountLabel.textContent = `Showing 0 of ${businesses.length} businesses`;
+          return;
+        }
+
+        els.emptyState.hidden = true;
+        els.resultsGrid.hidden = false;
+        els.paginationBar.hidden = false;
+        els.resultsCountLabel.textContent = `Showing ${filtered.length} of ${businesses.length} businesses`;
+        els.paginationSummary.textContent = `Showing 1–${filtered.length} of ${filtered.length} opportunities`;
+
+        els.resultsGrid.className = viewMode === 'grid'
+          ? 'grid grid-cols-1 md:grid-cols-2 gap-4'
+          : 'grid grid-cols-1 gap-4';
+
+        els.resultsGrid.innerHTML = filtered.map(b => `
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col justify-between gap-4 hover:border-dark-secondary/50 transition-colors">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="w-11 h-11 rounded-lg bg-dark-surface-container border border-dark-outline/30 flex items-center justify-center font-mono text-title-md text-dark-tertiary shrink-0">
+                    ${b.initials}
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="font-headline text-title-md text-dark-on-surface truncate">${b.name}</h3>
+                    <p class="font-body text-label-sm text-dark-on-surface-variant mt-0.5">${b.industry} · ${b.city}, ${b.state}</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center px-2 py-0.5 rounded font-label text-label-sm shrink-0 ${badgeClass(b.verificationTone)}">
+                  ${b.verification}
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-dark-surface border border-dark-outline/25 font-label text-label-sm text-dark-on-surface-variant">${b.stage}</span>
+                <span class="px-2 py-0.5 rounded bg-dark-surface border border-dark-outline/25 font-label text-label-sm text-dark-on-surface-variant">${b.disclosure}</span>
+              </div>
+
+              <p class="font-body text-body-sm text-dark-on-surface-variant text-balance">${b.description}</p>
+
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <div class="rounded-lg bg-dark-surface border border-dark-outline/20 p-2.5">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant block">Annual Revenue</span>
+                  <span class="font-mono text-body-sm text-dark-on-surface">${b.revenueLabel}</span>
+                </div>
+                <div class="rounded-lg bg-dark-surface border border-dark-outline/20 p-2.5">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant block">Profitability</span>
+                  <span class="font-body text-body-sm text-dark-on-surface">${b.profitabilityDetail}</span>
+                </div>
+                <div class="rounded-lg bg-dark-surface border border-dark-outline/20 p-2.5">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant block">Funding Sought</span>
+                  <span class="font-mono text-body-sm text-dark-tertiary">${b.fundingLabel}</span>
+                </div>
+                <div class="rounded-lg bg-dark-surface border border-dark-outline/20 p-2.5">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant block">Growth / Risk</span>
+                  <span class="font-body text-body-sm text-dark-on-surface">${b.growthLabel} · ${b.risk}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-dark-outline/20">
+              <button type="button" data-watchlist-id="${b.id}" class="watchlist-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded border ${b.watchlisted ? 'border-dark-secondary bg-dark-surface-container text-dark-tertiary' : 'border-dark-outline/35 bg-dark-surface text-dark-on-surface-variant hover:text-dark-on-surface'} font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">${b.watchlisted ? 'bookmark_added' : 'bookmark_add'}</span>
+                <span>${b.watchlisted ? 'Watchlisted' : 'Add to Watchlist'}</span>
+              </button>
+              <button type="button" data-detail-id="${b.id}" class="detail-open-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span>View Business Details</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('.watchlist-toggle-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-watchlist-id');
+            const item = businesses.find(x => x.id === id);
+            if (item) {
+              item.watchlisted = !item.watchlisted;
+              render();
+            }
+          });
+        });
+
+        document.querySelectorAll('.detail-open-btn').forEach(btn => {
+          btn.addEventListener('click', () => openModal(btn.getAttribute('data-detail-id')));
+        });
+      }
+
+      function openModal(id) {
+        const b = businesses.find(x => x.id === id);
+        if (!b) return;
+        activeModalBizId = id;
+        document.getElementById('modal-biz-name').textContent = b.name;
+        document.getElementById('modal-biz-meta').textContent = `${b.industry} · ${b.city}, ${b.state} · ${b.verification}`;
+        document.getElementById('modal-biz-desc').textContent = b.description;
+        document.getElementById('modal-biz-rev').textContent = b.revenueLabel;
+        document.getElementById('modal-biz-prof').textContent = b.profitabilityDetail;
+        document.getElementById('modal-biz-fund').textContent = b.fundingLabel;
+        document.getElementById('modal-biz-disc').textContent = b.disclosure;
+        els.modalWatchlistBtn.textContent = b.watchlisted ? 'Remove from Watchlist' : 'Add to Watchlist';
+        els.detailModal.hidden = false;
+      }
+
+      els.modalCloseBtn.addEventListener('click', () => { els.detailModal.hidden = true; });
+      els.detailModal.addEventListener('click', (e) => {
+        if (e.target === els.detailModal) els.detailModal.hidden = true;
+      });
+      els.modalWatchlistBtn.addEventListener('click', () => {
+        const b = businesses.find(x => x.id === activeModalBizId);
+        if (b) {
+          b.watchlisted = !b.watchlisted;
+          els.modalWatchlistBtn.textContent = b.watchlisted ? 'Remove from Watchlist' : 'Add to Watchlist';
+          render();
+        }
+      });
+
+      function resetAll() {
+        els.searchInput.value = '';
+        els.topbarSearch.value = '';
+        els.filterIndustry.value = '';
+        els.filterState.value = '';
+        els.filterCity.value = '';
+        els.filterStage.value = '';
+        els.filterRevenue.value = '';
+        els.filterProfitability.value = '';
+        els.filterFunding.value = '';
+        els.filterVerification.value = '';
+        els.filterGrowth.value = '';
+        els.filterDisclosure.value = '';
+        previewState = 'results';
+        updateStateButtons();
+        render();
+      }
+
+      function updateStateButtons() {
+        document.querySelectorAll('.state-preview-btn').forEach(btn => {
+          const isMatch = btn.getAttribute('data-state-btn') === previewState;
+          btn.className = isMatch
+            ? 'state-preview-btn px-2.5 py-1.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary'
+            : 'state-preview-btn px-2.5 py-1.5 rounded border border-dark-outline/35 bg-dark-surface text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+        });
+      }
+
+      document.querySelectorAll('.state-preview-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          previewState = btn.getAttribute('data-state-btn');
+          updateStateButtons();
+          render();
+        });
+      });
+
+      document.querySelectorAll('.quick-search-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          els.searchInput.value = btn.getAttribute('data-quick-search');
+          previewState = 'results';
+          updateStateButtons();
+          render();
+        });
+      });
+
+      els.searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        previewState = 'results';
+        updateStateButtons();
+        render();
+      });
+      els.topbarSearch.addEventListener('input', () => {
+        els.searchInput.value = els.topbarSearch.value;
+        previewState = 'results';
+        updateStateButtons();
+        render();
+      });
+      els.applyFiltersBtn.addEventListener('click', () => {
+        previewState = 'results';
+        updateStateButtons();
+        render();
+      });
+      els.clearFiltersBtn.addEventListener('click', resetAll);
+      els.emptyResetBtn.addEventListener('click', resetAll);
+      els.sortSelect.addEventListener('change', render);
+
+      els.viewGridBtn.addEventListener('click', () => {
+        viewMode = 'grid';
+        els.viewGridBtn.setAttribute('aria-pressed', 'true');
+        els.viewListBtn.setAttribute('aria-pressed', 'false');
+        els.viewGridBtn.className = 'p-1.5 rounded bg-dark-primary text-dark-on-primary focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+        els.viewListBtn.className = 'p-1.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+        render();
+      });
+      els.viewListBtn.addEventListener('click', () => {
+        viewMode = 'list';
+        els.viewGridBtn.setAttribute('aria-pressed', 'false');
+        els.viewListBtn.setAttribute('aria-pressed', 'true');
+        els.viewListBtn.className = 'p-1.5 rounded bg-dark-primary text-dark-on-primary focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+        els.viewGridBtn.className = 'p-1.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+        render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

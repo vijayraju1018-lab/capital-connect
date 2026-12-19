@@ -1,0 +1,659 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Watchlists — LBI Investor Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE/TABLET SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/75 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (LBI Investor Portal Shell) -->
+    <aside id="app-sidebar" aria-label="Investor Portal Navigation" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 lg:static lg:z-auto shrink-0 min-h-[1024px] bg-dark-surface-container-low border-r border-dark-outline/25 flex flex-col transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-5 flex items-center justify-between border-b border-dark-outline/25 shrink-0">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Investor Portal</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" aria-label="Sidebar Menu" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../investor-dashboard/InvestorDashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../business-discovery/BusinessDiscovery.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+          <span>Discover Businesses</span>
+        </a>
+        <a href="#watchlists-top" aria-current="page" class="flex items-center gap-2.5 px-3 py-2 rounded bg-dark-surface-container border border-dark-secondary/40 text-dark-tertiary font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+          <span>Watchlist</span>
+        </a>
+        <a href="../investor-business-comparison/BusinessComparison.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+          <span>Compare Businesses</span>
+        </a>
+        <a href="../investor-financial-research/InvestorFinancialResearch.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+          <span>Financial Research</span>
+        </a>
+        <a href="../investor-dashboard/InvestorDashboard.html#activity-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+          <span>Investment Applications</span>
+        </a>
+        <a href="../investor-dashboard/InvestorDashboard.html#portfolio-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pie_chart</span>
+          <span>Portfolio</span>
+        </a>
+        <a href="../investor-dashboard/InvestorDashboard.html#ai-insights-sec" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Investor Analyst</span>
+        </a>
+        <a href="../investor-profile/InvestorProfile.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline/25">
+        <div class="px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface shrink-0 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+
+            <a href="../lbi-landing/LbiLandingPage.html#home" class="lg:hidden flex items-center gap-2 shrink-0">
+              <div class="w-8 h-8 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                  <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+                </svg>
+              </div>
+              <span class="font-headline text-title-md text-dark-on-surface">LBI</span>
+            </a>
+
+            <div class="relative hidden md:block w-72 lg:w-80">
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="global-search" type="search" placeholder="Search watchlists or businesses..." class="w-full rounded border border-dark-outline/35 bg-dark-surface-container-low pl-9 pr-3 py-2 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-dark-secondary"></span>
+              </button>
+              <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-72 rounded-lg bg-dark-surface-container border border-dark-outline/40 p-3 shadow-lg z-50 flex flex-col gap-2">
+                <span class="font-headline text-label-lg text-dark-on-surface">Notifications</span>
+                <div class="rounded bg-dark-surface p-2.5 text-body-sm font-body text-dark-on-surface-variant">
+                  Coastal Agro Processing published Q2 FY27 audited financial disclosures.
+                </div>
+              </div>
+            </div>
+
+            <a href="../contact-lbi/ContactLbi.html" aria-label="Help" class="inline-flex items-center justify-center w-9 h-9 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+            </a>
+
+            <div class="relative">
+              <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="w-6 h-6 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm flex items-center justify-center">VR</span>
+                <span class="hidden sm:inline font-label text-label-sm">Venkata Ramana</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-lg bg-dark-surface-container border border-dark-outline/40 p-2 shadow-lg z-50 flex flex-col gap-1">
+                <a href="../investor-profile/InvestorProfile.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">Investor Profile</a>
+                <a href="../kyc-verification-status/KycVerificationStatus.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">KYC Verification</a>
+                <a href="../login-selection/LoginSelection.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN WORKSPACE -->
+      <main id="watchlists-top" class="flex-1 px-4 sm:px-6 py-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- PAGE HEADER -->
+        <section class="rounded-xl bg-dark-surface-container border border-dark-outline/35 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="flex flex-col gap-1.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-md text-dark-on-surface">My Watchlists</h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-dark-surface border border-dark-secondary/60 font-mono text-label-sm text-dark-tertiary">DEMO DATA</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant text-balance">
+              Track businesses you are interested in.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div class="inline-flex rounded border border-dark-outline/35 bg-dark-surface p-0.5" role="group" aria-label="Preview state">
+              <button type="button" data-state="list" class="state-btn px-2.5 py-1.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm">Watchlists</button>
+              <button type="button" data-state="loading" class="state-btn px-2.5 py-1.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">Loading</button>
+              <button type="button" data-state="empty" class="state-btn px-2.5 py-1.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">Empty</button>
+            </div>
+            <button id="create-watchlist-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span>Create New Watchlist</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- SUMMARY CARDS -->
+        <section aria-label="Watchlist Summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">Total Watchlists</span>
+            <p id="sum-lists" class="font-mono text-headline-md text-dark-on-surface">4</p>
+            <span class="font-body text-label-sm text-dark-on-surface-variant">Organizing saved research</span>
+          </article>
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">Saved Businesses</span>
+            <p id="sum-biz" class="font-mono text-headline-md text-dark-tertiary">7</p>
+            <span class="font-body text-label-sm text-dark-on-surface-variant">Unique tracked entities</span>
+          </article>
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">Recently Updated</span>
+            <p class="font-mono text-headline-md text-dark-on-surface">3</p>
+            <span class="font-body text-label-sm text-dark-on-surface-variant">New disclosures in last 7 days</span>
+          </article>
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">Active Opportunities</span>
+            <p class="font-mono text-headline-md text-dark-tertiary">4</p>
+            <span class="font-body text-label-sm text-dark-on-surface-variant">Open for capital applications</span>
+          </article>
+        </section>
+
+        <!-- WATCHLISTS GRID + RECENT ACTIVITY -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+          <!-- WATCHLISTS OVERVIEW -->
+          <section aria-label="Watchlist Overview" class="xl:col-span-8 flex flex-col gap-4 min-w-0">
+            <div id="watchlists-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+            <!-- LOADING SKELETON -->
+            <div id="loading-state" hidden class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col gap-3 animate-pulse">
+                <div class="h-5 w-44 rounded bg-dark-surface-container"></div>
+                <div class="h-4 w-full rounded bg-dark-surface-container"></div>
+                <div class="h-9 w-32 rounded bg-dark-surface-container mt-2"></div>
+              </div>
+              <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col gap-3 animate-pulse">
+                <div class="h-5 w-40 rounded bg-dark-surface-container"></div>
+                <div class="h-4 w-full rounded bg-dark-surface-container"></div>
+                <div class="h-9 w-32 rounded bg-dark-surface-container mt-2"></div>
+              </div>
+            </div>
+
+            <!-- EMPTY STATE -->
+            <div id="empty-state" hidden class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-10 flex flex-col items-center text-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-dark-surface-container border border-dark-outline/30 flex items-center justify-center text-dark-secondary">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bookmark_border</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-dark-on-surface">No watchlists created yet</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant max-w-md text-balance">
+                Create a watchlist to organize local businesses, track new financial disclosures, and monitor funding opportunities.
+              </p>
+              <button type="button" id="empty-create-btn" class="px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                Create New Watchlist
+              </button>
+            </div>
+          </section>
+
+          <!-- RECENT ACTIVITY -->
+          <aside aria-label="Recent Watchlist Activity" class="xl:col-span-4 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-dark-outline/25">
+              <h2 class="font-headline text-title-md text-dark-on-surface">Recent Activity</h2>
+              <span class="font-mono text-label-sm text-dark-tertiary">DEMO DATA</span>
+            </div>
+            <ul id="activity-feed" class="flex flex-col gap-3 text-body-sm">
+              <li class="rounded-lg bg-dark-surface border border-dark-outline/20 p-3 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-tertiary">Updated Disclosure</span>
+                <p class="text-dark-on-surface">Coastal Agro Processing published Q2 FY27 audited financial disclosures.</p>
+                <span class="font-mono text-label-sm text-dark-on-surface-variant">18 Dec 2026</span>
+              </li>
+              <li class="rounded-lg bg-dark-surface border border-dark-outline/20 p-3 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-tertiary">New Funding Opportunity</span>
+                <p class="text-dark-on-surface">Vizag Cold Chain Logistics opened ₹85.00 L Growth Debt tranche.</p>
+                <span class="font-mono text-label-sm text-dark-on-surface-variant">16 Dec 2026</span>
+              </li>
+              <li class="rounded-lg bg-dark-surface border border-dark-outline/20 p-3 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Added Business</span>
+                <p class="text-dark-on-surface">Added Kakinada Solar Microgrids to Funding Opportunities.</p>
+                <span class="font-mono text-label-sm text-dark-on-surface-variant">14 Dec 2026</span>
+              </li>
+              <li class="rounded-lg bg-dark-surface border border-dark-outline/20 p-3 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Removed Business</span>
+                <p class="text-dark-on-surface">Removed Godavari Aqua Feed from Favorite Businesses.</p>
+                <span class="font-mono text-label-sm text-dark-on-surface-variant">11 Dec 2026</span>
+              </li>
+            </ul>
+          </aside>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- CREATE / EDIT WATCHLIST MODAL -->
+  <div id="watchlist-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="wl-modal-title" class="w-full max-w-md rounded-xl bg-dark-surface-container border border-dark-outline/40 p-6 flex flex-col gap-4 shadow-2xl">
+      <h2 id="wl-modal-title" class="font-headline text-title-lg text-dark-on-surface">Create New Watchlist</h2>
+      <form id="wl-form" class="flex flex-col gap-3.5">
+        <div class="flex flex-col gap-1">
+          <label for="wl-name-input" class="font-label text-label-sm text-dark-on-surface-variant">Watchlist Name</label>
+          <input id="wl-name-input" type="text" required placeholder="e.g. East Godavari Agro Deals" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="wl-desc-input" class="font-label text-label-sm text-dark-on-surface-variant">Short Description</label>
+          <textarea id="wl-desc-input" rows="2" placeholder="Criteria or research focus for this list..." class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30"></textarea>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="wl-privacy-input" class="font-label text-label-sm text-dark-on-surface-variant">Privacy Setting</label>
+          <select id="wl-privacy-input" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+            <option value="Private">Private (Only Me)</option>
+            <option value="Shared Advisory">Shared (Advisory Team)</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" id="wl-cancel-btn" class="px-4 py-2 rounded border border-dark-outline/35 bg-dark-surface text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">Cancel</button>
+          <button type="submit" id="wl-save-btn" class="px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm hover:opacity-95">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div id="delete-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="del-modal-title" class="w-full max-w-sm rounded-xl bg-dark-surface-container border border-dark-outline/40 p-6 flex flex-col gap-4 shadow-2xl">
+      <h2 id="del-modal-title" class="font-headline text-title-lg text-dark-on-surface">Delete Watchlist?</h2>
+      <p id="del-modal-desc" class="font-body text-body-sm text-dark-on-surface-variant text-balance">
+        Are you sure you want to delete this watchlist? Saved businesses will remain in All Saved Businesses.
+      </p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button type="button" id="del-cancel-btn" class="px-4 py-2 rounded border border-dark-outline/35 bg-dark-surface text-dark-on-surface font-label text-label-sm">Cancel</button>
+        <button type="button" id="del-confirm-btn" class="px-4 py-2 rounded bg-error text-on-error font-label text-label-sm hover:opacity-95">Delete Watchlist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW WATCHLIST MODAL -->
+  <div id="view-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="view-modal-title" class="w-full max-w-lg rounded-xl bg-dark-surface-container border border-dark-outline/40 p-6 flex flex-col gap-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h2 id="view-modal-title" class="font-headline text-title-lg text-dark-on-surface">Watchlist</h2>
+          <p id="view-modal-sub" class="font-body text-label-sm text-dark-on-surface-variant"></p>
+        </div>
+        <button type="button" id="view-close-btn" aria-label="Close watchlist" class="p-1 rounded border border-dark-outline/30 text-dark-on-surface-variant hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="view-modal-items" class="flex flex-col gap-2.5"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('sidebar-open-btn').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      });
+      const closeSidebar = () => {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      };
+      document.getElementById('sidebar-close-btn').addEventListener('click', closeSidebar);
+      backdrop.addEventListener('click', closeSidebar);
+
+      const notifBtn = document.getElementById('notif-btn');
+      const notifDropdown = document.getElementById('notif-dropdown');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      notifBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileDropdown.hidden = true;
+        notifDropdown.hidden = !notifDropdown.hidden;
+      });
+      profileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        notifDropdown.hidden = true;
+        profileDropdown.hidden = !profileDropdown.hidden;
+      });
+      document.addEventListener('click', () => {
+        notifDropdown.hidden = true;
+        profileDropdown.hidden = true;
+      });
+
+      let watchlists = [
+        {
+          id: 'all', name: 'All Saved Businesses',
+          description: 'Master list of all local businesses saved for ongoing financial research.',
+          count: 7, created: '12 Oct 2026', updated: '18 Dec 2026', privacy: 'Private',
+          businesses: ['Coastal Agro Processing Pvt Ltd', 'Vizag Cold Chain Logistics', 'Kakinada Solar Microgrids', 'Tirupati Diagnostic & Imaging']
+        },
+        {
+          id: 'recent', name: 'Recently Viewed',
+          description: 'Businesses inspected during recent due-diligence sessions.',
+          count: 4, created: '01 Nov 2026', updated: '17 Dec 2026', privacy: 'Private',
+          businesses: ['Coastal Agro Processing Pvt Ltd', 'Guntur Spice & Chilli Exports']
+        },
+        {
+          id: 'funding', name: 'Funding Opportunities',
+          description: 'Verified businesses with active capital raises open for applications.',
+          count: 4, created: '18 Nov 2026', updated: '16 Dec 2026', privacy: 'Private',
+          businesses: ['Coastal Agro Processing Pvt Ltd', 'Vizag Cold Chain Logistics', 'Kakinada Solar Microgrids']
+        },
+        {
+          id: 'fav', name: 'Favorite Businesses',
+          description: 'High-conviction opportunities with audited statements and strong cash conversion.',
+          count: 2, created: '04 Dec 2026', updated: '14 Dec 2026', privacy: 'Private',
+          businesses: ['Coastal Agro Processing Pvt Ltd', 'Tirupati Diagnostic & Imaging']
+        }
+      ];
+
+      let viewState = 'list';
+      let editingId = null;
+      let deletingId = null;
+
+      function render() {
+        const grid = document.getElementById('watchlists-grid');
+        const loading = document.getElementById('loading-state');
+        const empty = document.getElementById('empty-state');
+
+        document.getElementById('sum-lists').textContent = String(watchlists.length);
+
+        if (viewState === 'loading') {
+          grid.hidden = true;
+          empty.hidden = true;
+          loading.hidden = false;
+          return;
+        }
+        loading.hidden = true;
+
+        if (viewState === 'empty' || !watchlists.length) {
+          grid.hidden = true;
+          empty.hidden = false;
+          return;
+        }
+        empty.hidden = true;
+        grid.hidden = false;
+
+        grid.innerHTML = watchlists.map(w => `
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col justify-between gap-4 hover:border-dark-secondary/50 transition-colors">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-start justify-between gap-2 min-w-0">
+                <h2 class="font-headline text-title-md text-dark-on-surface truncate min-w-0">${w.name}</h2>
+                <span class="px-2 py-0.5 rounded bg-dark-surface border border-dark-outline/25 font-label text-label-sm text-dark-on-surface-variant shrink-0">${w.privacy}</span>
+              </div>
+              <p class="font-body text-body-sm text-dark-on-surface-variant text-balance">${w.description}</p>
+              <div class="grid grid-cols-3 gap-2 pt-2 text-label-sm">
+                <div class="rounded bg-dark-surface border border-dark-outline/20 p-2">
+                  <span class="text-dark-on-surface-variant block">Saved</span>
+                  <span class="font-mono text-dark-tertiary">${w.count}</span>
+                </div>
+                <div class="rounded bg-dark-surface border border-dark-outline/20 p-2">
+                  <span class="text-dark-on-surface-variant block">Created</span>
+                  <span class="font-mono text-dark-on-surface">${w.created}</span>
+                </div>
+                <div class="rounded bg-dark-surface border border-dark-outline/20 p-2">
+                  <span class="text-dark-on-surface-variant block">Updated</span>
+                  <span class="font-mono text-dark-on-surface">${w.updated}</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-dark-outline/20">
+              <button type="button" data-view-id="${w.id}" class="view-wl-btn inline-flex items-center gap-1 px-3 py-1.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span>View Watchlist</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+              <div class="flex items-center gap-2">
+                <button type="button" data-edit-id="${w.id}" class="edit-wl-btn px-2.5 py-1.5 rounded border border-dark-outline/30 bg-dark-surface text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">Edit</button>
+                <button type="button" data-del-id="${w.id}" class="del-wl-btn px-2.5 py-1.5 rounded border border-dark-outline/30 bg-dark-surface text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">Delete</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('.view-wl-btn').forEach(btn => {
+          btn.addEventListener('click', () => openViewModal(btn.getAttribute('data-view-id')));
+        });
+        document.querySelectorAll('.edit-wl-btn').forEach(btn => {
+          btn.addEventListener('click', () => openEditModal(btn.getAttribute('data-edit-id')));
+        });
+        document.querySelectorAll('.del-wl-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            deletingId = btn.getAttribute('data-del-id');
+            document.getElementById('delete-modal').hidden = false;
+          });
+        });
+      }
+
+      function openCreateModal() {
+        editingId = null;
+        document.getElementById('wl-modal-title').textContent = 'Create New Watchlist';
+        document.getElementById('wl-save-btn').textContent = 'Create';
+        document.getElementById('wl-name-input').value = '';
+        document.getElementById('wl-desc-input').value = '';
+        document.getElementById('wl-privacy-input').value = 'Private';
+        document.getElementById('watchlist-modal').hidden = false;
+      }
+
+      function openEditModal(id) {
+        const w = watchlists.find(x => x.id === id);
+        if (!w) return;
+        editingId = id;
+        document.getElementById('wl-modal-title').textContent = 'Edit Watchlist';
+        document.getElementById('wl-save-btn').textContent = 'Save Changes';
+        document.getElementById('wl-name-input').value = w.name;
+        document.getElementById('wl-desc-input').value = w.description;
+        document.getElementById('wl-privacy-input').value = w.privacy;
+        document.getElementById('watchlist-modal').hidden = false;
+      }
+
+      function openViewModal(id) {
+        const w = watchlists.find(x => x.id === id);
+        if (!w) return;
+        document.getElementById('view-modal-title').textContent = w.name;
+        document.getElementById('view-modal-sub').textContent = `${w.count} saved businesses · ${w.privacy}`;
+        document.getElementById('view-modal-items').innerHTML = w.businesses.length
+          ? w.businesses.map(name => `
+              <div class="rounded-lg bg-dark-surface border border-dark-outline/25 p-3 flex items-center justify-between gap-2">
+                <span class="font-body text-body-sm text-dark-on-surface">${name}</span>
+                <a href="../investor-business-details/InvestorBusinessDetails.html" class="font-label text-label-sm text-dark-tertiary hover:underline shrink-0">Open Details</a>
+              </div>
+            `).join('')
+          : '<p class="text-body-sm text-dark-on-surface-variant">No businesses saved in this watchlist yet.</p>';
+        document.getElementById('view-modal').hidden = false;
+      }
+
+      document.getElementById('create-watchlist-btn').addEventListener('click', openCreateModal);
+      document.getElementById('empty-create-btn').addEventListener('click', openCreateModal);
+      document.getElementById('wl-cancel-btn').addEventListener('click', () => { document.getElementById('watchlist-modal').hidden = true; });
+      document.getElementById('view-close-btn').addEventListener('click', () => { document.getElementById('view-modal').hidden = true; });
+
+      document.getElementById('wl-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('wl-name-input').value.trim();
+        const description = document.getElementById('wl-desc-input').value.trim() || 'Custom investor research watchlist.';
+        const privacy = document.getElementById('wl-privacy-input').value;
+        if (!name) return;
+        if (editingId) {
+          const w = watchlists.find(x => x.id === editingId);
+          if (w) { w.name = name; w.description = description; w.privacy = privacy; w.updated = '18 Dec 2026'; }
+        } else {
+          watchlists.unshift({
+            id: 'wl-' + Date.now(), name, description, count: 0,
+            created: '18 Dec 2026', updated: '18 Dec 2026', privacy, businesses: []
+          });
+        }
+        viewState = 'list';
+        document.getElementById('watchlist-modal').hidden = true;
+        render();
+      });
+
+      document.getElementById('del-cancel-btn').addEventListener('click', () => {
+        deletingId = null;
+        document.getElementById('delete-modal').hidden = true;
+      });
+      document.getElementById('del-confirm-btn').addEventListener('click', () => {
+        if (deletingId) watchlists = watchlists.filter(x => x.id !== deletingId);
+        deletingId = null;
+        document.getElementById('delete-modal').hidden = true;
+        render();
+      });
+
+      document.querySelectorAll('.state-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          viewState = btn.getAttribute('data-state');
+          document.querySelectorAll('.state-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'state-btn px-2.5 py-1.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm'
+              : 'state-btn px-2.5 py-1.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm';
+          });
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

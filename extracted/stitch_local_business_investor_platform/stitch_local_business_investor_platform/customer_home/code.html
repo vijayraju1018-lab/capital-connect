@@ -1,0 +1,1144 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Home — LBI — Local Business Investor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-dark-surface border-b border-dark-outline/25">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <!-- LBI Logo -->
+        <a href="../lbi-landing/LbiLandingPage.html" class="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Local Business Investor</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-5">
+          <a href="#home" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-tertiary border-b-2 border-dark-secondary pb-1 transition-colors duration-state-change whitespace-nowrap">Home</a>
+          <a href="../business-discovery/BusinessDiscovery.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Explore Businesses</a>
+          <a href="#categories" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Categories</a>
+          <a href="../about-lbi/AboutLbi.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">About</a>
+          <a href="../contact-lbi/ContactLbi.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Contact</a>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <!-- Search Icon Trigger -->
+          <button id="header-search-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Jump to business search" class="inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface transition-colors duration-state-change hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+
+          <!-- Guest Auth Actions -->
+          <div id="guest-auth-actions" class="hidden sm:flex items-center gap-2">
+            <a href="../login-selection/LoginSelection.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-3.5 py-2 rounded border border-dark-outline/40 bg-dark-surface-container-low text-dark-on-surface font-label text-body-sm transition-colors duration-state-change hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary whitespace-nowrap">
+              <span data-design-text-token="body-sm">Login</span>
+            </a>
+            <a href="../registration-selection/RegistrationSelection.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-3.5 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-body-sm transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary whitespace-nowrap">
+              <span data-design-text-token="body-sm">Sign Up</span>
+            </a>
+          </div>
+
+          <!-- Logged-in Customer Profile Pill (Hidden by default; toggleable for preview) -->
+          <div id="logged-in-profile" hidden class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Customer profile menu" aria-expanded="false" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="w-7 h-7 rounded-full bg-dark-primary text-dark-on-primary flex items-center justify-center font-headline text-label-sm">SK</span>
+              <span data-design-text-token="label-sm" class="hidden md:inline font-label text-label-sm text-dark-on-surface whitespace-nowrap">Sai Kiran</span>
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-52 rounded-lg bg-dark-surface-container border border-dark-outline/35 shadow-lg py-2 z-50">
+              <div class="px-4 py-2 border-b border-dark-outline/20">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Sai Kiran</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Visakhapatnam, AP</p>
+              </div>
+              <a href="#featured" data-design-text-token="body-sm" class="block px-4 py-2 font-body text-body-sm text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Saved Businesses</a>
+              <a href="../business-discovery/BusinessDiscovery.html" data-design-text-token="body-sm" class="block px-4 py-2 font-body text-body-sm text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Explore Directory</a>
+              <button id="sign-out-preview-btn" type="button" data-design-text-token="body-sm" class="w-full text-left px-4 py-2 font-body text-body-sm text-dark-tertiary hover:bg-dark-surface-container-low">Switch to Guest View</button>
+            </div>
+          </div>
+
+          <!-- Session State Preview Toggle (Compact) -->
+          <button id="toggle-session-btn" type="button" title="Preview logged-in customer profile icon" aria-label="Toggle customer login state preview" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_circle</span>
+          </button>
+
+          <!-- Mobile Menu Toggle -->
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface transition-colors duration-state-change hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" hidden class="lg:hidden border-t border-dark-outline/20 bg-dark-surface-container-low px-4 py-4">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-3">
+          <a href="#home" data-design-text-token="body-md" class="font-label text-body-md text-dark-tertiary">Home</a>
+          <a href="../business-discovery/BusinessDiscovery.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Explore Businesses</a>
+          <a href="#categories" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Categories</a>
+          <a href="../about-lbi/AboutLbi.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">About</a>
+          <a href="../contact-lbi/ContactLbi.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Contact</a>
+          <div class="pt-3 border-t border-dark-outline/20 flex items-center gap-3">
+            <a href="../login-selection/LoginSelection.html" data-design-text-token="label-lg" class="flex-1 text-center px-4 py-2.5 rounded border border-dark-outline/40 bg-dark-surface text-dark-on-surface font-label text-label-lg">Login</a>
+            <a href="../registration-selection/RegistrationSelection.html" data-design-text-token="label-lg" class="flex-1 text-center px-4 py-2.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">Sign Up</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="home" class="flex-1">
+
+      <!-- HERO SECTION -->
+      <section class="relative overflow-hidden border-b border-dark-outline/20 bg-dark-surface">
+        <div class="absolute inset-0">
+          <img src="images/image_1.png" alt="Connected local businesses across coastal Andhra Pradesh" class="w-full h-full object-cover object-center opacity-50">
+          <div class="absolute inset-0 bg-gradient-to-r from-dark-surface via-dark-surface/90 to-dark-surface/65"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+          <div class="max-w-3xl flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-dark-surface-container border border-dark-outline/35">
+              <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-tertiary">One Platform. Every Local Business. More Opportunities.</span>
+            </div>
+
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-dark-on-surface text-balance">
+              Discover the Best Local Businesses Around You
+            </h1>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-2xl text-pretty">
+              LBI connects customers across Andhra Pradesh with trusted neighborhood shops, restaurants, healthcare clinics, and service providers—all in one verified directory.
+            </p>
+
+            <!-- Large Business Search Bar -->
+            <form id="hero-search-form" class="mt-2 p-2 rounded-lg bg-dark-surface-container-low border border-dark-outline/35 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <div class="flex-1 flex items-center gap-3 px-3 py-2">
+                <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0" aria-hidden="true">search</span>
+                <label for="business-search-input" class="sr-only">Search by business name, category, or location</label>
+                <input id="business-search-input" type="text" placeholder="Search by business name, category, or location (e.g., Visakhapatnam, Electronics)..." class="w-full bg-transparent border-0 p-0 text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                  <span data-design-text-token="label-lg">Explore Businesses</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Quick Search Suggestions & Regional Indicator -->
+            <div class="flex flex-wrap items-center gap-2 text-dark-on-surface-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Popular searches:</span>
+              <button type="button" data-quick-search="Visakhapatnam" data-design-text-token="label-sm" class="quick-search-chip px-2.5 py-1 rounded bg-dark-surface-container border border-dark-outline/25 font-label text-label-sm text-dark-on-surface hover:border-dark-secondary transition-colors">Visakhapatnam</button>
+              <button type="button" data-quick-search="Restaurants" data-design-text-token="label-sm" class="quick-search-chip px-2.5 py-1 rounded bg-dark-surface-container border border-dark-outline/25 font-label text-label-sm text-dark-on-surface hover:border-dark-secondary transition-colors">Restaurants</button>
+              <button type="button" data-quick-search="Healthcare" data-design-text-token="label-sm" class="quick-search-chip px-2.5 py-1 rounded bg-dark-surface-container border border-dark-outline/25 font-label text-label-sm text-dark-on-surface hover:border-dark-secondary transition-colors">Healthcare</button>
+              <button type="button" data-quick-search="Electronics" data-design-text-token="label-sm" class="quick-search-chip px-2.5 py-1 rounded bg-dark-surface-container border border-dark-outline/25 font-label text-label-sm text-dark-on-surface hover:border-dark-secondary transition-colors">Electronics</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- POPULAR CATEGORIES -->
+      <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface text-balance">Popular Categories</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant mt-1 text-pretty">
+              Browse local businesses across eight essential everyday categories in Andhra Pradesh.
+            </p>
+          </div>
+          <button id="clear-category-filter" type="button" hidden data-design-text-token="label-lg" class="font-label text-label-lg text-dark-secondary hover:text-dark-tertiary focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded px-2 py-1">
+            Show all categories
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+          <button type="button" data-category="Restaurants" class="category-card group flex flex-col items-center text-center gap-2.5 p-4 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 hover:border-dark-secondary hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="w-10 h-10 rounded-lg bg-dark-surface-container flex items-center justify-center text-dark-secondary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">restaurant</span>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Restaurants</span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums">142 listings</span>
+          </button>
+
+          <button type="button" data-category="Supermarkets" class="category-card group flex flex-col items-center text-center gap-2.5 p-4 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 hover:border-dark-secondary hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="w-10 h-10 rounded-lg bg-dark-surface-container flex items-center justify-center text-dark-secondary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">local_grocery_store</span>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Supermarkets</span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums">96 listings</span>
+          </button>
+
+          <button type="button" data-category="Clothing" class="category-card group flex flex-col items-center text-center gap-2.5 p-4 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 hover:border-dark-secondary hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="w-10 h-10 rounded-lg bg-dark-surface-container flex items-center justify-center text-dark-secondary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">checkroom</span>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Clothing</span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums">118 listings</span>
+          </button>
+
+          <button type="button" data-category="Electronics" class="category-card group flex flex-col items-center text-center gap-2.5 p-4 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 hover:border-dark-secondary hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="w-10 h-10 rounded-lg bg-dark-surface-container flex items-center justify-center text-dark-secondary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">devices</span>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Electronics</span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums">84 listings</span>
+          </button>
+
+          <button type="button" data-category="Beauty and Salons" class="category-card group flex flex-col items-center text-center gap-2.5 p-4 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 hover:border-dark-secondary hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="w-10 h-10 rounded-lg bg-dark-surface-container flex items-center justify-center text-dark-secondary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">spa</span>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Beauty and Salons</span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums">73 listings</span>
+          </button>
+
+          <button type="button" data-category="Education" class="category-card group flex flex-col items-center text-center gap-2.5 p-4 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 hover:border-dark-secondary hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="w-10 h-10 rounded-lg bg-dark-surface-container flex items-center justify-center text-dark-secondary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Education</span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums">65 listings</span>
+          </button>
+
+          <button type="button" data-category="Repair Services" class="category-card group flex flex-col items-center text-center gap-2.5 p-4 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 hover:border-dark-secondary hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="w-10 h-10 rounded-lg bg-dark-surface-container flex items-center justify-center text-dark-secondary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">build</span>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Repair Services</span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums">59 listings</span>
+          </button>
+
+          <button type="button" data-category="Healthcare" class="category-card group flex flex-col items-center text-center gap-2.5 p-4 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 hover:border-dark-secondary hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="w-10 h-10 rounded-lg bg-dark-surface-container flex items-center justify-center text-dark-secondary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">medical_services</span>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Healthcare</span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums">91 listings</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- FEATURED BUSINESSES -->
+      <section id="featured" class="border-t border-dark-outline/15 bg-dark-surface-container-low/40 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface text-balance">Featured Businesses</h2>
+              <p id="featured-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant mt-1 text-pretty">
+                Established local businesses serving neighborhoods across Andhra Pradesh.
+              </p>
+            </div>
+            <a href="../business-discovery/BusinessDiscovery.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-dark-secondary hover:text-dark-tertiary focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded px-2 py-1">
+              <span data-design-text-token="label-lg">View all businesses</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div id="featured-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            <!-- Card 1: Verified -->
+            <article data-biz-name="Godavari Coastal Kitchen" data-biz-cat="Restaurants" data-biz-city="Visakhapatnam" class="biz-card flex flex-col rounded-lg bg-dark-surface-container-low border border-dark-outline/25 overflow-hidden">
+              <div class="relative aspect-video bg-dark-surface-container">
+                <img src="images/image_2.png" alt="Godavari Coastal Kitchen dining room in Visakhapatnam" class="w-full h-full object-cover">
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Godavari Coastal Kitchen</h3>
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/30 text-dark-tertiary">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">Restaurants</span>
+                    <span aria-hidden="true">·</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">MVP Colony, Visakhapatnam</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                    Authentic coastal Andhra dining and takeaway kitchen sourcing daily catch and organic spices from East Godavari farmers.
+                  </p>
+                </div>
+                <div class="pt-3 border-t border-dark-outline/20 flex items-center justify-between gap-3">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Open 11:00 – 23:00</span>
+                  <a href="../investor-business-details/InvestorBusinessDetails.html" data-design-text-token="label-lg" class="inline-flex items-center gap-1 font-label text-label-lg text-dark-secondary hover:text-dark-tertiary focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                    <span>View Profile</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Verified -->
+            <article data-biz-name="Kakinada Fresh Mart" data-biz-cat="Supermarkets" data-biz-city="Kakinada" class="biz-card flex flex-col rounded-lg bg-dark-surface-container-low border border-dark-outline/25 overflow-hidden">
+              <div class="relative aspect-video bg-dark-surface-container">
+                <img src="images/image_3.png" alt="Kakinada Fresh Mart grocery aisles" class="w-full h-full object-cover">
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Kakinada Fresh Mart</h3>
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/30 text-dark-tertiary">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">Supermarkets</span>
+                    <span aria-hidden="true">·</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Sarpavaram Junction, Kakinada</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                    Neighborhood supermarket offering farm-direct vegetables, regional staples, and cold-chain dairy with same-day local delivery.
+                  </p>
+                </div>
+                <div class="pt-3 border-t border-dark-outline/20 flex items-center justify-between gap-3">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Open 07:00 – 22:00</span>
+                  <a href="../investor-business-details/InvestorBusinessDetails.html" data-design-text-token="label-lg" class="inline-flex items-center gap-1 font-label text-label-lg text-dark-secondary hover:text-dark-tertiary focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                    <span>View Profile</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: Verified -->
+            <article data-biz-name="Krishna Valley Electronics" data-biz-cat="Electronics" data-biz-city="Vijayawada" class="biz-card flex flex-col rounded-lg bg-dark-surface-container-low border border-dark-outline/25 overflow-hidden">
+              <div class="relative aspect-video bg-dark-surface-container">
+                <img src="images/image_4.png" alt="Krishna Valley Electronics showroom in Vijayawada" class="w-full h-full object-cover">
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Krishna Valley Electronics</h3>
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/30 text-dark-tertiary">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">Electronics</span>
+                    <span aria-hidden="true">·</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Benz Circle, Vijayawada</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                    Authorized retail showroom for home appliances, solar inverters, and certified on-site warranty service across Krishna district.
+                  </p>
+                </div>
+                <div class="pt-3 border-t border-dark-outline/20 flex items-center justify-between gap-3">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Open 10:00 – 21:30</span>
+                  <a href="../investor-business-details/InvestorBusinessDetails.html" data-design-text-token="label-lg" class="inline-flex items-center gap-1 font-label text-label-lg text-dark-secondary hover:text-dark-tertiary focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                    <span>View Profile</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4: Verified -->
+            <article data-biz-name="Amaravati Wellness &amp; Salon" data-biz-cat="Beauty and Salons" data-biz-city="Guntur" class="biz-card flex flex-col rounded-lg bg-dark-surface-container-low border border-dark-outline/25 overflow-hidden">
+              <div class="relative aspect-video bg-dark-surface-container">
+                <img src="images/image_5.png" alt="Amaravati Wellness and Salon interior in Guntur" class="w-full h-full object-cover">
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Amaravati Wellness &amp; Salon</h3>
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/30 text-dark-tertiary">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">Beauty and Salons</span>
+                    <span aria-hidden="true">·</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Brodipet, Guntur</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                    Full-service hair, skin, and botanical grooming studio with transparent appointment booking and trained specialists.
+                  </p>
+                </div>
+                <div class="pt-3 border-t border-dark-outline/20 flex items-center justify-between gap-3">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Open 09:30 – 20:30</span>
+                  <a href="../investor-business-details/InvestorBusinessDetails.html" data-design-text-token="label-lg" class="inline-flex items-center gap-1 font-label text-label-lg text-dark-secondary hover:text-dark-tertiary focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                    <span>View Profile</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 5: Verified -->
+            <article data-biz-name="Tirupati Care Diagnostics" data-biz-cat="Healthcare" data-biz-city="Tirupati" class="biz-card flex flex-col rounded-lg bg-dark-surface-container-low border border-dark-outline/25 overflow-hidden">
+              <div class="relative aspect-video bg-dark-surface-container">
+                <img src="images/image_6.png" alt="Tirupati Care Diagnostics reception" class="w-full h-full object-cover">
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Tirupati Care Diagnostics</h3>
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/30 text-dark-tertiary">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">Healthcare</span>
+                    <span aria-hidden="true">·</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">AIR Bypass Road, Tirupati</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                    NABL-aligned pathology lab, preventive health checkups, and neighborhood pharmacy with digital report delivery.
+                  </p>
+                </div>
+                <div class="pt-3 border-t border-dark-outline/20 flex items-center justify-between gap-3">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Open 06:30 – 21:00</span>
+                  <a href="../investor-business-details/InvestorBusinessDetails.html" data-design-text-token="label-lg" class="inline-flex items-center gap-1 font-label text-label-lg text-dark-secondary hover:text-dark-tertiary focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                    <span>View Profile</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 6: Standard listing (not yet verified -> no Verified badge) -->
+            <article data-biz-name="Rajahmundry Craft Looms" data-biz-cat="Clothing" data-biz-city="Rajahmundry" class="biz-card flex flex-col rounded-lg bg-dark-surface-container-low border border-dark-outline/25 overflow-hidden">
+              <div class="relative aspect-video bg-dark-surface-container flex items-center justify-center">
+                <div class="flex flex-col items-center gap-2 text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[40px] text-dark-secondary" aria-hidden="true">checkroom</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Handloom &amp; Apparel Showroom</span>
+                </div>
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Rajahmundry Craft Looms</h3>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">Clothing</span>
+                    <span aria-hidden="true">·</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Danavaipeta, Rajahmundry</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                    Regional cotton and Uppada silk apparel store partnering directly with East Godavari weaver cooperatives.
+                  </p>
+                </div>
+                <div class="pt-3 border-t border-dark-outline/20 flex items-center justify-between gap-3">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Open 10:00 – 21:00</span>
+                  <a href="../investor-business-details/InvestorBusinessDetails.html" data-design-text-token="label-lg" class="inline-flex items-center gap-1 font-label text-label-lg text-dark-secondary hover:text-dark-tertiary focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                    <span>View Profile</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Empty Filter State -->
+          <div id="empty-filter-state" hidden class="mt-6 p-8 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 text-center">
+            <span class="material-symbols-outlined text-[32px] text-dark-secondary mb-2" aria-hidden="true">search_off</span>
+            <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">No matching businesses found</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-1">Try another city, category, or clear your current filter.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPLORE BY LOCATION (Andhra Pradesh + City/District Selector + Gated Nearby Businesses) -->
+      <section id="explore-location" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-6 sm:p-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-dark-outline/20">
+            <div class="flex flex-col gap-1.5">
+              <div class="inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">map</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-tertiary">Regional Focus: Andhra Pradesh</span>
+              </div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Explore by Location</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Select a city or district in Andhra Pradesh, or enable location access to see businesses near you.
+              </p>
+            </div>
+
+            <!-- City / District Selector -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <label for="district-selector" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap">City / District:</label>
+              <select id="district-selector" class="rounded bg-dark-surface border border-dark-outline/35 text-dark-on-surface font-body text-body-sm px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <option value="All">All Districts (Andhra Pradesh)</option>
+                <option value="Visakhapatnam">Visakhapatnam</option>
+                <option value="Vijayawada">Vijayawada (NTR District)</option>
+                <option value="Guntur">Guntur</option>
+                <option value="Kakinada">Kakinada</option>
+                <option value="Tirupati">Tirupati</option>
+                <option value="Rajahmundry">Rajahmundry (East Godavari)</option>
+                <option value="Nellore">Nellore</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- District Quick Pills -->
+          <div class="pt-6 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+            <button type="button" data-city-btn="Visakhapatnam" class="city-pill px-3 py-2 rounded bg-dark-surface border border-dark-outline/25 text-left hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface">Visakhapatnam</span>
+              <span data-design-text-token="label-sm" class="block font-mono text-label-sm text-dark-on-surface-variant tabular-nums">214 businesses</span>
+            </button>
+            <button type="button" data-city-btn="Vijayawada" class="city-pill px-3 py-2 rounded bg-dark-surface border border-dark-outline/25 text-left hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface">Vijayawada</span>
+              <span data-design-text-token="label-sm" class="block font-mono text-label-sm text-dark-on-surface-variant tabular-nums">186 businesses</span>
+            </button>
+            <button type="button" data-city-btn="Guntur" class="city-pill px-3 py-2 rounded bg-dark-surface border border-dark-outline/25 text-left hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface">Guntur</span>
+              <span data-design-text-token="label-sm" class="block font-mono text-label-sm text-dark-on-surface-variant tabular-nums">112 businesses</span>
+            </button>
+            <button type="button" data-city-btn="Kakinada" class="city-pill px-3 py-2 rounded bg-dark-surface border border-dark-outline/25 text-left hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface">Kakinada</span>
+              <span data-design-text-token="label-sm" class="block font-mono text-label-sm text-dark-on-surface-variant tabular-nums">89 businesses</span>
+            </button>
+            <button type="button" data-city-btn="Tirupati" class="city-pill px-3 py-2 rounded bg-dark-surface border border-dark-outline/25 text-left hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface">Tirupati</span>
+              <span data-design-text-token="label-sm" class="block font-mono text-label-sm text-dark-on-surface-variant tabular-nums">97 businesses</span>
+            </button>
+            <button type="button" data-city-btn="Rajahmundry" class="city-pill px-3 py-2 rounded bg-dark-surface border border-dark-outline/25 text-left hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface">Rajahmundry</span>
+              <span data-design-text-token="label-sm" class="block font-mono text-label-sm text-dark-on-surface-variant tabular-nums">74 businesses</span>
+            </button>
+            <button type="button" data-city-btn="Nellore" class="city-pill px-3 py-2 rounded bg-dark-surface border border-dark-outline/25 text-left hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface">Nellore</span>
+              <span data-design-text-token="label-sm" class="block font-mono text-label-sm text-dark-on-surface-variant tabular-nums">68 businesses</span>
+            </button>
+          </div>
+
+          <!-- Nearby Businesses (Only shown when location permission is enabled) -->
+          <div id="location-permission-prompt" class="mt-6 p-5 rounded-lg bg-dark-surface border border-dark-outline/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="w-10 h-10 rounded-lg bg-dark-surface-container flex items-center justify-center text-dark-secondary shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">my_location</span>
+              </span>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Find Businesses Near You</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                  Nearby business recommendations appear only when location permission is enabled on your device.
+                </p>
+              </div>
+            </div>
+            <button id="enable-location-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-dark-outline/40 bg-dark-surface-container text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container-low focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">near_me</span>
+              <span data-design-text-token="label-lg">Enable Location Access</span>
+            </button>
+          </div>
+
+          <div id="nearby-businesses-panel" hidden class="mt-6 p-5 rounded-lg bg-dark-surface border border-dark-outline/35">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-dark-tertiary" aria-hidden="true">my_location</span>
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Nearby in Visakhapatnam (Within 5 km)</h3>
+              </div>
+              <button id="disable-location-btn" type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface underline focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded px-1">
+                Disable location access
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded bg-dark-surface-container-low border border-dark-outline/25 flex items-start justify-between gap-3">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Godavari Coastal Kitchen</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant mt-0.5">Restaurants · MVP Colony</p>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-tertiary tabular-nums whitespace-nowrap">1.4 km</span>
+              </div>
+              <div class="p-4 rounded bg-dark-surface-container-low border border-dark-outline/25 flex items-start justify-between gap-3">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Waltair Tech Repair Hub</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant mt-0.5">Repair Services · Siripuram</p>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-tertiary tabular-nums whitespace-nowrap">2.8 km</span>
+              </div>
+              <div class="p-4 rounded bg-dark-surface-container-low border border-dark-outline/25 flex items-start justify-between gap-3">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Seethammadhara Books &amp; Academy</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant mt-0.5">Education · Seethammadhara</p>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-tertiary tabular-nums whitespace-nowrap">3.6 km</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECENTLY ADDED BUSINESSES -->
+      <section class="border-t border-dark-outline/15 bg-dark-surface-container-low/40 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Recently Added Businesses</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant mt-1 text-pretty">
+                Newly onboarded local businesses across Andhra Pradesh districts.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            <div class="p-5 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Added Dec 16, 2026</span>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-dark-surface-container border border-dark-outline/30 text-dark-tertiary">
+                    <span class="material-symbols-outlined text-[12px]" aria-hidden="true">verified</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+                  </span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Waltair Tech Repair Hub</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary mt-1">Repair Services · Visakhapatnam</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-2 text-pretty">
+                  Certified laptop, inverter, and home appliance diagnostics with transparent parts pricing.
+                </p>
+              </div>
+              <a href="../investor-business-details/InvestorBusinessDetails.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-secondary hover:text-dark-tertiary inline-flex items-center gap-1">
+                <span>View Details</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <div class="p-5 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Added Dec 15, 2026</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Ongole Skill Academy</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary mt-1">Education · Prakasam</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-2 text-pretty">
+                  Vocational accounting, GST compliance, and software training center for local graduates.
+                </p>
+              </div>
+              <a href="../investor-business-details/InvestorBusinessDetails.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-secondary hover:text-dark-tertiary inline-flex items-center gap-1">
+                <span>View Details</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <div class="p-5 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Added Dec 14, 2026</span>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-dark-surface-container border border-dark-outline/30 text-dark-tertiary">
+                    <span class="material-symbols-outlined text-[12px]" aria-hidden="true">verified</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+                  </span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Nellore Spice &amp; Grain Co-op</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary mt-1">Supermarkets · Nellore</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-2 text-pretty">
+                  Direct-from-mill Nellore sona masoori rice, pulses, and cold-pressed cooking oils.
+                </p>
+              </div>
+              <a href="../investor-business-details/InvestorBusinessDetails.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-secondary hover:text-dark-tertiary inline-flex items-center gap-1">
+                <span>View Details</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <div class="p-5 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Added Dec 12, 2026</span>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-dark-surface-container border border-dark-outline/30 text-dark-tertiary">
+                    <span class="material-symbols-outlined text-[12px]" aria-hidden="true">verified</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+                  </span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Kurnool Solar &amp; Appliances</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary mt-1">Electronics · Kurnool</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-2 text-pretty">
+                  Rooftop solar kits, energy-efficient cooling systems, and local installation support.
+                </p>
+              </div>
+              <a href="../investor-business-details/InvestorBusinessDetails.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-secondary hover:text-dark-tertiary inline-flex items-center gap-1">
+                <span>View Details</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY CHOOSE LBI? -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface text-balance">Why Choose LBI?</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              Built for transparency from the ground up, LBI helps customers find real, verified local businesses without noisy ads or unverified claims.
+            </p>
+            <div class="mt-2 p-4 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center gap-4">
+              <span class="font-headline text-headline-md text-dark-tertiary tabular-nums">840+</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Local businesses listed across 13 Andhra Pradesh districts</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex flex-col gap-2">
+              <span class="material-symbols-outlined text-[24px] text-dark-secondary" aria-hidden="true">verified_user</span>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">KYC-Verified Profiles</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                Verified badges are awarded only after document and registration checks are completed.
+              </p>
+            </div>
+            <div class="p-5 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex flex-col gap-2">
+              <span class="material-symbols-outlined text-[24px] text-dark-secondary" aria-hidden="true">storefront</span>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Accurate Local Details</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                Businesses maintain their own operating hours, products, and district locations directly.
+              </p>
+            </div>
+            <div class="p-5 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex flex-col gap-2">
+              <span class="material-symbols-outlined text-[24px] text-dark-secondary" aria-hidden="true">hub</span>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">One Connected Ecosystem</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                Customers discover trusted neighborhood shops while business owners and investors connect on the same platform.
+              </p>
+            </div>
+            <div class="p-5 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex flex-col gap-2">
+              <span class="material-symbols-outlined text-[24px] text-dark-secondary" aria-hidden="true">shield</span>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Privacy-First Discovery</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                Browse any district freely; your location is accessed only when you choose to enable nearby results.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA SECTION: HAVE A BUSINESS? -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="rounded-lg bg-dark-surface-container border border-dark-outline/35 p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl flex flex-col gap-2">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Have a Business?</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              Register your business on LBI to reach local customers across Andhra Pradesh, verify your profile, and unlock growth opportunities.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <a href="../business-registration-wizard/BusinessRegistrationWizard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+              <span data-design-text-token="label-lg">Register Your Business</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-dark-outline/20 bg-dark-surface-container-low">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col md:flex-row justify-between gap-8 pb-10">
+          <div class="max-w-sm flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                  <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+                </svg>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">LBI — Local Business Investor</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+              One Platform. Every Local Business. More Opportunities.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+            <div class="flex flex-col gap-2.5">
+              <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Platform</h4>
+              <a href="#home" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Home</a>
+              <a href="../business-discovery/BusinessDiscovery.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Explore Businesses</a>
+              <a href="#categories" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Categories</a>
+              <a href="../about-lbi/AboutLbi.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">About</a>
+            </div>
+            <div class="flex flex-col gap-2.5">
+              <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Solutions</h4>
+              <a href="../business-solutions/BusinessSolutions.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Business Solutions</a>
+              <a href="../investor-solutions/InvestorSolutions.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Investor Solutions</a>
+              <a href="../security-trust/SecurityTrust.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Security &amp; Trust</a>
+            </div>
+            <div class="flex flex-col gap-2.5">
+              <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Connect</h4>
+              <a href="../contact-lbi/ContactLbi.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Contact</a>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Visakhapatnam &amp; Vijayawada, AP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-dark-outline/20 flex flex-wrap items-center justify-between gap-4">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">© 2026 LBI — Local Business Investor. All rights reserved.</span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Andhra Pradesh Regional Launch</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Header search button focuses hero search input
+      const headerSearchBtn = document.getElementById('header-search-btn');
+      const searchInput = document.getElementById('business-search-input');
+      if (headerSearchBtn && searchInput) {
+        headerSearchBtn.addEventListener('click', function () {
+          searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(function () { searchInput.focus(); }, 200);
+        });
+      }
+
+      // Logged-in customer profile icon toggle
+      const toggleSessionBtn = document.getElementById('toggle-session-btn');
+      const guestActions = document.getElementById('guest-auth-actions');
+      const loggedInProfile = document.getElementById('logged-in-profile');
+      const profileMenuBtn = document.getElementById('profile-menu-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      const signOutBtn = document.getElementById('sign-out-preview-btn');
+
+      function setLoggedIn(isLoggedIn) {
+        if (!guestActions || !loggedInProfile) return;
+        if (isLoggedIn) {
+          guestActions.classList.add('hidden');
+          guestActions.classList.remove('sm:flex');
+          loggedInProfile.removeAttribute('hidden');
+        } else {
+          loggedInProfile.setAttribute('hidden', '');
+          if (profileDropdown) profileDropdown.setAttribute('hidden', '');
+          guestActions.classList.remove('hidden');
+          guestActions.classList.add('sm:flex');
+        }
+      }
+
+      if (toggleSessionBtn) {
+        toggleSessionBtn.addEventListener('click', function () {
+          const isCurrentlyLoggedIn = !loggedInProfile.hasAttribute('hidden');
+          setLoggedIn(!isCurrentlyLoggedIn);
+        });
+      }
+
+      if (profileMenuBtn && profileDropdown) {
+        profileMenuBtn.addEventListener('click', function () {
+          const isHidden = profileDropdown.hasAttribute('hidden');
+          if (isHidden) {
+            profileDropdown.removeAttribute('hidden');
+            profileMenuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            profileDropdown.setAttribute('hidden', '');
+            profileMenuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (signOutBtn) {
+        signOutBtn.addEventListener('click', function () {
+          setLoggedIn(false);
+        });
+      }
+
+      // Filtering Featured Businesses by Search, Category, or District
+      const bizCards = Array.from(document.querySelectorAll('.biz-card'));
+      const categoryCards = Array.from(document.querySelectorAll('.category-card'));
+      const clearCatBtn = document.getElementById('clear-category-filter');
+      const districtSelector = document.getElementById('district-selector');
+      const cityPills = Array.from(document.querySelectorAll('.city-pill'));
+      const emptyState = document.getElementById('empty-filter-state');
+      const featuredSubtitle = document.getElementById('featured-subtitle');
+
+      let activeCategory = '';
+      let activeCity = 'All';
+      let activeQuery = '';
+
+      function applyFilters() {
+        let visibleCount = 0;
+        const q = activeQuery.trim().toLowerCase();
+
+        bizCards.forEach(function (card) {
+          const name = (card.getAttribute('data-biz-name') || '').toLowerCase();
+          const cat = (card.getAttribute('data-biz-cat') || '');
+          const city = (card.getAttribute('data-biz-city') || '');
+
+          const matchCat = !activeCategory || cat === activeCategory;
+          const matchCity = activeCity === 'All' || city === activeCity;
+          const matchQuery = !q || name.includes(q) || cat.toLowerCase().includes(q) || city.toLowerCase().includes(q);
+
+          if (matchCat && matchCity && matchQuery) {
+            card.removeAttribute('hidden');
+            visibleCount++;
+          } else {
+            card.setAttribute('hidden', '');
+          }
+        });
+
+        if (emptyState) {
+          if (visibleCount === 0) emptyState.removeAttribute('hidden');
+          else emptyState.setAttribute('hidden', '');
+        }
+
+        if (featuredSubtitle) {
+          const parts = [];
+          if (activeCategory) parts.push(activeCategory);
+          if (activeCity !== 'All') parts.push(activeCity);
+          if (q) parts.push('"' + activeQuery.trim() + '"');
+          if (parts.length > 0) {
+            featuredSubtitle.textContent = 'Showing ' + visibleCount + ' matching businesses for ' + parts.join(' · ') + '.';
+          } else {
+            featuredSubtitle.textContent = 'Established local businesses serving neighborhoods across Andhra Pradesh.';
+          }
+        }
+
+        if (clearCatBtn) {
+          if (activeCategory || activeCity !== 'All' || q) {
+            clearCatBtn.removeAttribute('hidden');
+          } else {
+            clearCatBtn.setAttribute('hidden', '');
+          }
+        }
+      }
+
+      categoryCards.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const cat = btn.getAttribute('data-category');
+          if (activeCategory === cat) {
+            activeCategory = '';
+            btn.classList.remove('border-dark-secondary', 'bg-dark-surface-container');
+          } else {
+            activeCategory = cat;
+            categoryCards.forEach(function (c) {
+              c.classList.remove('border-dark-secondary', 'bg-dark-surface-container');
+            });
+            btn.classList.add('border-dark-secondary', 'bg-dark-surface-container');
+          }
+          applyFilters();
+          document.getElementById('featured').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      if (clearCatBtn) {
+        clearCatBtn.addEventListener('click', function () {
+          activeCategory = '';
+          activeCity = 'All';
+          activeQuery = '';
+          if (searchInput) searchInput.value = '';
+          if (districtSelector) districtSelector.value = 'All';
+          categoryCards.forEach(function (c) {
+            c.classList.remove('border-dark-secondary', 'bg-dark-surface-container');
+          });
+          cityPills.forEach(function (p) {
+            p.classList.remove('border-dark-secondary', 'bg-dark-surface-container');
+          });
+          applyFilters();
+        });
+      }
+
+      const heroSearchForm = document.getElementById('hero-search-form');
+      if (heroSearchForm && searchInput) {
+        heroSearchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          activeQuery = searchInput.value;
+          applyFilters();
+          document.getElementById('featured').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      document.querySelectorAll('.quick-search-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const val = chip.getAttribute('data-quick-search') || '';
+          if (searchInput) searchInput.value = val;
+          activeQuery = val;
+          applyFilters();
+          document.getElementById('featured').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      if (districtSelector) {
+        districtSelector.addEventListener('change', function () {
+          activeCity = districtSelector.value;
+          cityPills.forEach(function (p) {
+            if (p.getAttribute('data-city-btn') === activeCity) {
+              p.classList.add('border-dark-secondary', 'bg-dark-surface-container');
+            } else {
+              p.classList.remove('border-dark-secondary', 'bg-dark-surface-container');
+            }
+          });
+          applyFilters();
+        });
+      }
+
+      cityPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          const city = pill.getAttribute('data-city-btn');
+          activeCity = (activeCity === city) ? 'All' : city;
+          if (districtSelector) districtSelector.value = activeCity;
+          cityPills.forEach(function (p) {
+            if (p.getAttribute('data-city-btn') === activeCity) {
+              p.classList.add('border-dark-secondary', 'bg-dark-surface-container');
+            } else {
+              p.classList.remove('border-dark-secondary', 'bg-dark-surface-container');
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      // Location permission gated Nearby Businesses
+      const enableLocBtn = document.getElementById('enable-location-btn');
+      const disableLocBtn = document.getElementById('disable-location-btn');
+      const locPrompt = document.getElementById('location-permission-prompt');
+      const nearbyPanel = document.getElementById('nearby-businesses-panel');
+
+      if (enableLocBtn && locPrompt && nearbyPanel) {
+        enableLocBtn.addEventListener('click', function () {
+          locPrompt.setAttribute('hidden', '');
+          nearbyPanel.removeAttribute('hidden');
+        });
+      }
+
+      if (disableLocBtn && locPrompt && nearbyPanel) {
+        disableLocBtn.addEventListener('click', function () {
+          nearbyPanel.setAttribute('hidden', '');
+          locPrompt.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

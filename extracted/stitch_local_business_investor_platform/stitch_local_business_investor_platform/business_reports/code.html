@@ -1,0 +1,1298 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Reports — LBI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .skeleton-pulse {
+      animation: pulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE/TABLET SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/75 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Exact Business Owner Portal Shell) -->
+    <aside id="app-sidebar" aria-label="Business Owner Portal Navigation" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 lg:static lg:z-auto shrink-0 min-h-[1024px] bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-surface-container dark:border-dark-outline/25 flex flex-col transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-5 flex items-center justify-between border-b border-light-surface-container dark:border-dark-outline/25 shrink-0">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-1">Business Portal</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" aria-label="Sidebar Menu" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="../business-profile-management/BusinessProfileManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+          <span>Business Profile</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Accounting</span>
+        </div>
+        <a href="../revenue-management/RevenueManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+          <span>Revenue</span>
+        </a>
+        <a href="../expense-management/ExpenseManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+          <span>Expenses</span>
+        </a>
+        <a href="../asset-management/AssetManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+          <span>Assets</span>
+        </a>
+        <a href="../liabilities-management/LiabilitiesManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_score</span>
+          <span>Liabilities</span>
+        </a>
+        <a href="../financial-ledger/FinancialLedger.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+          <span>Financial Ledger</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Analytics &amp; AI</span>
+        </div>
+        <a href="../financial-analytics/FinancialAnalytics.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+          <span>Analytics</span>
+        </a>
+        <a href="../profit-and-loss/ProfitAndLoss.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+          <span>Profit &amp; Loss</span>
+        </a>
+        <a href="../cash-flow-analytics/CashFlowAnalytics.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+          <span>Cash Flow</span>
+        </a>
+        <a href="../ai-financial-analyst/AiFinancialAnalyst.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Financial Analyst</span>
+        </a>
+        <a href="../root-cause-analysis/RootCauseAnalysis.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">troubleshoot</span>
+          <span>Root Cause Analysis</span>
+        </a>
+        <a href="../what-if-scenarios/WhatIfScenarios.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span>What-if Scenarios</span>
+        </a>
+        <a href="../financial-forecasting/FinancialForecasting.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timeline</span>
+          <span>Forecasting</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Governance</span>
+        </div>
+        <a href="#reports-top" aria-current="page" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded bg-light-primary/10 dark:bg-dark-surface-container border border-light-primary/30 dark:border-dark-secondary/40 text-light-primary dark:text-dark-tertiary font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">summarize</span>
+          <span>Reports</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#documents" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+          <span>Document Centre</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#disclosures" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">policy</span>
+          <span>Investor Disclosures</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#operations" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">engineering</span>
+          <span>Operations</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#settings" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-low dark:bg-dark-surface border-b border-light-surface-container dark:border-dark-outline/25">
+        <div class="px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline/30 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+
+            <div class="relative hidden md:block w-56 xl:w-64">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="top-search" type="search" placeholder="Search reports..." class="w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:border-light-primary dark:focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-light-secondary/30 dark:focus:ring-dark-secondary/30">
+            </div>
+
+            <select id="business-selector" aria-label="Select business entity" class="max-w-[170px] sm:max-w-[220px] rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">
+              <option value="coastal">Coastal Agro Processing</option>
+              <option value="vizag">Vizag Cold Chain Logistics</option>
+            </select>
+
+            <select id="top-date-selector" aria-label="Select reporting period" class="hidden sm:block rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              <option value="fy" selected>FY 2026–27</option>
+              <option value="q3">Q3 2026</option>
+              <option value="yearly">Calendar 2026</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div role="status" aria-label="Active theme: Midnight Crisis" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" aria-hidden="true">dark_mode</span>
+              <span>Midnight Crisis</span>
+            </div>
+
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-primary dark:bg-dark-secondary"></span>
+              </button>
+              <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-72 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-outline/40 p-3 shadow-lg z-50 flex flex-col gap-2">
+                <span class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface">Notifications</span>
+                <div class="rounded bg-light-surface dark:bg-dark-surface p-2.5 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Q3 FY 2026–27 Profit &amp; Loss Statement finalized and ready for review.
+                </div>
+              </div>
+            </div>
+
+            <a href="../contact-lbi/ContactLbi.html" aria-label="Help" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+            </a>
+
+            <div class="relative">
+              <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface">
+                <span class="w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm flex items-center justify-center">SR</span>
+                <span class="hidden sm:inline font-label text-label-sm">Srinivas Rao</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-outline/40 p-2 shadow-lg z-50 flex flex-col gap-1">
+                <a href="../business-profile-management/BusinessProfileManagement.html" class="px-3 py-2 rounded text-body-sm font-body text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface">Business Profile</a>
+                <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#settings" class="px-3 py-2 rounded text-body-sm font-body text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface">Account Settings</a>
+                <a href="../login-selection/LoginSelection.html" class="px-3 py-2 rounded text-body-sm font-body text-error hover:bg-light-surface dark:hover:bg-dark-surface">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN WORKSPACE -->
+      <main id="reports-top" class="flex-1 px-4 sm:px-6 py-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- PAGE HEADER -->
+        <section class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-dark-surface-container border border-dark-outline/35 text-dark-secondary font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">summarize</span>
+                <span>Governance &amp; Reporting</span>
+              </span>
+              <span id="entity-badge" class="font-label text-label-sm text-dark-on-surface-variant">Coastal Agro Processing · Visakhapatnam, AP</span>
+            </div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+              Business Reports
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+              Generate and manage reports for your business.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label for="state-switcher" class="sr-only">Preview report workspace state</label>
+            <select id="state-switcher" class="rounded border border-dark-outline/35 bg-dark-surface-container-low px-3 py-2 font-label text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+              <option value="populated" selected>State: Populated</option>
+              <option value="generating">State: Generating</option>
+              <option value="empty">State: No Reports</option>
+              <option value="download-unavailable">State: Download Unavailable</option>
+              <option value="error">State: Generation Error</option>
+            </select>
+
+            <button id="open-create-modal-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-dark-primary hover:bg-dark-primary/90 text-dark-on-primary font-label text-label-lg transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+              <span>Create Report</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ACTION / STATUS BANNER (Toast / Generating / Error / Unavailable) -->
+        <div id="status-banner" hidden role="status" class="rounded-lg border p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span id="status-banner-icon" class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <div class="flex flex-col gap-0.5">
+              <span id="status-banner-title" class="font-headline text-title-md">Status</span>
+              <p id="status-banner-desc" class="font-body text-body-sm"></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="status-banner-retry" type="button" hidden class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-secondary/45 text-dark-on-surface font-label text-label-sm hover:bg-dark-surface">
+              Retry
+            </button>
+            <button id="status-banner-close" type="button" aria-label="Dismiss notification" class="p-1.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- REPORT CATEGORIES (10 Cards) -->
+        <section aria-labelledby="categories-heading" class="flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+            <div>
+              <h2 id="categories-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">
+                Report Categories
+              </h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">
+                Select any category to configure and generate a structured PDF or CSV report.
+              </p>
+            </div>
+            <span class="font-mono text-label-sm text-dark-secondary">10 Standard Templates Available</span>
+          </div>
+
+          <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
+            <!-- Populated by script for clean consistency -->
+          </div>
+        </section>
+
+        <!-- REPORT HISTORY TABLE + REPORT PREVIEW WORKSPACE -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+          <!-- LEFT: REPORT HISTORY TABLE (7 cols) -->
+          <div class="xl:col-span-7 rounded-lg bg-dark-surface-container-low border border-dark-outline/30 flex flex-col overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-dark-outline/25 flex flex-col gap-3">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Report History</h2>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant">Generated statements, operational summaries, and investor-ready exports.</p>
+                </div>
+                <span id="history-count" class="font-mono text-label-sm text-dark-on-surface-variant">6 reports</span>
+              </div>
+
+              <!-- Filter Controls -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div class="relative">
+                  <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                  <input id="history-search" type="search" placeholder="Filter by name..." class="w-full rounded border border-dark-outline/35 bg-dark-surface pl-8 pr-2.5 py-1.5 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                </div>
+                <select id="filter-type" aria-label="Filter by report type" class="rounded border border-dark-outline/35 bg-dark-surface px-2.5 py-1.5 font-label text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value="all">All Report Types</option>
+                  <option value="Revenue Report">Revenue Report</option>
+                  <option value="Expense Report">Expense Report</option>
+                  <option value="Asset Report">Asset Report</option>
+                  <option value="Liability Report">Liability Report</option>
+                  <option value="Financial Ledger Report">Financial Ledger Report</option>
+                  <option value="Profit &amp; Loss Statement">Profit &amp; Loss Statement</option>
+                  <option value="Cash-flow Statement">Cash-flow Statement</option>
+                  <option value="Financial Analytics Report">Financial Analytics Report</option>
+                  <option value="Business Performance Report">Business Performance Report</option>
+                  <option value="Forecast Report">Forecast Report</option>
+                </select>
+                <div class="flex items-center gap-2">
+                  <select id="filter-status" aria-label="Filter by status" class="flex-1 rounded border border-dark-outline/35 bg-dark-surface px-2.5 py-1.5 font-label text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                    <option value="all">All Statuses</option>
+                    <option value="Finalized">Finalized</option>
+                    <option value="Draft">Draft</option>
+                  </select>
+                  <select id="filter-format" aria-label="Filter by format" class="w-28 min-w-0 rounded border border-dark-outline/35 bg-dark-surface px-2 py-1.5 font-label text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                    <option value="all">Format</option>
+                    <option value="PDF">PDF</option>
+                    <option value="CSV">CSV</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Generating Skeleton State -->
+            <div id="history-generating" hidden class="p-5 flex flex-col gap-3">
+              <div class="flex items-center gap-3 rounded bg-dark-surface-container border border-dark-secondary/35 p-3.5">
+                <span class="material-symbols-outlined text-[20px] text-dark-secondary skeleton-pulse" aria-hidden="true">hourglass_top</span>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-headline text-label-lg text-dark-on-surface">Compiling Financial Data...</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant">Aggregating verified ledger entries and formatting report tables.</span>
+                </div>
+              </div>
+              <div class="h-12 rounded bg-dark-surface skeleton-pulse"></div>
+              <div class="h-12 rounded bg-dark-surface skeleton-pulse"></div>
+              <div class="h-12 rounded bg-dark-surface skeleton-pulse"></div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="history-empty" hidden class="p-8 text-center flex flex-col items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-dark-surface-container border border-dark-outline/35 flex items-center justify-center text-dark-secondary">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">description</span>
+              </div>
+              <div class="flex flex-col gap-1 max-w-sm">
+                <h3 class="font-headline text-title-md text-dark-on-surface">No generated reports yet</h3>
+                <p class="font-body text-body-sm text-dark-on-surface-variant">Create your first financial or operational report using any category template above.</p>
+              </div>
+              <button id="empty-create-btn" type="button" class="mt-1 inline-flex items-center gap-1.5 px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span>Create First Report</span>
+              </button>
+            </div>
+
+            <!-- Populated Table -->
+            <div id="history-table-wrap" class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[780px]">
+                <thead>
+                  <tr class="border-b border-dark-outline/25 bg-dark-surface/60">
+                    <th class="py-3 px-4 font-label text-label-sm uppercase text-dark-on-surface-variant">Report Name</th>
+                    <th class="py-3 px-3 font-label text-label-sm uppercase text-dark-on-surface-variant">Report Type</th>
+                    <th class="py-3 px-3 font-label text-label-sm uppercase text-dark-on-surface-variant">Period</th>
+                    <th class="py-3 px-3 font-label text-label-sm uppercase text-dark-on-surface-variant">Created</th>
+                    <th class="py-3 px-3 font-label text-label-sm uppercase text-dark-on-surface-variant">Created By</th>
+                    <th class="py-3 px-3 font-label text-label-sm uppercase text-dark-on-surface-variant">Format</th>
+                    <th class="py-3 px-3 font-label text-label-sm uppercase text-dark-on-surface-variant">Status</th>
+                    <th class="py-3 px-4 font-label text-label-sm uppercase text-dark-on-surface-variant text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody" class="divide-y divide-dark-outline/20 font-body text-body-sm">
+                  <!-- Populated by script -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- RIGHT: REPORT PREVIEW AREA (5 cols) -->
+          <aside aria-labelledby="preview-heading" class="xl:col-span-5 rounded-lg bg-dark-surface-container-low border border-dark-outline/30 flex flex-col overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-dark-outline/25 flex items-center justify-between gap-3">
+              <div>
+                <h2 id="preview-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Report Preview</h2>
+                <p class="font-body text-body-sm text-dark-on-surface-variant">Live structured preview before export or sharing.</p>
+              </div>
+              <span id="preview-status-pill" class="px-2.5 py-0.5 rounded font-label text-label-sm bg-success text-on-success">Finalized</span>
+            </div>
+
+            <div id="preview-empty" hidden class="p-8 text-center flex flex-col items-center gap-2">
+              <span class="material-symbols-outlined text-[28px] text-dark-on-surface-variant" aria-hidden="true">preview</span>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">Select or generate a report to inspect its formatted preview.</p>
+            </div>
+
+            <div id="preview-body" class="p-4 sm:p-5 flex flex-col gap-4">
+              <!-- LBI Report Document Header -->
+              <div class="rounded-lg bg-dark-surface border border-dark-outline/30 p-4 flex flex-col gap-3">
+                <div class="flex items-start justify-between gap-3 border-b border-dark-outline/25 pb-3">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                        <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <span class="font-headline text-label-lg text-dark-on-surface block">LBI Financial Statement</span>
+                      <span id="preview-business-line" class="font-body text-label-sm text-dark-on-surface-variant">Coastal Agro Processing · GSTIN 37AABCC1942K1Z4</span>
+                    </div>
+                  </div>
+                  <span id="preview-format-tag" class="font-mono text-label-sm px-2 py-0.5 rounded bg-dark-surface-container border border-dark-outline/35 text-dark-secondary">PDF</span>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <h3 id="preview-title" class="font-headline text-title-md text-dark-on-surface">Q3 FY 2026–27 Profit &amp; Loss Statement</h3>
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-label text-label-sm text-dark-on-surface-variant">
+                    <span id="preview-period">Period: Oct 01, 2026 – Dec 31, 2026</span>
+                    <span id="preview-generated">Generated: Dec 18, 2026</span>
+                  </div>
+                </div>
+
+                <!-- Summary Metrics -->
+                <div id="preview-metrics" class="grid grid-cols-2 gap-2.5 pt-1">
+                  <!-- Populated by script -->
+                </div>
+
+                <!-- Preview Breakdown Table -->
+                <div class="rounded border border-dark-outline/25 overflow-hidden">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="bg-dark-surface-container-low border-b border-dark-outline/20">
+                        <th class="py-2 px-3 font-label text-label-sm text-dark-on-surface-variant">Line Item</th>
+                        <th class="py-2 px-3 font-label text-label-sm text-dark-on-surface-variant text-right">Amount (INR)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="preview-rows" class="divide-y divide-dark-outline/20 font-body text-body-sm">
+                      <!-- Populated by script -->
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Incomplete Data Callout (when applicable) -->
+                <div id="preview-incomplete-note" hidden class="rounded bg-dark-surface-container border border-warning/50 p-3 flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-[18px] text-warning shrink-0 mt-0.5" aria-hidden="true">warning</span>
+                  <p id="preview-incomplete-text" class="font-body text-label-sm text-dark-on-surface">
+                    Pending December utility bill accrual; figures marked as Draft until bank reconciliation completes.
+                  </p>
+                </div>
+
+                <!-- Data Source Footer -->
+                <div class="pt-2 border-t border-dark-outline/20 flex flex-col gap-1 font-label text-label-sm text-dark-on-surface-variant">
+                  <span id="preview-source">Data Source: Verified Financial Ledger &amp; Bank Feeds (Apr–Dec 2026)</span>
+                  <span>Prepared for: Srinivas Rao · Local Business Investor Portal</span>
+                </div>
+              </div>
+
+              <!-- Preview Actions -->
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="preview-download-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-dark-primary hover:bg-dark-primary/90 text-dark-on-primary font-label text-label-lg focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                  <span>Download Report</span>
+                </button>
+                <button id="preview-regen-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-dark-surface-container border border-dark-secondary/45 text-dark-on-surface font-label text-label-lg hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+                  <span>Regenerate</span>
+                </button>
+              </div>
+            </div>
+          </aside>
+
+        </section>
+
+        <!-- RELATED WORKFLOW LINKS -->
+        <section aria-label="Related financial modules" class="rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">hub</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant">Explore underlying data or store signed disclosures in your Document Centre:</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="../financial-analytics/FinancialAnalytics.html" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline/30 text-dark-on-surface font-label text-label-sm hover:border-dark-secondary">Financial Analytics</a>
+            <a href="../profit-and-loss/ProfitAndLoss.html" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline/30 text-dark-on-surface font-label text-label-sm hover:border-dark-secondary">Profit &amp; Loss</a>
+            <a href="../cash-flow-analytics/CashFlowAnalytics.html" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline/30 text-dark-on-surface font-label text-label-sm hover:border-dark-secondary">Cash-flow Analytics</a>
+            <a href="../financial-forecasting/FinancialForecasting.html" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline/30 text-dark-on-surface font-label text-label-sm hover:border-dark-secondary">Forecasting</a>
+            <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#documents" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-secondary/45 text-dark-tertiary font-label text-label-sm hover:bg-dark-surface">Document Centre</a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- CREATE REPORT MODAL -->
+  <div id="create-modal" hidden role="dialog" aria-modal="true" aria-labelledby="create-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/80 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-lg bg-dark-surface-container-low border border-dark-outline/40 shadow-2xl overflow-hidden flex flex-col max-h-[921px]" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-5 py-4 border-b border-dark-outline/25 flex items-center justify-between">
+        <div>
+          <h2 id="create-modal-title" class="font-headline text-title-lg text-dark-on-surface">Create New Report</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Configure report scope, included sections, and export format.</p>
+        </div>
+        <button id="close-create-modal" type="button" aria-label="Close modal" class="p-1.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="create-report-form" class="p-5 overflow-y-auto flex flex-col gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="form-report-name" class="font-label text-label-sm text-dark-on-surface">Report Name</label>
+            <input id="form-report-name" type="text" required value="Q3 FY 2026–27 Revenue Summary" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="form-report-type" class="font-label text-label-sm text-dark-on-surface">Report Type</label>
+            <select id="form-report-type" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+              <option value="Revenue Report">Revenue Report</option>
+              <option value="Expense Report">Expense Report</option>
+              <option value="Asset Report">Asset Report</option>
+              <option value="Liability Report">Liability Report</option>
+              <option value="Financial Ledger Report">Financial Ledger Report</option>
+              <option value="Profit &amp; Loss Statement">Profit &amp; Loss Statement</option>
+              <option value="Cash-flow Statement">Cash-flow Statement</option>
+              <option value="Financial Analytics Report">Financial Analytics Report</option>
+              <option value="Business Performance Report">Business Performance Report</option>
+              <option value="Forecast Report">Forecast Report</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="form-period" class="font-label text-label-sm text-dark-on-surface">Reporting Period</label>
+            <select id="form-period" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+              <option value="Monthly">Monthly</option>
+              <option value="Quarterly" selected>Quarterly</option>
+              <option value="Yearly">Yearly</option>
+              <option value="Custom">Custom Range</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="form-start-date" class="font-label text-label-sm text-dark-on-surface">Start Date</label>
+            <input id="form-start-date" type="date" value="2026-10-01" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-mono text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="form-end-date" class="font-label text-label-sm text-dark-on-surface">End Date</label>
+            <input id="form-end-date" type="date" value="2026-12-31" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-mono text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="form-business-profile" class="font-label text-label-sm text-dark-on-surface">Business Profile</label>
+            <select id="form-business-profile" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+              <option value="Coastal Agro Processing">Coastal Agro Processing</option>
+              <option value="Vizag Cold Chain Logistics">Vizag Cold Chain Logistics</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-dark-on-surface">Export Format</span>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex items-center gap-2 px-3 py-2 rounded border border-dark-outline/35 bg-dark-surface cursor-pointer">
+                <input type="radio" name="export-format" value="PDF" checked class="text-dark-primary focus:ring-dark-secondary">
+                <span class="font-label text-body-sm text-dark-on-surface">PDF Document</span>
+              </label>
+              <label class="flex items-center gap-2 px-3 py-2 rounded border border-dark-outline/35 bg-dark-surface cursor-pointer">
+                <input type="radio" name="export-format" value="CSV" class="text-dark-primary focus:ring-dark-secondary">
+                <span class="font-label text-body-sm text-dark-on-surface">CSV Data</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-dark-on-surface">Included Sections</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 px-3 py-2 rounded bg-dark-surface border border-dark-outline/25 cursor-pointer">
+              <input type="checkbox" checked class="rounded text-dark-primary focus:ring-dark-secondary">
+              <span class="font-body text-body-sm text-dark-on-surface">Executive Summary &amp; KPIs</span>
+            </label>
+            <label class="flex items-center gap-2 px-3 py-2 rounded bg-dark-surface border border-dark-outline/25 cursor-pointer">
+              <input type="checkbox" checked class="rounded text-dark-primary focus:ring-dark-secondary">
+              <span class="font-body text-body-sm text-dark-on-surface">Detailed Line-Item Tables</span>
+            </label>
+            <label class="flex items-center gap-2 px-3 py-2 rounded bg-dark-surface border border-dark-outline/25 cursor-pointer">
+              <input type="checkbox" checked class="rounded text-dark-primary focus:ring-dark-secondary">
+              <span class="font-body text-body-sm text-dark-on-surface">Period Comparison Variance</span>
+            </label>
+            <label class="flex items-center gap-2 px-3 py-2 rounded bg-dark-surface border border-dark-outline/25 cursor-pointer">
+              <input type="checkbox" class="rounded text-dark-primary focus:ring-dark-secondary">
+              <span class="font-body text-body-sm text-dark-on-surface">Auditor &amp; Accrual Notes</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-dark-outline/25 flex items-center justify-end gap-2.5">
+          <button id="cancel-create-modal" type="button" class="px-4 py-2 rounded bg-dark-surface-container border border-dark-outline/35 text-dark-on-surface font-label text-label-lg hover:bg-dark-surface">
+            Cancel
+          </button>
+          <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-dark-primary hover:bg-dark-primary/90 text-dark-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_fix_high</span>
+            <span>Generate Report</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- RENAME REPORT MODAL -->
+  <div id="rename-modal" hidden role="dialog" aria-modal="true" aria-labelledby="rename-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-lg bg-dark-surface-container-low border border-dark-outline/40 p-5 shadow-2xl flex flex-col gap-4">
+      <h2 id="rename-modal-title" class="font-headline text-title-lg text-dark-on-surface">Rename Report</h2>
+      <div class="flex flex-col gap-1.5">
+        <label for="rename-input" class="font-label text-label-sm text-dark-on-surface">New Report Name</label>
+        <input id="rename-input" type="text" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button id="rename-cancel-btn" type="button" class="px-3.5 py-2 rounded bg-dark-surface-container border border-dark-outline/35 text-dark-on-surface font-label text-label-lg">Cancel</button>
+        <button id="rename-save-btn" type="button" class="px-3.5 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">Save Name</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div id="delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-lg bg-dark-surface-container-low border border-dark-outline/40 p-5 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-[24px] text-error shrink-0" aria-hidden="true">delete_forever</span>
+        <div class="flex flex-col gap-1">
+          <h2 id="delete-modal-title" class="font-headline text-title-lg text-dark-on-surface">Delete Report?</h2>
+          <p id="delete-modal-desc" class="font-body text-body-sm text-dark-on-surface-variant">This will remove the generated report from your history. Underlying ledger records are unaffected.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button id="delete-cancel-btn" type="button" class="px-3.5 py-2 rounded bg-dark-surface-container border border-dark-outline/35 text-dark-on-surface font-label text-label-lg">Cancel</button>
+        <button id="delete-confirm-btn" type="button" class="px-3.5 py-2 rounded bg-error text-on-error font-label text-label-lg">Delete Report</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const CATEGORIES = [
+        { type: 'Revenue Report', icon: 'payments', desc: 'Sales streams, invoices & customer collections.', tag: 'Income' },
+        { type: 'Expense Report', icon: 'receipt_long', desc: 'Operating costs, utilities, salaries & vendor bills.', tag: 'Costs' },
+        { type: 'Asset Report', icon: 'account_balance', desc: 'Fixed assets, machinery & depreciation schedules.', tag: 'Balance Sheet' },
+        { type: 'Liability Report', icon: 'credit_score', desc: 'Active loans, credit lines & repayment obligations.', tag: 'Obligations' },
+        { type: 'Financial Ledger Report', icon: 'menu_book', desc: 'Complete transaction-level debit & credit audit.', tag: 'Audit' },
+        { type: 'Profit & Loss Statement', icon: 'bar_chart', desc: 'Gross margin, operating profit & net income.', tag: 'Statement' },
+        { type: 'Cash-flow Statement', icon: 'water_drop', desc: 'Operating, investing & financing cash movements.', tag: 'Liquidity' },
+        { type: 'Financial Analytics Report', icon: 'monitoring', desc: 'KPI trends, margin ratios & period comparisons.', tag: 'Analytics' },
+        { type: 'Business Performance Report', icon: 'insights', desc: 'Executive summary for owners & LBI investors.', tag: 'Executive' },
+        { type: 'Forecast Report', icon: 'timeline', desc: 'Projected revenue, expense & cash-flow estimates.', tag: 'Projection' }
+      ];
+
+      let reports = [
+        {
+          id: 'RPT-2601',
+          name: 'Q3 FY 2026–27 Profit & Loss Statement',
+          type: 'Profit & Loss Statement',
+          period: 'Oct–Dec 2026',
+          createdDate: 'Dec 18, 2026',
+          createdBy: 'Srinivas Rao',
+          format: 'PDF',
+          status: 'Finalized',
+          incomplete: false,
+          source: 'Verified Financial Ledger & Bank Feeds (Oct–Dec 2026)',
+          metrics: [
+            { label: 'Total Revenue', value: '₹48,60,000' },
+            { label: 'Net Profit', value: '₹9,42,500' }
+          ],
+          rows: [
+            { item: 'Product Sales & Agro Processing', amount: '₹41,20,000' },
+            { item: 'Cold Storage & Service Income', amount: '₹7,40,000' },
+            { item: 'Direct Materials & Procurement', amount: '(₹24,80,000)' },
+            { item: 'Operating Expenses & Utilities', amount: '(₹14,37,500)' }
+          ]
+        },
+        {
+          id: 'RPT-2602',
+          name: 'December 2026 Cash-flow Statement',
+          type: 'Cash-flow Statement',
+          period: 'Dec 01–18, 2026',
+          createdDate: 'Dec 18, 2026',
+          createdBy: 'Srinivas Rao',
+          format: 'PDF',
+          status: 'Draft',
+          incomplete: true,
+          source: 'Operating Cash Ledger (Partial Month — Dec 18)',
+          metrics: [
+            { label: 'Net Cash Flow', value: '+₹3,84,200' },
+            { label: 'Closing Cash', value: '₹18,95,000' }
+          ],
+          rows: [
+            { item: 'Cash Received from Customers', amount: '₹16,40,000' },
+            { item: 'Supplier & Raw Material Payments', amount: '(₹9,15,000)' },
+            { item: 'Payroll, Rent & Utilities', amount: '(₹3,40,800)' }
+          ]
+        },
+        {
+          id: 'RPT-2603',
+          name: 'FY 2026–27 Financial Ledger Export',
+          type: 'Financial Ledger Report',
+          period: 'Apr–Dec 2026',
+          createdDate: 'Dec 15, 2026',
+          createdBy: 'Ananya Verma (CA)',
+          format: 'CSV',
+          status: 'Finalized',
+          incomplete: false,
+          source: 'General Ledger (1,428 Reconciled Entries)',
+          metrics: [
+            { label: 'Total Credits', value: '₹1,42,80,000' },
+            { label: 'Total Debits', value: '₹1,14,20,000' }
+          ],
+          rows: [
+            { item: 'Operating Receipts (842 txns)', amount: '₹1,42,80,000' },
+            { item: 'Vendor & Cost Outflows (514 txns)', amount: '(₹98,60,000)' },
+            { item: 'Loan & Asset Entries (72 txns)', amount: '(₹15,60,000)' }
+          ]
+        },
+        {
+          id: 'RPT-2604',
+          name: 'Q3 Equipment & Cold-Chain Asset Register',
+          type: 'Asset Report',
+          period: 'As of Dec 2026',
+          createdDate: 'Dec 12, 2026',
+          createdBy: 'Srinivas Rao',
+          format: 'PDF',
+          status: 'Finalized',
+          incomplete: false,
+          source: 'Asset Registry & Depreciation Schedule',
+          metrics: [
+            { label: 'Gross Asset Value', value: '₹1,18,50,000' },
+            { label: 'Net Book Value', value: '₹94,10,000' }
+          ],
+          rows: [
+            { item: 'Processing Plant & Machinery', amount: '₹62,40,000' },
+            { item: 'Cold Storage Units', amount: '₹24,80,000' },
+            { item: 'Transport & Commercial Vehicles', amount: '₹6,90,000' }
+          ]
+        },
+        {
+          id: 'RPT-2605',
+          name: '6-Month Revenue & Cash Forecast',
+          type: 'Forecast Report',
+          period: 'Jan–Jun 2027',
+          createdDate: 'Dec 10, 2026',
+          createdBy: 'LBI AI Engine',
+          format: 'PDF',
+          status: 'Draft',
+          incomplete: true,
+          source: 'Statistical Trend Model (Apr–Dec 2026 Actuals)',
+          metrics: [
+            { label: 'Projected Revenue (Est.)', value: '₹1,04,50,000' },
+            { label: 'Projected Profit (Est.)', value: '₹19,80,000' }
+          ],
+          rows: [
+            { item: 'Q4 FY27 Estimated Revenue', amount: '₹51,20,000' },
+            { item: 'Q1 FY28 Estimated Revenue', amount: '₹53,30,000' },
+            { item: 'Projected Operating Costs', amount: '(₹84,70,000)' }
+          ]
+        },
+        {
+          id: 'RPT-2606',
+          name: 'Term Loans & Supplier Liability Summary',
+          type: 'Liability Report',
+          period: 'Q3 FY 2026–27',
+          createdDate: 'Dec 05, 2026',
+          createdBy: 'Srinivas Rao',
+          format: 'CSV',
+          status: 'Finalized',
+          incomplete: false,
+          source: 'Liabilities & Loan Repayment Schedule',
+          metrics: [
+            { label: 'Total Outstanding', value: '₹31,40,000' },
+            { label: 'Next 30-Day Due', value: '₹2,15,000' }
+          ],
+          rows: [
+            { item: 'HDFC Term Loan — Processing Unit', amount: '₹22,50,000' },
+            { item: 'Equipment Financing — Chiller', amount: '₹6,20,000' },
+            { item: 'Supplier Trade Payables', amount: '₹2,70,000' }
+          ]
+        }
+      ];
+
+      let activePreviewId = 'RPT-2601';
+      let currentState = 'populated';
+      let renameTargetId = null;
+      let deleteTargetId = null;
+
+      // Sidebar mobile drawer
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('sidebar-open-btn').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      });
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      document.getElementById('sidebar-close-btn').addEventListener('click', closeSidebar);
+      backdrop.addEventListener('click', closeSidebar);
+
+      // Header dropdowns
+      const notifBtn = document.getElementById('notif-btn');
+      const notifDrop = document.getElementById('notif-dropdown');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileDrop = document.getElementById('profile-dropdown');
+      notifBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        notifDrop.hidden = !notifDrop.hidden;
+        profileDrop.hidden = true;
+      });
+      profileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileDrop.hidden = !profileDrop.hidden;
+        notifDrop.hidden = true;
+      });
+      document.addEventListener('click', () => {
+        notifDrop.hidden = true;
+        profileDrop.hidden = true;
+      });
+
+      // Business entity switcher
+      document.getElementById('business-selector').addEventListener('change', (e) => {
+        const isVizag = e.target.value === 'vizag';
+        document.getElementById('entity-badge').textContent = isVizag
+          ? 'Vizag Cold Chain Logistics · Visakhapatnam, AP'
+          : 'Coastal Agro Processing · Visakhapatnam, AP';
+        document.getElementById('preview-business-line').textContent = isVizag
+          ? 'Vizag Cold Chain Logistics · GSTIN 37AAACV8821M1Z9'
+          : 'Coastal Agro Processing · GSTIN 37AABCC1942K1Z4';
+        document.getElementById('form-business-profile').value = isVizag
+          ? 'Vizag Cold Chain Logistics'
+          : 'Coastal Agro Processing';
+      });
+
+      // Status banner helper
+      const banner = document.getElementById('status-banner');
+      const bannerIcon = document.getElementById('status-banner-icon');
+      const bannerTitle = document.getElementById('status-banner-title');
+      const bannerDesc = document.getElementById('status-banner-desc');
+      const bannerRetry = document.getElementById('status-banner-retry');
+
+      function showBanner(kind, title, desc, withRetry = false) {
+        banner.hidden = false;
+        banner.className = 'rounded-lg border p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3';
+        bannerRetry.hidden = !withRetry;
+        if (kind === 'error') {
+          banner.classList.add('bg-dark-surface-container', 'border-error', 'text-dark-on-surface');
+          bannerIcon.textContent = 'error';
+          bannerIcon.className = 'material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-error';
+        } else if (kind === 'warning') {
+          banner.classList.add('bg-dark-surface-container', 'border-warning', 'text-dark-on-surface');
+          bannerIcon.textContent = 'warning';
+          bannerIcon.className = 'material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-warning';
+        } else {
+          banner.classList.add('bg-dark-surface-container', 'border-dark-secondary/50', 'text-dark-on-surface');
+          bannerIcon.textContent = 'check_circle';
+          bannerIcon.className = 'material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-dark-secondary';
+        }
+        bannerTitle.textContent = title;
+        bannerDesc.textContent = desc;
+      }
+
+      document.getElementById('status-banner-close').addEventListener('click', () => {
+        banner.hidden = true;
+      });
+      bannerRetry.addEventListener('click', () => {
+        document.getElementById('state-switcher').value = 'populated';
+        applyState('populated');
+        showBanner('info', 'Report generation recovered', 'All scheduled reports compiled successfully.');
+      });
+
+      // Render 10 Report Category Cards
+      const categoryGrid = document.getElementById('category-grid');
+      function renderCategories() {
+        categoryGrid.innerHTML = CATEGORIES.map((cat) => `
+          <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline/25 hover:border-dark-secondary/50 p-4 flex flex-col justify-between gap-3 transition-colors">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-9 h-9 rounded bg-dark-surface-container border border-dark-outline/30 flex items-center justify-center text-dark-secondary">
+                  <span class="material-symbols-outlined text-[19px]" aria-hidden="true">${cat.icon}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-dark-surface border border-dark-outline/25 font-label text-label-sm text-dark-on-surface-variant">${cat.tag}</span>
+              </div>
+              <h3 class="font-headline text-title-md text-dark-on-surface leading-snug">${cat.type}</h3>
+              <p class="font-body text-label-sm text-dark-on-surface-variant">${cat.desc}</p>
+            </div>
+            <button type="button" data-create-type="${cat.type}" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-dark-surface-container border border-dark-secondary/40 text-dark-on-surface font-label text-label-sm hover:bg-dark-primary hover:text-dark-on-primary hover:border-dark-primary transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              <span>Generate</span>
+            </button>
+          </article>
+        `).join('');
+
+        categoryGrid.querySelectorAll('[data-create-type]').forEach((btn) => {
+          btn.addEventListener('click', () => openCreateModal(btn.getAttribute('data-create-type')));
+        });
+      }
+
+      // Render Report History Table
+      const tbody = document.getElementById('history-tbody');
+      function getFilteredReports() {
+        const search = (document.getElementById('history-search').value || document.getElementById('top-search').value || '').toLowerCase().trim();
+        const typeFilter = document.getElementById('filter-type').value;
+        const statusFilter = document.getElementById('filter-status').value;
+        const formatFilter = document.getElementById('filter-format').value;
+
+        return reports.filter((r) => {
+          if (search && !r.name.toLowerCase().includes(search) && !r.type.toLowerCase().includes(search)) return false;
+          if (typeFilter !== 'all' && r.type !== typeFilter) return false;
+          if (statusFilter !== 'all' && r.status !== statusFilter) return false;
+          if (formatFilter !== 'all' && r.format !== formatFilter) return false;
+          return true;
+        });
+      }
+
+      function renderHistory() {
+        const filtered = getFilteredReports();
+        document.getElementById('history-count').textContent = `${filtered.length} report${filtered.length === 1 ? '' : 's'}`;
+
+        if (filtered.length === 0 && currentState === 'populated') {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="8" class="py-8 px-4 text-center font-body text-body-sm text-dark-on-surface-variant">
+                No reports match your current filters.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((r) => {
+          const isSelected = r.id === activePreviewId;
+          const statusClass = r.status === 'Finalized'
+            ? 'bg-success text-on-success'
+            : 'bg-warning text-on-warning';
+          return `
+            <tr class="${isSelected ? 'bg-dark-surface-container/60' : 'hover:bg-dark-surface/40'} transition-colors">
+              <td class="py-3 px-4 font-medium text-dark-on-surface">
+                <button type="button" data-action="preview" data-id="${r.id}" class="text-left hover:text-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                  ${r.name}
+                </button>
+              </td>
+              <td class="py-3 px-3 text-dark-on-surface-variant whitespace-nowrap">${r.type}</td>
+              <td class="py-3 px-3 text-dark-on-surface-variant whitespace-nowrap">${r.period}</td>
+              <td class="py-3 px-3 font-mono text-label-sm text-dark-on-surface-variant whitespace-nowrap">${r.createdDate}</td>
+              <td class="py-3 px-3 text-dark-on-surface-variant whitespace-nowrap">${r.createdBy}</td>
+              <td class="py-3 px-3 whitespace-nowrap">
+                <span class="font-mono text-label-sm px-2 py-0.5 rounded bg-dark-surface border border-dark-outline/30 text-dark-secondary">${r.format}</span>
+              </td>
+              <td class="py-3 px-3 whitespace-nowrap">
+                <span class="px-2 py-0.5 rounded font-label text-label-sm ${statusClass}">${r.status}</span>
+              </td>
+              <td class="py-3 px-4 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1">
+                  <button type="button" data-action="preview" data-id="${r.id}" title="Preview" aria-label="Preview ${r.name}" class="p-1.5 rounded text-dark-secondary hover:bg-dark-surface-container">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">visibility</span>
+                  </button>
+                  <button type="button" data-action="download" data-id="${r.id}" title="Download" aria-label="Download ${r.name}" class="p-1.5 rounded text-dark-on-surface hover:bg-dark-surface-container">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">download</span>
+                  </button>
+                  <button type="button" data-action="regenerate" data-id="${r.id}" title="Regenerate" aria-label="Regenerate ${r.name}" class="p-1.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">refresh</span>
+                  </button>
+                  <button type="button" data-action="rename" data-id="${r.id}" title="Rename" aria-label="Rename ${r.name}" class="p-1.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">edit</span>
+                  </button>
+                  <button type="button" data-action="delete" data-id="${r.id}" title="Delete" aria-label="Delete ${r.name}" class="p-1.5 rounded text-error hover:bg-dark-surface-container">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Render Preview Panel
+      function renderPreview() {
+        const r = reports.find((item) => item.id === activePreviewId) || reports[0];
+        if (!r || currentState === 'empty') {
+          document.getElementById('preview-body').hidden = true;
+          document.getElementById('preview-empty').hidden = false;
+          return;
+        }
+        document.getElementById('preview-body').hidden = false;
+        document.getElementById('preview-empty').hidden = true;
+
+        const pill = document.getElementById('preview-status-pill');
+        pill.textContent = r.status;
+        pill.className = `px-2.5 py-0.5 rounded font-label text-label-sm ${r.status === 'Finalized' ? 'bg-success text-on-success' : 'bg-warning text-on-warning'}`;
+
+        document.getElementById('preview-format-tag').textContent = r.format;
+        document.getElementById('preview-title').textContent = r.name;
+        document.getElementById('preview-period').textContent = `Period: ${r.period}`;
+        document.getElementById('preview-generated').textContent = `Generated: ${r.createdDate}`;
+        document.getElementById('preview-source').textContent = `Data Source: ${r.source}`;
+        document.getElementById('preview-incomplete-note').hidden = !r.incomplete;
+
+        document.getElementById('preview-metrics').innerHTML = r.metrics.map((m) => `
+          <div class="rounded bg-dark-surface-container-low border border-dark-outline/25 p-2.5">
+            <span class="font-label text-label-sm text-dark-on-surface-variant block">${m.label}</span>
+            <span class="font-mono text-title-md text-dark-on-surface">${m.value}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('preview-rows').innerHTML = r.rows.map((row) => `
+          <tr>
+            <td class="py-2 px-3 text-dark-on-surface">${row.item}</td>
+            <td class="py-2 px-3 font-mono text-dark-on-surface text-right">${row.amount}</td>
+          </tr>
+        `).join('');
+      }
+
+      // Table Action Delegation
+      tbody.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        const report = reports.find((r) => r.id === id);
+        if (!report) return;
+
+        if (action === 'preview') {
+          activePreviewId = id;
+          renderHistory();
+          renderPreview();
+        } else if (action === 'download') {
+          if (currentState === 'download-unavailable') {
+            showBanner('warning', 'Download temporarily unavailable', `Export service for "${report.name}" (${report.format}) is currently syncing. Please retry shortly.`, true);
+          } else {
+            showBanner('info', `Prepared ${report.format} export`, `"${report.name}" is ready. Use the Stitch canvas Export toolbar for project-wide downloads.`);
+          }
+        } else if (action === 'regenerate') {
+          report.createdDate = 'Dec 18, 2026';
+          activePreviewId = id;
+          renderHistory();
+          renderPreview();
+          showBanner('info', 'Report regenerated', `"${report.name}" was refreshed with the latest verified ledger entries.`);
+        } else if (action === 'rename') {
+          renameTargetId = id;
+          document.getElementById('rename-input').value = report.name;
+          document.getElementById('rename-modal').hidden = false;
+        } else if (action === 'delete') {
+          deleteTargetId = id;
+          document.getElementById('delete-modal-desc').textContent = `Delete "${report.name}" from your report history? Underlying financial records remain untouched.`;
+          document.getElementById('delete-modal').hidden = false;
+        }
+      });
+
+      // Preview panel buttons
+      document.getElementById('preview-download-btn').addEventListener('click', () => {
+        const report = reports.find((r) => r.id === activePreviewId);
+        if (!report) return;
+        if (currentState === 'download-unavailable') {
+          showBanner('warning', 'Download temporarily unavailable', `Export service for "${report.name}" is currently unavailable. Please retry in a moment.`, true);
+        } else {
+          showBanner('info', `Prepared ${report.format} export`, `"${report.name}" is formatted and ready for export.`);
+        }
+      });
+
+      document.getElementById('preview-regen-btn').addEventListener('click', () => {
+        const report = reports.find((r) => r.id === activePreviewId);
+        if (!report) return;
+        report.createdDate = 'Dec 18, 2026';
+        renderHistory();
+        renderPreview();
+        showBanner('info', 'Report regenerated', `"${report.name}" has been updated with the latest ledger data.`);
+      });
+
+      // Create Modal Workflow
+      const createModal = document.getElementById('create-modal');
+      function openCreateModal(defaultType) {
+        if (defaultType) {
+          document.getElementById('form-report-type').value = defaultType;
+          document.getElementById('form-report-name').value = `Q3 FY 2026–27 ${defaultType}`;
+        }
+        createModal.hidden = false;
+      }
+      document.getElementById('open-create-modal-btn').addEventListener('click', () => openCreateModal());
+      document.getElementById('empty-create-btn').addEventListener('click', () => openCreateModal());
+      document.getElementById('close-create-modal').addEventListener('click', () => { createModal.hidden = true; });
+      document.getElementById('cancel-create-modal').addEventListener('click', () => { createModal.hidden = true; });
+
+      document.getElementById('create-report-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('form-report-name').value.trim();
+        const type = document.getElementById('form-report-type').value;
+        const period = document.getElementById('form-period').value;
+        const format = document.querySelector('input[name="export-format"]:checked').value;
+        const newId = `RPT-${2607 + reports.length}`;
+        const newReport = {
+          id: newId,
+          name,
+          type,
+          period: `${period} (Oct–Dec 2026)`,
+          createdDate: 'Dec 18, 2026',
+          createdBy: 'Srinivas Rao',
+          format,
+          status: 'Finalized',
+          incomplete: false,
+          source: 'Verified Financial Ledger & Business Profile',
+          metrics: [
+            { label: 'Primary Metric', value: '₹48,60,000' },
+            { label: 'Net Variance', value: '+8.4%' }
+          ],
+          rows: [
+            { item: `${type} — Core Segment`, amount: '₹36,40,000' },
+            { item: `${type} — Secondary Segment`, amount: '₹12,20,000' }
+          ]
+        };
+        reports.unshift(newReport);
+        activePreviewId = newId;
+        createModal.hidden = true;
+        document.getElementById('state-switcher').value = 'populated';
+        applyState('populated');
+        showBanner('info', 'Report generated', `"${name}" (${format}) is now available in your report history and preview.`);
+      });
+
+      // Rename Modal
+      document.getElementById('rename-cancel-btn').addEventListener('click', () => {
+        document.getElementById('rename-modal').hidden = true;
+      });
+      document.getElementById('rename-save-btn').addEventListener('click', () => {
+        const val = document.getElementById('rename-input').value.trim();
+        const target = reports.find((r) => r.id === renameTargetId);
+        if (target && val) {
+          target.name = val;
+          renderHistory();
+          renderPreview();
+          showBanner('info', 'Report renamed', `Updated report title to "${val}".`);
+        }
+        document.getElementById('rename-modal').hidden = true;
+      });
+
+      // Delete Modal
+      document.getElementById('delete-cancel-btn').addEventListener('click', () => {
+        document.getElementById('delete-modal').hidden = true;
+      });
+      document.getElementById('delete-confirm-btn').addEventListener('click', () => {
+        reports = reports.filter((r) => r.id !== deleteTargetId);
+        if (activePreviewId === deleteTargetId && reports.length > 0) {
+          activePreviewId = reports[0].id;
+        }
+        document.getElementById('delete-modal').hidden = true;
+        renderHistory();
+        renderPreview();
+        showBanner('info', 'Report deleted', 'The selected report was removed from your history.');
+      });
+
+      // State Switcher
+      function applyState(state) {
+        currentState = state;
+        const tableWrap = document.getElementById('history-table-wrap');
+        const genWrap = document.getElementById('history-generating');
+        const emptyWrap = document.getElementById('history-empty');
+
+        tableWrap.hidden = state === 'generating' || state === 'empty';
+        genWrap.hidden = state !== 'generating';
+        emptyWrap.hidden = state !== 'empty';
+
+        if (state === 'populated') {
+          banner.hidden = true;
+        } else if (state === 'generating') {
+          showBanner('info', 'Generating Business Report', 'Compiling ledger transactions and formatting your selected report...');
+        } else if (state === 'empty') {
+          banner.hidden = true;
+        } else if (state === 'download-unavailable') {
+          showBanner('warning', 'Download service temporarily unavailable', 'Report files are archived safely, but PDF/CSV export generation is currently paused. Try again shortly.', true);
+        } else if (state === 'error') {
+          showBanner('error', 'Report generation failed', 'Unable to compile Profit & Loss Statement due to an unverified bank feed timeout.', true);
+        }
+
+        renderHistory();
+        renderPreview();
+      }
+
+      document.getElementById('state-switcher').addEventListener('change', (e) => applyState(e.target.value));
+      ['history-search', 'top-search', 'filter-type', 'filter-status', 'filter-format'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderHistory);
+        document.getElementById(id).addEventListener('change', renderHistory);
+      });
+
+      // Initial render
+      renderCategories();
+      applyState('populated');
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,664 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KYC Verification Status — LBI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@5&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE/TABLET SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/75 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (LBI Investor Portal Shell) -->
+    <aside id="app-sidebar" aria-label="Investor Portal Navigation" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 lg:static lg:z-auto shrink-0 min-h-[1024px] bg-dark-surface-container-low border-r border-dark-outline/25 flex flex-col transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-5 flex items-center justify-between border-b border-dark-outline/25 shrink-0">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Investor Portal</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" aria-label="Sidebar Menu" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="#investor-dashboard" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Investor Dashboard</span>
+        </a>
+        <a href="#discover-businesses" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+          <span>Discover Businesses</span>
+        </a>
+        <a href="#watchlist" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+          <span>Watchlist</span>
+        </a>
+        <a href="#investment-applications" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+          <span>Investment Applications</span>
+        </a>
+        <a href="#portfolio" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pie_chart</span>
+          <span>Portfolio</span>
+        </a>
+        <a href="#transaction-history" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+          <span>Transaction History</span>
+        </a>
+        <a href="#ai-investor-analyst" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Investor Analyst</span>
+        </a>
+        <a href="#reports" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">summarize</span>
+          <span>Reports</span>
+        </a>
+        <a href="#notifications" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          <span>Notifications</span>
+        </a>
+        <a href="../investor-profile/InvestorProfile.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline/25">
+        <div class="px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+
+            <a href="../lbi-landing/LbiLandingPage.html#home" class="lg:hidden flex items-center gap-2 shrink-0">
+              <div class="w-8 h-8 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                  <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+                </svg>
+              </div>
+              <span class="font-headline text-title-md text-dark-on-surface">LBI</span>
+            </a>
+
+            <div class="relative hidden md:block w-72 lg:w-80">
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input type="search" placeholder="Search businesses, sectors, or filings..." class="w-full rounded border border-dark-outline/35 bg-dark-surface-container-low pl-9 pr-3 py-2 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="../contact-lbi/ContactLbi.html" aria-label="Help" class="inline-flex items-center justify-center w-9 h-9 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+            </a>
+
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-dark-secondary"></span>
+              </button>
+              <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-72 rounded-lg bg-dark-surface-container border border-dark-outline/40 p-3 shadow-lg z-50 flex flex-col gap-2">
+                <span class="font-headline text-label-lg text-dark-on-surface">Notifications</span>
+                <div class="rounded bg-dark-surface p-2.5 text-body-sm font-body text-dark-on-surface-variant">
+                  Action Required: Please resubmit a clearer scan of your Government Photo ID.
+                </div>
+              </div>
+            </div>
+
+            <div class="relative">
+              <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface">
+                <span class="w-6 h-6 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm flex items-center justify-center">VR</span>
+                <span class="hidden sm:inline font-label text-label-sm">Venkata Ramana</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-lg bg-dark-surface-container border border-dark-outline/40 p-2 shadow-lg z-50 flex flex-col gap-1">
+                <a href="../investor-profile/InvestorProfile.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">Investor Profile</a>
+                <a href="#kyc-top" class="px-3 py-2 rounded text-body-sm font-body bg-dark-surface-container-low text-dark-tertiary">KYC Verification</a>
+                <a href="../login-selection/LoginSelection.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN WORKSPACE -->
+      <main id="kyc-top" class="flex-1 px-4 sm:px-6 py-6 max-w-6xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- PAGE HEADER -->
+        <section class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface">Identity Verification</h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-warning text-on-warning font-label text-label-sm">Action Required</span>
+            </div>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-balance">
+              Identity verification helps maintain platform security, regulatory compliance, and mutual trust across all LBI investments.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a href="../contact-lbi/ContactLbi.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-secondary font-label text-label-lg hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+              <span>Verification Support</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- VERIFICATION PROGRESS CARD -->
+        <section aria-label="Verification Progress" class="rounded-xl bg-dark-surface-container border border-dark-outline/35 p-5 sm:p-6 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Verification Progress</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant mt-0.5">Stage 3 of 4 in progress · Document resubmission needed for final approval.</p>
+            </div>
+            <span class="font-mono text-label-lg text-dark-tertiary">65% Complete</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <!-- Stage 1 -->
+            <div class="rounded-lg border border-success/50 bg-dark-surface-container-low p-4 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-success text-on-success font-mono text-label-sm flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+              </span>
+              <div class="min-w-0">
+                <span class="font-label text-label-sm text-dark-on-surface-variant block">Stage 1</span>
+                <span class="font-headline text-title-md text-dark-on-surface block">Personal Information</span>
+                <span class="font-label text-label-sm text-dark-tertiary mt-1 block">Completed</span>
+              </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="rounded-lg border border-warning/60 bg-dark-surface-container-low p-4 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-warning text-on-warning font-mono text-label-sm flex items-center justify-center shrink-0">2</span>
+              <div class="min-w-0">
+                <span class="font-label text-label-sm text-dark-on-surface-variant block">Stage 2</span>
+                <span class="font-headline text-title-md text-dark-on-surface block">Identity Document Submission</span>
+                <span class="font-label text-label-sm text-dark-tertiary mt-1 block">Resubmission Required</span>
+              </div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="rounded-lg border border-dark-secondary/60 bg-dark-surface-container-low p-4 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-dark-surface border border-dark-secondary text-dark-tertiary font-mono text-label-sm flex items-center justify-center shrink-0">3</span>
+              <div class="min-w-0">
+                <span class="font-label text-label-sm text-dark-on-surface-variant block">Stage 3</span>
+                <span class="font-headline text-title-md text-dark-on-surface block">Document Review</span>
+                <span class="font-label text-label-sm text-dark-secondary mt-1 block">Under Review</span>
+              </div>
+            </div>
+
+            <!-- Stage 4 -->
+            <div class="rounded-lg border border-dark-outline/25 bg-dark-surface/70 p-4 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-dark-surface-container border border-dark-outline/35 text-dark-on-surface-variant font-mono text-label-sm flex items-center justify-center shrink-0">4</span>
+              <div class="min-w-0">
+                <span class="font-label text-label-sm text-dark-on-surface-variant block">Stage 4</span>
+                <span class="font-headline text-title-md text-dark-on-surface-variant block">Verification Result</span>
+                <span class="font-label text-label-sm text-dark-on-surface-variant mt-1 block">Pending</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Legend (all 6 status labels clearly displayed) -->
+          <div class="pt-3 border-t border-dark-outline/20 flex flex-wrap items-center gap-2">
+            <span class="font-label text-label-sm text-dark-on-surface-variant mr-1">Status Guide:</span>
+            <span class="px-2 py-0.5 rounded bg-dark-surface border border-dark-outline/30 font-label text-label-sm text-dark-on-surface-variant">Not Started</span>
+            <span class="px-2 py-0.5 rounded bg-dark-surface border border-dark-outline/40 font-label text-label-sm text-dark-on-surface">Pending</span>
+            <span class="px-2 py-0.5 rounded bg-dark-surface border border-dark-secondary font-label text-label-sm text-dark-tertiary">Under Review</span>
+            <span class="px-2 py-0.5 rounded bg-success text-on-success font-label text-label-sm">Verified</span>
+            <span class="px-2 py-0.5 rounded bg-warning text-on-warning font-label text-label-sm">Action Required</span>
+            <span class="px-2 py-0.5 rounded bg-error text-on-error font-label text-label-sm">Rejected</span>
+          </div>
+        </section>
+
+        <!-- VERIFICATION SECTIONS GRID -->
+        <section aria-label="Verification Checklist" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- 1. Personal Details Verification -->
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">person_check</span>
+                  <h3 class="font-headline text-title-md text-dark-on-surface">Personal Details Verification</h3>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded bg-success text-on-success font-label text-label-sm">Verified</span>
+              </div>
+
+              <dl class="grid grid-cols-2 gap-3 pt-2 border-t border-dark-outline/15 text-body-sm">
+                <div>
+                  <dt class="font-label text-label-sm text-dark-on-surface-variant">Submission Date</dt>
+                  <dd class="font-mono text-dark-on-surface mt-0.5">14 Jan 2025</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm text-dark-on-surface-variant">Review Status</dt>
+                  <dd class="text-dark-on-surface mt-0.5">Compliance Approved</dd>
+                </div>
+                <div class="col-span-2">
+                  <dt class="font-label text-label-sm text-dark-on-surface-variant">Action Required</dt>
+                  <dd class="text-dark-on-surface-variant mt-0.5">None — personal details match verified investor profile.</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- 2. Identity Document Verification -->
+          <article class="rounded-xl bg-dark-surface-container-low border border-warning/50 p-5 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0" aria-hidden="true">badge</span>
+                  <h3 class="font-headline text-title-md text-dark-on-surface truncate">Identity Document Verification</h3>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded bg-warning text-on-warning font-label text-label-sm">Action Required</span>
+              </div>
+
+              <dl class="grid grid-cols-2 gap-3 pt-2 border-t border-dark-outline/15 text-body-sm">
+                <div>
+                  <dt class="font-label text-label-sm text-dark-on-surface-variant">Submission Date</dt>
+                  <dd class="font-mono text-dark-on-surface mt-0.5">15 Dec 2026</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm text-dark-on-surface-variant">Review Status</dt>
+                  <dd class="text-dark-on-surface mt-0.5">Rejected (Scan Unclear)</dd>
+                </div>
+                <div class="col-span-2">
+                  <dt class="font-label text-label-sm text-dark-on-surface-variant">Action Required</dt>
+                  <dd class="text-dark-on-surface mt-0.5">Upload a glare-free, uncropped scan of your Government Photo ID. Document numbers remain masked.</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="pt-2">
+              <button type="button" onclick="focusResubmit(&#39;Government Photo ID&#39;)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                <span>Resubmit Document</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 3. Address Verification -->
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0" aria-hidden="true">home_pin</span>
+                  <h3 class="font-headline text-title-md text-dark-on-surface truncate">Address Verification</h3>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded bg-dark-surface border border-dark-secondary font-label text-label-sm text-dark-tertiary">Under Review</span>
+              </div>
+
+              <dl class="grid grid-cols-2 gap-3 pt-2 border-t border-dark-outline/15 text-body-sm">
+                <div>
+                  <dt class="font-label text-label-sm text-dark-on-surface-variant">Submission Date</dt>
+                  <dd class="font-mono text-dark-on-surface mt-0.5">16 Dec 2026</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm text-dark-on-surface-variant">Review Status</dt>
+                  <dd class="text-dark-on-surface mt-0.5">In Compliance Queue</dd>
+                </div>
+                <div class="col-span-2">
+                  <dt class="font-label text-label-sm text-dark-on-surface-variant">Action Required</dt>
+                  <dd class="text-dark-on-surface-variant mt-0.5">No action needed. Estimated review time: 24 hours.</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- 4. Investor Information Verification -->
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">account_balance_wallet</span>
+                  <h3 class="font-headline text-title-md text-dark-on-surface">Investor Information Verification</h3>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded bg-dark-surface border border-dark-outline/40 font-label text-label-sm text-dark-on-surface">Pending</span>
+              </div>
+
+              <dl class="grid grid-cols-2 gap-3 pt-2 border-t border-dark-outline/15 text-body-sm">
+                <div>
+                  <dt class="font-label text-label-sm text-dark-on-surface-variant">Submission Date</dt>
+                  <dd class="font-mono text-dark-on-surface-variant mt-0.5">Not submitted yet</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm text-dark-on-surface-variant">Review Status</dt>
+                  <dd class="text-dark-on-surface-variant mt-0.5">Awaiting ID Approval</dd>
+                </div>
+                <div class="col-span-2">
+                  <dt class="font-label text-label-sm text-dark-on-surface-variant">Action Required</dt>
+                  <dd class="text-dark-on-surface-variant mt-0.5">Automatically finalized once Identity Document verification completes.</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </section>
+
+        <!-- DOCUMENT UPLOAD AREA & UPLOADED DOCUMENT LIST -->
+        <section id="upload-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Upload Form -->
+          <div class="lg:col-span-5 rounded-xl bg-dark-surface-container border border-dark-outline/35 p-5 sm:p-6 flex flex-col gap-4">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Document Upload</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant mt-0.5 text-balance">Submit or replace verification documents securely.</p>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="doc-type-select" class="font-label text-label-lg text-dark-on-surface">Document Type</label>
+              <select id="doc-type-select" class="rounded border border-dark-outline/35 bg-dark-surface px-3.5 py-2.5 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                <option value="Government Photo ID" selected>Government Photo ID (Masked PAN / Passport)</option>
+                <option value="Address Proof">Address Proof (Utility Bill / Bank Statement)</option>
+                <option value="Investor Accreditation">Investor Accreditation / Net-Worth Letter</option>
+              </select>
+            </div>
+
+            <div class="rounded-lg border border-dashed border-dark-outline/45 bg-dark-surface/70 p-5 flex flex-col items-center text-center gap-3">
+              <span class="material-symbols-outlined text-[32px] text-dark-secondary" aria-hidden="true">cloud_upload</span>
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-lg text-dark-on-surface">Select a file to upload</span>
+                <span class="font-body text-label-sm text-dark-on-surface-variant text-balance">PDF, JPG, or PNG · Max 10 MB · Full corners visible, no glare</span>
+              </div>
+              <input id="kyc-file-input" type="file" accept=".pdf,.jpg,.jpeg,.png" class="sr-only">
+              <button id="upload-doc-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+                <span>Upload Document</span>
+              </button>
+            </div>
+
+            <!-- Upload Progress Indicator -->
+            <div id="upload-progress-box" hidden class="rounded-lg bg-dark-surface border border-dark-outline/30 p-3.5 flex flex-col gap-2">
+              <div class="flex items-center justify-between text-label-sm">
+                <span id="upload-filename" class="font-mono text-dark-on-surface truncate">kyc_document_encrypted.pdf</span>
+                <span id="upload-pct" class="font-mono text-dark-tertiary">0%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-dark-surface-container overflow-hidden">
+                <div id="upload-bar" class="h-full bg-dark-secondary transition-all duration-200" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Secure Document Handling Message -->
+            <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-3.5 flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-dark-secondary mt-0.5 shrink-0" aria-hidden="true">lock</span>
+              <p class="font-body text-label-sm text-dark-on-surface-variant text-balance">
+                All files are encrypted with AES-256 and reviewed solely by authorized LBI compliance officers. Actual ID numbers are never displayed openly.
+              </p>
+            </div>
+          </div>
+
+          <!-- Uploaded Document List -->
+          <div class="lg:col-span-7 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 sm:p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-dark-outline/20 pb-4">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Uploaded Documents</h2>
+                <p class="font-body text-body-sm text-dark-on-surface-variant mt-0.5">Track review status and rejection feedback without exposing ID numbers.</p>
+              </div>
+            </div>
+
+            <div id="uploaded-docs-list" class="flex flex-col gap-3">
+              <!-- Rejected Document with Clear Explanation & Resubmit -->
+              <div class="rounded-lg bg-dark-surface border border-error/50 p-4 flex flex-col gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant shrink-0" aria-hidden="true">description</span>
+                    <div class="min-w-0">
+                      <p class="font-mono text-body-sm text-dark-on-surface truncate">govt_photo_id_scan.pdf</p>
+                      <p class="font-label text-label-sm text-dark-on-surface-variant text-balance">Government Photo ID · Submitted 15 Dec 2026</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-error text-on-error font-label text-label-sm">Rejected</span>
+                    <button type="button" onclick="focusResubmit(&#39;Government Photo ID&#39;)" class="px-3 py-1 rounded border border-dark-outline/35 text-dark-secondary font-label text-label-sm hover:bg-dark-surface-container">Resubmit</button>
+                  </div>
+                </div>
+                <div class="rounded bg-dark-surface-container-low border border-error/40 px-3 py-2.5">
+                  <p class="font-body text-label-sm text-dark-on-surface">
+                    <strong class="font-label">Rejection Reason:</strong> Top-right corner was cropped and flash glare obscured the photo. Please upload a flat, uncropped scan.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Under Review Document -->
+              <div class="rounded-lg bg-dark-surface border border-dark-outline/25 p-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0" aria-hidden="true">description</span>
+                  <div class="min-w-0">
+                    <p class="font-mono text-body-sm text-dark-on-surface truncate">address_proof_utility_dec2026.pdf</p>
+                    <p class="font-label text-label-sm text-dark-on-surface-variant">Address Proof · Submitted 16 Dec 2026</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-dark-surface-container border border-dark-secondary font-label text-label-sm text-dark-tertiary">Under Review</span>
+              </div>
+
+              <!-- Verified Document -->
+              <div class="rounded-lg bg-dark-surface border border-dark-outline/25 p-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0" aria-hidden="true">description</span>
+                  <div class="min-w-0">
+                    <p class="font-mono text-body-sm text-dark-on-surface truncate">investor_profile_attestation.pdf</p>
+                    <p class="font-label text-label-sm text-dark-on-surface-variant">Personal Details · Submitted 14 Jan 2025</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-success text-on-success font-label text-label-sm">Verified</span>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('sidebar-open-btn')?.addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.hidden = false;
+    });
+    const closeSidebar = () => {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.hidden = true;
+    };
+    document.getElementById('sidebar-close-btn')?.addEventListener('click', closeSidebar);
+    backdrop?.addEventListener('click', closeSidebar);
+
+    const notifBtn = document.getElementById('notif-btn');
+    const notifDropdown = document.getElementById('notif-dropdown');
+    const profileBtn = document.getElementById('profile-btn');
+    const profileDropdown = document.getElementById('profile-dropdown');
+
+    notifBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notifDropdown.hidden = !notifDropdown.hidden;
+      profileDropdown.hidden = true;
+    });
+    profileBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      profileDropdown.hidden = !profileDropdown.hidden;
+      notifDropdown.hidden = true;
+    });
+    document.addEventListener('click', () => {
+      if (notifDropdown) notifDropdown.hidden = true;
+      if (profileDropdown) profileDropdown.hidden = true;
+    });
+
+    function focusResubmit(docType) {
+      const sel = document.getElementById('doc-type-select');
+      if (sel) sel.value = docType;
+      document.getElementById('upload-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    const fileInput = document.getElementById('kyc-file-input');
+    const uploadBtn = document.getElementById('upload-doc-btn');
+    const progressBox = document.getElementById('upload-progress-box');
+    const uploadBar = document.getElementById('upload-bar');
+    const uploadPct = document.getElementById('upload-pct');
+    const uploadFilename = document.getElementById('upload-filename');
+
+    uploadBtn?.addEventListener('click', () => fileInput?.click());
+
+    fileInput?.addEventListener('change', () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      uploadFilename.textContent = file.name;
+      progressBox.hidden = false;
+      let pct = 0;
+      uploadBar.style.width = '0%';
+      uploadPct.textContent = '0%';
+
+      const timer = setInterval(() => {
+        pct = Math.min(100, pct + 25);
+        uploadBar.style.width = pct + '%';
+        uploadPct.textContent = pct + '%';
+        if (pct >= 100) {
+          clearInterval(timer);
+          const list = document.getElementById('uploaded-docs-list');
+          const docType = document.getElementById('doc-type-select').value;
+          const card = document.createElement('div');
+          card.className = 'rounded-lg bg-dark-surface border border-dark-secondary/40 p-4 flex flex-wrap items-center justify-between gap-2';
+          card.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0" aria-hidden="true">description</span>
+              <div class="min-w-0">
+                <p class="font-mono text-body-sm text-dark-on-surface truncate">${file.name}</p>
+                <p class="font-label text-label-sm text-dark-on-surface-variant">${docType} · Submitted Just now</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-dark-surface-container border border-dark-secondary font-label text-label-sm text-dark-tertiary">Under Review</span>
+          `;
+          list?.prepend(card);
+        }
+      }, 120);
+    });
+  </script>
+
+
+</body></html>

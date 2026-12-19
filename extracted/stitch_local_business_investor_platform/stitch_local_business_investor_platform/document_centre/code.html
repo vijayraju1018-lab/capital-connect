@@ -1,0 +1,1310 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Centre — LBI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@5&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .skeleton-pulse {
+      animation: pulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE/TABLET SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/75 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Exact Business Owner Portal Shell) -->
+    <aside id="app-sidebar" aria-label="Business Owner Portal Navigation" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 lg:static lg:z-auto shrink-0 min-h-[1024px] bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-surface-container dark:border-dark-outline/25 flex flex-col transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-5 flex items-center justify-between border-b border-light-surface-container dark:border-dark-outline/25 shrink-0">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-1">Business Portal</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" aria-label="Sidebar Menu" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="../business-profile-management/BusinessProfileManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+          <span>Business Profile</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Accounting</span>
+        </div>
+        <a href="../revenue-management/RevenueManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+          <span>Revenue</span>
+        </a>
+        <a href="../expense-management/ExpenseManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+          <span>Expenses</span>
+        </a>
+        <a href="../asset-management/AssetManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+          <span>Assets</span>
+        </a>
+        <a href="../liabilities-management/LiabilitiesManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_score</span>
+          <span>Liabilities</span>
+        </a>
+        <a href="../financial-ledger/FinancialLedger.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+          <span>Financial Ledger</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Analytics &amp; AI</span>
+        </div>
+        <a href="../financial-analytics/FinancialAnalytics.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+          <span>Analytics</span>
+        </a>
+        <a href="../profit-and-loss/ProfitAndLoss.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+          <span>Profit &amp; Loss</span>
+        </a>
+        <a href="../cash-flow-analytics/CashFlowAnalytics.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+          <span>Cash Flow</span>
+        </a>
+        <a href="../ai-financial-analyst/AiFinancialAnalyst.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Financial Analyst</span>
+        </a>
+        <a href="../root-cause-analysis/RootCauseAnalysis.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">troubleshoot</span>
+          <span>Root Cause Analysis</span>
+        </a>
+        <a href="../what-if-scenarios/WhatIfScenarios.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span>What-if Scenarios</span>
+        </a>
+        <a href="../financial-forecasting/FinancialForecasting.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timeline</span>
+          <span>Forecasting</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Governance</span>
+        </div>
+        <a href="../business-reports/BusinessReports.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">summarize</span>
+          <span>Reports</span>
+        </a>
+        <a href="#documents-top" aria-current="page" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded bg-light-primary/10 dark:bg-dark-surface-container border border-light-primary/30 dark:border-dark-secondary/40 text-light-primary dark:text-dark-tertiary font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+          <span>Document Centre</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#disclosures" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">policy</span>
+          <span>Investor Disclosures</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#operations" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">engineering</span>
+          <span>Operations</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#settings" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-low dark:bg-dark-surface border-b border-light-surface-container dark:border-dark-outline/25">
+        <div class="px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline/30 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+
+            <div class="relative hidden md:block w-56 xl:w-64">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="top-search" type="search" placeholder="Search documents..." class="w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:border-light-primary dark:focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-light-secondary/30 dark:focus:ring-dark-secondary/30">
+            </div>
+
+            <select id="business-selector" aria-label="Select business entity" class="max-w-[170px] sm:max-w-[220px] rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">
+              <option value="coastal">Coastal Agro Processing</option>
+              <option value="vizag">Vizag Cold Chain Logistics</option>
+            </select>
+
+            <select id="top-date-selector" aria-label="Select reporting period" class="hidden sm:block rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              <option value="fy" selected>FY 2026–27</option>
+              <option value="q3">Q3 2026</option>
+              <option value="yearly">Calendar 2026</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div role="status" aria-label="Active theme: Midnight Crisis" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" aria-hidden="true">dark_mode</span>
+              <span>Midnight Crisis</span>
+            </div>
+
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-primary dark:bg-dark-secondary"></span>
+              </button>
+              <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-72 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-outline/40 p-3 shadow-lg z-50 flex flex-col gap-2">
+                <span class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface">Notifications</span>
+                <div class="rounded bg-light-surface dark:bg-dark-surface p-2.5 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  FSSAI Cold Storage License expires in 14 days — renewal upload required.
+                </div>
+              </div>
+            </div>
+
+            <a href="../contact-lbi/ContactLbi.html" aria-label="Help" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+            </a>
+
+            <div class="relative">
+              <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface">
+                <span class="w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm flex items-center justify-center">SR</span>
+                <span class="hidden sm:inline font-label text-label-sm">Srinivas Rao</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-outline/40 p-2 shadow-lg z-50 flex flex-col gap-1">
+                <a href="../business-profile-management/BusinessProfileManagement.html" class="px-3 py-2 rounded text-body-sm font-body text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface">Business Profile</a>
+                <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#settings" class="px-3 py-2 rounded text-body-sm font-body text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface">Account Settings</a>
+                <a href="../login-selection/LoginSelection.html" class="px-3 py-2 rounded text-body-sm font-body text-error hover:bg-light-surface dark:hover:bg-dark-surface">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN WORKSPACE -->
+      <main id="documents-top" class="flex-1 px-4 sm:px-6 py-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- PAGE HEADER -->
+        <section class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-dark-surface-container border border-dark-outline/35 text-dark-secondary font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
+                <span>Encrypted Vault &amp; Compliance</span>
+              </span>
+              <span id="entity-badge" class="font-label text-label-sm text-dark-on-surface-variant">Coastal Agro Processing · Visakhapatnam, AP</span>
+            </div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+              Document Centre
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+              Securely organize and manage your business documents.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label for="state-switcher" class="sr-only">Preview document centre state</label>
+            <select id="state-switcher" class="rounded border border-dark-outline/35 bg-dark-surface-container-low px-3 py-2 font-label text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+              <option value="populated" selected>State: Populated</option>
+              <option value="empty">State: Empty Library</option>
+              <option value="uploading">State: Upload in Progress</option>
+              <option value="upload-success">State: Upload Success</option>
+              <option value="invalid-file">State: Invalid File</option>
+              <option value="unsupported-preview">State: Unsupported Preview</option>
+              <option value="permission-denied">State: Permission Denied</option>
+              <option value="server-error">State: Server Error</option>
+            </select>
+
+            <button id="open-upload-modal-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-dark-primary hover:bg-dark-primary/90 text-dark-on-primary font-label text-label-lg transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span>Upload Document</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- STATUS / SECURITY BANNER -->
+        <div id="status-banner" hidden role="status" class="rounded-lg border p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span id="status-banner-icon" class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <div class="flex flex-col gap-1 flex-1">
+              <span id="status-banner-title" class="font-headline text-title-md">Status</span>
+              <p id="status-banner-desc" class="font-body text-body-sm"></p>
+              <div id="upload-progress-wrap" hidden class="mt-1.5 w-full max-w-md bg-dark-surface rounded-full h-2 overflow-hidden">
+                <div class="bg-dark-secondary h-2 rounded-full w-2/3 skeleton-pulse"></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="status-banner-retry" type="button" hidden class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-secondary/45 text-dark-on-surface font-label text-label-sm hover:bg-dark-surface">
+              Retry
+            </button>
+            <button id="status-banner-close" type="button" aria-label="Dismiss notification" class="p-1.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUMMARY CARDS (4 Cards) -->
+        <section aria-label="Document summary metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Total Documents</span>
+              <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">folder_open</span>
+            </div>
+            <span id="stat-total" class="font-mono text-headline-md text-dark-on-surface">8</span>
+            <span class="font-body text-label-sm text-dark-on-surface-variant">Across 10 compliance categories</span>
+          </article>
+
+          <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Verified Documents</span>
+              <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">verified</span>
+            </div>
+            <span id="stat-verified" class="font-mono text-headline-md text-dark-on-surface">4</span>
+            <span class="font-body text-label-sm text-dark-on-surface-variant">Approved by LBI compliance team</span>
+          </article>
+
+          <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Pending Review</span>
+              <span class="material-symbols-outlined text-[18px] text-dark-tertiary" aria-hidden="true">hourglass_top</span>
+            </div>
+            <span id="stat-pending" class="font-mono text-headline-md text-dark-on-surface">2</span>
+            <span class="font-body text-label-sm text-dark-on-surface-variant">Uploaded or under verification</span>
+          </article>
+
+          <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Documents Requiring Attention</span>
+              <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">notification_important</span>
+            </div>
+            <span id="stat-attention" class="font-mono text-headline-md text-dark-on-surface">2</span>
+            <span class="font-body text-label-sm text-dark-on-surface-variant">Expired, rejected, or action required</span>
+          </article>
+        </section>
+
+        <!-- CATEGORY TABS -->
+        <section aria-label="Document categories" class="flex flex-col gap-2.5">
+          <div id="category-tabs" class="flex flex-wrap items-center gap-2">
+            <!-- Populated by script -->
+          </div>
+        </section>
+
+        <!-- DOCUMENT TABLE + PREVIEW PANEL -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+          <!-- LEFT: DOCUMENT TABLE (7 cols) -->
+          <div class="xl:col-span-7 rounded-lg bg-dark-surface-container-low border border-dark-outline/30 flex flex-col overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-dark-outline/25 flex flex-col gap-3">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Document Library</h2>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant">Private records remain protected until explicitly authorized for sharing.</p>
+                </div>
+                <span id="doc-count" class="font-mono text-label-sm text-dark-on-surface-variant">8 documents</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div class="relative sm:col-span-2">
+                  <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                  <input id="doc-search" type="search" placeholder="Search document name or description..." class="w-full rounded border border-dark-outline/35 bg-dark-surface pl-8 pr-2.5 py-1.5 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                </div>
+                <select id="filter-status" aria-label="Filter by verification status" class="rounded border border-dark-outline/35 bg-dark-surface px-2.5 py-1.5 font-label text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value="all">All Statuses</option>
+                  <option value="Draft">Draft</option>
+                  <option value="Uploaded">Uploaded</option>
+                  <option value="Under Review">Under Review</option>
+                  <option value="Verified">Verified</option>
+                  <option value="Rejected">Rejected</option>
+                  <option value="Expired">Expired</option>
+                  <option value="Action Required">Action Required</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="library-empty" hidden class="p-8 text-center flex flex-col items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-dark-surface-container border border-dark-outline/35 flex items-center justify-center text-dark-secondary">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">folder_off</span>
+              </div>
+              <div class="flex flex-col gap-1 max-w-sm">
+                <h3 class="font-headline text-title-md text-dark-on-surface">No documents uploaded yet</h3>
+                <p class="font-body text-body-sm text-dark-on-surface-variant">Upload your registration certificates, tax filings, and financial statements to begin verification.</p>
+              </div>
+              <button id="empty-upload-btn" type="button" class="mt-1 inline-flex items-center gap-1.5 px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                <span>Upload First Document</span>
+              </button>
+            </div>
+
+            <!-- Populated Table -->
+            <div id="library-table-wrap" class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[820px]">
+                <thead>
+                  <tr class="border-b border-dark-outline/25 bg-dark-surface/60">
+                    <th class="py-3 px-4 font-label text-label-sm uppercase text-dark-on-surface-variant">Document Name</th>
+                    <th class="py-3 px-3 font-label text-label-sm uppercase text-dark-on-surface-variant">Category</th>
+                    <th class="py-3 px-3 font-label text-label-sm uppercase text-dark-on-surface-variant">Uploaded</th>
+                    <th class="py-3 px-3 font-label text-label-sm uppercase text-dark-on-surface-variant">Updated</th>
+                    <th class="py-3 px-3 font-label text-label-sm uppercase text-dark-on-surface-variant">Type</th>
+                    <th class="py-3 px-3 font-label text-label-sm uppercase text-dark-on-surface-variant">Status</th>
+                    <th class="py-3 px-3 font-label text-label-sm uppercase text-dark-on-surface-variant">Visibility</th>
+                    <th class="py-3 px-4 font-label text-label-sm uppercase text-dark-on-surface-variant text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="doc-tbody" class="divide-y divide-dark-outline/20 font-body text-body-sm">
+                  <!-- Populated by script -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- RIGHT: DOCUMENT PREVIEW & AUDIT PANEL (5 cols) -->
+          <aside aria-labelledby="preview-heading" class="xl:col-span-5 flex flex-col gap-5">
+            <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 flex flex-col overflow-hidden">
+              <div class="p-4 sm:p-5 border-b border-dark-outline/25 flex items-center justify-between gap-3">
+                <div>
+                  <h2 id="preview-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Document Preview</h2>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant">Metadata, verification notes, and version history.</p>
+                </div>
+                <span id="preview-status-pill" class="px-2.5 py-0.5 rounded font-label text-label-sm bg-success text-on-success">Verified</span>
+              </div>
+
+              <div id="preview-empty" hidden class="p-8 text-center flex flex-col items-center gap-2">
+                <span class="material-symbols-outlined text-[28px] text-dark-on-surface-variant" aria-hidden="true">description</span>
+                <p class="font-body text-body-sm text-dark-on-surface-variant">Select a document from the library to inspect its metadata and preview.</p>
+              </div>
+
+              <div id="preview-body" class="p-4 sm:p-5 flex flex-col gap-4">
+                <!-- Metadata Card -->
+                <div class="rounded-lg bg-dark-surface border border-dark-outline/30 p-4 flex flex-col gap-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 id="preview-title" class="font-headline text-title-md text-dark-on-surface">Certificate of Incorporation</h3>
+                      <span id="preview-category" class="font-label text-label-sm text-dark-secondary">Business Registration</span>
+                    </div>
+                    <span id="preview-filetype" class="font-mono text-label-sm px-2 py-0.5 rounded bg-dark-surface-container border border-dark-outline/35 text-dark-on-surface">PDF · 2.4 MB</span>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2 pt-1 font-label text-label-sm text-dark-on-surface-variant">
+                    <span id="preview-doc-date">Doc Date: Mar 12, 2022</span>
+                    <span id="preview-expiry">Expiry: No Expiry</span>
+                    <span id="preview-visibility" class="col-span-2 text-dark-on-surface">Visibility: LBI Verification Team</span>
+                  </div>
+                </div>
+
+                <!-- Preview Canvas / Unsupported State -->
+                <div id="preview-supported-box" class="rounded-lg bg-dark-surface border border-dark-outline/30 p-4 flex flex-col gap-2">
+                  <div class="flex items-center justify-between text-label-sm font-label text-dark-on-surface-variant border-b border-dark-outline/20 pb-2">
+                    <span>Secure Document Viewer</span>
+                    <span class="font-mono text-dark-secondary">Page 1 of 1</span>
+                  </div>
+                  <div class="rounded bg-dark-surface-container/60 p-4 flex flex-col gap-2">
+                    <span class="font-headline text-label-lg text-dark-on-surface" id="preview-doc-header">Official Record — Coastal Agro Processing Pvt Ltd</span>
+                    <p id="preview-doc-summary" class="font-body text-body-sm text-dark-on-surface-variant">
+                      Verified corporate registration filing issued by Registrar of Companies, Andhra Pradesh. Checksum SHA-256 verified.
+                    </p>
+                  </div>
+                </div>
+
+                <div id="preview-unsupported-box" hidden class="rounded-lg bg-dark-surface border border-warning/40 p-5 text-center flex flex-col items-center gap-2">
+                  <span class="material-symbols-outlined text-[28px] text-warning" aria-hidden="true">visibility_off</span>
+                  <span class="font-headline text-title-md text-dark-on-surface">Preview not supported for this file</span>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant">Spreadsheet or archive formats cannot be rendered inline. Download the authorized file to inspect locally.</p>
+                </div>
+
+                <!-- Reviewer Comments -->
+                <div id="preview-comments-box" class="rounded-lg bg-dark-surface-container border border-dark-outline/30 p-3.5 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-dark-secondary">Reviewer Comments</span>
+                  <p id="preview-comments-text" class="font-body text-body-sm text-dark-on-surface text-balance">
+                    Verified against MCA corporate registry on Dec 10, 2026.
+                  </p>
+                </div>
+
+                <!-- Upload History -->
+                <div class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant">Upload &amp; Version History</span>
+                  <ul id="preview-history" class="flex flex-col gap-1.5 font-body text-label-sm text-dark-on-surface-variant">
+                    <!-- Populated by script -->
+                  </ul>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button id="preview-download-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-dark-primary hover:bg-dark-primary/90 text-dark-on-primary font-label text-label-lg focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                    <span>Download</span>
+                  </button>
+                  <button id="preview-replace-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-dark-surface-container border border-dark-secondary/45 text-dark-on-surface font-label text-label-lg hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">published_with_changes</span>
+                    <span>Replace Version</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Security & Audit Log Card -->
+            <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col gap-3">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">shield_lock</span>
+                <h3 class="font-headline text-title-md text-dark-on-surface">Security &amp; Audit Trail</h3>
+              </div>
+              <p class="font-body text-label-sm text-dark-on-surface-variant">
+                Private documents are encrypted at rest and never exposed to investors or customers without explicit authorization.
+              </p>
+              <ul id="audit-log-list" class="flex flex-col gap-1.5 font-mono text-label-sm text-dark-on-surface-variant border-t border-dark-outline/20 pt-2.5">
+                <li>[Dec 18 14:22] SRINIVAS_RAO uploaded v2 GST_Return_Q3.pdf</li>
+                <li>[Dec 16 11:05] LBI_COMPLIANCE verified Incorporation_Cert.pdf</li>
+                <li>[Dec 14 09:40] PERMISSION_CHECK passed for Investor Disclosure</li>
+              </ul>
+            </div>
+          </aside>
+
+        </section>
+
+        <!-- RELATED WORKFLOW LINKS -->
+        <section aria-label="Related governance and settings modules" class="rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">link</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant">Connected modules:</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="../business-registration-wizard/BusinessRegistrationWizard.html" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline/30 text-dark-on-surface font-label text-label-sm hover:border-dark-secondary">Business Registration</a>
+            <a href="../business-reports/BusinessReports.html" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline/30 text-dark-on-surface font-label text-label-sm hover:border-dark-secondary">Business Reports</a>
+            <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#disclosures" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline/30 text-dark-on-surface font-label text-label-sm hover:border-dark-secondary">Investor Disclosures</a>
+            <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#settings" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-secondary/45 text-dark-tertiary font-label text-label-sm hover:bg-dark-surface">Business Settings</a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- UPLOAD / REPLACE DOCUMENT MODAL -->
+  <div id="upload-modal" hidden role="dialog" aria-modal="true" aria-labelledby="upload-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/80 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-lg bg-dark-surface-container-low border border-dark-outline/40 shadow-2xl overflow-hidden flex flex-col max-h-[921px]" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-5 py-4 border-b border-dark-outline/25 flex items-center justify-between">
+        <div>
+          <h2 id="upload-modal-title" class="font-headline text-title-lg text-dark-on-surface">Upload Business Document</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Accepted formats: PDF, PNG, JPG, XLSX, CSV · Max size: 10 MB per file.</p>
+        </div>
+        <button id="close-upload-modal" type="button" aria-label="Close modal" class="p-1.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="upload-doc-form" class="p-5 overflow-y-auto flex flex-col gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="form-doc-name" class="font-label text-label-sm text-dark-on-surface">Document Name</label>
+            <input id="form-doc-name" type="text" required placeholder="e.g. Q3 FY27 GST Filing" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="form-doc-category" class="font-label text-label-sm text-dark-on-surface">Document Category</label>
+            <select id="form-doc-category" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+              <option value="Business Registration">Business Registration</option>
+              <option value="Identity and Ownership">Identity and Ownership</option>
+              <option value="Financial Statements">Financial Statements</option>
+              <option value="Tax Documents">Tax Documents</option>
+              <option value="Bank Statements">Bank Statements</option>
+              <option value="Asset Documents">Asset Documents</option>
+              <option value="Loan and Liability Documents">Loan and Liability Documents</option>
+              <option value="Agreements">Agreements</option>
+              <option value="Investor Disclosure Documents">Investor Disclosure Documents</option>
+              <option value="Other Documents">Other Documents</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- File Dropzone -->
+        <div class="flex flex-col gap-1.5">
+          <label for="form-file-input" class="font-label text-label-sm text-dark-on-surface">File Upload</label>
+          <div class="rounded-lg border-2 border-dashed border-dark-outline/45 bg-dark-surface p-5 text-center flex flex-col items-center gap-2">
+            <span class="material-symbols-outlined text-[28px] text-dark-secondary" aria-hidden="true">cloud_upload</span>
+            <p class="font-body text-body-sm text-dark-on-surface">Select a file from your device (PDF, PNG, JPG, XLSX, CSV up to 10 MB)</p>
+            <input id="form-file-input" type="file" accept=".pdf,.png,.jpg,.jpeg,.xlsx,.csv" class="text-label-sm font-label text-dark-on-surface-variant file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-dark-surface-container file:text-dark-on-surface hover:file:bg-dark-primary">
+            <p id="file-validation-msg" hidden class="font-body text-label-sm text-error"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="form-doc-desc" class="font-label text-label-sm text-dark-on-surface">Description</label>
+          <textarea id="form-doc-desc" rows="2" placeholder="Brief summary of contents or compliance purpose..." class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="form-doc-date" class="font-label text-label-sm text-dark-on-surface">Document Date</label>
+            <input id="form-doc-date" type="date" value="2026-12-18" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-mono text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="form-expiry-date" class="font-label text-label-sm text-dark-on-surface">Expiry Date (Optional)</label>
+            <input id="form-expiry-date" type="date" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-mono text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="form-visibility" class="font-label text-label-sm text-dark-on-surface">Visibility</label>
+            <select id="form-visibility" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+              <option value="Private (Owner Only)">Private (Owner Only)</option>
+              <option value="LBI Verification Team">LBI Verification Team</option>
+              <option value="Authorized Investors">Authorized Investors</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="flex items-start gap-2.5 p-3 rounded bg-dark-surface border border-dark-outline/30 cursor-pointer">
+          <input id="form-consent" type="checkbox" required class="mt-0.5 rounded text-dark-primary focus:ring-dark-secondary">
+          <span class="font-body text-label-sm text-dark-on-surface-variant">
+            I confirm this document is authentic, accurate, and I authorize LBI compliance verification checks where required.
+          </span>
+        </label>
+
+        <div class="pt-3 border-t border-dark-outline/25 flex items-center justify-end gap-2.5">
+          <button id="cancel-upload-modal" type="button" class="px-4 py-2 rounded bg-dark-surface-container border border-dark-outline/35 text-dark-on-surface font-label text-label-lg hover:bg-dark-surface">
+            Cancel
+          </button>
+          <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-dark-primary hover:bg-dark-primary/90 text-dark-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cloud_done</span>
+            <span>Submit Document</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div id="delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-lg bg-dark-surface-container-low border border-dark-outline/40 p-5 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-[24px] text-error shrink-0" aria-hidden="true">delete_forever</span>
+        <div class="flex flex-col gap-1">
+          <h2 id="delete-modal-title" class="font-headline text-title-lg text-dark-on-surface">Delete Document?</h2>
+          <p id="delete-modal-desc" class="font-body text-body-sm text-dark-on-surface-variant">This action is permanent and will be recorded in the system audit trail.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button id="delete-cancel-btn" type="button" class="px-3.5 py-2 rounded bg-dark-surface-container border border-dark-outline/35 text-dark-on-surface font-label text-label-lg">Cancel</button>
+        <button id="delete-confirm-btn" type="button" class="px-3.5 py-2 rounded bg-error text-on-error font-label text-label-lg">Delete Document</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const CATEGORIES = [
+        'All',
+        'Business Registration',
+        'Identity and Ownership',
+        'Financial Statements',
+        'Tax Documents',
+        'Bank Statements',
+        'Asset Documents',
+        'Loan and Liability Documents',
+        'Agreements',
+        'Investor Disclosure Documents',
+        'Other Documents'
+      ];
+
+      let documents = [
+        {
+          id: 'DOC-101',
+          name: 'Certificate of Incorporation',
+          category: 'Business Registration',
+          uploadedDate: 'Mar 15, 2026',
+          lastUpdated: 'Dec 10, 2026',
+          fileType: 'PDF',
+          size: '2.4 MB',
+          status: 'Verified',
+          visibility: 'LBI Verification Team',
+          docDate: 'Mar 12, 2022',
+          expiryDate: 'No Expiry',
+          deletable: false,
+          previewSupported: true,
+          summary: 'Verified corporate registration filing issued by Registrar of Companies, Andhra Pradesh. Checksum SHA-256 verified.',
+          comments: 'Verified against MCA corporate registry on Dec 10, 2026.',
+          history: ['v1.0 Uploaded Mar 15, 2026 by Srinivas Rao', 'Verified Dec 10, 2026 by LBI Compliance']
+        },
+        {
+          id: 'DOC-102',
+          name: 'Director PAN & Aadhaar KYC Pack',
+          category: 'Identity and Ownership',
+          uploadedDate: 'Apr 02, 2026',
+          lastUpdated: 'Apr 04, 2026',
+          fileType: 'PDF',
+          size: '1.8 MB',
+          status: 'Verified',
+          visibility: 'Private (Owner Only)',
+          docDate: 'Apr 01, 2026',
+          expiryDate: 'No Expiry',
+          deletable: false,
+          previewSupported: true,
+          summary: 'Encrypted identity verification package for Managing Director Srinivas Rao.',
+          comments: 'KYC validated. Restricted to Owner & Compliance Vault only.',
+          history: ['v1.0 Uploaded Apr 02, 2026 by Srinivas Rao', 'Verified Apr 04, 2026']
+        },
+        {
+          id: 'DOC-103',
+          name: 'Q3 FY 2026–27 Audited Balance Sheet',
+          category: 'Financial Statements',
+          uploadedDate: 'Dec 16, 2026',
+          lastUpdated: 'Dec 18, 2026',
+          fileType: 'PDF',
+          size: '3.1 MB',
+          status: 'Under Review',
+          visibility: 'Authorized Investors',
+          docDate: 'Dec 15, 2026',
+          expiryDate: 'No Expiry',
+          deletable: true,
+          previewSupported: true,
+          summary: 'CA-certified quarterly balance sheet & notes for Coastal Agro Processing.',
+          comments: 'In final review by LBI financial analyst team.',
+          history: ['v1.0 Uploaded Dec 16, 2026 by Ananya Verma (CA)', 'Under Review since Dec 18, 2026']
+        },
+        {
+          id: 'DOC-104',
+          name: 'GSTR-3B Monthly Return (Nov 2026)',
+          category: 'Tax Documents',
+          uploadedDate: 'Dec 11, 2026',
+          lastUpdated: 'Dec 11, 2026',
+          fileType: 'PDF',
+          size: '940 KB',
+          status: 'Verified',
+          visibility: 'LBI Verification Team',
+          docDate: 'Dec 10, 2026',
+          expiryDate: 'No Expiry',
+          deletable: true,
+          previewSupported: true,
+          summary: 'Filed GST summary return matching ledger tax liability entries.',
+          comments: 'GST portal ARN verified.',
+          history: ['v1.0 Uploaded Dec 11, 2026 by Srinivas Rao']
+        },
+        {
+          id: 'DOC-105',
+          name: 'HDFC Current Account Statement (Q3)',
+          category: 'Bank Statements',
+          uploadedDate: 'Dec 17, 2026',
+          lastUpdated: 'Dec 17, 2026',
+          fileType: 'XLSX',
+          size: '1.2 MB',
+          status: 'Uploaded',
+          visibility: 'Private (Owner Only)',
+          docDate: 'Dec 17, 2026',
+          expiryDate: 'No Expiry',
+          deletable: true,
+          previewSupported: false,
+          summary: 'Raw bank transaction export for Q3 reconciliation.',
+          comments: 'Awaiting automated ledger cross-check.',
+          history: ['v1.0 Uploaded Dec 17, 2026 by Srinivas Rao']
+        },
+        {
+          id: 'DOC-106',
+          name: 'FSSAI Cold Storage License',
+          category: 'Asset Documents',
+          uploadedDate: 'Jan 12, 2025',
+          lastUpdated: 'Dec 01, 2026',
+          fileType: 'PDF',
+          size: '1.5 MB',
+          status: 'Expired',
+          visibility: 'LBI Verification Team',
+          docDate: 'Jan 10, 2025',
+          expiryDate: 'Dec 01, 2026',
+          deletable: true,
+          previewSupported: true,
+          summary: 'Food safety and cold storage facility operating license.',
+          comments: 'License expired on Dec 01, 2026. Please upload renewed certificate.',
+          history: ['v1.0 Uploaded Jan 12, 2025', 'Flagged Expired Dec 01, 2026']
+        },
+        {
+          id: 'DOC-107',
+          name: 'Equipment Loan Sanction Letter',
+          category: 'Loan and Liability Documents',
+          uploadedDate: 'Nov 20, 2026',
+          lastUpdated: 'Nov 24, 2026',
+          fileType: 'JPG',
+          size: '4.2 MB',
+          status: 'Action Required',
+          visibility: 'Private (Owner Only)',
+          docDate: 'Nov 18, 2026',
+          expiryDate: 'No Expiry',
+          deletable: true,
+          previewSupported: true,
+          summary: 'Sanction terms for Chiller Unit financing.',
+          comments: 'Page 2 signature is blurry. Please upload a clearer scan.',
+          history: ['v1.0 Uploaded Nov 20, 2026', 'Action Required flagged Nov 24, 2026']
+        },
+        {
+          id: 'DOC-108',
+          name: 'Q3 Investor Disclosure Memorandum',
+          category: 'Investor Disclosure Documents',
+          uploadedDate: 'Dec 18, 2026',
+          lastUpdated: 'Dec 18, 2026',
+          fileType: 'PDF',
+          size: '2.1 MB',
+          status: 'Draft',
+          visibility: 'Authorized Investors',
+          docDate: 'Dec 18, 2026',
+          expiryDate: 'Mar 31, 2027',
+          deletable: true,
+          previewSupported: true,
+          summary: 'Draft quarterly performance disclosure prepared for LBI investors.',
+          comments: 'Pending owner sign-off before publishing.',
+          history: ['Draft created Dec 18, 2026 by Srinivas Rao']
+        }
+      ];
+
+      let activeCategory = 'All';
+      let activeDocId = 'DOC-101';
+      let currentState = 'populated';
+      let deleteTargetId = null;
+      let replaceTargetId = null;
+
+      // Mobile sidebar
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('sidebar-open-btn').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      });
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      document.getElementById('sidebar-close-btn').addEventListener('click', closeSidebar);
+      backdrop.addEventListener('click', closeSidebar);
+
+      // Header dropdowns
+      const notifBtn = document.getElementById('notif-btn');
+      const notifDrop = document.getElementById('notif-dropdown');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileDrop = document.getElementById('profile-dropdown');
+      notifBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        notifDrop.hidden = !notifDrop.hidden;
+        profileDrop.hidden = true;
+      });
+      profileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileDrop.hidden = !profileDrop.hidden;
+        notifDrop.hidden = true;
+      });
+      document.addEventListener('click', () => {
+        notifDrop.hidden = true;
+        profileDrop.hidden = true;
+      });
+
+      // Entity switcher
+      document.getElementById('business-selector').addEventListener('change', (e) => {
+        document.getElementById('entity-badge').textContent = e.target.value === 'vizag'
+          ? 'Vizag Cold Chain Logistics · Visakhapatnam, AP'
+          : 'Coastal Agro Processing · Visakhapatnam, AP';
+      });
+
+      // Status banner
+      const banner = document.getElementById('status-banner');
+      const bannerIcon = document.getElementById('status-banner-icon');
+      const bannerTitle = document.getElementById('status-banner-title');
+      const bannerDesc = document.getElementById('status-banner-desc');
+      const bannerRetry = document.getElementById('status-banner-retry');
+      const progressWrap = document.getElementById('upload-progress-wrap');
+
+      function showBanner(kind, title, desc, options = {}) {
+        banner.hidden = false;
+        banner.className = 'rounded-lg border p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3';
+        bannerRetry.hidden = !options.retry;
+        progressWrap.hidden = !options.progress;
+
+        if (kind === 'error') {
+          banner.classList.add('bg-dark-surface-container', 'border-error', 'text-dark-on-surface');
+          bannerIcon.textContent = 'error';
+          bannerIcon.className = 'material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-error';
+        } else if (kind === 'warning') {
+          banner.classList.add('bg-dark-surface-container', 'border-warning', 'text-dark-on-surface');
+          bannerIcon.textContent = 'warning';
+          bannerIcon.className = 'material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-warning';
+        } else {
+          banner.classList.add('bg-dark-surface-container', 'border-dark-secondary/50', 'text-dark-on-surface');
+          bannerIcon.textContent = options.progress ? 'cloud_upload' : 'check_circle';
+          bannerIcon.className = 'material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-dark-secondary';
+        }
+        bannerTitle.textContent = title;
+        bannerDesc.textContent = desc;
+      }
+
+      document.getElementById('status-banner-close').addEventListener('click', () => { banner.hidden = true; });
+      bannerRetry.addEventListener('click', () => {
+        document.getElementById('state-switcher').value = 'populated';
+        applyState('populated');
+      });
+
+      function addAuditEntry(msg) {
+        const list = document.getElementById('audit-log-list');
+        const li = document.createElement('li');
+        li.textContent = `[Dec 18 Now] ${msg}`;
+        list.prepend(li);
+      }
+
+      // Status pill styling
+      function getStatusBadge(status) {
+        switch (status) {
+          case 'Verified': return 'bg-success text-on-success';
+          case 'Rejected':
+          case 'Expired': return 'bg-error text-on-error';
+          case 'Action Required':
+          case 'Draft': return 'bg-warning text-on-warning';
+          case 'Under Review': return 'bg-dark-surface-container border border-dark-secondary/60 text-dark-secondary';
+          default: return 'bg-dark-surface-container border border-dark-secondary/45 text-dark-on-surface';
+        }
+      }
+
+      // Render category tabs
+      function renderCategoryTabs() {
+        const wrap = document.getElementById('category-tabs');
+        wrap.innerHTML = CATEGORIES.map((cat) => {
+          const active = cat === activeCategory;
+          return `
+            <button type="button" data-cat="${cat}" class="px-3 py-1.5 rounded font-label text-label-sm border transition-colors ${active ? 'bg-dark-primary text-dark-on-primary border-dark-primary' : 'bg-dark-surface-container-low text-dark-on-surface-variant border-dark-outline/30 hover:border-dark-secondary hover:text-dark-on-surface'}">
+              ${cat}
+            </button>
+          `;
+        }).join('');
+
+        wrap.querySelectorAll('[data-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.getAttribute('data-cat');
+            renderCategoryTabs();
+            renderTable();
+          });
+        });
+      }
+
+      function updateSummaryCards() {
+        if (currentState === 'empty') {
+          document.getElementById('stat-total').textContent = '0';
+          document.getElementById('stat-verified').textContent = '0';
+          document.getElementById('stat-pending').textContent = '0';
+          document.getElementById('stat-attention').textContent = '0';
+          return;
+        }
+        document.getElementById('stat-total').textContent = documents.length;
+        document.getElementById('stat-verified').textContent = documents.filter((d) => d.status === 'Verified').length;
+        document.getElementById('stat-pending').textContent = documents.filter((d) => d.status === 'Uploaded' || d.status === 'Under Review').length;
+        document.getElementById('stat-attention').textContent = documents.filter((d) => ['Expired', 'Rejected', 'Action Required'].includes(d.status)).length;
+      }
+
+      function getFilteredDocs() {
+        const q = (document.getElementById('doc-search').value || document.getElementById('top-search').value || '').toLowerCase().trim();
+        const statusFilter = document.getElementById('filter-status').value;
+        return documents.filter((d) => {
+          if (activeCategory !== 'All' && d.category !== activeCategory) return false;
+          if (statusFilter !== 'all' && d.status !== statusFilter) return false;
+          if (q && !d.name.toLowerCase().includes(q) && !d.summary.toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById('doc-tbody');
+        const filtered = getFilteredDocs();
+        document.getElementById('doc-count').textContent = `${filtered.length} document${filtered.length === 1 ? '' : 's'}`;
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="8" class="py-8 px-4 text-center font-body text-body-sm text-dark-on-surface-variant">
+                No documents match the selected category or status filter.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((d) => {
+          const isSelected = d.id === activeDocId;
+          const isPrivate = d.visibility.startsWith('Private');
+          return `
+            <tr class="${isSelected ? 'bg-dark-surface-container/60' : 'hover:bg-dark-surface/40'} transition-colors">
+              <td class="py-3 px-4 font-medium text-dark-on-surface">
+                <button type="button" data-action="preview" data-id="${d.id}" class="text-left hover:text-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                  ${d.name}
+                </button>
+              </td>
+              <td class="py-3 px-3 text-dark-on-surface-variant whitespace-nowrap">${d.category}</td>
+              <td class="py-3 px-3 font-mono text-label-sm text-dark-on-surface-variant whitespace-nowrap">${d.uploadedDate}</td>
+              <td class="py-3 px-3 font-mono text-label-sm text-dark-on-surface-variant whitespace-nowrap">${d.lastUpdated}</td>
+              <td class="py-3 px-3 whitespace-nowrap">
+                <span class="font-mono text-label-sm px-2 py-0.5 rounded bg-dark-surface border border-dark-outline/30 text-dark-secondary">${d.fileType}</span>
+              </td>
+              <td class="py-3 px-3 whitespace-nowrap">
+                <span class="px-2 py-0.5 rounded font-label text-label-sm ${getStatusBadge(d.status)}">${d.status}</span>
+              </td>
+              <td class="py-3 px-3 whitespace-nowrap text-dark-on-surface-variant">
+                <span class="inline-flex items-center gap-1 font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px] ${isPrivate ? 'text-warning' : 'text-dark-secondary'}" aria-hidden="true">${isPrivate ? 'lock' : 'group'}</span>
+                  <span>${isPrivate ? 'Private' : d.visibility === 'Authorized Investors' ? 'Investors' : 'LBI Review'}</span>
+                </span>
+              </td>
+              <td class="py-3 px-4 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1">
+                  <button type="button" data-action="preview" data-id="${d.id}" title="Preview" aria-label="Preview ${d.name}" class="p-1.5 rounded text-dark-secondary hover:bg-dark-surface-container">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">visibility</span>
+                  </button>
+                  <button type="button" data-action="download" data-id="${d.id}" title="Download" aria-label="Download ${d.name}" class="p-1.5 rounded text-dark-on-surface hover:bg-dark-surface-container">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">download</span>
+                  </button>
+                  <button type="button" data-action="replace" data-id="${d.id}" title="Replace Version" aria-label="Replace ${d.name}" class="p-1.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">published_with_changes</span>
+                  </button>
+                  ${d.deletable ? `
+                    <button type="button" data-action="delete" data-id="${d.id}" title="Delete" aria-label="Delete ${d.name}" class="p-1.5 rounded text-error hover:bg-dark-surface-container">
+                      <span class="material-symbols-outlined text-[17px]" aria-hidden="true">delete</span>
+                    </button>
+                  ` : ''}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderPreview() {
+        const doc = documents.find((d) => d.id === activeDocId) || documents[0];
+        if (!doc || currentState === 'empty') {
+          document.getElementById('preview-body').hidden = true;
+          document.getElementById('preview-empty').hidden = false;
+          return;
+        }
+        document.getElementById('preview-body').hidden = false;
+        document.getElementById('preview-empty').hidden = true;
+
+        const pill = document.getElementById('preview-status-pill');
+        pill.textContent = doc.status;
+        pill.className = `px-2.5 py-0.5 rounded font-label text-label-sm ${getStatusBadge(doc.status)}`;
+
+        document.getElementById('preview-title').textContent = doc.name;
+        document.getElementById('preview-category').textContent = doc.category;
+        document.getElementById('preview-filetype').textContent = `${doc.fileType} · ${doc.size}`;
+        document.getElementById('preview-doc-date').textContent = `Doc Date: ${doc.docDate}`;
+        document.getElementById('preview-expiry').textContent = `Expiry: ${doc.expiryDate}`;
+        document.getElementById('preview-visibility').textContent = `Visibility: ${doc.visibility}`;
+        document.getElementById('preview-doc-header').textContent = `${doc.name} — Coastal Agro Processing`;
+        document.getElementById('preview-doc-summary').textContent = doc.summary;
+        document.getElementById('preview-comments-text').textContent = doc.comments;
+
+        const unsupported = currentState === 'unsupported-preview' || !doc.previewSupported;
+        document.getElementById('preview-supported-box').hidden = unsupported;
+        document.getElementById('preview-unsupported-box').hidden = !unsupported;
+
+        document.getElementById('preview-history').innerHTML = doc.history.map((h) => `<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-dark-secondary shrink-0"></span><span>${h}</span></li>`).join('');
+      }
+
+      // Table actions
+      document.getElementById('doc-tbody').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        const doc = documents.find((d) => d.id === id);
+        if (!doc) return;
+
+        if (action === 'preview') {
+          activeDocId = id;
+          renderTable();
+          renderPreview();
+        } else if (action === 'download') {
+          if (currentState === 'permission-denied') {
+            showBanner('error', 'Permission denied', `You do not have export authorization for "${doc.name}" under the current role policy.`);
+            addAuditEntry(`PERMISSION_DENIED download attempt on ${doc.name}`);
+          } else {
+            showBanner('info', 'Authorized download prepared', `"${doc.name}" (${doc.fileType}) verified and logged in the audit trail.`);
+            addAuditEntry(`SRINIVAS_RAO downloaded ${doc.name}`);
+          }
+        } else if (action === 'replace') {
+          openUploadModal(doc);
+        } else if (action === 'delete') {
+          deleteTargetId = id;
+          document.getElementById('delete-modal-desc').textContent = `Permanently delete "${doc.name}"? This action will be recorded in the audit log.`;
+          document.getElementById('delete-modal').hidden = false;
+        }
+      });
+
+      document.getElementById('preview-download-btn').addEventListener('click', () => {
+        const doc = documents.find((d) => d.id === activeDocId);
+        if (!doc) return;
+        if (currentState === 'permission-denied') {
+          showBanner('error', 'Permission denied', `Access denied for "${doc.name}". Request explicit owner authorization.`);
+          addAuditEntry(`PERMISSION_DENIED on ${doc.name}`);
+        } else {
+          showBanner('info', 'Authorized download prepared', `"${doc.name}" (${doc.fileType}) ready.`);
+          addAuditEntry(`SRINIVAS_RAO downloaded ${doc.name}`);
+        }
+      });
+
+      document.getElementById('preview-replace-btn').addEventListener('click', () => {
+        const doc = documents.find((d) => d.id === activeDocId);
+        if (doc) openUploadModal(doc);
+      });
+
+      // Upload modal
+      const uploadModal = document.getElementById('upload-modal');
+      function openUploadModal(existingDoc = null) {
+        replaceTargetId = existingDoc ? existingDoc.id : null;
+        document.getElementById('upload-modal-title').textContent = existingDoc
+          ? `Replace Version: ${existingDoc.name}`
+          : 'Upload Business Document';
+        document.getElementById('form-doc-name').value = existingDoc ? existingDoc.name : '';
+        if (existingDoc) {
+          document.getElementById('form-doc-category').value = existingDoc.category;
+          document.getElementById('form-visibility').value = existingDoc.visibility;
+        }
+        document.getElementById('file-validation-msg').hidden = true;
+        uploadModal.hidden = false;
+      }
+
+      document.getElementById('open-upload-modal-btn').addEventListener('click', () => openUploadModal());
+      document.getElementById('empty-upload-btn').addEventListener('click', () => openUploadModal());
+      document.getElementById('close-upload-modal').addEventListener('click', () => { uploadModal.hidden = true; });
+      document.getElementById('cancel-upload-modal').addEventListener('click', () => { uploadModal.hidden = true; });
+
+      document.getElementById('upload-doc-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('form-doc-name').value.trim();
+        const category = document.getElementById('form-doc-category').value;
+        const desc = document.getElementById('form-doc-desc').value.trim() || 'Uploaded via LBI Document Centre.';
+        const docDate = document.getElementById('form-doc-date').value || 'Dec 18, 2026';
+        const expiryDate = document.getElementById('form-expiry-date').value || 'No Expiry';
+        const visibility = document.getElementById('form-visibility').value;
+        const fileInput = document.getElementById('form-file-input');
+        const file = fileInput.files && fileInput.files[0];
+
+        if (file && file.size > 10 * 1024 * 1024) {
+          const err = document.getElementById('file-validation-msg');
+          err.textContent = 'File exceeds 10 MB limit. Please upload a smaller file.';
+          err.hidden = false;
+          return;
+        }
+
+        const ext = file ? file.name.split('.').pop().toUpperCase() : 'PDF';
+        if (replaceTargetId) {
+          const target = documents.find((d) => d.id === replaceTargetId);
+          if (target) {
+            target.lastUpdated = 'Dec 18, 2026';
+            target.status = 'Uploaded';
+            target.fileType = ext;
+            target.history.unshift('New version uploaded Dec 18, 2026 by Srinivas Rao');
+            activeDocId = target.id;
+            addAuditEntry(`SRINIVAS_RAO replaced version of ${target.name}`);
+          }
+        } else {
+          const newId = `DOC-${109 + documents.length}`;
+          documents.unshift({
+            id: newId,
+            name,
+            category,
+            uploadedDate: 'Dec 18, 2026',
+            lastUpdated: 'Dec 18, 2026',
+            fileType: ext,
+            size: '1.6 MB',
+            status: 'Uploaded',
+            visibility,
+            docDate,
+            expiryDate,
+            deletable: true,
+            previewSupported: ext !== 'XLSX' && ext !== 'CSV',
+            summary: desc,
+            comments: 'Awaiting initial compliance check.',
+            history: ['v1.0 Uploaded Dec 18, 2026 by Srinivas Rao']
+          });
+          activeDocId = newId;
+          addAuditEntry(`SRINIVAS_RAO uploaded ${name}`);
+        }
+
+        uploadModal.hidden = true;
+        document.getElementById('state-switcher').value = 'upload-success';
+        applyState('upload-success');
+      });
+
+      // Delete modal
+      document.getElementById('delete-cancel-btn').addEventListener('click', () => {
+        document.getElementById('delete-modal').hidden = true;
+      });
+      document.getElementById('delete-confirm-btn').addEventListener('click', () => {
+        const target = documents.find((d) => d.id === deleteTargetId);
+        documents = documents.filter((d) => d.id !== deleteTargetId);
+        if (activeDocId === deleteTargetId && documents.length > 0) activeDocId = documents[0].id;
+        document.getElementById('delete-modal').hidden = true;
+        if (target) addAuditEntry(`SRINIVAS_RAO deleted ${target.name}`);
+        updateSummaryCards();
+        renderTable();
+        renderPreview();
+        showBanner('info', 'Document deleted', 'The document was removed and logged in the audit trail.');
+      });
+
+      // State switcher
+      function applyState(state) {
+        currentState = state;
+        document.getElementById('library-table-wrap').hidden = state === 'empty';
+        document.getElementById('library-empty').hidden = state !== 'empty';
+
+        if (state === 'populated') {
+          banner.hidden = true;
+        } else if (state === 'empty') {
+          banner.hidden = true;
+        } else if (state === 'uploading') {
+          showBanner('info', 'Uploading document...', 'Encrypting and scanning GST_Q3_Return.pdf (65% complete)', { progress: true });
+        } else if (state === 'upload-success') {
+          showBanner('info', 'Document uploaded successfully', 'Your document has been encrypted and queued for verification.');
+        } else if (state === 'invalid-file') {
+          showBanner('error', 'Invalid file format or size', 'Only PDF, PNG, JPG, XLSX, and CSV files under 10 MB are accepted.');
+        } else if (state === 'unsupported-preview') {
+          showBanner('warning', 'Inline preview unavailable', 'Selected file format cannot be previewed in browser. Use Download instead.');
+        } else if (state === 'permission-denied') {
+          showBanner('error', 'Permission denied', 'Private or restricted documents require explicit owner authorization before download.');
+        } else if (state === 'server-error') {
+          showBanner('error', 'Document service unavailable', 'Unable to reach encrypted storage vault. Please retry in a moment.', { retry: true });
+        }
+
+        updateSummaryCards();
+        renderTable();
+        renderPreview();
+      }
+
+      document.getElementById('state-switcher').addEventListener('change', (e) => applyState(e.target.value));
+      ['doc-search', 'top-search', 'filter-status'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderTable);
+        document.getElementById(id).addEventListener('change', renderTable);
+      });
+
+      renderCategoryTabs();
+      applyState('populated');
+    })();
+  </script>
+
+
+</body></html>

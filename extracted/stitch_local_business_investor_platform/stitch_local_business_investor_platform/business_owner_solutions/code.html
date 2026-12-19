@@ -1,0 +1,732 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Owner Solutions — LBI — Local Business Investor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER (Shared Shell) -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-low dark:bg-dark-surface border-b border-light-surface-container dark:border-dark-outline/20 transition-colors duration-state-change ease-state-change">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-1">Local Business Investor</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation (Active: Business Solutions) -->
+        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-3.5">
+          <a href="../lbi-landing/LbiLandingPage.html#home" data-design-text-token="body-sm" class="font-label text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Home</a>
+          <a href="../about-lbi/AboutLbi.html" data-design-text-token="body-sm" class="font-label text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">About</a>
+          <a href="../how-it-works/HowItWorks.html" data-design-text-token="body-sm" class="font-label text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">How It Works</a>
+          <a href="#top" aria-current="page" data-design-text-token="body-sm" class="font-label text-body-sm text-light-on-surface dark:text-dark-on-surface hover:text-light-secondary dark:hover:text-dark-tertiary transition-colors duration-state-change whitespace-nowrap">Business Solutions</a>
+          <a href="../lbi-landing/LbiLandingPage.html#investor-solutions" data-design-text-token="body-sm" class="font-label text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Investor Solutions</a>
+          <a href="../lbi-landing/LbiLandingPage.html#explore-businesses" data-design-text-token="body-sm" class="font-label text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Explore Businesses</a>
+          <a href="#contact" data-design-text-token="body-sm" class="font-label text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Contact</a>
+        </nav>
+
+        <!-- Header Actions + Theme Switcher -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="theme-switcher" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-label="Switch visual theme" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+            <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
+            <span id="theme-label" data-design-text-token="label-sm" class="hidden sm:inline whitespace-nowrap">Midnight Crisis</span>
+          </button>
+
+          <a href="#login" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center px-3.5 py-2 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-body-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary whitespace-nowrap">
+            <span data-design-text-token="body-sm">Login</span>
+          </a>
+
+          <a href="#register-business" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-3.5 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-body-sm transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary whitespace-nowrap">
+            <span data-design-text-token="body-sm">Get Started</span>
+          </a>
+
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile/Tablet Drawer -->
+      <div id="mobile-menu" hidden class="xl:hidden border-t border-light-surface-container dark:border-dark-outline/20 bg-light-surface-container-low dark:bg-dark-surface-container-low px-4 py-4">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-3">
+          <a href="../lbi-landing/LbiLandingPage.html#home" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">Home</a>
+          <a href="../about-lbi/AboutLbi.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">About</a>
+          <a href="../how-it-works/HowItWorks.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">How It Works</a>
+          <a href="#top" aria-current="page" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-1">Business Solutions</a>
+          <a href="../lbi-landing/LbiLandingPage.html#investor-solutions" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">Investor Solutions</a>
+          <a href="../lbi-landing/LbiLandingPage.html#explore-businesses" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">Explore Businesses</a>
+          <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">Contact</a>
+          <div class="flex items-center gap-3 pt-3 border-t border-light-surface-container dark:border-dark-outline/20">
+            <a href="#login" class="flex-1 text-center px-4 py-2.5 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">Login</a>
+            <a href="#register-business" class="flex-1 text-center px-4 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Get Started</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- HERO + ILLUSTRATIVE DASHBOARD PREVIEW -->
+      <section class="py-12 md:py-20 border-b border-light-surface-container dark:border-dark-outline/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Hero Copy -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="flex items-center gap-2">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-outline/30 text-light-on-surface dark:text-dark-tertiary">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">storefront</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Business Owner Solutions</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">Take Control of Your Business Finances.</h1>
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">Manage revenue, expenses, assets, liabilities and business performance in one platform.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#register-business" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+                <span data-design-text-token="label-lg">Register Your Business</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#disclosure-controls" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+                <span data-design-text-token="label-lg">Disclosure Controls</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Illustrative Financial Dashboard Preview -->
+          <div class="lg:col-span-7">
+            <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/30 shadow-sm overflow-hidden">
+              <!-- Top Bar -->
+              <div class="px-5 py-3.5 bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline/20 dark:border-dark-outline/20 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-secondary" aria-hidden="true">analytics</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Owner Financial Command Centre</span>
+                </div>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface border border-light-outline/30 dark:border-dark-outline/40 text-light-on-surface dark:text-dark-tertiary">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">info</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Illustrative Sample Data</span>
+                </span>
+              </div>
+
+              <!-- Interactive Tabs -->
+              <div class="px-5 pt-4 border-b border-light-surface-container dark:border-dark-outline/20 flex items-center gap-6 overflow-x-auto">
+                <button type="button" data-owner-tab="performance" class="owner-tab pb-3 border-b-2 border-light-primary dark:border-dark-secondary font-label text-label-lg text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Revenue vs. Expense &amp; Monthly Performance</button>
+                <button type="button" data-owner-tab="assets" class="owner-tab pb-3 border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">Asset Distribution</button>
+              </div>
+
+              <!-- Panel 1: Revenue vs Expense + Monthly Performance -->
+              <div id="owner-panel-performance" class="p-5 flex flex-col gap-5">
+                <!-- Monthly Performance KPIs -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="p-4 rounded bg-light-surface dark:bg-dark-surface border border-light-surface-container dark:border-dark-outline/20 flex flex-col gap-1">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Monthly Revenue</span>
+                    <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹14.6L</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-tertiary tabular-nums">+12.8% MoM (Illustrative)</span>
+                  </div>
+                  <div class="p-4 rounded bg-light-surface dark:bg-dark-surface border border-light-surface-container dark:border-dark-outline/20 flex flex-col gap-1">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Monthly Expenses</span>
+                    <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹9.8L</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Net Margin 32.9%</span>
+                  </div>
+                  <div class="p-4 rounded bg-light-surface dark:bg-dark-surface border border-light-surface-container dark:border-dark-outline/20 flex flex-col gap-1">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Net Cash Flow</span>
+                    <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">+₹4.8L</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-tertiary">Healthy Reserve</span>
+                  </div>
+                </div>
+
+                <!-- Revenue vs Expense Chart -->
+                <div class="p-4 rounded bg-light-surface dark:bg-dark-surface border border-light-surface-container dark:border-dark-outline/20">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Revenue vs. Expense (6-Month Trend)</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Illustrative monthly figures in ₹ Lakhs</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                      <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+                        <span class="w-2.5 h-2.5 rounded-sm bg-light-primary dark:bg-dark-secondary inline-block"></span>
+                        Revenue
+                      </span>
+                      <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        <span class="w-2.5 h-2.5 rounded-sm bg-light-tertiary dark:bg-dark-primary inline-block"></span>
+                        Expenses
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-6 gap-3 items-end h-36 pt-4 border-b border-light-surface-container dark:border-dark-outline/20 pb-2">
+                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full flex items-end justify-center gap-1 h-28">
+                        <div class="w-3 sm:w-4 rounded-t bg-light-primary dark:bg-dark-secondary h-[54%]"></div>
+                        <div class="w-3 sm:w-4 rounded-t bg-light-tertiary dark:bg-dark-primary h-[40%]"></div>
+                      </div>
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Jul</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full flex items-end justify-center gap-1 h-28">
+                        <div class="w-3 sm:w-4 rounded-t bg-light-primary dark:bg-dark-secondary h-[62%]"></div>
+                        <div class="w-3 sm:w-4 rounded-t bg-light-tertiary dark:bg-dark-primary h-[44%]"></div>
+                      </div>
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Aug</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full flex items-end justify-center gap-1 h-28">
+                        <div class="w-3 sm:w-4 rounded-t bg-light-primary dark:bg-dark-secondary h-[70%]"></div>
+                        <div class="w-3 sm:w-4 rounded-t bg-light-tertiary dark:bg-dark-primary h-[48%]"></div>
+                      </div>
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sep</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full flex items-end justify-center gap-1 h-28">
+                        <div class="w-3 sm:w-4 rounded-t bg-light-primary dark:bg-dark-secondary h-[76%]"></div>
+                        <div class="w-3 sm:w-4 rounded-t bg-light-tertiary dark:bg-dark-primary h-[50%]"></div>
+                      </div>
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Oct</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full flex items-end justify-center gap-1 h-28">
+                        <div class="w-3 sm:w-4 rounded-t bg-light-primary dark:bg-dark-secondary h-[84%]"></div>
+                        <div class="w-3 sm:w-4 rounded-t bg-light-tertiary dark:bg-dark-primary h-[56%]"></div>
+                      </div>
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nov</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full flex items-end justify-center gap-1 h-28">
+                        <div class="w-3 sm:w-4 rounded-t bg-light-primary dark:bg-dark-secondary h-[94%]"></div>
+                        <div class="w-3 sm:w-4 rounded-t bg-light-tertiary dark:bg-dark-primary h-[60%]"></div>
+                      </div>
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dec</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Compact Asset Distribution Strip -->
+                <div class="p-4 rounded bg-light-surface dark:bg-dark-surface border border-light-surface-container dark:border-dark-outline/20 flex flex-col gap-3">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Asset Distribution (Illustrative)</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-tertiary tabular-nums">Total: ₹1.42 Cr</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full overflow-hidden flex bg-light-surface-container dark:bg-dark-surface-container">
+                    <div class="h-full bg-light-primary dark:bg-dark-secondary w-[45%]" title="Equipment &amp; Plant: 45%"></div>
+                    <div class="h-full bg-light-secondary dark:bg-dark-primary w-[30%]" title="Working Capital: 30%"></div>
+                    <div class="h-full bg-light-tertiary dark:bg-dark-tertiary w-[25%]" title="Inventory &amp; Receivables: 25%"></div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span>Equipment &amp; Plant (45%)</span>
+                    <span>Working Capital (30%)</span>
+                    <span>Inventory (25%)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 2: Asset Distribution Detail (Hidden by default) -->
+              <div id="owner-panel-assets" hidden class="p-5 flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Assets &amp; Liabilities Breakdown (Illustrative)</h3>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-tertiary tabular-nums">Net Equity: ₹98.4L</span>
+                </div>
+                <div class="flex flex-col gap-3">
+                  <div class="p-4 rounded bg-light-surface dark:bg-dark-surface border border-light-surface-container dark:border-dark-outline/20 flex items-center justify-between">
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Plant, Machinery &amp; Cold Storage</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Fixed Assets · 45% of Total Assets</p>
+                    </div>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-tertiary tabular-nums">₹63.9L</span>
+                  </div>
+                  <div class="p-4 rounded bg-light-surface dark:bg-dark-surface border border-light-surface-container dark:border-dark-outline/20 flex items-center justify-between">
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Working Capital &amp; Cash Reserves</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Liquid Assets · 30% of Total Assets</p>
+                    </div>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-tertiary tabular-nums">₹42.6L</span>
+                  </div>
+                  <div class="p-4 rounded bg-light-surface dark:bg-dark-surface border border-light-surface-container dark:border-dark-outline/20 flex items-center justify-between">
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Inventory &amp; Accounts Receivable</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Current Assets · 25% of Total Assets</p>
+                    </div>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-tertiary tabular-nums">₹35.5L</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="px-5 py-2.5 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline/20 dark:border-dark-outline/20">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Illustrative Preview Data: Sample financial metrics, charts, and asset figures are for demonstration only.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CORE FINANCIAL MANAGEMENT SUITE (Sections 1-6) -->
+      <section class="py-16 md:py-20 bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-surface-container dark:border-dark-outline/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+          <div class="max-w-2xl flex flex-col gap-3">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-secondary">Core Financial Suite</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Structured Ledger, Cash Flow, and Balance Sheet Clarity
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            <!-- 1. Business Financial Management -->
+            <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline/30 dark:border-dark-outline/30 p-6 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Business Financial Management</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Unify daily bookkeeping, monthly summaries, and multi-period financial statements inside one structured workspace.
+              </p>
+            </article>
+
+            <!-- 2. Revenue Tracking -->
+            <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline/30 dark:border-dark-outline/30 p-6 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Revenue Tracking</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Categorize sales channels, recurring contracts, and seasonal revenue peaks with real-time period comparisons.
+              </p>
+            </article>
+
+            <!-- 3. Expense Management -->
+            <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline/30 dark:border-dark-outline/30 p-6 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Expense Management</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Track procurement, payroll, utilities, and operating overheads to spot cost drift before it erodes margins.
+              </p>
+            </article>
+
+            <!-- 4. Asset and Liability Management -->
+            <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline/30 dark:border-dark-outline/30 p-6 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">balance</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Asset and Liability Management</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Maintain a live register of equipment, inventory, working capital, credit lines, and long-term obligations.
+              </p>
+            </article>
+
+            <!-- 5. Profit and Loss Analytics -->
+            <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline/30 dark:border-dark-outline/30 p-6 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pie_chart</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Profit and Loss Analytics</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Monitor gross and net margins across quarters with automated P&amp;L breakdowns ready for internal review.
+              </p>
+            </article>
+
+            <!-- 6. Cash Flow Monitoring -->
+            <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline/30 dark:border-dark-outline/30 p-6 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">water_drop</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Cash Flow Monitoring</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Track inflows, outflows, and liquidity runways so your enterprise stays prepared for seasonal cycles and expansion.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTELLIGENCE, REPORTING & DOCUMENT CENTRE (Sections 7, 8, 10) -->
+      <section class="py-16 md:py-20 border-b border-light-surface-container dark:border-dark-outline/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+          <div class="max-w-2xl flex flex-col gap-3">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-secondary">Intelligence &amp; Vaults</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              AI Insights, Executive Reports, and Secure Document Storage
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            <!-- 7. AI Financial Analyst -->
+            <article class="h-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-surface-container dark:border-dark-outline/20 p-7 flex flex-col gap-4">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">neurology</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">AI Financial Analyst</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Receive automated anomaly alerts, working-capital forecasts, and margin improvement prompts tailored to your business data.
+              </p>
+            </article>
+
+            <!-- 8. Business Performance Reports -->
+            <article class="h-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-surface-container dark:border-dark-outline/20 p-7 flex flex-col gap-4">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">summarize</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Business Performance Reports</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Generate standardized monthly and quarterly performance packets that summarize KPIs for partners and lenders.
+              </p>
+            </article>
+
+            <!-- 10. Secure Business Document Centre -->
+            <article class="h-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-surface-container dark:border-dark-outline/20 p-7 flex flex-col gap-4">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_managed</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Secure Business Document Centre</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Store GST filings, audited statements, licenses, and incorporation records in an encrypted, version-tracked vault.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: INVESTOR DISCLOSURE CONTROLS (Owner Control Deep Dive) -->
+      <section id="disclosure-controls" class="py-16 md:py-20 bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-surface-container dark:border-dark-outline/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-secondary">Investor Disclosure Controls</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              You Decide Exactly What Investors Can See
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              On LBI, your financial records are private by default. Public profiles display only your verified credentials and business summary. When a verified investor requests deeper financial data, you retain complete authority over every disclosure.
+            </p>
+
+            <div class="flex flex-col gap-3 pt-2">
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-secondary mt-0.5" aria-hidden="true">check_circle</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Approve or decline individual investor access requests with one click.</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-secondary mt-0.5" aria-hidden="true">check_circle</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Share summary P&amp;L metrics without exposing sensitive vendor or customer ledgers.</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-secondary mt-0.5" aria-hidden="true">check_circle</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Revoke document permissions at any time with full audit trail visibility.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Illustrative Permission Matrix Card -->
+          <div class="lg:col-span-6">
+            <div class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline/30 dark:border-dark-outline/30 p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between border-b border-light-surface-container dark:border-dark-outline/20 pb-3">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Disclosure Permission Matrix</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-tertiary">Illustrative Example</span>
+              </div>
+
+              <div class="flex items-center justify-between p-3.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-surface-container dark:border-dark-outline/20">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Verified Business Profile</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Category, district &amp; registration badge</p>
+                </div>
+                <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface dark:text-dark-tertiary">Public</span>
+              </div>
+
+              <div class="flex items-center justify-between p-3.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-surface-container dark:border-dark-outline/20">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Quarterly P&amp;L &amp; Cash Flow Summary</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Shared only with approved investors</p>
+                </div>
+                <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-primary dark:bg-dark-primary font-label text-label-sm text-light-on-primary dark:text-dark-on-primary">Owner Approved</span>
+              </div>
+
+              <div class="flex items-center justify-between p-3.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-surface-container dark:border-dark-outline/20">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Tax Filings &amp; Bank Ledgers</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Encrypted vault · Time-limited access</p>
+                </div>
+                <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Restricted</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA: REGISTER YOUR BUSINESS -->
+      <section id="register-business" class="py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/30 p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            <div class="max-w-2xl flex flex-col gap-3">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-secondary">Business Owner Onboarding</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Register Your Business on LBI</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Organize your financials, verify your enterprise credentials, and connect with aligned investors across Andhra Pradesh.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <a href="../lbi-landing/LbiLandingPage.html#home" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+                <span data-design-text-token="label-lg">Register Your Business</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="../how-it-works/HowItWorks.html#workflow-owner" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span data-design-text-token="label-lg">View Owner Workflow</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER (Shared Shell) -->
+    <footer id="contact" class="bg-light-surface dark:bg-dark-surface border-t border-light-surface-container dark:border-dark-outline/20 py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-4 flex flex-col gap-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                  <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+                </svg>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">LBI — Local Business Investor</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-xs">
+              One Platform. Every Local Business. More Opportunities. Focused on empowering enterprises across Andhra Pradesh, India.
+            </p>
+          </div>
+
+          <div class="md:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8">
+            <div class="flex flex-col gap-2.5">
+              <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Platform</h4>
+              <a href="../about-lbi/AboutLbi.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">About LBI</a>
+              <a href="#top" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Solutions</a>
+              <a href="../lbi-landing/LbiLandingPage.html#explore-businesses" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Business Categories</a>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Governance</h4>
+              <a href="../lbi-landing/LbiLandingPage.html#security" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Security</a>
+              <a href="#privacy" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Privacy Policy</a>
+              <a href="#terms" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Terms</a>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Connect</h4>
+              <a href="#contact" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Contact</a>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Visakhapatnam &amp; Vijayawada, AP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-light-surface-container dark:border-dark-outline/20 flex flex-wrap items-center justify-between gap-4">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">© 2026 LBI — Local Business Investor. All rights reserved.</span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Andhra Pradesh Regional Launch</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-switcher');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          root.classList.add('dark');
+          if (themeIcon) themeIcon.textContent = 'dark_mode';
+          if (themeLabel) themeLabel.textContent = 'Midnight Crisis';
+        } else {
+          root.classList.remove('dark');
+          if (themeIcon) themeIcon.textContent = 'light_mode';
+          if (themeLabel) themeLabel.textContent = 'Barely Working';
+        }
+        try {
+          localStorage.setItem('lbi-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      }
+
+      try {
+        const saved = localStorage.getItem('lbi-theme');
+        if (saved === 'light') applyTheme(false);
+        else applyTheme(true);
+      } catch (e) {
+        applyTheme(true);
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          applyTheme(!root.classList.contains('dark'));
+        });
+      }
+
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Dashboard Tabs
+      const tabs = document.querySelectorAll('.owner-tab');
+      const panelPerf = document.getElementById('owner-panel-performance');
+      const panelAssets = document.getElementById('owner-panel-assets');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-owner-tab');
+          tabs.forEach(function (t) {
+            t.classList.remove('border-light-primary', 'dark:border-dark-secondary', 'text-light-on-surface', 'dark:text-dark-on-surface');
+            t.classList.add('border-transparent', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          });
+          tab.classList.add('border-light-primary', 'dark:border-dark-secondary', 'text-light-on-surface', 'dark:text-dark-on-surface');
+          tab.classList.remove('border-transparent', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+
+          if (target === 'assets') {
+            if (panelPerf) panelPerf.setAttribute('hidden', '');
+            if (panelAssets) panelAssets.removeAttribute('hidden');
+          } else {
+            if (panelAssets) panelAssets.setAttribute('hidden', '');
+            if (panelPerf) panelPerf.removeAttribute('hidden');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

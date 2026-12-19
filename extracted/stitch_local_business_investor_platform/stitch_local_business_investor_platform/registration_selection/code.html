@@ -1,0 +1,593 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Become Part of the LBI Ecosystem — Registration Selection</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 1s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP SECTION: LBI logo, Back to Home, Theme indicator, Help link -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-low dark:bg-dark-surface border-b border-light-surface-container dark:border-dark-outline/25">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 sm:gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-1">Local Business Investor</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
+          <a href="../lbi-landing/LbiLandingPage.html#home" class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded border border-light-outline/40 dark:border-dark-outline/35 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm transition-colors hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline">Back to Home</span>
+          </a>
+
+          <div role="status" aria-label="Active theme: Midnight Crisis" class="inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-2 rounded border border-light-outline/40 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" aria-hidden="true">dark_mode</span>
+            <span data-design-text-token="label-sm" class="hidden md:inline whitespace-nowrap">Midnight Crisis</span>
+          </div>
+
+          <a href="../contact-lbi/ContactLbi.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded border border-light-outline/40 dark:border-dark-outline/35 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm transition-colors hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">help_outline</span>
+            <span data-design-text-token="label-sm">Help</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN REGISTRATION SELECTION INTERFACE -->
+    <main id="top" class="flex-1 flex flex-col justify-center py-10 md:py-14">
+      <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+
+        <!-- HEADING & SUBHEADING -->
+        <div class="max-w-2xl mx-auto text-center flex flex-col gap-3">
+          <div class="flex justify-center">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-outline/35 text-light-on-surface dark:text-dark-tertiary">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">New Account Registration</span>
+            </span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">Become Part of the LBI Ecosystem</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Choose how you want to participate in the local business ecosystem.</p>
+        </div>
+
+        <!-- FOUR REGISTRATION CARDS: 2x2 desktop/tablet grid, stacked on mobile -->
+        <section aria-label="Account Registration Types" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+
+          <!-- 1. BUSINESS OWNER -->
+          <article data-reg-card="business-owner" class="reg-card h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low/90 backdrop-blur-sm border-2 border-light-primary dark:border-dark-secondary ring-2 ring-light-primary/15 dark:ring-dark-secondary/20 p-6 flex flex-col justify-between gap-6 transition-all duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-secondary hover:shadow-[0_0_24px_rgba(25,200,242,0.12)]">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-11 h-11 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/20 dark:border-dark-outline/30 flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+                </div>
+                <span data-reg-badge="business-owner" data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/40 font-label text-label-sm text-light-on-surface dark:text-dark-tertiary">Selected</span>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Business Owner</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Register your business, manage finances and explore growth opportunities.
+                </p>
+              </div>
+
+              <ul class="flex flex-col gap-2 pt-2 border-t border-light-surface-container dark:border-dark-outline/20">
+                <li class="flex items-center gap-2 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Business profile creation.</span>
+                </li>
+                <li class="flex items-center gap-2 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Financial management.</span>
+                </li>
+                <li class="flex items-center gap-2 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Performance analytics.</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" data-reg-select="business-owner" aria-pressed="true" class="reg-select-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-all duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+              <span data-design-text-token="label-lg">Register as Business Owner</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </article>
+
+          <!-- 2. INVESTOR -->
+          <article data-reg-card="investor" class="reg-card h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low/90 backdrop-blur-sm border border-light-outline/30 dark:border-dark-outline/35 p-6 flex flex-col justify-between gap-6 transition-all duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-secondary/80 hover:shadow-[0_0_24px_rgba(25,200,242,0.12)]">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-11 h-11 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/20 dark:border-dark-outline/30 flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">trending_up</span>
+                </div>
+                <span data-reg-badge="investor" hidden data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/40 font-label text-label-sm text-light-on-surface dark:text-dark-tertiary">Selected</span>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Investor</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Discover local businesses and explore investment opportunities.
+                </p>
+              </div>
+
+              <ul class="flex flex-col gap-2 pt-2 border-t border-light-surface-container dark:border-dark-outline/20">
+                <li class="flex items-center gap-2 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Investor profile.</span>
+                </li>
+                <li class="flex items-center gap-2 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Business discovery.</span>
+                </li>
+                <li class="flex items-center gap-2 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Financial research.</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" data-reg-select="investor" aria-pressed="false" class="reg-select-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-all duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+              <span data-design-text-token="label-lg">Register as Investor</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </article>
+
+          <!-- 3. CUSTOMER -->
+          <article data-reg-card="customer" class="reg-card h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low/90 backdrop-blur-sm border border-light-outline/30 dark:border-dark-outline/35 p-6 flex flex-col justify-between gap-6 transition-all duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-secondary/80 hover:shadow-[0_0_24px_rgba(25,200,242,0.12)]">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-11 h-11 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/20 dark:border-dark-outline/30 flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+                </div>
+                <span data-reg-badge="customer" hidden data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/40 font-label text-label-sm text-light-on-surface dark:text-dark-tertiary">Selected</span>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Customer</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Discover local businesses, products and services.
+                </p>
+              </div>
+
+              <ul class="flex flex-col gap-2 pt-2 border-t border-light-surface-container dark:border-dark-outline/20">
+                <li class="flex items-center gap-2 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Customer account.</span>
+                </li>
+                <li class="flex items-center gap-2 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Business discovery.</span>
+                </li>
+                <li class="flex items-center gap-2 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Personalized experience.</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" data-reg-select="customer" aria-pressed="false" class="reg-select-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-all duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+              <span data-design-text-token="label-lg">Register as Customer</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </article>
+
+          <!-- 4. ADMINISTRATOR (No Public Registration) -->
+          <article aria-label="Administrator Restricted Access" class="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low/75 backdrop-blur-sm border border-light-outline/30 dark:border-dark-outline/30 p-6 flex flex-col justify-between gap-6 transition-all duration-state-change ease-state-change hover:border-light-outline/50 dark:hover:border-dark-secondary/45">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-11 h-11 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/20 dark:border-dark-outline/30 flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified_user</span>
+                </div>
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-outline/35 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Restricted Access</span>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Administrator</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Administrator accounts are created and authorized by the LBI platform team.
+                </p>
+              </div>
+
+              <div class="rounded bg-light-surface dark:bg-dark-surface/80 border border-light-outline/25 dark:border-dark-outline/25 p-3.5 flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">shield_lock</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Public registration is disabled. Authorized administrators may sign in through the Admin Login portal.
+                </p>
+              </div>
+            </div>
+
+            <div class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline/25 dark:border-dark-outline/25 bg-light-surface dark:bg-dark-surface/60 text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg opacity-80">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+              <span data-design-text-token="label-lg">Internal Authorization Only</span>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- DEDICATED ROLE-SPECIFIC ONBOARDING WORKFLOW PANEL -->
+        <section id="onboarding-panel" aria-live="polite" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low/95 border border-light-outline/30 dark:border-dark-outline/35 p-6 sm:p-8 flex flex-col gap-6">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-light-surface-container dark:border-dark-outline/25 pb-4">
+            <div class="flex flex-col gap-1">
+              <span id="workflow-eyebrow" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-secondary">Business Owner Onboarding Workflow</span>
+              <h3 id="workflow-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Dedicated 4-Step Business Verification &amp; Ledger Setup</h3>
+              <p id="workflow-subtext" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Each user type follows a tailored onboarding sequence—never a single generic form.
+              </p>
+            </div>
+
+            <!-- Interactive Selection & Loading State Feedback -->
+            <div class="flex items-center gap-1.5" role="group" aria-label="Onboarding feedback state">
+              <button type="button" data-flow-state="ready" class="flow-state-btn px-2.5 py-1 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors">Ready</button>
+              <button type="button" data-flow-state="loading" class="flow-state-btn px-2.5 py-1 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Loading</button>
+              <button type="button" data-flow-state="navigating" class="flow-state-btn px-2.5 py-1 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Redirecting</button>
+            </div>
+          </div>
+
+          <!-- Role-specific Steps Grid (updated per role) -->
+          <div id="workflow-steps" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+          <!-- Loading / Redirecting Feedback Banner -->
+          <div id="flow-feedback-banner" hidden class="rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/40 p-3.5 flex items-center gap-3">
+            <span id="flow-feedback-icon" class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-secondary animate-spin-slow shrink-0" aria-hidden="true">progress_activity</span>
+            <p id="flow-feedback-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              Preparing Business Owner onboarding workflow...
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2">
+            <p id="workflow-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Estimated setup: GST / registration details, financial ledger preferences, and disclosure controls.
+            </p>
+            <button type="button" id="start-onboarding-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-all duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed">
+              <span id="start-btn-spinner" hidden class="material-symbols-outlined text-[18px] animate-spin-slow" aria-hidden="true">progress_activity</span>
+              <span id="start-btn-label" data-design-text-token="label-lg">Start Business Owner Registration</span>
+              <span id="start-btn-arrow" class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- BOTTOM: Already registered? Login. Terms and Conditions. Privacy Policy. Registration support. -->
+        <section aria-label="Registration Links and Support" class="max-w-2xl w-full mx-auto flex flex-col items-center gap-4 text-center pt-2">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Already registered?
+            <a href="../login-selection/LoginSelection.html" class="font-label text-light-primary dark:text-dark-tertiary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary rounded">Login.</a>
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <a href="../security-trust/SecurityAndTrust.html#terms" class="hover:text-light-on-surface dark:hover:text-dark-tertiary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary rounded">Terms and Conditions</a>
+            <span aria-hidden="true" class="text-light-outline/40 dark:text-dark-outline/40">|</span>
+            <a href="../security-trust/SecurityAndTrust.html#privacy" class="hover:text-light-on-surface dark:hover:text-dark-tertiary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary rounded">Privacy Policy</a>
+            <span aria-hidden="true" class="text-light-outline/40 dark:text-dark-outline/40">|</span>
+            <a href="../contact-lbi/ContactLbi.html" class="hover:text-light-on-surface dark:hover:text-dark-tertiary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary rounded">Registration support</a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- COMPACT FOOTER -->
+    <footer class="bg-light-surface-container-low dark:bg-dark-surface border-t border-light-surface-container dark:border-dark-outline/25 py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          © 2026 LBI — Local Business Investor. All rights reserved.
+        </p>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Midnight Crisis Theme
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const workflows = {
+        'business-owner': {
+          eyebrow: 'Business Owner Onboarding Workflow',
+          heading: 'Dedicated 4-Step Business Verification & Ledger Setup',
+          note: 'Includes enterprise registration, GST document verification, financial ledger setup, and investor disclosure controls.',
+          cta: 'Start Business Owner Registration',
+          targetName: 'Business Owner Onboarding',
+          steps: [
+            { num: '01', title: 'Owner Account & OTP', desc: 'Verify mobile number and primary business email.' },
+            { num: '02', title: 'Business Profile', desc: 'Add legal entity name, sector, and Andhra Pradesh city.' },
+            { num: '03', title: 'Financial Ledger', desc: 'Configure revenue, expense, asset, and liability categories.' },
+            { num: '04', title: 'Document Verification', desc: 'Upload registration records and set disclosure permissions.' }
+          ]
+        },
+        investor: {
+          eyebrow: 'Investor Onboarding Workflow',
+          heading: 'Dedicated 4-Step Investor Identity & Research Setup',
+          note: 'Includes identity verification, investment mandate preferences, watchlist setup, and risk disclosure acknowledgement.',
+          cta: 'Start Investor Registration',
+          targetName: 'Investor Onboarding',
+          steps: [
+            { num: '01', title: 'Investor Account', desc: 'Create credentials and verify email and mobile number.' },
+            { num: '02', title: 'Identity & KYC', desc: 'Complete investor identity verification for verified disclosures.' },
+            { num: '03', title: 'Research Preferences', desc: 'Select target sectors, ticket ranges, and regional focus.' },
+            { num: '04', title: 'Risk Disclosure', desc: 'Review private business risk notices and enter Investor Terminal.' }
+          ]
+        },
+        customer: {
+          eyebrow: 'Customer Onboarding Workflow',
+          heading: 'Dedicated 3-Step Local Discovery Setup',
+          note: 'Lightweight consumer registration focused on discovering verified local businesses, products, and services.',
+          cta: 'Start Customer Registration',
+          targetName: 'Customer Onboarding',
+          steps: [
+            { num: '01', title: 'Quick Sign Up', desc: 'Register with your name, email, or mobile number.' },
+            { num: '02', title: 'Location & Categories', desc: 'Choose your city and local business categories of interest.' },
+            { num: '03', title: 'Personalized Feed', desc: 'Explore verified local businesses, products, and services.' }
+          ]
+        }
+      };
+
+      let activeRole = 'business-owner';
+      let flowState = 'ready';
+
+      const regCards = document.querySelectorAll('.reg-card');
+      const regButtons = document.querySelectorAll('.reg-select-btn');
+      const flowStateButtons = document.querySelectorAll('.flow-state-btn');
+
+      const workflowEyebrow = document.getElementById('workflow-eyebrow');
+      const workflowHeading = document.getElementById('workflow-heading');
+      const workflowSteps = document.getElementById('workflow-steps');
+      const workflowNote = document.getElementById('workflow-note');
+
+      const feedbackBanner = document.getElementById('flow-feedback-banner');
+      const feedbackIcon = document.getElementById('flow-feedback-icon');
+      const feedbackText = document.getElementById('flow-feedback-text');
+
+      const startBtn = document.getElementById('start-onboarding-btn');
+      const startBtnSpinner = document.getElementById('start-btn-spinner');
+      const startBtnLabel = document.getElementById('start-btn-label');
+      const startBtnArrow = document.getElementById('start-btn-arrow');
+
+      function applyFlowState(state) {
+        flowState = state;
+        const cfg = workflows[activeRole];
+
+        flowStateButtons.forEach((btn) => {
+          const active = btn.getAttribute('data-flow-state') === state;
+          btn.className = active
+            ? 'flow-state-btn px-2.5 py-1 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors'
+            : 'flow-state-btn px-2.5 py-1 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors';
+        });
+
+        if (state === 'ready') {
+          feedbackBanner.hidden = true;
+          startBtn.disabled = false;
+          startBtnSpinner.hidden = true;
+          startBtnArrow.hidden = false;
+          startBtnLabel.textContent = cfg.cta;
+        } else if (state === 'loading') {
+          feedbackBanner.hidden = false;
+          feedbackBanner.className = 'rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/40 p-3.5 flex items-center gap-3';
+          feedbackIcon.textContent = 'progress_activity';
+          feedbackIcon.className = 'material-symbols-outlined text-[18px] text-light-primary dark:text-dark-secondary animate-spin-slow shrink-0';
+          feedbackText.textContent = 'Initializing ' + cfg.targetName + ' workflow...';
+          startBtn.disabled = true;
+          startBtnSpinner.hidden = false;
+          startBtnArrow.hidden = true;
+          startBtnLabel.textContent = 'Loading Workflow...';
+        } else if (state === 'navigating') {
+          feedbackBanner.hidden = false;
+          feedbackBanner.className = 'rounded bg-success/15 border border-success/50 p-3.5 flex items-center gap-3';
+          feedbackIcon.textContent = 'check_circle';
+          feedbackIcon.className = 'material-symbols-outlined text-[18px] text-success shrink-0';
+          feedbackText.textContent = 'Workflow ready. Navigating to ' + cfg.targetName + '...';
+          startBtn.disabled = true;
+          startBtnSpinner.hidden = true;
+          startBtnArrow.hidden = false;
+          startBtnLabel.textContent = 'Redirecting...';
+        }
+      }
+
+      function renderSteps(cfg) {
+        const colsClass = cfg.steps.length === 3
+          ? 'grid grid-cols-1 sm:grid-cols-3 gap-4'
+          : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4';
+        workflowSteps.className = colsClass;
+
+        workflowSteps.innerHTML = cfg.steps.map((step) => `
+          <div class="rounded bg-light-surface dark:bg-dark-surface border border-light-outline/25 dark:border-dark-outline/30 p-4 flex flex-col gap-2">
+            <span class="font-mono text-mono-md text-light-primary dark:text-dark-secondary">STEP ${step.num}</span>
+            <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">${step.title}</h4>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${step.desc}</p>
+          </div>
+        `).join('');
+      }
+
+      function selectRole(roleKey, shouldScroll) {
+        if (!workflows[roleKey]) return;
+        activeRole = roleKey;
+        const cfg = workflows[roleKey];
+
+        regCards.forEach((card) => {
+          const isSelected = card.getAttribute('data-reg-card') === roleKey;
+          const badge = card.querySelector('[data-reg-badge]');
+          if (badge) badge.hidden = !isSelected;
+
+          if (isSelected) {
+            card.classList.remove('border', 'border-light-outline/30', 'dark:border-dark-outline/35');
+            card.classList.add('border-2', 'border-light-primary', 'dark:border-dark-secondary', 'ring-2', 'ring-light-primary/15', 'dark:ring-dark-secondary/20');
+          } else {
+            card.classList.remove('border-2', 'border-light-primary', 'dark:border-dark-secondary', 'ring-2', 'ring-light-primary/15', 'dark:ring-dark-secondary/20');
+            card.classList.add('border', 'border-light-outline/30', 'dark:border-dark-outline/35');
+          }
+        });
+
+        regButtons.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-reg-select') === roleKey;
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          btn.className = isSelected
+            ? 'reg-select-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-all duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary'
+            : 'reg-select-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-all duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary';
+        });
+
+        workflowEyebrow.textContent = cfg.eyebrow;
+        workflowHeading.textContent = cfg.heading;
+        workflowNote.textContent = cfg.note;
+        renderSteps(cfg);
+        applyFlowState('ready');
+
+        if (shouldScroll) {
+          document.getElementById('onboarding-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      regButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectRole(btn.getAttribute('data-reg-select'), true);
+        });
+      });
+
+      flowStateButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyFlowState(btn.getAttribute('data-flow-state'));
+        });
+      });
+
+      if (startBtn) {
+        startBtn.addEventListener('click', () => {
+          if (flowState !== 'ready') return;
+          applyFlowState('loading');
+          setTimeout(() => {
+            applyFlowState('navigating');
+          }, 700);
+        });
+      }
+
+      selectRole('business-owner', false);
+    })();
+  </script>
+
+
+</body></html>

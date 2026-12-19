@@ -1,0 +1,609 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Business Categories — LBI — Local Business Investor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER (Customer Shell) -->
+    <header class="sticky top-0 z-40 bg-dark-surface border-b border-dark-outline/25">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <!-- LBI Logo -->
+        <a href="../customer-home/CustomerHome.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Local Business Investor</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6">
+          <a href="../customer-home/CustomerHome.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Home</a>
+          <a href="../customer-business-discovery/CustomerBusinessDiscovery.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Explore Businesses</a>
+          <a href="#categories" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-tertiary border-b-2 border-dark-secondary pb-1 transition-colors duration-state-change whitespace-nowrap">Categories</a>
+          <a href="../contact-lbi/ContactLbi.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Contact</a>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <!-- Customer Profile -->
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Customer profile menu" aria-expanded="false" class="inline-flex items-center gap-1.5 px-2 py-1.5 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="w-7 h-7 rounded-full bg-dark-primary text-dark-on-primary flex items-center justify-center font-headline text-label-sm">SK</span>
+              <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-dark-on-surface whitespace-nowrap">Sai Kiran</span>
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-52 rounded-lg bg-dark-surface-container border border-dark-outline/35 shadow-lg py-2 z-50">
+              <div class="px-4 py-2 border-b border-dark-outline/20">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Sai Kiran</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Visakhapatnam, AP</p>
+              </div>
+              <a href="../customer-home/CustomerHome.html" data-design-text-token="body-sm" class="block px-4 py-2 font-body text-body-sm text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Customer Home</a>
+              <a href="../customer-business-discovery/CustomerBusinessDiscovery.html" data-design-text-token="body-sm" class="block px-4 py-2 font-body text-body-sm text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Explore Businesses</a>
+              <a href="../login-selection/LoginSelection.html" data-design-text-token="body-sm" class="block px-4 py-2 font-body text-body-sm text-dark-tertiary hover:bg-dark-surface-container-low">Switch Account</a>
+            </div>
+          </div>
+
+          <!-- Mobile Menu Toggle -->
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface transition-colors duration-state-change hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" hidden class="lg:hidden border-t border-dark-outline/20 bg-dark-surface-container-low px-4 py-4">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-3">
+          <a href="../customer-home/CustomerHome.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Home</a>
+          <a href="../customer-business-discovery/CustomerBusinessDiscovery.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Explore Businesses</a>
+          <a href="#categories" data-design-text-token="body-md" class="font-label text-body-md text-dark-tertiary">Categories</a>
+          <a href="../contact-lbi/ContactLbi.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="categories" class="flex-1">
+
+      <!-- PAGE HEADER -->
+      <section class="border-b border-dark-outline/20 bg-dark-surface-container-low/50 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-dark-on-surface text-balance">Explore Business Categories</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant mt-2 text-pretty">
+              Browse local businesses across Andhra Pradesh by industry, then preview verified listings and filter by district inside any category.
+            </p>
+          </div>
+          <a href="../customer-business-discovery/CustomerBusinessDiscovery.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="self-start md:self-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-dark-outline/40 bg-dark-surface-container-low text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+            <span data-design-text-token="label-lg">Search All Businesses</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- CATEGORY GRID (12 Categories) -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-stretch">
+          <!-- Cards populated cleanly by script for 100% parity with Category Details Preview -->
+        </div>
+      </section>
+
+      <!-- CATEGORY DETAILS PREVIEW -->
+      <section id="category-preview" class="border-t border-dark-outline/25 bg-dark-surface-container-low/50 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="rounded-lg bg-dark-surface-container border border-dark-outline/35 p-6 sm:p-8 flex flex-col gap-6">
+
+            <!-- Preview Header + Controls -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-dark-outline/25">
+              <div class="max-w-2xl flex flex-col gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-tertiary">Selected Category Preview</span>
+                <h2 id="preview-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Restaurants and Fast Food</h2>
+                <p id="preview-description" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty"></p>
+              </div>
+
+              <!-- Search within category & Location Filter -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                <div class="flex items-center gap-2 px-3 py-2 rounded bg-dark-surface border border-dark-outline/35">
+                  <span class="material-symbols-outlined text-[18px] text-dark-secondary shrink-0" aria-hidden="true">search</span>
+                  <label for="cat-search-input" class="sr-only">Search within category</label>
+                  <input id="cat-search-input" type="text" placeholder="Search within category..." class="w-full sm:w-52 bg-transparent border-0 p-0 text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <label for="cat-location-filter" class="sr-only">Filter by location</label>
+                  <select id="cat-location-filter" class="w-full sm:w-auto rounded bg-dark-surface border border-dark-outline/35 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <option value>All Andhra Pradesh Locations</option>
+                    <option value="Visakhapatnam">Visakhapatnam</option>
+                    <option value="Vijayawada">Vijayawada</option>
+                    <option value="Guntur">Guntur</option>
+                    <option value="Kakinada">Kakinada</option>
+                    <option value="Tirupati">Tirupati</option>
+                    <option value="Rajahmundry">Rajahmundry</option>
+                    <option value="Nellore">Nellore</option>
+                    <option value="Kurnool">Kurnool</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Relevant Business Listings -->
+            <div id="preview-listings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Empty Preview State -->
+            <div id="preview-empty-state" hidden class="p-8 rounded-lg bg-dark-surface border border-dark-outline/25 text-center flex flex-col items-center gap-2">
+              <span class="material-symbols-outlined text-[28px] text-dark-secondary" aria-hidden="true">search_off</span>
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">No businesses match that filter in this category</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Try selecting all Andhra Pradesh locations or clearing your category search.</p>
+              <button id="preview-reset-btn" type="button" class="mt-2 px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span data-design-text-token="label-lg">Reset Preview Filters</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-dark-outline/20 bg-dark-surface-container-low">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col md:flex-row justify-between gap-8 pb-10">
+          <div class="max-w-sm flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                  <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+                </svg>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">LBI — Local Business Investor</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+              One Platform. Every Local Business. More Opportunities.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+            <div class="flex flex-col gap-2.5">
+              <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Platform</h4>
+              <a href="../customer-home/CustomerHome.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Home</a>
+              <a href="../customer-business-discovery/CustomerBusinessDiscovery.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Explore Businesses</a>
+              <a href="#categories" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Categories</a>
+              <a href="../about-lbi/AboutLbi.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">About</a>
+            </div>
+            <div class="flex flex-col gap-2.5">
+              <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Solutions</h4>
+              <a href="../business-solutions/BusinessOwnerSolutions.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Business Solutions</a>
+              <a href="../investor-solutions/InvestorSolutions.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Investor Solutions</a>
+              <a href="../security-trust/SecurityAndTrust.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Security &amp; Trust</a>
+            </div>
+            <div class="flex flex-col gap-2.5">
+              <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Connect</h4>
+              <a href="../contact-lbi/ContactLbi.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Contact</a>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Visakhapatnam &amp; Vijayawada, AP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-dark-outline/20 flex flex-wrap items-center justify-between gap-4">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">© 2026 LBI — Local Business Investor. All rights reserved.</span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Andhra Pradesh Regional Launch</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="7e02b1e6bbf62dfb===../../images/biz_godavari_spice.jpg|||fca4122743252301===../../images/biz_kakinada_mart.jpg|||5eff3d43d0c22f98===../../images/about_lbi_ecosystem.jpg|||e73754b057093c91===../../images/biz_vijayawada_electro.jpg|||5d3d722d7fbce499===../../images/biz_guntur_wellness.jpg|||1cdabfe1e6b91fa1===../../images/biz_tirupati_care.jpg|||9ab22dfe74aeff7f===../../images/cat_education.jpg|||3c88bcda7993b6df===../../images/cat_repair.jpg|||7664dcaf36d3507d===../../images/cat_construction.jpg|||7e48c2b202d95808===../../images/cat_agriculture.jpg|||6f2a478ed757416a===../../images/cat_realestate.jpg|||dfc2eae8a2491856===../../images/cat_professional.jpg">
+    (function () {
+      const categories = [
+        {
+          id: 'restaurants',
+          name: 'Restaurants and Fast Food',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDV2BuCi3JCDMR_8g5BN3OTuixZZ_O8zjaGodZjj8hZrJjIrP7eNzt73ivRkKvKShfJqdDdY5SguYpjBvS4ddsl0YzO0AUkvHFqV8gbo7-2xVbQJzTP8VBcQZr49TUoMMo10psM0upXuPMv-HlkAE7ut6PgDGNyacUKeExGxCZ2tYvo4qk10qONf7Bp_wlKuKNPrZwrYkoZAzqM-lafL7h5QngpHv7CadCpS2aIvh2rUDHpaSVLYmOKhwdFYZ8',
+          count: 142,
+          description: 'Coastal Andhra kitchens, family dining rooms, bakeries, and regional tiffin centres.',
+          businesses: [
+            { name: 'Godavari Coastal Kitchen', city: 'Visakhapatnam', area: 'MVP Colony, Visakhapatnam', verified: true, summary: 'Authentic coastal Andhra dining and takeaway kitchen sourcing daily catch and spices.' },
+            { name: 'Krishna Spice House', city: 'Vijayawada', area: 'Governorpet, Vijayawada', verified: true, summary: 'Traditional vegetarian meals, millet tiffins, and regional catering services.' },
+            { name: 'Guntur Mirchi Kitchen', city: 'Guntur', area: 'Lakshmipuram, Guntur', verified: false, summary: 'Family-run spice kitchen specializing in Guntur-style curries and takeaway packs.' }
+          ]
+        },
+        {
+          id: 'supermarkets',
+          name: 'Supermarkets and Retail',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAsxA6OxsMNvGo7vXrEG4xIM6kIfigePSZOVYhT5LqYnjIsnnC797tDUT9cmaQW9pbm4hC67PIVQGsaiwPX8Dn3kfj7aJrP3sSO3NFkv9Hmk1hMIViAzX_unzcaENC5xlwKwb28P_BT2KVQcsC-swrO-ZwXE5aTn_E2CSQ6Hzqqzo8dRU74g94o5r1PA5V6Gob7xNf75KnAEJr08niHAIudACVBFAQi_j8CHXqWf0cHwLPN6EtIz1f1JE2w',
+          count: 96,
+          description: 'Neighborhood grocery stores, organic produce marts, and daily household retail.',
+          businesses: [
+            { name: 'Kakinada Fresh Mart', city: 'Kakinada', area: 'Sarpavaram Junction, Kakinada', verified: true, summary: 'Neighborhood supermarket offering farm-direct produce, grains, and cold-chain dairy.' },
+            { name: 'Nellore Spice & Grain Co-op', city: 'Nellore', area: 'Vedayapalem, Nellore', verified: true, summary: 'Direct-from-mill Nellore sona masoori rice, pulses, and cold-pressed cooking oils.' }
+          ]
+        },
+        {
+          id: 'clothing',
+          name: 'Clothing and Fashion',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrC_neu-0NMfd2pCXAiu-QdpQVlCZLlHgSIUm1w85PuIR9axTot3_tUbYrXxdPzuFFnTFjQknoi2YUU2f65v7EmstMlvqa5fFoH9CjSz4EFBqsj4nSRZLFqyjlukF_8UQwH_Qrrb0_WtW9GItjOmS2zk3S_rCBNXiHkXdGZeAS_OAACa_gIrU0zNEPiLfdjVyEd-buJ8WaMSpDGyeMOHLOpp0sBARmBNv-_L9kmkG-ZCoB8nmbGl3lefzch7HjCL',
+          count: 118,
+          description: 'Handloom saree emporiums, everyday apparel boutiques, and tailoring studios.',
+          businesses: [
+            { name: 'Rajahmundry Craft Looms', city: 'Rajahmundry', area: 'Danavaipeta, Rajahmundry', verified: false, summary: 'Regional cotton and Uppada silk apparel store partnering with weaver cooperatives.' },
+            { name: 'Mangalagiri Weave Studio', city: 'Guntur', area: 'Mangalagiri, Guntur', verified: true, summary: 'Certified handloom cotton fabrics, kurtas, and custom ethnic tailoring.' }
+          ]
+        },
+        {
+          id: 'electronics',
+          name: 'Mobile and Electronics',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCRtjSL6qKsUIlac_MxPg9uNTs4bNNn9h8T60L0LRtaXGik1wI_rPii9i3BWDOoufEueiNGE8PexKvjXU3LROBg5e72FuOBuzBVI75ReVeeAxD9RFlHgvGl7uGAAizouhkIi-x9LIVJuMOyFpIj6UeOqmrJE1o0WW_2sZUY7A-SccUTDeKNBB-hSATvxzIQ6CpGWuE9Xu0tAiitQaJrtbjBqj25mhpbkMpmidsP8gwJ15TdmCan7CHnmBT0Pb4Ogoo',
+          count: 84,
+          description: 'Appliance showrooms, smartphone dealers, solar inverters, and computing hardware.',
+          businesses: [
+            { name: 'Krishna Valley Electronics', city: 'Vijayawada', area: 'Benz Circle, Vijayawada', verified: true, summary: 'Authorized retail showroom for home appliances, solar inverters, and on-site warranty.' },
+            { name: 'Kurnool Solar & Appliances', city: 'Kurnool', area: 'Nandyal Road, Kurnool', verified: true, summary: 'Rooftop solar kits, energy-efficient cooling systems, and local installation support.' }
+          ]
+        },
+        {
+          id: 'beauty',
+          name: 'Beauty and Salons',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDJvy1Y-kTLB3igu4clhHeAWdYsmoJHqwBy4zllKC_jceQ77LYLHQMmQAj4ZwDvbZzhiyYXi1AXxZONWnway9Z4htFCCyVOu-SxiS_hX7dYOQjuC8SkzgNVBddSTtD922ugt9rCCUXSEKQByYOhrwY8ROgoNpH8poL4LwqEmpB5D-ez7-yfdNORCptOT4q36d67pB-ZHGMXkhf2MX-g6HRUkflLtCQI33iR1cCGiFlJKAFMkyyBlW5HYETtetXm',
+          count: 73,
+          description: 'Hair and skin studios, wellness spas, and grooming specialists across AP.',
+          businesses: [
+            { name: 'Amaravati Wellness & Salon', city: 'Guntur', area: 'Brodipet, Guntur', verified: true, summary: 'Full-service hair, skin, and botanical grooming studio with appointment booking.' },
+            { name: 'Vizag Coastal Studio', city: 'Visakhapatnam', area: 'Beach Road, Visakhapatnam', verified: true, summary: 'Unisex salon and skincare clinic using dermatologist-tested formulations.' }
+          ]
+        },
+        {
+          id: 'healthcare',
+          name: 'Healthcare and Pharmacies',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCiafmY7LxwBsgbP0mbMo8K6qF_YG-5sbhX5eApCbfRpNX8C2Zf6PpxQQKiihYWlrsBIYDcz7IwGfA2gkBOPToOwUkLjL64h96HvhccJG-cyC7-HwYcDiNh6VOM7fzPxqnja22VvEOV-Wn3U-CpDEPQiP0BSptpaSKDxK1FxrF0rjCdhuGwTsHLprPcPs0AN4W1an4EYm5ItOU32PP9SCMoXKkyaN3eCTiwzJUasnncHx4NxdiHLruhBuejng',
+          count: 91,
+          description: 'Diagnostic laboratories, dental and general clinics, and 24-hour pharmacies.',
+          businesses: [
+            { name: 'Tirupati Care Diagnostics', city: 'Tirupati', area: 'AIR Bypass Road, Tirupati', verified: true, summary: 'Pathology lab, preventive health checkups, and neighborhood pharmacy with digital reports.' },
+            { name: 'Vizag Bay Pharmacy & Clinic', city: 'Visakhapatnam', area: 'Seethammadhara, Visakhapatnam', verified: true, summary: 'Licensed prescription pharmacy and evening general physician consultation.' }
+          ]
+        },
+        {
+          id: 'education',
+          name: 'Educational Institutions',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrANjJJEmyXnkOLPPrEV9mKo8hT0ZtK1oKY8h22IeQxVCxUt9seHgpbnLWN5uY1A6XqiTbmZtZ2E5JVESSopY02pzFFJ1OWpVNW_qK_sDOpbLFZe6XbGwETNnvEG3Wz06AoAMJYM_iETVVMhFv8OzVIArDB1jK_6_IfGjGoXMdaDe8rZAnNnD6GrsJ615nWvAX8zSUF95DLNTRdRe5oftdToaosT0W6ta_LYgNegpJjxusz_qL0Fofcq',
+          count: 65,
+          description: 'Vocational skill centres, coaching institutes, and community learning libraries.',
+          businesses: [
+            { name: 'Ongole Skill Academy', city: 'Guntur', area: 'Ongole Highway, Prakasam', verified: false, summary: 'Vocational accounting, GST compliance, and software training center for local graduates.' },
+            { name: 'Seethammadhara Books & Academy', city: 'Visakhapatnam', area: 'Seethammadhara, Visakhapatnam', verified: true, summary: 'Competitive exam study hall and technical certification institute.' }
+          ]
+        },
+        {
+          id: 'repair',
+          name: 'Repair Centres',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAPrgtpVLs0D3LbZbRjP38BVVSfoV6B7Y49DgHyaSeffHoepOrsJ4uafAIrHC8ag1mU9GjMjZstmI4IKuCIRsM2gqBBr_txVm_pmsOXBhZxB5SbxhwfWOJWo6lHUVUW8zFjVQfq3VOT_6Hi3Lr-1zXGldw0AwtriWUMJOUs2u3iSXoqnUhTL5spPCOdgpoVWi4KBhSxLC1Uy5xZE6sVfRQLooIQ5GLZjuwGpNOetrPdtWQO8A',
+          count: 59,
+          description: 'Certified electronics, appliance, inverter, and two-wheeler service workshops.',
+          businesses: [
+            { name: 'Waltair Tech Repair Hub', city: 'Visakhapatnam', area: 'Siripuram, Visakhapatnam', verified: true, summary: 'Certified laptop, inverter, and home appliance diagnostics with transparent parts pricing.' },
+            { name: 'Benz Circle Auto Care', city: 'Vijayawada', area: 'Auto Nagar, Vijayawada', verified: true, summary: 'Multi-brand two-wheeler and EV battery maintenance workshop.' }
+          ]
+        },
+        {
+          id: 'construction',
+          name: 'Construction and Manufacturing',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBk4eP6pBbMkGlyV26IOMWMmQlHYjC-L-t9hz7oS9Cs4kZjMp3De2qPVrFf5lA5XigFcrEiVAZb90re8T3MpA3qofdkkBDQsVGziRHEV1y5aVZVHAGfqovnngPXQp6e6BRgUZUMF_T89OlP5zvQCneesdklSYsVsKPTzWinT55BPIKMJcXS-oaJCF0aCX4GCJIOlRdRo_vaqpCQ_k64YAFAtLLmjKmICPPcKJ_CtmlYwwb5U9zYCPt3I61T',
+          count: 48,
+          description: 'Building materials, solar mounting fabrication, and regional light manufacturing.',
+          businesses: [
+            { name: 'Coastal Agro & Build Supply', city: 'Nellore', area: 'Magunta Layout, Nellore', verified: false, summary: 'Regional building materials, solar mounting hardware, and storage fabrication.' },
+            { name: 'Vizag Cold Chain Logistics', city: 'Visakhapatnam', area: 'Gajuwaka, Visakhapatnam', verified: true, summary: 'Industrial cold-storage fabrication and modular warehouse solutions.' }
+          ]
+        },
+        {
+          id: 'agriculture',
+          name: 'Agriculture',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBREcujVHxCZL2vEUQVfMBnoM_KdHZiNjy1wwUoMVSjSfCcGqL2iAIW4gocmb5do2jhYXOL5Q7fIaB_lhEIcxGfdDdWxlZ8cjDpin4kEOBYKH_wVVJZdmRmqIUZgC7R6BztjVl30a-2TnpZLkPYRiU4I1Gf-8svdC54Ug2Xhdw7ZuzYfb7qKvnpIVkp5HnBNZXCD3Le7Xkb2NXbA_FSiQE1B_HSGyD-LRlgMC0GT1LLg7eS5iVqfNRqfw',
+          count: 54,
+          description: 'Agro-processing mills, aquaculture hatcheries, seed suppliers, and cold storage.',
+          businesses: [
+            { name: 'Coastal Agro Processing Pvt Ltd', city: 'Kakinada', area: 'Peddapuram Road, Kakinada', verified: true, summary: 'Automated rice milling, spice dehydration, and farmer-direct procurement.' },
+            { name: 'Godavari Aqua Feed & Hatcheries', city: 'Rajahmundry', area: 'Amalapuram Road, East Godavari', verified: true, summary: 'Quality-tested aquaculture feed and sustainable hatchery operations.' }
+          ]
+        },
+        {
+          id: 'realestate',
+          name: 'Real Estate',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrB1waXk-dZgfqZtDRJ4lCWJfA4765w-hvRHJ7y47Vr0goghr3ksvPkR_4dpCF0vmXxXb3RhM2dqTgph63QtJYz-9VqUXcUcD3rmnOHScueENFsaKbUntlsVatLIKRni_BU6dQiLfkvACO63E1rUwsls6p5ZRYNWcZxf3MZNOA3jX8gc55MUZ5vQQYhN3vvzp0Xm04AHwFPtyJjfK8QZWQrDi033r_xC3t1C7kgZgPjPhDaCTxYSbcKmkw',
+          count: null,
+          description: 'Commercial leasing, residential property advisors, and warehouse space listings.',
+          businesses: [
+            { name: 'Coastal Commercial Spaces', city: 'Visakhapatnam', area: 'Dwaraka Nagar, Visakhapatnam', verified: true, summary: 'Verified retail storefronts and office spaces for growing local businesses.' }
+          ]
+        },
+        {
+          id: 'professional',
+          name: 'Professional Services',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAQERClb2zowAS1Adzuype1Wp5KgXBcnBTAF_ZDFQI-j__ES0-eEI3fcv9CmkdrTzqXsiBqLcRsEeqzZWw9hgZ9eOqsnDsCDrG5FdzFl6MMXsHN_ffFK96UAsPn6yRJyZBAKXBghIZ2V1EXocA-9ESWSaDTc64S5V3Ytr0jO6hoT50Iw7oMqIJfi0WHV5MXXWI8Cqr-s9Kr3_hkhCZAhXnu_M-FypIS7HbtmI7yMom-izZCK_rUxIRw50g',
+          count: null,
+          description: 'Chartered accountants, GST compliance advisors, legal counsel, and IT consultants.',
+          businesses: [
+            { name: 'Amaravati Tax & Compliance Partners', city: 'Vijayawada', area: 'Labbipet, Vijayawada', verified: true, summary: 'GST filing, MSME registration, and statutory audit support for local enterprises.' }
+          ]
+        }
+      ];
+
+      let activeCategoryId = categories[0].id;
+
+      const categoryGrid = document.getElementById('category-grid');
+      const previewHeading = document.getElementById('preview-heading');
+      const previewDescription = document.getElementById('preview-description');
+      const previewListingsGrid = document.getElementById('preview-listings-grid');
+      const previewEmptyState = document.getElementById('preview-empty-state');
+      const catSearchInput = document.getElementById('cat-search-input');
+      const catLocationFilter = document.getElementById('cat-location-filter');
+      const previewResetBtn = document.getElementById('preview-reset-btn');
+
+      // Mobile menu
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Profile dropdown
+      const profileMenuBtn = document.getElementById('profile-menu-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      if (profileMenuBtn && profileDropdown) {
+        profileMenuBtn.addEventListener('click', function () {
+          const isHidden = profileDropdown.hasAttribute('hidden');
+          if (isHidden) {
+            profileDropdown.removeAttribute('hidden');
+            profileMenuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            profileDropdown.setAttribute('hidden', '');
+            profileMenuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      function renderCategoryGrid() {
+        categoryGrid.innerHTML = '';
+        categories.forEach(function (cat) {
+          const isSelected = cat.id === activeCategoryId;
+          const card = document.createElement('article');
+          card.className = 'group rounded-lg bg-dark-surface-container-low border transition-colors flex flex-col overflow-hidden ' +
+            (isSelected ? 'border-dark-secondary bg-dark-surface-container' : 'border-dark-outline/30 hover:border-dark-secondary');
+
+          const countBadge = (typeof cat.count === 'number')
+            ? '<span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-tertiary tabular-nums">' + cat.count + ' businesses</span>'
+            : '';
+
+          card.innerHTML =
+            '<div class="relative aspect-video bg-dark-surface-container overflow-hidden">' +
+              '<img src="' + cat.image + '" alt="' + cat.name + '" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">' +
+            '</div>' +
+            '<div class="p-5 flex-1 flex flex-col justify-between gap-4">' +
+              '<div class="flex flex-col gap-2">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">' + cat.name + '</h2>' +
+                '</div>' +
+                countBadge +
+                '<p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">' + cat.description + '</p>' +
+              '</div>' +
+              '<button type="button" data-select-cat="' + cat.id + '" class="explore-cat-btn w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">' +
+                '<span data-design-text-token="label-lg">Explore Category</span>' +
+                '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>' +
+              '</button>' +
+            '</div>';
+
+          categoryGrid.appendChild(card);
+        });
+
+        document.querySelectorAll('.explore-cat-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeCategoryId = btn.getAttribute('data-select-cat');
+            catSearchInput.value = '';
+            catLocationFilter.value = '';
+            renderCategoryGrid();
+            renderPreview();
+            document.getElementById('category-preview').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
+
+      function renderPreview() {
+        const cat = categories.find(c => c.id === activeCategoryId) || categories[0];
+        previewHeading.textContent = cat.name;
+        previewDescription.textContent = cat.description;
+
+        const q = (catSearchInput.value || '').trim().toLowerCase();
+        const loc = catLocationFilter.value;
+
+        const matches = cat.businesses.filter(function (b) {
+          if (loc && b.city !== loc) return false;
+          if (q && !b.name.toLowerCase().includes(q) && !b.area.toLowerCase().includes(q) && !b.summary.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        previewListingsGrid.innerHTML = '';
+        if (matches.length === 0) {
+          previewListingsGrid.setAttribute('hidden', '');
+          previewEmptyState.removeAttribute('hidden');
+          return;
+        }
+
+        previewEmptyState.setAttribute('hidden', '');
+        previewListingsGrid.removeAttribute('hidden');
+
+        matches.forEach(function (b) {
+          const verifiedBadge = b.verified
+            ? '<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline/30 text-dark-tertiary"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span></span>'
+            : '';
+
+          const item = document.createElement('article');
+          item.className = 'p-5 rounded-lg bg-dark-surface border border-dark-outline/30 flex flex-col justify-between gap-4';
+          item.innerHTML =
+            '<div class="flex flex-col gap-2">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">' + b.name + '</h3>' +
+                verifiedBadge +
+              '</div>' +
+              '<span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">' + b.area + '</span>' +
+              '<p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">' + b.summary + '</p>' +
+            '</div>' +
+            '<div class="pt-3 border-t border-dark-outline/20 flex items-center justify-between gap-3">' +
+              '<a href="../customer-business-discovery/CustomerBusinessDiscovery.html" data-design-text-token="label-lg" class="inline-flex items-center gap-1 font-label text-label-lg text-dark-secondary hover:text-dark-tertiary focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">' +
+                '<span>View in Directory</span>' +
+                '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>' +
+              '</a>' +
+            '</div>';
+
+          previewListingsGrid.appendChild(item);
+        });
+      }
+
+      catSearchInput.addEventListener('input', renderPreview);
+      catLocationFilter.addEventListener('change', renderPreview);
+      previewResetBtn.addEventListener('click', function () {
+        catSearchInput.value = '';
+        catLocationFilter.value = '';
+        renderPreview();
+      });
+
+      renderCategoryGrid();
+      renderPreview();
+    })();
+  </script>
+
+
+</body></html>

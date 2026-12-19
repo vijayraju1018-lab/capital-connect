@@ -1,0 +1,970 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help and Support — LBI | Local Business Investor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    section[id] { scroll-margin-top: 6.5rem; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-dark-surface/95 backdrop-blur border-b border-dark-outline/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <!-- LBI Logo -->
+        <a href="../lbi-landing/LbiLandingPage.html" class="flex items-center gap-3 shrink-0 rounded focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant leading-none mt-1">Local Business Investor</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6">
+          <a href="../lbi-landing/LbiLandingPage.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors whitespace-nowrap rounded focus:outline-none focus:ring-2 focus:ring-dark-secondary">Home</a>
+          <a href="../about-lbi/AboutLbi.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors whitespace-nowrap rounded focus:outline-none focus:ring-2 focus:ring-dark-secondary">About</a>
+          <a href="../contact-lbi/ContactLbi.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors whitespace-nowrap rounded focus:outline-none focus:ring-2 focus:ring-dark-secondary">Contact</a>
+          <a href="#support-center-top" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-secondary whitespace-nowrap rounded focus:outline-none focus:ring-2 focus:ring-dark-secondary">Help &amp; Support</a>
+          <a href="../lbi-login/LbiLogin.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-body-sm transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+            <span data-design-text-token="body-sm">Login</span>
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" hidden class="md:hidden border-t border-dark-outline/20 bg-dark-surface-container-low px-4 py-4">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-3">
+          <a href="../lbi-landing/LbiLandingPage.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant py-1">Home</a>
+          <a href="../about-lbi/AboutLbi.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant py-1">About</a>
+          <a href="../contact-lbi/ContactLbi.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant py-1">Contact</a>
+          <a href="#support-center-top" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-secondary py-1">Help &amp; Support</a>
+          <a href="../lbi-login/LbiLogin.html" data-design-text-token="label-lg" class="mt-1 inline-flex items-center justify-center px-4 py-2.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main id="support-center-top" class="flex-1">
+
+      <!-- HERO + SEARCH SECTION -->
+      <section class="bg-dark-surface-container-low border-b border-dark-outline/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div class="max-w-3xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-dark-surface-container border border-dark-outline/30 text-dark-secondary mb-4">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">support_agent</span>
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm uppercase tracking-wider">LBI Support Center</span>
+            </div>
+
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface text-balance">
+              How Can We Help You?
+            </h1>
+            <p data-design-text-token="body-md" class="mt-3 text-body-md text-dark-on-surface-variant text-pretty">
+              Find answers and get assistance with your LBI account.
+            </p>
+
+            <!-- Search Bar -->
+            <div class="mt-8">
+              <label for="support-search-input" class="sr-only">Search help articles and FAQs</label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[22px] text-dark-secondary absolute left-4 pointer-events-none" aria-hidden="true">search</span>
+                <input id="support-search-input" type="search" placeholder="Search help articles and FAQs" class="w-full pl-12 pr-24 py-4 rounded-xl bg-dark-surface border border-dark-outline/30 text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-dark-secondary focus:border-dark-secondary">
+                <button id="clear-search-btn" type="button" hidden class="absolute right-3 px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface-variant hover:text-dark-on-surface font-label font-medium text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                  <span data-design-text-token="label-sm">Clear</span>
+                </button>
+              </div>
+              <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+                <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Quick links:</span>
+                <a href="#faq-section" class="px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/20 text-dark-on-surface-variant hover:text-dark-secondary font-label font-medium text-label-sm transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">FAQs</a>
+                <a href="#contact-support-section" class="px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/20 text-dark-on-surface-variant hover:text-dark-secondary font-label font-medium text-label-sm transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">Submit Request</a>
+                <a href="#support-tickets-section" class="px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/20 text-dark-on-surface-variant hover:text-dark-secondary font-label font-medium text-label-sm transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">Support Tickets</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUPPORT CATEGORIES -->
+      <section id="support-categories-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">
+              Support Categories
+            </h2>
+            <p data-design-text-token="body-sm" class="mt-1.5 font-body text-body-sm text-dark-on-surface-variant">
+              Select a topic below to filter related FAQs or route a new support request.
+            </p>
+          </div>
+          <button id="reset-category-btn" type="button" hidden class="self-start sm:self-auto px-3.5 py-2 rounded-lg border border-dark-outline/30 bg-dark-surface-container text-dark-secondary hover:bg-dark-surface-container-low font-label font-medium text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+            <span data-design-text-token="label-sm">Show All Categories</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          <!-- 1. Account and Login -->
+          <button type="button" data-category-card="Account and Login" class="category-card text-left h-full p-6 rounded-xl bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/60 transition-colors flex flex-col justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <div class="flex flex-col gap-3">
+              <div class="w-11 h-11 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">manage_accounts</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Account and Login</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                Sign-in access, email or mobile verification, password resets, and profile updates.
+              </p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary inline-flex items-center gap-1">
+              Browse topic <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+          <!-- 2. Business Owner Support -->
+          <button type="button" data-category-card="Business Owner Support" class="category-card text-left h-full p-6 rounded-xl bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/60 transition-colors flex flex-col justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <div class="flex flex-col gap-3">
+              <div class="w-11 h-11 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Business Owner Support</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                Business onboarding, financial ledger entries, document uploads, and disclosure updates.
+              </p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary inline-flex items-center gap-1">
+              Browse topic <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+          <!-- 3. Investor Support -->
+          <button type="button" data-category-card="Investor Support" class="category-card text-left h-full p-6 rounded-xl bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/60 transition-colors flex flex-col justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <div class="flex flex-col gap-3">
+              <div class="w-11 h-11 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">trending_up</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Investor Support</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                KYC verification status, watchlists, opportunity disclosures, and portfolio reporting.
+              </p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary inline-flex items-center gap-1">
+              Browse topic <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+          <!-- 4. Customer Support -->
+          <button type="button" data-category-card="Customer Support" class="category-card text-left h-full p-6 rounded-xl bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/60 transition-colors flex flex-col justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <div class="flex flex-col gap-3">
+              <div class="w-11 h-11 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">store</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Customer Support</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                Local business discovery, contacting listed businesses, and customer account preferences.
+              </p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary inline-flex items-center gap-1">
+              Browse topic <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+          <!-- 5. Payments and Transactions -->
+          <button type="button" data-category-card="Payments and Transactions" class="category-card text-left h-full p-6 rounded-xl bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/60 transition-colors flex flex-col justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <div class="flex flex-col gap-3">
+              <div class="w-11 h-11 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">payments</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Payments and Transactions</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                Transaction history records, settlement status, billing inquiries, and receipt verification.
+              </p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary inline-flex items-center gap-1">
+              Browse topic <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+          <!-- 6. Security and Privacy -->
+          <button type="button" data-category-card="Security and Privacy" class="category-card text-left h-full p-6 rounded-xl bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/60 transition-colors flex flex-col justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <div class="flex flex-col gap-3">
+              <div class="w-11 h-11 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified_user</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Security and Privacy</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                Multi-factor authentication, active sessions, suspicious activity reports, and consent settings.
+              </p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary inline-flex items-center gap-1">
+              Browse topic <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+          <!-- 7. Technical Issues -->
+          <button type="button" data-category-card="Technical Issues" class="category-card text-left h-full p-6 rounded-xl bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/60 transition-colors flex flex-col justify-between gap-4 lg:col-span-3 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">build</span>
+                </div>
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Technical Issues</h3>
+                  <p data-design-text-token="body-sm" class="mt-1 font-body text-body-sm text-dark-on-surface-variant text-pretty max-w-2xl">
+                    Page loading errors, document upload failures, browser compatibility, and e-signature workflow troubleshooting.
+                  </p>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary inline-flex items-center gap-1 shrink-0">
+                Browse topic <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- FREQUENTLY ASKED QUESTIONS -->
+      <section id="faq-section" class="border-y border-dark-outline/20 bg-dark-surface-container-low">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">
+                Frequently Asked Questions
+              </h2>
+              <p data-design-text-token="body-sm" class="mt-1.5 font-body text-body-sm text-dark-on-surface-variant">
+                Expand a question to view a concise answer and open detailed guidance.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Showing</span>
+              <span id="faq-visible-count" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-secondary tabular-nums">6</span>
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">articles</span>
+            </div>
+          </div>
+
+          <div id="faq-list" class="flex flex-col gap-3">
+            <!-- FAQ 1 -->
+            <div class="faq-item rounded-xl bg-dark-surface-container border border-dark-outline/20 overflow-hidden" data-category="Account and Login">
+              <button type="button" aria-expanded="true" class="faq-toggle w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-dark-surface-container-low/60 transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm px-2.5 py-0.5 rounded-full bg-dark-surface-container-low border border-dark-outline/25 text-dark-secondary w-fit whitespace-nowrap">Account and Login</span>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">How do I verify a new device or reset my LBI password?</span>
+                </div>
+                <span class="material-symbols-outlined faq-chevron text-[22px] text-dark-on-surface-variant shrink-0 transition-transform rotate-180" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-6 pb-5 pt-1 border-t border-dark-outline/15">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+                  When signing in from an unrecognized browser or device, LBI sends a one-time verification code to your registered email or mobile number. If you forgot your password, use the Forgot Password flow to request a reset link.
+                </p>
+                <div class="faq-more mt-3 pt-3 border-t border-dark-outline/15" hidden>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant max-w-prose text-pretty">
+                    Never share one-time verification codes with anyone. If you receive a new-device prompt you did not initiate, select &#34;This Wasn&#39;t Me&#34; and review your Active Sessions immediately.
+                  </p>
+                  <div class="mt-3 flex flex-wrap gap-4">
+                    <a href="../lbi-forgot-password/ForgotPassword.html" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline">Go to Forgot Password</a>
+                    <a href="../lbi-active-sessions/ActiveSessions.html" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline">Manage Active Sessions</a>
+                  </div>
+                </div>
+                <button type="button" class="read-more-btn mt-3 inline-flex items-center gap-1 font-label font-medium text-label-sm text-dark-secondary hover:underline focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                  <span data-design-text-token="label-sm">Read More</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item rounded-xl bg-dark-surface-container border border-dark-outline/20 overflow-hidden" data-category="Business Owner Support">
+              <button type="button" aria-expanded="false" class="faq-toggle w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-dark-surface-container-low/60 transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm px-2.5 py-0.5 rounded-full bg-dark-surface-container-low border border-dark-outline/25 text-dark-secondary w-fit whitespace-nowrap">Business Owner Support</span>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">What documents are required to verify my local business profile?</span>
+                </div>
+                <span class="material-symbols-outlined faq-chevron text-[22px] text-dark-on-surface-variant shrink-0 transition-transform" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-6 pb-5 pt-1 border-t border-dark-outline/15" hidden>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+                  Business owners submit registration details, authorized signatory identification, and supporting financial records through the Document Centre for compliance review.
+                </p>
+                <div class="faq-more mt-3 pt-3 border-t border-dark-outline/15" hidden>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant max-w-prose text-pretty">
+                    Ensure uploaded documents are legible, current, and match your registered legal entity name. Verification status updates appear in your Business Dashboard once reviewed.
+                  </p>
+                  <div class="mt-3">
+                    <a href="../document-centre/DocumentCentre.html" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline">Open Document Centre</a>
+                  </div>
+                </div>
+                <button type="button" class="read-more-btn mt-3 inline-flex items-center gap-1 font-label font-medium text-label-sm text-dark-secondary hover:underline focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                  <span data-design-text-token="label-sm">Read More</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item rounded-xl bg-dark-surface-container border border-dark-outline/20 overflow-hidden" data-category="Investor Support">
+              <button type="button" aria-expanded="false" class="faq-toggle w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-dark-surface-container-low/60 transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm px-2.5 py-0.5 rounded-full bg-dark-surface-container-low border border-dark-outline/25 text-dark-secondary w-fit whitespace-nowrap">Investor Support</span>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">How can I check my KYC verification status before reviewing opportunities?</span>
+                </div>
+                <span class="material-symbols-outlined faq-chevron text-[22px] text-dark-on-surface-variant shrink-0 transition-transform" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-6 pb-5 pt-1 border-t border-dark-outline/15" hidden>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+                  You can view your live verification stage, submitted identity checks, and any requested follow-up items on the KYC Verification Status page.
+                </p>
+                <div class="faq-more mt-3 pt-3 border-t border-dark-outline/15" hidden>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant max-w-prose text-pretty">
+                    All investment opportunities remain subject to independent diligence and applicable disclosures. LBI does not provide personalized investment advice.
+                  </p>
+                  <div class="mt-3">
+                    <a href="../kyc-verification-status/KycVerificationStatus.html" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline">Check KYC Status</a>
+                  </div>
+                </div>
+                <button type="button" class="read-more-btn mt-3 inline-flex items-center gap-1 font-label font-medium text-label-sm text-dark-secondary hover:underline focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                  <span data-design-text-token="label-sm">Read More</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item rounded-xl bg-dark-surface-container border border-dark-outline/20 overflow-hidden" data-category="Payments and Transactions">
+              <button type="button" aria-expanded="false" class="faq-toggle w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-dark-surface-container-low/60 transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm px-2.5 py-0.5 rounded-full bg-dark-surface-container-low border border-dark-outline/25 text-dark-secondary w-fit whitespace-nowrap">Payments and Transactions</span>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Where can I review transaction statuses and settlement records?</span>
+                </div>
+                <span class="material-symbols-outlined faq-chevron text-[22px] text-dark-on-surface-variant shrink-0 transition-transform" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-6 pb-5 pt-1 border-t border-dark-outline/15" hidden>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+                  Confirmed transaction references, timestamps, and settlement states are listed in your Transaction History view once processed by the payment gateway.
+                </p>
+                <div class="faq-more mt-3 pt-3 border-t border-dark-outline/15" hidden>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant max-w-prose text-pretty">
+                    If a transaction remains pending beyond standard clearing windows, submit a support request under Payments and Transactions with the reference details.
+                  </p>
+                  <div class="mt-3">
+                    <a href="../investor-transaction-history/TransactionHistory.html" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline">View Transaction History</a>
+                  </div>
+                </div>
+                <button type="button" class="read-more-btn mt-3 inline-flex items-center gap-1 font-label font-medium text-label-sm text-dark-secondary hover:underline focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                  <span data-design-text-token="label-sm">Read More</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="faq-item rounded-xl bg-dark-surface-container border border-dark-outline/20 overflow-hidden" data-category="Security and Privacy">
+              <button type="button" aria-expanded="false" class="faq-toggle w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-dark-surface-container-low/60 transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm px-2.5 py-0.5 rounded-full bg-dark-surface-container-low border border-dark-outline/25 text-dark-secondary w-fit whitespace-nowrap">Security and Privacy</span>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">How do I enable Multi-Factor Authentication (MFA) or update consent preferences?</span>
+                </div>
+                <span class="material-symbols-outlined faq-chevron text-[22px] text-dark-on-surface-variant shrink-0 transition-transform" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-6 pb-5 pt-1 border-t border-dark-outline/15" hidden>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+                  You can configure an authenticator app in the MFA Setup page and manage communication or optional cookie preferences in Consent Management.
+                </p>
+                <div class="faq-more mt-3 pt-3 border-t border-dark-outline/15" hidden>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant max-w-prose text-pretty">
+                    Essential platform security functions never depend on optional marketing or analytics consent. Changes are logged only after backend confirmation.
+                  </p>
+                  <div class="mt-3 flex flex-wrap gap-4">
+                    <a href="../lbi-mfa-setup/MfaSetup.html" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline">Open MFA Setup</a>
+                    <a href="../lbi-consent-management/ConsentManagement.html" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline">Manage Consent</a>
+                  </div>
+                </div>
+                <button type="button" class="read-more-btn mt-3 inline-flex items-center gap-1 font-label font-medium text-label-sm text-dark-secondary hover:underline focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                  <span data-design-text-token="label-sm">Read More</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- FAQ 6 -->
+            <div class="faq-item rounded-xl bg-dark-surface-container border border-dark-outline/20 overflow-hidden" data-category="Technical Issues">
+              <button type="button" aria-expanded="false" class="faq-toggle w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-dark-surface-container-low/60 transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm px-2.5 py-0.5 rounded-full bg-dark-surface-container-low border border-dark-outline/25 text-dark-secondary w-fit whitespace-nowrap">Technical Issues</span>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">What should I do if a document preview or electronic signature step fails to load?</span>
+                </div>
+                <span class="material-symbols-outlined faq-chevron text-[22px] text-dark-on-surface-variant shrink-0 transition-transform" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-6 pb-5 pt-1 border-t border-dark-outline/15" hidden>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+                  Confirm your browser is up to date, disable strict pop-up blockers for the authorized e-signature provider, and retry from the Electronic Signature Workflow page.
+                </p>
+                <div class="faq-more mt-3 pt-3 border-t border-dark-outline/15" hidden>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant max-w-prose text-pretty">
+                    If the error persists, submit a Technical Issues ticket below and include the browser name and the exact error message shown on screen.
+                  </p>
+                  <div class="mt-3">
+                    <a href="../lbi-electronic-signature/ElectronicSignature.html" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline">Open E-Signature Workflow</a>
+                  </div>
+                </div>
+                <button type="button" class="read-more-btn mt-3 inline-flex items-center gap-1 font-label font-medium text-label-sm text-dark-secondary hover:underline focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                  <span data-design-text-token="label-sm">Read More</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="faq-empty-state" hidden class="mt-4 p-8 rounded-xl bg-dark-surface-container border border-dark-outline/20 text-center">
+            <span class="material-symbols-outlined text-[32px] text-dark-on-surface-variant mb-2" aria-hidden="true">search_off</span>
+            <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">No matching help articles found</p>
+            <p data-design-text-token="body-sm" class="mt-1 font-body text-body-sm text-dark-on-surface-variant">
+              Try a different keyword or submit a support request below.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SUPPORT SECTION -->
+      <section id="contact-support-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Support Request Form -->
+          <div class="lg:col-span-8 p-6 sm:p-8 rounded-2xl bg-dark-surface-container border border-dark-outline/20">
+            <div class="mb-6">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">
+                Contact Support
+              </h2>
+              <p data-design-text-token="body-sm" class="mt-1.5 font-body text-body-sm text-dark-on-surface-variant">
+                Provide details about your issue so the appropriate LBI support team can review your request.
+              </p>
+            </div>
+
+            <form id="support-request-form" class="grid grid-cols-1 sm:grid-cols-2 gap-5" novalidate>
+              <div>
+                <label for="support-full-name" data-design-text-token="label-sm" class="block font-label font-medium text-label-sm text-dark-on-surface mb-1.5">Full Name</label>
+                <input id="support-full-name" type="text" required placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              </div>
+
+              <div>
+                <label for="support-email" data-design-text-token="label-sm" class="block font-label font-medium text-label-sm text-dark-on-surface mb-1.5">Registered Email</label>
+                <input id="support-email" type="email" required placeholder="you@domain.com" class="w-full px-3.5 py-2.5 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              </div>
+
+              <div>
+                <label for="support-role" data-design-text-token="label-sm" class="block font-label font-medium text-label-sm text-dark-on-surface mb-1.5">User Role</label>
+                <select id="support-role" required class="w-full px-3.5 py-2.5 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 text-dark-on-surface font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <option value>Select your role</option>
+                  <option value="Business Owner">Business Owner</option>
+                  <option value="Investor">Investor</option>
+                  <option value="Customer">Customer</option>
+                  <option value="Prospective User">Prospective User</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="support-category" data-design-text-token="label-sm" class="block font-label font-medium text-label-sm text-dark-on-surface mb-1.5">Issue Category</label>
+                <select id="support-category" required class="w-full px-3.5 py-2.5 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 text-dark-on-surface font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <option value>Select an issue category</option>
+                  <option value="Account and Login">Account and Login</option>
+                  <option value="Business Owner Support">Business Owner Support</option>
+                  <option value="Investor Support">Investor Support</option>
+                  <option value="Customer Support">Customer Support</option>
+                  <option value="Payments and Transactions">Payments and Transactions</option>
+                  <option value="Security and Privacy">Security and Privacy</option>
+                  <option value="Technical Issues">Technical Issues</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="support-subject" data-design-text-token="label-sm" class="block font-label font-medium text-label-sm text-dark-on-surface mb-1.5">Subject</label>
+                <input id="support-subject" type="text" required placeholder="Brief summary of your request" class="w-full px-3.5 py-2.5 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="support-description" data-design-text-token="label-sm" class="block font-label font-medium text-label-sm text-dark-on-surface mb-1.5">Detailed Description</label>
+                <textarea id="support-description" rows="4" required placeholder="Describe what happened, the screen you were using, and any error messages displayed..." class="w-full px-3.5 py-2.5 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary"></textarea>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="support-attachment" data-design-text-token="label-sm" class="block font-label font-medium text-label-sm text-dark-on-surface mb-1.5">
+                  Attachment Upload <span class="text-dark-on-surface-variant">(Optional, when supported by backend)</span>
+                </label>
+                <div class="p-4 rounded-xl bg-dark-surface-container-low border border-dashed border-dark-outline/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[22px] text-dark-secondary shrink-0" aria-hidden="true">attach_file</span>
+                    <div>
+                      <p id="attachment-filename" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">No file selected</p>
+                      <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Supported formats when enabled: PDF, PNG, JPG</p>
+                    </div>
+                  </div>
+                  <label for="support-attachment" class="cursor-pointer inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-dark-outline/30 bg-dark-surface-container text-dark-on-surface hover:border-dark-secondary font-label font-medium text-label-sm whitespace-nowrap focus-within:ring-2 focus-within:ring-dark-secondary">
+                    <span data-design-text-token="label-sm">Choose File</span>
+                    <input id="support-attachment" type="file" accept=".pdf,.png,.jpg,.jpeg" class="sr-only">
+                  </label>
+                </div>
+              </div>
+
+              <!-- Submission Status Banner (Never claims submitted without backend confirmation) -->
+              <div id="form-status-banner" hidden class="sm:col-span-2 p-4 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 flex items-start gap-3" role="status" aria-live="polite">
+                <span id="form-status-icon" class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">hourglass_top</span>
+                <div>
+                  <p id="form-status-title" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Awaiting Backend Confirmation</p>
+                  <p id="form-status-message" data-design-text-token="body-sm" class="mt-1 font-body text-body-sm text-dark-on-surface-variant">
+                    Your request has not been marked as submitted yet. Support requests and Ticket IDs are confirmed only after the LBI support backend records your submission.
+                  </p>
+                </div>
+              </div>
+
+              <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">
+                  Do not include passwords, PINs, or MFA secret keys in support messages.
+                </p>
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                  <span data-design-text-token="label-lg">Submit Request</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Support Contact Details & Guidance -->
+          <aside class="lg:col-span-4 flex flex-col gap-5">
+            <div class="p-6 rounded-2xl bg-dark-surface-container border border-dark-outline/20">
+              <div class="flex items-center gap-2.5 mb-4">
+                <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">contact_support</span>
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Support Contact Details</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                Official support channels, email addresses, and live desk hours are displayed here only when supplied by LBI backend configuration.
+              </p>
+
+              <dl class="mt-5 flex flex-col gap-3.5 pt-4 border-t border-dark-outline/15">
+                <div>
+                  <dt data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Support Email</dt>
+                  <dd data-design-text-token="body-sm" class="mt-0.5 font-body text-body-sm text-dark-on-surface">Provided via verified backend config</dd>
+                </div>
+                <div>
+                  <dt data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Phone / Desk Hours</dt>
+                  <dd data-design-text-token="body-sm" class="mt-0.5 font-body text-body-sm text-dark-on-surface">Displayed when active for your region</dd>
+                </div>
+                <div>
+                  <dt data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">General Inquiries</dt>
+                  <dd class="mt-1">
+                    <a href="../contact-lbi/ContactLbi.html" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline inline-flex items-center gap-1">
+                      Visit Contact LBI <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-dark-surface-container-low border border-dark-outline/20">
+              <div class="flex items-center gap-2.5 mb-3">
+                <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">shield_lock</span>
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Security Escalations</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                For unrecognized sign-ins or account security alerts, review your active sessions and security alerts directly.
+              </p>
+              <div class="mt-4 flex flex-col gap-2">
+                <a href="../lbi-security-alerts/SecurityAlerts.html" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">notifications_active</span>
+                  View Security Alerts
+                </a>
+                <a href="../lbi-active-sessions/ActiveSessions.html" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">devices</span>
+                  Review Active Sessions
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SUPPORT TICKET SECTION -->
+      <section id="support-tickets-section" class="border-t border-dark-outline/20 bg-dark-surface-container-low">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">
+                Support Tickets
+              </h2>
+              <p data-design-text-token="body-sm" class="mt-1.5 font-body text-body-sm text-dark-on-surface-variant">
+                Ticket IDs and statuses appear here only after backend confirmation.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface-variant">
+                <span class="w-2 h-2 rounded-full bg-dark-secondary"></span>
+                <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Open</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning text-on-warning">
+                <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">In Progress</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success text-on-success">
+                <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Resolved</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Tickets Table + Verified Empty State -->
+          <div class="rounded-2xl bg-dark-surface-container border border-dark-outline/20 overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-dark-outline/20 bg-dark-surface/60">
+                    <th scope="col" data-design-text-token="label-sm" class="px-6 py-3.5 font-label font-medium text-label-sm text-dark-on-surface-variant whitespace-nowrap">Ticket ID</th>
+                    <th scope="col" data-design-text-token="label-sm" class="px-6 py-3.5 font-label font-medium text-label-sm text-dark-on-surface-variant">Issue Subject</th>
+                    <th scope="col" data-design-text-token="label-sm" class="px-6 py-3.5 font-label font-medium text-label-sm text-dark-on-surface-variant whitespace-nowrap">Created Date</th>
+                    <th scope="col" data-design-text-token="label-sm" class="px-6 py-3.5 font-label font-medium text-label-sm text-dark-on-surface-variant whitespace-nowrap">Status</th>
+                    <th scope="col" data-design-text-token="label-sm" class="px-6 py-3.5 font-label font-medium text-label-sm text-dark-on-surface-variant text-right whitespace-nowrap">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="tickets-table-body">
+                  <!-- Populated only from backend-confirmed tickets -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Empty State outside table colspan to preserve responsive alignment -->
+            <div id="tickets-empty-state" class="px-6 py-10 text-center">
+              <div class="w-12 h-12 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary mx-auto mb-3">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">confirmation_number</span>
+              </div>
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">
+                No Confirmed Support Tickets Loaded
+              </p>
+              <p data-design-text-token="body-sm" class="mt-1.5 font-body text-body-sm text-dark-on-surface-variant max-w-lg mx-auto text-pretty">
+                Sign in and connect to the support service to view your active or resolved tickets. Ticket IDs, creation dates, and View Ticket actions are shown only after backend confirmation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-dark-outline/20 bg-dark-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+          LBI — Local Business Investor. Support Center.
+        </p>
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="../lbi-terms-and-conditions/TermsAndConditions.html" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant hover:text-dark-secondary">Terms &amp; Conditions</a>
+          <a href="../lbi-privacy-policy/PrivacyPolicy.html" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant hover:text-dark-secondary">Privacy Policy</a>
+          <a href="../contact-lbi/ContactLbi.html" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant hover:text-dark-secondary">Contact LBI</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      const searchInput = document.getElementById('support-search-input');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      const resetCategoryBtn = document.getElementById('reset-category-btn');
+      const categoryCards = document.querySelectorAll('.category-card');
+      const faqItems = document.querySelectorAll('.faq-item');
+      const faqVisibleCount = document.getElementById('faq-visible-count');
+      const faqEmptyState = document.getElementById('faq-empty-state');
+      const categorySelect = document.getElementById('support-category');
+
+      let activeCategory = '';
+
+      function filterFaqs() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        if (clearSearchBtn) {
+          if (query.length > 0) {
+            clearSearchBtn.removeAttribute('hidden');
+          } else {
+            clearSearchBtn.setAttribute('hidden', '');
+          }
+        }
+        if (resetCategoryBtn) {
+          if (activeCategory) {
+            resetCategoryBtn.removeAttribute('hidden');
+          } else {
+            resetCategoryBtn.setAttribute('hidden', '');
+          }
+        }
+
+        let visible = 0;
+        faqItems.forEach(function (item) {
+          const itemCat = item.getAttribute('data-category') || '';
+          const text = item.textContent.toLowerCase();
+          const matchesCat = !activeCategory || itemCat === activeCategory;
+          const matchesQuery = !query || text.includes(query);
+          if (matchesCat && matchesQuery) {
+            item.removeAttribute('hidden');
+            visible += 1;
+          } else {
+            item.setAttribute('hidden', '');
+          }
+        });
+
+        if (faqVisibleCount) {
+          faqVisibleCount.textContent = String(visible);
+        }
+        if (faqEmptyState) {
+          if (visible === 0) {
+            faqEmptyState.removeAttribute('hidden');
+          } else {
+            faqEmptyState.setAttribute('hidden', '');
+          }
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterFaqs);
+      }
+
+      if (clearSearchBtn && searchInput) {
+        clearSearchBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          filterFaqs();
+          searchInput.focus();
+        });
+      }
+
+      categoryCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          const selected = card.getAttribute('data-category-card') || '';
+          activeCategory = activeCategory === selected ? '' : selected;
+
+          categoryCards.forEach(function (c) {
+            const isSelected = (c.getAttribute('data-category-card') || '') === activeCategory;
+            c.classList.toggle('border-dark-secondary', isSelected);
+            c.classList.toggle('border-dark-outline/20', !isSelected);
+          });
+
+          if (categorySelect && activeCategory) {
+            categorySelect.value = activeCategory;
+          }
+
+          filterFaqs();
+        });
+      });
+
+      if (resetCategoryBtn) {
+        resetCategoryBtn.addEventListener('click', function () {
+          activeCategory = '';
+          categoryCards.forEach(function (c) {
+            c.classList.remove('border-dark-secondary');
+            c.classList.add('border-dark-outline/20');
+          });
+          filterFaqs();
+        });
+      }
+
+      // FAQ Accordions & Read More
+      document.querySelectorAll('.faq-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const item = btn.closest('.faq-item');
+          const panel = item ? item.querySelector('.faq-panel') : null;
+          const chevron = btn.querySelector('.faq-chevron');
+          if (!panel) return;
+          const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+          if (isExpanded) {
+            btn.setAttribute('aria-expanded', 'false');
+            panel.setAttribute('hidden', '');
+            if (chevron) chevron.classList.remove('rotate-180');
+          } else {
+            btn.setAttribute('aria-expanded', 'true');
+            panel.removeAttribute('hidden');
+            if (chevron) chevron.classList.add('rotate-180');
+          }
+        });
+      });
+
+      document.querySelectorAll('.read-more-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const panel = btn.closest('.faq-panel');
+          const more = panel ? panel.querySelector('.faq-more') : null;
+          if (!more) return;
+          const isHidden = more.hasAttribute('hidden');
+          const labelSpan = btn.querySelector('[data-design-text-token]');
+          if (isHidden) {
+            more.removeAttribute('hidden');
+            if (labelSpan) labelSpan.textContent = 'Show Less';
+          } else {
+            more.setAttribute('hidden', '');
+            if (labelSpan) labelSpan.textContent = 'Read More';
+          }
+        });
+      });
+
+      // Attachment filename display
+      const fileInput = document.getElementById('support-attachment');
+      const fileNameEl = document.getElementById('attachment-filename');
+      if (fileInput && fileNameEl) {
+        fileInput.addEventListener('change', function () {
+          const file = fileInput.files && fileInput.files[0];
+          fileNameEl.textContent = file ? file.name : 'No file selected';
+        });
+      }
+
+      // Support Request Form (never claims submitted without backend confirmation)
+      const supportForm = document.getElementById('support-request-form');
+      const statusBanner = document.getElementById('form-status-banner');
+      const statusTitle = document.getElementById('form-status-title');
+      const statusMessage = document.getElementById('form-status-message');
+
+      if (supportForm && statusBanner && statusTitle && statusMessage) {
+        supportForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const fullName = document.getElementById('support-full-name').value.trim();
+          const email = document.getElementById('support-email').value.trim();
+          const role = document.getElementById('support-role').value.trim();
+          const category = document.getElementById('support-category').value.trim();
+          const subject = document.getElementById('support-subject').value.trim();
+          const description = document.getElementById('support-description').value.trim();
+
+          statusBanner.removeAttribute('hidden');
+          if (!fullName || !email || !role || !category || !subject || !description) {
+            statusTitle.textContent = 'Complete Required Fields';
+            statusMessage.textContent = 'Please fill in your name, registered email, role, issue category, subject, and detailed description before sending.';
+          } else {
+            statusTitle.textContent = 'Awaiting Backend Confirmation';
+            statusMessage.textContent = 'No live support backend is connected in this preview. Your request is not marked as submitted, and a Ticket ID will be issued only after backend confirmation.';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

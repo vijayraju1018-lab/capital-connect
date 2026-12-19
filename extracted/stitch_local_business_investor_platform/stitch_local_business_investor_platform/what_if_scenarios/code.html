@@ -1,0 +1,879 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What-if Scenarios — LBI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@5&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .skeleton-pulse {
+      animation: pulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE/TABLET SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/75 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Exact Business Owner Portal Shell) -->
+    <aside id="app-sidebar" aria-label="Business Owner Portal Navigation" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 lg:static lg:z-auto shrink-0 min-h-[1024px] bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-surface-container dark:border-dark-outline/25 flex flex-col transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-5 flex items-center justify-between border-b border-light-surface-container dark:border-dark-outline/25 shrink-0">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-1">Business Portal</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" aria-label="Sidebar Menu" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="../business-profile-management/BusinessProfileManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+          <span>Business Profile</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Accounting</span>
+        </div>
+        <a href="../revenue-management/RevenueManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+          <span>Revenue</span>
+        </a>
+        <a href="../expense-management/ExpenseManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+          <span>Expenses</span>
+        </a>
+        <a href="../asset-management/AssetManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+          <span>Assets</span>
+        </a>
+        <a href="../liabilities-management/LiabilitiesManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_score</span>
+          <span>Liabilities</span>
+        </a>
+        <a href="../financial-ledger/FinancialLedger.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+          <span>Financial Ledger</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Analytics &amp; AI</span>
+        </div>
+        <a href="../financial-analytics/FinancialAnalytics.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+          <span>Analytics</span>
+        </a>
+        <a href="../profit-and-loss/ProfitAndLoss.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+          <span>Profit &amp; Loss</span>
+        </a>
+        <a href="../cash-flow-analytics/CashFlowAnalytics.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+          <span>Cash Flow</span>
+        </a>
+        <a href="../ai-financial-analyst/AiFinancialAnalyst.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Financial Analyst</span>
+        </a>
+        <a href="../root-cause-analysis/RootCauseAnalysis.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">troubleshoot</span>
+          <span>Root Cause Analysis</span>
+        </a>
+        <a href="#whatif-top" aria-current="page" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded bg-light-primary/10 dark:bg-dark-surface-container border border-light-primary/30 dark:border-dark-secondary/40 text-light-primary dark:text-dark-tertiary font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span>What-if Scenarios</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#forecasting" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timeline</span>
+          <span>Forecasting</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Governance</span>
+        </div>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#reports" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">summarize</span>
+          <span>Reports</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#documents" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+          <span>Document Centre</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#disclosures" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">policy</span>
+          <span>Investor Disclosures</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#operations" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">engineering</span>
+          <span>Operations</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#settings" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-low dark:bg-dark-surface border-b border-light-surface-container dark:border-dark-outline/25">
+        <div class="px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline/30 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+
+            <div class="relative hidden md:block w-56 xl:w-64">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="top-search" type="search" placeholder="Search scenarios..." class="w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:border-light-primary dark:focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-light-secondary/30 dark:focus:ring-dark-secondary/30">
+            </div>
+
+            <select id="business-selector" aria-label="Select business entity" class="max-w-[170px] sm:max-w-[220px] rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">
+              <option value="coastal">Coastal Agro Processing</option>
+              <option value="vizag">Vizag Cold Chain Logistics</option>
+            </select>
+
+            <select id="top-date-selector" aria-label="Select reporting period" class="hidden sm:block rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              <option value="fy" selected>FY 2026–27</option>
+              <option value="q3">Q3 2026</option>
+              <option value="yearly">Calendar 2026</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div role="status" aria-label="Active theme: Midnight Crisis" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" aria-hidden="true">dark_mode</span>
+              <span>Midnight Crisis</span>
+            </div>
+
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-primary dark:bg-dark-secondary"></span>
+              </button>
+              <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-72 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-outline/40 p-3 shadow-lg z-50 flex flex-col gap-2">
+                <span class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface">Notifications</span>
+                <div class="rounded bg-light-surface dark:bg-dark-surface p-2.5 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  3 saved What-if Scenarios ready for comparison.
+                </div>
+              </div>
+            </div>
+
+            <a href="../contact-lbi/ContactLbi.html" aria-label="Help" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+            </a>
+
+            <div class="relative">
+              <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface">
+                <span class="w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm flex items-center justify-center">SR</span>
+                <span class="hidden sm:inline font-label text-label-sm">Srinivas Rao</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-outline/40 p-2 shadow-lg z-50 flex flex-col gap-1">
+                <a href="../business-profile-management/BusinessProfileManagement.html" class="px-3 py-2 rounded text-body-sm font-body text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface">Business Profile</a>
+                <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#settings" class="px-3 py-2 rounded text-body-sm font-body text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface">Account Settings</a>
+                <a href="../login-selection/LoginSelection.html" class="px-3 py-2 rounded text-body-sm font-body text-error hover:bg-light-surface dark:hover:bg-dark-surface">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN WHAT-IF SCENARIOS CONTENT -->
+      <main id="whatif-top" class="flex-1 p-4 sm:p-6 flex flex-col gap-6">
+
+        <!-- HEADER + ACTIONS -->
+        <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+              What-if Scenarios
+            </h1>
+            <p class="font-body text-body-md text-balance text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Explore possible business outcomes before making decisions.
+            </p>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">
+                Estimate / Simulation Only • Actual Records Unchanged
+              </span>
+              <span class="font-mono text-label-sm text-dark-on-surface-variant">
+                Baseline: FY 2026–27 • INR (₹)
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- State Switcher -->
+            <div class="flex flex-wrap items-center gap-1.5 mr-1" role="group" aria-label="Simulation view state">
+              <button type="button" data-wi-state="populated" class="wi-state-btn px-2.5 py-1.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm">Populated</button>
+              <button type="button" data-wi-state="loading" class="wi-state-btn px-2.5 py-1.5 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface-variant font-label text-label-sm">Calculating</button>
+              <button type="button" data-wi-state="missing" class="wi-state-btn px-2.5 py-1.5 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface-variant font-label text-label-sm">Missing Input</button>
+              <button type="button" data-wi-state="nosaved" class="wi-state-btn px-2.5 py-1.5 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface-variant font-label text-label-sm">No Saved</button>
+              <button type="button" data-wi-state="error" class="wi-state-btn px-2.5 py-1.5 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface-variant font-label text-label-sm">Error</button>
+            </div>
+
+            <button id="create-new-scenario-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-dark-primary hover:bg-dark-primary/90 text-dark-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span>Create New Scenario</span>
+            </button>
+            <a href="#saved-scenarios-section" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-dark-outline/35 bg-dark-surface-container-low hover:bg-dark-surface-container text-dark-on-surface font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmarks</span>
+              <span>Saved Scenarios (3)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- CONNECTED MODULES BAR -->
+        <div class="flex flex-wrap items-center gap-2 text-label-sm">
+          <span class="font-label text-dark-on-surface-variant">Connected tools:</span>
+          <a href="../ai-financial-analyst/AiFinancialAnalyst.html" class="px-2.5 py-1 rounded bg-dark-surface-container-low border border-dark-outline/25 font-label text-dark-tertiary hover:bg-dark-surface-container">AI Financial Analyst</a>
+          <a href="../root-cause-analysis/RootCauseAnalysis.html" class="px-2.5 py-1 rounded bg-dark-surface-container-low border border-dark-outline/25 font-label text-dark-tertiary hover:bg-dark-surface-container">Root Cause Analysis</a>
+          <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#forecasting" class="px-2.5 py-1 rounded bg-dark-surface-container-low border border-dark-outline/25 font-label text-dark-tertiary hover:bg-dark-surface-container">Forecasting</a>
+          <a href="../financial-analytics/FinancialAnalytics.html" class="px-2.5 py-1 rounded bg-dark-surface-container-low border border-dark-outline/25 font-label text-dark-tertiary hover:bg-dark-surface-container">Financial Analytics</a>
+        </div>
+
+        <!-- TOAST -->
+        <div id="wi-toast" hidden role="status" class="rounded-lg bg-dark-surface-container border border-dark-secondary/45 px-4 py-2.5 flex items-center justify-between gap-3">
+          <span id="wi-toast-text" class="font-body text-body-sm text-dark-on-surface">Simulation updated.</span>
+          <button id="wi-toast-close" type="button" class="font-label text-label-sm text-dark-tertiary hover:underline">Dismiss</button>
+        </div>
+
+        <!-- SETUP PANEL + RESULTS WORKSPACE -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+          <!-- LEFT 5 COLS: SCENARIO SETUP & DYNAMIC INPUT FORM -->
+          <section aria-label="Scenario Setup Panel" class="xl:col-span-5 rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-dark-outline/25 pb-3">
+              <h2 class="font-headline text-title-md text-dark-on-surface">Scenario Setup</h2>
+              <span class="font-mono text-label-sm text-dark-tertiary">INR (₹)</span>
+            </div>
+
+            <!-- Scenario Type Selector -->
+            <div class="flex flex-col gap-1.5">
+              <label for="wi-type-select" class="font-label text-label-sm text-dark-on-surface-variant">Scenario Type *</label>
+              <select id="wi-type-select" class="w-full rounded border border-dark-outline/40 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                <option value="electricity">Electricity cost increase or decrease</option>
+                <option value="revenue">Revenue increase or decrease</option>
+                <option value="salary">Salary cost change</option>
+                <option value="rent">Rent increase</option>
+                <option value="raw_material">Raw material cost change</option>
+                <option value="asset">New asset purchase</option>
+                <option value="loan">Additional loan</option>
+                <option value="expansion">New business expansion</option>
+                <option value="custom">Custom scenario</option>
+              </select>
+            </div>
+
+            <!-- Missing Input Banner (when in missing state or validation fails) -->
+            <div id="wi-missing-banner" hidden class="rounded bg-dark-surface border border-warning/60 p-3 flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-dark-tertiary shrink-0 mt-0.5" aria-hidden="true">error_outline</span>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-dark-on-surface">Missing Required Inputs</span>
+                <span class="font-body text-label-sm text-dark-on-surface-variant">Please enter a Scenario Name and a valid Hypothetical Changed Value (₹) before running the simulation.</span>
+              </div>
+            </div>
+
+            <!-- Dynamic Form -->
+            <form id="wi-setup-form" class="flex flex-col gap-3.5">
+              <div class="flex flex-col gap-1">
+                <label for="wi-name" class="font-label text-label-sm text-dark-on-surface-variant">Scenario Name *</label>
+                <input id="wi-name" type="text" value="+18% Electricity Tariff Stress Test" class="w-full rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1">
+                  <label for="wi-base-period" class="font-label text-label-sm text-dark-on-surface-variant">Base Reporting Period</label>
+                  <select id="wi-base-period" class="w-full rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                    <option value="fy26">FY 2026–27 (Apr–Dec)</option>
+                    <option value="q3_26">Q3 2026 (Oct–Dec)</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="wi-duration" class="font-label text-label-sm text-dark-on-surface-variant">Duration</label>
+                  <select id="wi-duration" class="w-full rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                    <option value="6">6 Months</option>
+                    <option value="3">3 Months</option>
+                    <option value="12">12 Months</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1">
+                  <label for="wi-current-val" class="font-label text-label-sm text-dark-on-surface-variant">Current Baseline Value (₹)</label>
+                  <input id="wi-current-val" type="text" value="₹4,12,000" readonly class="w-full rounded border border-dark-outline/25 bg-dark-surface-container px-3 py-2 font-mono text-body-sm text-dark-on-surface-variant">
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="wi-hypo-val" class="font-label text-label-sm text-dark-on-surface-variant">Hypothetical Value (₹) *</label>
+                  <input id="wi-hypo-val" type="text" value="₹4,86,160" class="w-full rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-mono text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1">
+                  <label for="wi-effective-date" class="font-label text-label-sm text-dark-on-surface-variant">Effective Date</label>
+                  <input id="wi-effective-date" type="date" value="2027-01-01" class="w-full rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-mono text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="wi-assumptions" class="font-label text-label-sm text-dark-on-surface-variant">Additional Assumptions</label>
+                  <input id="wi-assumptions" type="text" value="Constant kWh usage; no solar offset" class="w-full rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                </div>
+              </div>
+
+              <!-- Conditional Asset / Loan Separation Note -->
+              <div id="wi-accounting-split" hidden class="rounded bg-dark-surface border border-dark-secondary/35 p-3 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-tertiary">Accounting Treatment (Separated)</span>
+                <span id="wi-accounting-split-text" class="font-body text-label-sm text-dark-on-surface-variant">
+                  Asset purchase is treated as Investing Cash Outflow with straight-line Depreciation on P&amp;L. Loan principal repayment is separated from Interest Expense.
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="wi-notes" class="font-label text-label-sm text-dark-on-surface-variant">Notes</label>
+                <textarea id="wi-notes" rows="2" class="w-full rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">Testing Q4 APEPDCL peak-hour tariff revision impact on cold-storage margins.</textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-2">
+                <button id="run-sim-btn" type="submit" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-dark-primary hover:bg-dark-primary/90 text-dark-on-primary font-label text-label-lg">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+                  <span>Run Simulation</span>
+                </button>
+                <button id="save-scenario-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded border border-dark-outline/35 bg-dark-surface-container hover:bg-dark-surface text-dark-on-surface font-label text-label-lg">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_add</span>
+                  <span>Save</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- RIGHT 7 COLS: SIMULATION RESULTS & CHARTS -->
+          <section aria-label="Simulation Results" class="xl:col-span-7 flex flex-col gap-5">
+
+            <!-- LOADING STATE -->
+            <div id="wi-loading" hidden class="rounded-lg bg-dark-surface-container-low border border-dark-outline/35 p-6 flex flex-col gap-4">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[22px] text-dark-tertiary" aria-hidden="true">hourglass_top</span>
+                <div>
+                  <h2 class="font-headline text-title-md text-dark-on-surface">Calculating Simulation...</h2>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant">Applying hypothetical assumptions to FY 2026–27 baseline without altering live records.</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 skeleton-pulse">
+                <div class="h-24 rounded bg-dark-surface-container"></div>
+                <div class="h-24 rounded bg-dark-surface-container"></div>
+                <div class="h-24 rounded bg-dark-surface-container"></div>
+              </div>
+            </div>
+
+            <!-- ERROR STATE -->
+            <div id="wi-error" hidden class="rounded-lg bg-dark-surface-container-low border border-error/50 p-6 flex flex-col gap-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded bg-error text-on-error font-label text-label-sm">Calculation Error</span>
+                <h2 class="font-headline text-title-md text-dark-on-surface">Unable to run simulation</h2>
+              </div>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">
+                The simulation engine could not compute the scenario impact. Your saved scenarios and actual financial records are unaffected.
+              </p>
+              <div>
+                <button id="wi-retry-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+                  <span>Retry Simulation</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- POPULATED RESULTS -->
+            <div id="wi-results-populated" class="flex flex-col gap-5">
+
+              <!-- BASELINE VS SCENARIO KPI CARDS -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
+                <div class="h-full rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col justify-between gap-1.5">
+                  <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">Current Baseline (Net Profit)</span>
+                  <span class="font-mono text-title-lg text-dark-on-surface tabular-nums">₹10,82,000</span>
+                  <span class="font-mono text-label-sm text-dark-on-surface-variant">Margin: 15.8% • Rev ₹68.4L</span>
+                </div>
+                <div class="h-full rounded-lg bg-dark-surface-container-low border border-dark-secondary/45 p-4 flex flex-col justify-between gap-1.5">
+                  <span class="font-label text-label-sm uppercase text-dark-tertiary">Estimated Scenario</span>
+                  <span id="sim-est-profit" class="font-mono text-title-lg text-dark-on-surface tabular-nums">₹10,07,840</span>
+                  <span id="sim-est-margin" class="font-mono text-label-sm text-dark-tertiary">Margin: 14.7% • Exp ₹52.6L</span>
+                </div>
+                <div class="h-full rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col justify-between gap-1.5">
+                  <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">Estimated Difference</span>
+                  <span id="sim-diff-profit" class="font-mono text-title-lg text-dark-tertiary tabular-nums">-₹74,160</span>
+                  <span id="sim-diff-cf" class="font-mono text-label-sm text-dark-on-surface-variant">Cash Flow: -₹74,160 (-1.1 pts)</span>
+                </div>
+              </div>
+
+              <!-- GROUPED BAR CHART: BASELINE VS SCENARIO -->
+              <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-5 flex flex-col gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 class="font-headline text-title-md text-dark-on-surface">Baseline vs. Simulated Scenario</h2>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant">Estimated impact across Revenue, Expenses, Net Profit, and Cash Flow (INR ₹ Lakhs)</p>
+                  </div>
+                  <div class="flex items-center gap-3 font-label text-label-sm">
+                    <span class="inline-flex items-center gap-1.5 text-dark-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-dark-primary"></span>Baseline</span>
+                    <span class="inline-flex items-center gap-1.5 text-dark-tertiary"><span class="w-2.5 h-2.5 rounded-sm bg-dark-secondary"></span>Simulated</span>
+                  </div>
+                </div>
+                <div class="rounded bg-dark-surface border border-dark-outline/25 p-4">
+                  <svg viewBox="0 0 600 180" class="w-full h-44" role="img" aria-label="Grouped bar chart comparing baseline vs simulated financial metrics">
+                    <line x1="40" y1="30" x2="580" y2="30" stroke="#1D4772" stroke-dasharray="3 3"></line>
+                    <line x1="40" y1="85" x2="580" y2="85" stroke="#1D4772" stroke-dasharray="3 3"></line>
+                    <line x1="40" y1="140" x2="580" y2="140" stroke="#1D4772"></line>
+                    <text x="34" y="34" text-anchor="end" fill="#AFC3DC" font-size="10" font-family="Reddit Mono, monospace">₹70L</text>
+                    <text x="34" y="89" text-anchor="end" fill="#AFC3DC" font-size="10" font-family="Reddit Mono, monospace">₹35L</text>
+                    <text x="34" y="144" text-anchor="end" fill="#AFC3DC" font-size="10" font-family="Reddit Mono, monospace">₹0</text>
+
+                    <!-- Revenue -->
+                    <rect x="75" y="33" width="24" height="107" rx="3" fill="#0877D1"></rect>
+                    <rect x="103" y="33" width="24" height="107" rx="3" fill="#19C8F2"></rect>
+                    <text x="101" y="162" text-anchor="middle" fill="#AFC3DC" font-size="11">Revenue</text>
+
+                    <!-- Expenses -->
+                    <rect x="205" y="59" width="24" height="81" rx="3" fill="#0877D1"></rect>
+                    <rect x="233" y="57" width="24" height="83" rx="3" fill="#19C8F2"></rect>
+                    <text x="231" y="162" text-anchor="middle" fill="#AFC3DC" font-size="11">Expenses</text>
+
+                    <!-- Net Profit -->
+                    <rect x="335" y="123" width="24" height="17" rx="3" fill="#0877D1"></rect>
+                    <rect x="363" y="124" width="24" height="16" rx="3" fill="#19C8F2"></rect>
+                    <text x="361" y="162" text-anchor="middle" fill="#AFC3DC" font-size="11">Net Profit</text>
+
+                    <!-- Cash Flow -->
+                    <rect x="465" y="79" width="24" height="61" rx="3" fill="#0877D1"></rect>
+                    <rect x="493" y="81" width="24" height="59" rx="3" fill="#19C8F2"></rect>
+                    <text x="491" y="162" text-anchor="middle" fill="#AFC3DC" font-size="11">Cash Flow</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- TWO LINE CHARTS: PROFIT IMPACT & CASH-FLOW IMPACT -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col gap-2">
+                  <span class="font-headline text-title-md text-dark-on-surface">Profit Impact (6 Months)</span>
+                  <span class="font-body text-label-sm text-dark-on-surface-variant">Estimated monthly profit trajectory</span>
+                  <div class="rounded bg-dark-surface border border-dark-outline/25 p-3">
+                    <svg viewBox="0 0 280 120" class="w-full h-28" role="img" aria-label="Profit impact line chart">
+                      <line x1="25" y1="30" x2="265" y2="30" stroke="#1D4772" stroke-dasharray="3 3"></line>
+                      <line x1="25" y1="75" x2="265" y2="75" stroke="#1D4772" stroke-dasharray="3 3"></line>
+                      <polyline fill="none" stroke="#0877D1" stroke-width="2.5" points="35,45 80,42 125,40 170,38 215,36 255,34"></polyline>
+                      <polyline fill="none" stroke="#19C8F2" stroke-width="2.5" stroke-dasharray="5 3" points="35,54 80,52 125,51 170,49 215,48 255,46"></polyline>
+                      <text x="35" y="108" fill="#AFC3DC" font-size="10">M1</text>
+                      <text x="125" y="108" fill="#AFC3DC" font-size="10">M3</text>
+                      <text x="245" y="108" fill="#AFC3DC" font-size="10">M6</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col gap-2">
+                  <span class="font-headline text-title-md text-dark-on-surface">Cash-flow Impact (6 Months)</span>
+                  <span class="font-body text-label-sm text-dark-on-surface-variant">Estimated cumulative cash balance</span>
+                  <div class="rounded bg-dark-surface border border-dark-outline/25 p-3">
+                    <svg viewBox="0 0 280 120" class="w-full h-28" role="img" aria-label="Cash-flow impact line chart">
+                      <line x1="25" y1="30" x2="265" y2="30" stroke="#1D4772" stroke-dasharray="3 3"></line>
+                      <line x1="25" y1="75" x2="265" y2="75" stroke="#1D4772" stroke-dasharray="3 3"></line>
+                      <polyline fill="none" stroke="#0877D1" stroke-width="2.5" points="35,72 80,64 125,56 170,48 215,40 255,32"></polyline>
+                      <polyline fill="none" stroke="#65DFFF" stroke-width="2.5" stroke-dasharray="5 3" points="35,76 80,69 125,63 170,56 215,49 255,42"></polyline>
+                      <text x="35" y="108" fill="#AFC3DC" font-size="10">M1</text>
+                      <text x="125" y="108" fill="#AFC3DC" font-size="10">M3</text>
+                      <text x="245" y="108" fill="#AFC3DC" font-size="10">M6</text>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ASSUMPTIONS & LIMITATIONS -->
+              <div class="rounded-lg bg-dark-surface-container border border-dark-outline/30 p-4 flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-dark-tertiary shrink-0 mt-0.5" aria-hidden="true">info</span>
+                <p class="font-body text-label-sm text-pretty text-dark-on-surface-variant">
+                  <strong class="text-dark-on-surface">Assumptions &amp; Limitations:</strong> All figures above are hypothetical simulations based on FY 2026–27 verified records. Asset purchases, depreciation, financing, principal repayments, and interest expenses are separated in backend calculations. Results are estimates and do not guarantee future performance.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- SAVED SCENARIOS COMPARISON SECTION -->
+        <section id="saved-scenarios-section" aria-label="Saved Scenarios Comparison" class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-headline text-title-md text-dark-on-surface">Saved Scenarios Comparison</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">Compare saved hypothetical simulations side by side</p>
+            </div>
+            <button id="export-wi-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-dark-outline/35 bg-dark-surface-container hover:bg-dark-surface text-dark-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+              <span>Export Summary</span>
+            </button>
+          </div>
+
+          <!-- NO SAVED SCENARIOS STATE -->
+          <div id="wi-nosaved" hidden class="rounded bg-dark-surface border border-dark-outline/25 p-6 text-center flex flex-col items-center gap-2">
+            <span class="material-symbols-outlined text-[24px] text-dark-tertiary" aria-hidden="true">bookmarks</span>
+            <h3 class="font-headline text-title-md text-dark-on-surface">No saved scenarios yet</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Run a simulation above and click Save to compare multiple scenarios here.</p>
+          </div>
+
+          <div id="wi-saved-table-wrap" class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-dark-outline/30 font-label text-label-sm uppercase text-dark-on-surface-variant">
+                  <th class="py-2.5 pr-3">Scenario Name</th>
+                  <th class="py-2.5 px-3">Assumptions</th>
+                  <th class="py-2.5 px-3 text-right">Estimated Impact</th>
+                  <th class="py-2.5 px-3">Created</th>
+                  <th class="py-2.5 pl-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="wi-saved-tbody" class="divide-y divide-dark-outline/20 font-body text-body-sm">
+                <tr data-row-id="sc1">
+                  <td class="py-3 pr-3 font-medium text-dark-on-surface">+18% Electricity Tariff Stress Test</td>
+                  <td class="py-3 px-3 text-dark-on-surface-variant">Power ₹4,12,000 → ₹4,86,160 (6 mo)</td>
+                  <td class="py-3 px-3 text-right font-mono tabular-nums text-dark-tertiary">-₹74,160 Profit</td>
+                  <td class="py-3 px-3 font-mono text-dark-on-surface-variant">18 Dec 2026</td>
+                  <td class="py-3 pl-3 text-right">
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" class="dup-sc-btn px-2 py-1 rounded border border-dark-outline/30 text-label-sm text-dark-tertiary hover:bg-dark-surface-container">Duplicate</button>
+                      <button type="button" class="del-sc-btn px-2 py-1 rounded border border-error/40 text-label-sm text-dark-on-surface hover:bg-error hover:text-on-error">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-row-id="sc2">
+                  <td class="py-3 pr-3 font-medium text-dark-on-surface">50 kW Solar Asset + Equipment Loan</td>
+                  <td class="py-3 px-3 text-dark-on-surface-variant">CapEx ₹24L • 10% p.a. • 10-yr depreciation</td>
+                  <td class="py-3 px-3 text-right font-mono tabular-nums text-dark-tertiary">-₹1,82,000 Cash (Yr 1)</td>
+                  <td class="py-3 px-3 font-mono text-dark-on-surface-variant">15 Dec 2026</td>
+                  <td class="py-3 pl-3 text-right">
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" class="dup-sc-btn px-2 py-1 rounded border border-dark-outline/30 text-label-sm text-dark-tertiary hover:bg-dark-surface-container">Duplicate</button>
+                      <button type="button" class="del-sc-btn px-2 py-1 rounded border border-error/40 text-label-sm text-dark-on-surface hover:bg-error hover:text-on-error">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-row-id="sc3">
+                  <td class="py-3 pr-3 font-medium text-dark-on-surface">+12% Rice Milling Volume</td>
+                  <td class="py-3 px-3 text-dark-on-surface-variant">Rev ₹68.4L → ₹76.6L; Raw Mat +9%</td>
+                  <td class="py-3 px-3 text-right font-mono tabular-nums text-dark-on-surface">+₹3,45,000 Profit</td>
+                  <td class="py-3 px-3 font-mono text-dark-on-surface-variant">10 Dec 2026</td>
+                  <td class="py-3 pl-3 text-right">
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" class="dup-sc-btn px-2 py-1 rounded border border-dark-outline/30 text-label-sm text-dark-tertiary hover:bg-dark-surface-container">Duplicate</button>
+                      <button type="button" class="del-sc-btn px-2 py-1 rounded border border-error/40 text-label-sm text-dark-on-surface hover:bg-error hover:text-on-error">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div id="del-sc-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/80 flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="del-sc-title" class="w-full max-w-md rounded-lg bg-dark-surface-container-low border border-dark-outline/40 p-5 flex flex-col gap-4">
+      <h2 id="del-sc-title" class="font-headline text-title-md text-dark-on-surface">Delete saved scenario?</h2>
+      <p class="font-body text-body-sm text-dark-on-surface-variant">
+        This removes the hypothetical scenario from your comparison list. Your actual financial records are never affected.
+      </p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="del-sc-cancel" type="button" class="px-4 py-2 rounded border border-dark-outline/35 bg-dark-surface-container text-dark-on-surface font-label text-label-sm">Cancel</button>
+        <button id="del-sc-confirm" type="button" class="px-4 py-2 rounded bg-error text-on-error font-label text-label-sm">Delete Scenario</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('sidebar-open-btn');
+      var closeBtn = document.getElementById('sidebar-close-btn');
+      if (openBtn) openBtn.addEventListener('click', function () {
+        if (sidebar) sidebar.classList.remove('-translate-x-full');
+        if (backdrop) backdrop.hidden = false;
+      });
+      function closeSidebar() {
+        if (sidebar) sidebar.classList.add('-translate-x-full');
+        if (backdrop) backdrop.hidden = true;
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      var notifBtn = document.getElementById('notif-btn');
+      var notifDropdown = document.getElementById('notif-dropdown');
+      var profileBtn = document.getElementById('profile-btn');
+      var profileDropdown = document.getElementById('profile-dropdown');
+      if (notifBtn && notifDropdown) {
+        notifBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          notifDropdown.hidden = !notifDropdown.hidden;
+          if (profileDropdown) profileDropdown.hidden = true;
+        });
+      }
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          profileDropdown.hidden = !profileDropdown.hidden;
+          if (notifDropdown) notifDropdown.hidden = true;
+        });
+      }
+      document.addEventListener('click', function () {
+        if (notifDropdown) notifDropdown.hidden = true;
+        if (profileDropdown) profileDropdown.hidden = true;
+      });
+
+      var toast = document.getElementById('wi-toast');
+      var toastText = document.getElementById('wi-toast-text');
+      var toastClose = document.getElementById('wi-toast-close');
+      function showToast(msg) {
+        if (toastText) toastText.textContent = msg;
+        if (toast) toast.hidden = false;
+      }
+      if (toastClose && toast) toastClose.addEventListener('click', function () { toast.hidden = true; });
+
+      var resPop = document.getElementById('wi-results-populated');
+      var resLoad = document.getElementById('wi-loading');
+      var resErr = document.getElementById('wi-error');
+      var missingBanner = document.getElementById('wi-missing-banner');
+      var noSaved = document.getElementById('wi-nosaved');
+      var savedWrap = document.getElementById('wi-saved-table-wrap');
+      var stateBtns = document.querySelectorAll('.wi-state-btn');
+
+      function setWiState(state) {
+        if (resPop) resPop.hidden = (state === 'loading' || state === 'error');
+        if (resLoad) resLoad.hidden = (state !== 'loading');
+        if (resErr) resErr.hidden = (state !== 'error');
+        if (missingBanner) missingBanner.hidden = (state !== 'missing');
+        if (noSaved) noSaved.hidden = (state !== 'nosaved');
+        if (savedWrap) savedWrap.hidden = (state === 'nosaved');
+
+        stateBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-wi-state') === state;
+          btn.className = active
+            ? 'wi-state-btn px-2.5 py-1.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm'
+            : 'wi-state-btn px-2.5 py-1.5 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface-variant font-label text-label-sm';
+        });
+      }
+
+      stateBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () { setWiState(btn.getAttribute('data-wi-state')); });
+      });
+
+      var typeSelect = document.getElementById('wi-type-select');
+      var splitBox = document.getElementById('wi-accounting-split');
+      var curInput = document.getElementById('wi-current-val');
+      var baselines = {
+        electricity: '₹4,12,000',
+        revenue: '₹68,40,000',
+        salary: '₹8,20,000',
+        rent: '₹2,65,000',
+        raw_material: '₹26,40,000',
+        asset: '₹0 (New Asset)',
+        loan: '₹12,50,000',
+        expansion: '₹0 (New Unit)',
+        custom: '₹10,82,000'
+      };
+      if (typeSelect) {
+        typeSelect.addEventListener('change', function () {
+          var v = typeSelect.value;
+          if (curInput) curInput.value = baselines[v] || '₹4,12,000';
+          if (splitBox) splitBox.hidden = !(v === 'asset' || v === 'loan' || v === 'expansion');
+        });
+      }
+
+      var form = document.getElementById('wi-setup-form');
+      var nameInput = document.getElementById('wi-name');
+      var hypoInput = document.getElementById('wi-hypo-val');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!nameInput.value.trim() || !hypoInput.value.trim()) {
+            setWiState('missing');
+            return;
+          }
+          setWiState('loading');
+          setTimeout(function () {
+            setWiState('populated');
+            showToast('Simulation calculated (Estimate only).');
+          }, 450);
+        });
+      }
+
+      var retryBtn = document.getElementById('wi-retry-btn');
+      if (retryBtn) retryBtn.addEventListener('click', function () { setWiState('populated'); });
+
+      var createBtn = document.getElementById('create-new-scenario-btn');
+      if (createBtn && nameInput) {
+        createBtn.addEventListener('click', function () {
+          nameInput.value = '';
+          hypoInput.value = '';
+          nameInput.focus();
+          showToast('Enter new scenario assumptions and click Run Simulation.');
+        });
+      }
+
+      var saveBtn = document.getElementById('save-scenario-btn');
+      if (saveBtn) saveBtn.addEventListener('click', function () { showToast('Scenario saved to comparison table.'); });
+
+      var exportBtn = document.getElementById('export-wi-btn');
+      if (exportBtn) exportBtn.addEventListener('click', function () { showToast('Use the Stitch canvas Export toolbar to export this scenario summary.'); });
+
+      // Delete confirmation
+      var delModal = document.getElementById('del-sc-modal');
+      var delCancel = document.getElementById('del-sc-cancel');
+      var delConfirm = document.getElementById('del-sc-confirm');
+      var pendingRow = null;
+      document.querySelectorAll('.del-sc-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          pendingRow = btn.closest('tr');
+          if (delModal) delModal.hidden = false;
+        });
+      });
+      if (delCancel && delModal) delCancel.addEventListener('click', function () { delModal.hidden = true; pendingRow = null; });
+      if (delConfirm && delModal) {
+        delConfirm.addEventListener('click', function () {
+          if (pendingRow) pendingRow.remove();
+          delModal.hidden = true;
+          pendingRow = null;
+          showToast('Saved scenario removed.');
+        });
+      }
+      document.querySelectorAll('.dup-sc-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { showToast('Scenario duplicated for editing.'); });
+      });
+    })();
+  </script>
+
+
+</body></html>

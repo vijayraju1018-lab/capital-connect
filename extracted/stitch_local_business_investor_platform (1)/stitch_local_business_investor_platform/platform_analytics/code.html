@@ -1,0 +1,626 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platform Analytics — LBI Admin Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ADMIN SIDEBAR (Desktop) -->
+    <aside aria-label="Admin navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-dark-surface-container-low border-r border-dark-outline/25">
+      <div class="h-20 px-5 flex items-center gap-3 border-b border-dark-outline/25">
+        <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+            <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI Admin</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary leading-none mt-1">Operations Console</span>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-3 space-y-1">
+        <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../admin-business-review/BusinessReview.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">store</span>
+          <span>Business Review</span>
+        </a>
+        <a href="../admin-investor-review/InvestorReview.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">account_balance_wallet</span>
+          <span>Investor Review</span>
+        </a>
+        <a href="../admin-document-verification/DocumentVerification.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">fact_check</span>
+          <span>Document Verification</span>
+        </a>
+        <a href="../admin-user-management/UserManagement.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">group</span>
+          <span>User Management</span>
+        </a>
+        <a href="../admin-roles-permissions/RolesAndPermissions.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">admin_panel_settings</span>
+          <span>Roles and Permissions</span>
+        </a>
+        <a href="../admin-complaints-support/ComplaintsAndSupport.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">support_agent</span>
+          <span>Complaints and Support</span>
+        </a>
+        <a href="../admin-security-monitoring/SecurityMonitoring.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">shield</span>
+          <span>Security Monitoring</span>
+        </a>
+        <a href="../admin-audit-logs/AuditLogs.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">history</span>
+          <span>Audit Logs</span>
+        </a>
+        <a href="#analytics-top" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">monitoring</span>
+          <span>Platform Analytics</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="p-3 border-t border-dark-outline/25">
+        <button type="button" class="admin-logout-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-40 h-20 bg-dark-surface border-b border-dark-outline/25 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 lg:hidden min-w-0">
+          <button id="mobile-sidebar-btn" type="button" aria-label="Toggle admin sidebar" aria-expanded="false" class="w-10 h-10 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface truncate">LBI Admin</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2 text-dark-on-surface-variant">
+          <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-sm" class="font-label text-label-sm hover:text-dark-on-surface">Admin</a>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Platform Analytics</span>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <span data-design-text-token="label-sm" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/30 font-label text-label-sm text-dark-secondary">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">dataset</span>
+            Demo Dataset • Aggregated PII-Safe
+          </span>
+          <div class="w-9 h-9 rounded-full bg-dark-primary border border-dark-secondary/60 text-dark-on-primary flex items-center justify-center font-headline text-label-sm">AR</div>
+          <div class="hidden sm:block">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface leading-none">Ananya Rao</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Platform Analyst</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- MOBILE SIDEBAR DRAWER -->
+      <div id="mobile-sidebar" hidden class="lg:hidden border-b border-dark-outline/25 bg-dark-surface-container-low px-4 py-4 space-y-1.5">
+        <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Dashboard</a>
+        <a href="../admin-business-review/BusinessReview.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Business Review</a>
+        <a href="../admin-investor-review/InvestorReview.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Investor Review</a>
+        <a href="../admin-document-verification/DocumentVerification.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Document Verification</a>
+        <a href="../admin-user-management/UserManagement.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">User Management</a>
+        <a href="../admin-roles-permissions/RolesAndPermissions.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Roles and Permissions</a>
+        <a href="../admin-complaints-support/ComplaintsAndSupport.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Complaints and Support</a>
+        <a href="../admin-security-monitoring/SecurityMonitoring.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Security Monitoring</a>
+        <a href="../admin-audit-logs/AuditLogs.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Audit Logs</a>
+        <a href="#analytics-top" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg">Platform Analytics</a>
+      </div>
+
+      <main id="analytics-top" class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
+
+        <!-- PAGE HEADER & FILTER CONTROLS -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface text-balance">Platform Analytics</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty mt-1">
+              Understand platform growth, user activity, business registrations, and operational trends.
+            </p>
+            <p id="freshness-label" data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-secondary mt-1.5">
+              Reporting Period: 01–18 Dec 2026 • Freshness: 18 Dec 2026, 11:30 IST • LBI Demo Dataset
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="date-range-select" aria-label="Date range" data-design-text-token="body-sm" class="px-3 py-2 rounded-lg bg-dark-surface-container-low border border-dark-outline/30 text-dark-on-surface font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <option value="01–18 Dec 2026">Dec 2026 (MTD)</option>
+              <option value="Last 7 Days">Last 7 Days</option>
+              <option value="Q4 2026">Q4 2026</option>
+              <option value="FY 2026">FY 2026</option>
+            </select>
+
+            <select id="portal-selector" aria-label="Portal selector" data-design-text-token="body-sm" class="px-3 py-2 rounded-lg bg-dark-surface-container-low border border-dark-outline/30 text-dark-on-surface font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <option value="All Portals">All Portals</option>
+              <option value="Business Owner">Business Owner</option>
+              <option value="Investor">Investor</option>
+              <option value="Customer">Customer</option>
+            </select>
+
+            <button id="export-report-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-dark-primary text-dark-on-primary hover:opacity-95 font-label text-label-lg focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ios_share</span>
+              <span data-design-text-token="label-lg">Export Report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cadence Switcher (Daily / Weekly / Monthly / Yearly) -->
+        <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-dark-surface-container-low border border-dark-outline/25">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Reporting cadence">
+            <button type="button" data-cadence="Daily" class="cadence-btn px-3.5 py-1.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary"><span data-design-text-token="label-sm">Daily</span></button>
+            <button type="button" data-cadence="Weekly" class="cadence-btn px-3.5 py-1.5 rounded-lg bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary"><span data-design-text-token="label-sm">Weekly</span></button>
+            <button type="button" data-cadence="Monthly" class="cadence-btn px-3.5 py-1.5 rounded-lg bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary"><span data-design-text-token="label-sm">Monthly</span></button>
+            <button type="button" data-cadence="Yearly" class="cadence-btn px-3.5 py-1.5 rounded-lg bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary"><span data-design-text-token="label-sm">Yearly</span></button>
+          </div>
+          <span id="cadence-note" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Showing Daily aggregated metrics (Demo Data)</span>
+        </div>
+
+        <div id="analytics-toast" hidden role="status" class="p-3.5 rounded-xl bg-dark-surface-container border border-dark-secondary/60 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Analytics summary report queued for authorized admin export.</span>
+          </div>
+          <button id="dismiss-analytics-toast" type="button" aria-label="Dismiss notification" class="text-dark-on-surface-variant hover:text-dark-on-surface rounded p-1 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- SUMMARY CARDS (6 Cards) -->
+        <section aria-label="Platform KPI summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+          <div class="p-4 rounded-xl bg-dark-surface-container-low border border-dark-outline/25">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total Registered Users</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums mt-1.5">1,478</p>
+          </div>
+          <div class="p-4 rounded-xl bg-dark-surface-container-low border border-dark-outline/25">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total Businesses</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-secondary tabular-nums mt-1.5">284</p>
+          </div>
+          <div class="p-4 rounded-xl bg-dark-surface-container-low border border-dark-outline/25">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total Investors</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-tertiary tabular-nums mt-1.5">148</p>
+          </div>
+          <div class="p-4 rounded-xl bg-dark-surface-container-low border border-dark-outline/25">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total Customers</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums mt-1.5">1,038</p>
+          </div>
+          <div class="p-4 rounded-xl bg-dark-surface-container-low border border-dark-outline/25">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total Enquiries</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-secondary tabular-nums mt-1.5">642</p>
+          </div>
+          <div class="p-4 rounded-xl bg-dark-surface-container-low border border-dark-outline/25">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Investment Applications</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums mt-1.5">94</p>
+          </div>
+        </section>
+
+        <!-- USER GROWTH ANALYTICS (Line Chart + Portal Donut Chart + Active/Inactive) -->
+        <section aria-label="User growth analytics" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-8 p-5 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">User Growth Analytics</h2>
+                <p id="growth-chart-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Daily user registrations &amp; cumulative growth trend (Demo Data)</p>
+              </div>
+              <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded bg-dark-surface-container border border-dark-outline/30 font-mono text-label-sm tabular-nums text-dark-secondary">1,392 Active / 86 Inactive</span>
+            </div>
+
+            <div class="p-4 rounded-xl bg-dark-surface border border-dark-outline/25">
+              <svg id="growth-line-svg" viewBox="0 0 640 165" class="w-full h-40" role="img" aria-label="User registration growth line chart">
+                <line x1="30" y1="25" x2="610" y2="25" stroke="#1D4772" stroke-width="1" stroke-dasharray="4 4"></line>
+                <line x1="30" y1="75" x2="610" y2="75" stroke="#1D4772" stroke-width="1" stroke-dasharray="4 4"></line>
+                <line x1="30" y1="125" x2="610" y2="125" stroke="#1D4772" stroke-width="1"></line>
+                <polyline id="growth-line-poly" fill="none" stroke="#19C8F2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="40,108 135,96 230,84 325,72 420,58 515,44 600,32"></polyline>
+                <polyline id="growth-sub-poly" fill="none" stroke="#0877D1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="40,118 135,112 230,106 325,98 420,90 515,82 600,74"></polyline>
+                <circle cx="40" cy="108" r="3.5" fill="#65DFFF"></circle>
+                <circle cx="135" cy="96" r="3.5" fill="#65DFFF"></circle>
+                <circle cx="230" cy="84" r="3.5" fill="#65DFFF"></circle>
+                <circle cx="325" cy="72" r="3.5" fill="#65DFFF"></circle>
+                <circle cx="420" cy="58" r="3.5" fill="#65DFFF"></circle>
+                <circle cx="515" cy="44" r="3.5" fill="#65DFFF"></circle>
+                <circle cx="600" cy="32" r="3.5" fill="#65DFFF"></circle>
+                <text x="30" y="150" fill="#AFC3DC" font-size="11" font-family="Reddit Mono, monospace">P1</text>
+                <text x="220" y="150" fill="#AFC3DC" font-size="11" font-family="Reddit Mono, monospace">P3</text>
+                <text x="410" y="150" fill="#AFC3DC" font-size="11" font-family="Reddit Mono, monospace">P5</text>
+                <text x="580" y="150" fill="#AFC3DC" font-size="11" font-family="Reddit Mono, monospace">Current</text>
+              </svg>
+              <div class="flex flex-wrap items-center gap-5 mt-2 pt-2 border-t border-dark-outline/20">
+                <span data-design-text-token="label-sm" class="inline-flex items-center gap-1.5 font-label text-label-sm text-dark-secondary">
+                  <span class="w-2.5 h-2.5 rounded-full bg-dark-secondary"></span>
+                  Total Registrations
+                </span>
+                <span data-design-text-token="label-sm" class="inline-flex items-center gap-1.5 font-label text-label-sm text-dark-on-surface-variant">
+                  <span class="w-2.5 h-2.5 rounded-full bg-dark-primary"></span>
+                  Verified Accounts
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Distribution by Portal (Donut Chart) -->
+          <div class="lg:col-span-4 p-5 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 space-y-4">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">User Distribution by Portal</h2>
+            <div class="flex items-center justify-center py-2">
+              <svg viewBox="0 0 140 140" class="w-36 h-36" role="img" aria-label="User distribution donut chart">
+                <circle cx="70" cy="70" r="50" fill="none" stroke="#082B5B" stroke-width="18"></circle>
+                <!-- Customers 70% -->
+                <circle cx="70" cy="70" r="50" fill="none" stroke="#0877D1" stroke-width="18" stroke-dasharray="220 314" transform="rotate(-90 70 70)"></circle>
+                <!-- Business Owners 19% -->
+                <circle cx="70" cy="70" r="50" fill="none" stroke="#19C8F2" stroke-width="18" stroke-dasharray="60 314" stroke-dashoffset="-220" transform="rotate(-90 70 70)"></circle>
+                <!-- Investors 11% -->
+                <circle cx="70" cy="70" r="50" fill="none" stroke="#65DFFF" stroke-width="18" stroke-dasharray="34 314" stroke-dashoffset="-280" transform="rotate(-90 70 70)"></circle>
+                <text x="70" y="68" text-anchor="middle" fill="#F4F8FF" font-size="16" font-weight="700" font-family="Hubot Sans, sans-serif">1,478</text>
+                <text x="70" y="84" text-anchor="middle" fill="#AFC3DC" font-size="10" font-family="Commissioner, sans-serif">Users</text>
+              </svg>
+            </div>
+            <div class="space-y-2">
+              <div class="flex justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Customers</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-on-surface">1,038 (70.2%)</span>
+              </div>
+              <div class="flex justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Business Owners</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-secondary">284 (19.2%)</span>
+              </div>
+              <div class="flex justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Investors &amp; Admins</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-tertiary">156 (10.6%)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BUSINESS & INVESTOR ANALYTICS -->
+        <section aria-label="Business and investor analytics" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+          <!-- Business Analytics (Bar Chart) -->
+          <div class="p-5 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Business Analytics</h2>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-secondary">246 Verified / 38 Pending</span>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Food &amp; Hospitality</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-secondary">84</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-dark-surface"><div class="h-full bg-dark-secondary rounded-full w-4/5"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Agro &amp; Cold Storage</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-secondary">68</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-dark-surface"><div class="h-full bg-dark-primary rounded-full w-2/3"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Retail &amp; Electronics</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-secondary">56</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-dark-surface"><div class="h-full bg-dark-tertiary rounded-full w-1/2"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Healthcare &amp; Diagnostics</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-secondary">42</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-dark-surface"><div class="h-full bg-dark-primary rounded-full w-2/5"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Professional &amp; Repair Services</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-secondary">34</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-dark-surface"><div class="h-full bg-dark-secondary rounded-full w-1/3"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Investor Analytics -->
+          <div class="p-5 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Investor Analytics</h2>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-secondary">126 Verified / 22 Pending</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-dark-surface border border-dark-outline/25">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">KYC Verified Rate</p>
+                <p data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-secondary tabular-nums mt-1">85.1%</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-dark-surface border border-dark-outline/25">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Applications Submitted</p>
+                <p data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface tabular-nums mt-1">94</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Investor Distribution by Type</h3>
+              <div class="flex items-center justify-between p-2.5 rounded-lg bg-dark-surface border border-dark-outline/25">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Individual Angel Investors</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-secondary">92 (62.2%)</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-lg bg-dark-surface border border-dark-outline/25">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Regional Syndicate Members</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-tertiary">35 (23.6%)</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-lg bg-dark-surface border border-dark-outline/25">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Family Offices &amp; Institutional</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-on-surface">21 (14.2%)</span>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- PLATFORM ENGAGEMENT (Area Chart) & OPERATIONAL ANALYTICS -->
+        <section aria-label="Platform engagement and operational analytics" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+          <!-- Platform Engagement Area Chart -->
+          <div class="lg:col-span-7 p-5 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Platform Engagement &amp; Customer Activity</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Daily active users (486), monthly active users (1,190), &amp; search volume (4,890)</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-secondary">18,420 Profile Views</span>
+            </div>
+
+            <div class="p-4 rounded-xl bg-dark-surface border border-dark-outline/25">
+              <svg viewBox="0 0 600 140" class="w-full h-36" role="img" aria-label="Platform engagement area chart">
+                <defs>
+                  <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#19C8F2" stop-opacity="0.35"></stop>
+                    <stop offset="100%" stop-color="#19C8F2" stop-opacity="0.02"></stop>
+                  </linearGradient>
+                </defs>
+                <line x1="20" y1="115" x2="580" y2="115" stroke="#1D4772" stroke-width="1"></line>
+                <polygon fill="url(#areaGrad)" points="30,115 30,88 120,76 210,82 300,56 390,62 480,44 570,38 570,115"></polygon>
+                <polyline fill="none" stroke="#19C8F2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="30,88 120,76 210,82 300,56 390,62 480,44 570,38"></polyline>
+                <text x="25" y="132" fill="#AFC3DC" font-size="11" font-family="Reddit Mono, monospace">12 Dec</text>
+                <text x="200" y="132" fill="#AFC3DC" font-size="11" font-family="Reddit Mono, monospace">14 Dec</text>
+                <text x="380" y="132" fill="#AFC3DC" font-size="11" font-family="Reddit Mono, monospace">16 Dec</text>
+                <text x="530" y="132" fill="#AFC3DC" font-size="11" font-family="Reddit Mono, monospace">18 Dec</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Operational Analytics -->
+          <div class="lg:col-span-5 p-5 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 space-y-4">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Operational Analytics</h2>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-dark-surface border border-dark-outline/25">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Avg Verification Time</p>
+                <p data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-secondary tabular-nums mt-1">14.2 hrs</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-dark-surface border border-dark-outline/25">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Pending Review Queue</p>
+                <p data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-tertiary tabular-nums mt-1">54</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-dark-surface border border-dark-outline/25">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Complaint SLA Met</p>
+                <p data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface tabular-nums mt-1">92.4%</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-dark-surface border border-dark-outline/25">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Docs Reviewed (MTD)</p>
+                <p data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface tabular-nums mt-1">412</p>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- GEOGRAPHIC ANALYTICS (State, District, City) -->
+        <section aria-label="Geographic analytics" class="p-5 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Geographic Analytics (Andhra Pradesh Focus)</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">State-wise user distribution, district-wise businesses, and city-wise customer activity</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">91.4% Andhra Pradesh</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-dark-surface border border-dark-outline/25 space-y-2.5">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">State-Wise Users</h3>
+              <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Andhra Pradesh</span><span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-secondary">1,351 (91.4%)</span></div>
+              <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Telangana</span><span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-on-surface">92 (6.2%)</span></div>
+              <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Other States</span><span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-on-surface">35 (2.4%)</span></div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-dark-surface border border-dark-outline/25 space-y-2.5">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">District-Wise Businesses</h3>
+              <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Visakhapatnam</span><span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-secondary">76</span></div>
+              <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Krishna / NTR</span><span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-secondary">64</span></div>
+              <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Guntur &amp; East Godavari</span><span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-secondary">98</span></div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-dark-surface border border-dark-outline/25 space-y-2.5">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">City-Wise Customer Activity</h3>
+              <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Visakhapatnam</span><span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-tertiary">318 active</span></div>
+              <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Vijayawada</span><span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-tertiary">274 active</span></div>
+              <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Tirupati &amp; Rajahmundry</span><span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-dark-tertiary">246 active</span></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var cadenceButtons = document.querySelectorAll('.cadence-btn');
+      var cadenceNote = document.getElementById('cadence-note');
+      var subtitle = document.getElementById('growth-chart-subtitle');
+      var poly = document.getElementById('growth-line-poly');
+
+      var cadencePoints = {
+        Daily: '40,108 135,96 230,84 325,72 420,58 515,44 600,32',
+        Weekly: '40,115 135,102 230,88 325,76 420,64 515,48 600,36',
+        Monthly: '40,120 135,108 230,94 325,80 420,62 515,46 600,28',
+        Yearly: '40,122 135,112 230,98 325,82 420,66 515,42 600,24'
+      };
+
+      cadenceButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-cadence');
+          cadenceButtons.forEach(function (b) {
+            b.className = 'cadence-btn px-3.5 py-1.5 rounded-lg bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+          });
+          btn.className = 'cadence-btn px-3.5 py-1.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+          cadenceNote.textContent = 'Showing ' + mode + ' aggregated metrics (Demo Data)';
+          subtitle.textContent = mode + ' user registrations & cumulative growth trend (Demo Data)';
+          if (cadencePoints[mode]) poly.setAttribute('points', cadencePoints[mode]);
+        });
+      });
+
+      document.getElementById('export-report-btn').addEventListener('click', function () {
+        document.getElementById('analytics-toast').hidden = false;
+      });
+      document.getElementById('dismiss-analytics-toast').addEventListener('click', function () {
+        document.getElementById('analytics-toast').hidden = true;
+      });
+
+      var mobileBtn = document.getElementById('mobile-sidebar-btn');
+      var mobileDrawer = document.getElementById('mobile-sidebar');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          var expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+          mobileBtn.setAttribute('aria-expanded', String(!expanded));
+          mobileDrawer.hidden = expanded;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

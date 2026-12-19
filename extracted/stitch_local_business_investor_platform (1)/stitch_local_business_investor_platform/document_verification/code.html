@@ -1,0 +1,1143 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Verification — LBI Admin Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ADMIN SIDEBAR (Desktop) -->
+    <aside aria-label="Admin navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-dark-surface-container-low border-r border-dark-outline/25">
+      <div class="h-20 px-5 flex items-center gap-3 border-b border-dark-outline/25">
+        <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+            <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI Admin</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary leading-none mt-1">Operations Console</span>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-3 space-y-1">
+        <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../admin-business-review/BusinessReview.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">store</span>
+          <span>Business Review</span>
+        </a>
+        <a href="../admin-investor-review/InvestorReview.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">account_balance_wallet</span>
+          <span>Investor Review</span>
+        </a>
+        <a href="#doc-verify-top" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">fact_check</span>
+          <span>Document Verification</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html#user-analytics" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">group</span>
+          <span>User Management</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html#security-overview" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">admin_panel_settings</span>
+          <span>Roles and Permissions</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html#complaints-overview" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">support_agent</span>
+          <span>Complaints and Support</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html#security-overview" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">shield</span>
+          <span>Security Monitoring</span>
+        </a>
+        <a href="#audit-log-section" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">history</span>
+          <span>Audit Logs</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html#user-analytics" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">monitoring</span>
+          <span>Platform Analytics</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="p-3 border-t border-dark-outline/25">
+        <button type="button" class="admin-logout-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-40 h-20 bg-dark-surface border-b border-dark-outline/25 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 lg:hidden min-w-0">
+          <button id="mobile-sidebar-btn" type="button" aria-label="Toggle admin sidebar" aria-expanded="false" class="w-10 h-10 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface truncate">LBI Admin</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2 text-dark-on-surface-variant">
+          <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-sm" class="font-label text-label-sm hover:text-dark-on-surface">Admin</a>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Document Verification</span>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <span data-design-text-token="label-sm" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/30 font-label text-label-sm text-dark-secondary">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
+            Authorized Document Officer
+          </span>
+          <div class="w-9 h-9 rounded-full bg-dark-primary border border-dark-secondary/60 text-dark-on-primary flex items-center justify-center font-headline text-label-sm">AR</div>
+          <div class="hidden sm:block">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface leading-none">Ananya Rao</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Senior Compliance Officer</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- MOBILE SIDEBAR DRAWER -->
+      <div id="mobile-sidebar" hidden class="lg:hidden border-b border-dark-outline/25 bg-dark-surface-container-low px-4 py-4 space-y-1.5">
+        <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Dashboard</a>
+        <a href="../admin-business-review/BusinessReview.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Business Review</a>
+        <a href="../admin-investor-review/InvestorReview.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Investor Review</a>
+        <a href="#doc-verify-top" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg">Document Verification</a>
+        <a href="#audit-log-section" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Audit Logs</a>
+      </div>
+
+      <main id="doc-verify-top" class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
+
+        <!-- PAGE HEADER -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface text-balance">Document Verification</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty mt-1">
+              Review uploaded documents and manage verification requests.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <span data-design-text-token="label-sm" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-dark-surface-container-low border border-dark-outline/30 font-mono text-label-sm text-dark-secondary">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">shield_lock</span>
+              Restricted Vault Access
+            </span>
+            <span data-design-text-token="label-sm" class="px-3 py-1 rounded-lg bg-dark-surface-container-low border border-dark-outline/30 font-mono text-label-sm text-dark-on-surface-variant tabular-nums">
+              Synced: 18 Dec 2026
+            </span>
+          </div>
+        </div>
+
+        <!-- SUMMARY CARDS (5 KPIs) -->
+        <section aria-label="Document verification summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col justify-between gap-1.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total Documents</span>
+            <p id="kpi-total" data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-on-surface tabular-nums">312</p>
+          </div>
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col justify-between gap-1.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Pending Review</span>
+            <p id="kpi-pending" data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-secondary tabular-nums">41</p>
+          </div>
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col justify-between gap-1.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Verified Documents</span>
+            <p id="kpi-verified" data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-on-surface tabular-nums">243</p>
+          </div>
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col justify-between gap-1.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Rejected Documents</span>
+            <p id="kpi-rejected" data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-on-surface tabular-nums">19</p>
+          </div>
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col justify-between gap-1.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Expired Documents</span>
+            <p id="kpi-expired" data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-tertiary tabular-nums">9</p>
+          </div>
+        </section>
+
+        <!-- FILTERS & SEARCH -->
+        <section aria-label="Filter uploaded documents" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3 items-end">
+            <div>
+              <label for="f-search" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Search Documents</label>
+              <input id="f-search" type="search" placeholder="DOC ID, name, account..." class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            </div>
+            <div>
+              <label for="f-doctype" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Document Type</label>
+              <select id="f-doctype" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <option value>All Document Types</option>
+                <option value="Certificate of Incorporation">Certificate of Incorporation</option>
+                <option value="GST Registration">GST Registration</option>
+                <option value="Bank Statement">Bank Statement</option>
+                <option value="SEBI Registration">SEBI Registration</option>
+                <option value="PAN Card">PAN Card</option>
+                <option value="Trade License">Trade License</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-usertype" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Business / Investor</label>
+              <select id="f-usertype" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <option value>All Accounts</option>
+                <option value="Business">Business</option>
+                <option value="Investor">Investor</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-date" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Upload Date</label>
+              <input id="f-date" type="date" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-mono text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            </div>
+            <div>
+              <label for="f-status" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Verification Status</label>
+              <select id="f-status" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <option value>All Statuses</option>
+                <option value="Pending Review">Pending Review</option>
+                <option value="Verified">Verified</option>
+                <option value="Re-upload Requested">Re-upload Requested</option>
+                <option value="Flagged">Flagged</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Expired">Expired</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-reviewer" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Assigned Reviewer</label>
+              <select id="f-reviewer" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <option value>All Reviewers</option>
+                <option value="Ananya Rao">Ananya Rao</option>
+                <option value="Karthik Varma">Karthik Varma</option>
+                <option value="Meera Nair">Meera Nair</option>
+              </select>
+            </div>
+            <div>
+              <button id="btn-clear-filters" type="button" class="w-full px-3.5 py-2 rounded-lg border border-dark-outline/35 bg-dark-surface text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span data-design-text-token="label-lg">Clear Filters</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- DOCUMENT TABLE -->
+        <section aria-label="Document verification queue" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 overflow-hidden">
+          <div class="px-5 py-4 border-b border-dark-outline/25 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Submitted Documents Queue</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">Select a document to open the restricted preview workspace and record a compliance decision.</p>
+            </div>
+            <span id="table-count" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums">Showing 4 of 6 records</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-dark-outline/25 bg-dark-surface-container/60">
+                  <th scope="col" data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap">Document ID</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap">Document Name</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap">Related User / Business</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap">Document Type</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap">Upload Date</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap">Expiry Date</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap">Verification Status</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap">Reviewer</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="docs-tbody" class="divide-y divide-dark-outline/20">
+                <!-- Populated by script -->
+              </tbody>
+            </table>
+          </div>
+
+          <div id="table-empty" hidden class="p-8 text-center">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">No documents match your active filter criteria.</p>
+          </div>
+
+          <!-- Pagination -->
+          <div class="px-5 py-3.5 border-t border-dark-outline/25 flex flex-wrap items-center justify-between gap-3 bg-dark-surface-container/30">
+            <span id="page-info" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums">Page 1 of 2</span>
+            <div class="flex items-center gap-2">
+              <button id="btn-prev-page" type="button" class="px-3 py-1.5 rounded-lg border border-dark-outline/30 bg-dark-surface text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                Previous
+              </button>
+              <button id="btn-next-page" type="button" class="px-3 py-1.5 rounded-lg border border-dark-outline/30 bg-dark-surface text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                Next
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- DOCUMENT PREVIEW WORKSPACE (Two-column layout) -->
+        <section id="preview-workspace" aria-label="Document preview and review workspace" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-5 sm:p-6 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-dark-outline/25">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 id="ws-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">GST Registration &amp; Trade License</h2>
+                <span id="ws-status-badge" data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">Pending Review</span>
+              </div>
+              <p id="ws-meta" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums">DOC-2026-4418 • Godavari Agro Mills Pvt Ltd (Business)</p>
+            </div>
+            <span id="ws-reviewer" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">Assigned: Ananya Rao</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- LEFT SIDE: Document Preview Area, Zoom, Page Nav, Permitted Download -->
+            <div class="lg:col-span-7 flex flex-col gap-4">
+              <div class="p-3 rounded-lg bg-dark-surface-container border border-dark-outline/25 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-1.5">
+                  <button id="btn-zoom-out" type="button" aria-label="Zoom out" class="w-8 h-8 rounded border border-dark-outline/30 bg-dark-surface text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container-low focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_out</span>
+                  </button>
+                  <span id="zoom-label" data-design-text-token="label-sm" class="px-2 font-mono text-label-sm text-dark-on-surface tabular-nums">100%</span>
+                  <button id="btn-zoom-in" type="button" aria-label="Zoom in" class="w-8 h-8 rounded border border-dark-outline/30 bg-dark-surface text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container-low focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                  <button id="btn-doc-prev" type="button" aria-label="Previous page" class="w-8 h-8 rounded border border-dark-outline/30 bg-dark-surface text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container-low focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+                  </button>
+                  <span id="doc-page-label" data-design-text-token="label-sm" class="px-2 font-mono text-label-sm text-dark-on-surface-variant tabular-nums">Page 1 of 2</span>
+                  <button id="btn-doc-next" type="button" aria-label="Next page" class="w-8 h-8 rounded border border-dark-outline/30 bg-dark-surface text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container-low focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+                  </button>
+                </div>
+
+                <button id="btn-doc-download" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-dark-outline/35 bg-dark-surface text-dark-secondary font-label text-label-sm hover:bg-dark-surface-container-low focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                  <span id="download-label" data-design-text-token="label-sm">Authorized Download</span>
+                </button>
+              </div>
+
+              <!-- Document Preview Canvas -->
+              <div class="p-5 sm:p-6 rounded-lg bg-dark-surface border border-dark-outline/30 min-h-96 flex flex-col justify-between gap-6">
+                <div id="preview-sheet" class="p-6 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 space-y-5 transition-transform origin-top">
+                  <div class="flex items-start justify-between gap-4 pb-4 border-b border-dark-outline/25">
+                    <div>
+                      <p data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-secondary">RESTRICTED COMPLIANCE PREVIEW</p>
+                      <h3 id="sheet-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface mt-1">GST Registration Certificate</h3>
+                      <p id="sheet-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Form GST REG-06 • State Jurisdiction: Andhra Pradesh</p>
+                    </div>
+                    <span id="sheet-page-tag" data-design-text-token="label-sm" class="px-2.5 py-1 rounded bg-dark-surface border border-dark-outline/30 font-mono text-label-sm text-dark-on-surface-variant tabular-nums">Page 1 / 2</span>
+                  </div>
+
+                  <div id="sheet-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Populated by script -->
+                  </div>
+
+                  <div class="p-3.5 rounded bg-dark-surface border border-dark-outline/25 flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-[18px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">info</span>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                      Visual inspection does not establish authenticity. Confirm registration number and signatory details against the official registry before verifying.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Document Status Timeline & Review History -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-lg bg-dark-surface-container border border-dark-outline/25 space-y-3">
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Document Status Timeline</h3>
+                  <ul id="ws-timeline" class="space-y-2.5">
+                    <!-- Populated by script -->
+                  </ul>
+                </div>
+
+                <div class="p-4 rounded-lg bg-dark-surface-container border border-dark-outline/25 space-y-3">
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Review History</h3>
+                  <ul id="ws-history" class="space-y-2.5">
+                    <!-- Populated by script -->
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT SIDE: Document Info, Checklist, Actions, Rejection Workflow, Audit Log -->
+            <div class="lg:col-span-5 space-y-5">
+
+              <!-- Document Information -->
+              <div class="p-5 rounded-lg bg-dark-surface-container border border-dark-outline/25 space-y-3.5">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Document Information</h3>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Related Account</p>
+                    <p id="ws-account" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface mt-0.5">Godavari Agro Mills Pvt Ltd</p>
+                  </div>
+                  <div>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Account Type</p>
+                    <p id="ws-usertype" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface mt-0.5">Business</p>
+                  </div>
+                  <div>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Document Type</p>
+                    <p id="ws-doctype" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface mt-0.5">GST Registration</p>
+                  </div>
+                  <div>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Upload &amp; Expiry</p>
+                    <p id="ws-dates" data-design-text-token="body-sm" class="font-mono text-body-sm text-dark-on-surface mt-0.5 tabular-nums">18 Dec 2026 • No Expiry</p>
+                  </div>
+                </div>
+                <div class="pt-2 border-t border-dark-outline/20">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Verification Requirements</p>
+                  <p id="ws-requirements" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface text-pretty mt-0.5">
+                    GSTIN must match registered entity legal name and active Andhra Pradesh trade address.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Review Checklist & Actions -->
+              <div class="p-5 rounded-lg bg-dark-surface-container border border-dark-outline/25 space-y-4">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Review Checklist &amp; Decision</h3>
+
+                <div class="space-y-2">
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input id="chk-registry" type="checkbox" class="rounded bg-dark-surface border-dark-outline/40 text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Cross-checked against official registry</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input id="chk-legible" type="checkbox" class="rounded bg-dark-surface border-dark-outline/40 text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">All pages legible and uncropped</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input id="chk-validity" type="checkbox" class="rounded bg-dark-surface border-dark-outline/40 text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Validity &amp; entity match confirmed</span>
+                  </label>
+                </div>
+
+                <div>
+                  <label for="ws-remarks" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Admin Remarks</label>
+                  <textarea id="ws-remarks" rows="2" placeholder="Add compliance verification remarks..." class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary"></textarea>
+                  <p id="ws-error" hidden data-design-text-token="label-sm" class="mt-1.5 inline-block px-2.5 py-0.5 rounded bg-error text-on-error font-label text-label-sm"></p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button id="btn-verify-doc" type="button" class="px-3.5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="label-lg">Mark as Verified</span>
+                  </button>
+                  <button id="btn-reupload-doc" type="button" class="px-3.5 py-2.5 rounded-lg border border-dark-outline/35 bg-dark-surface text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container-low focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="label-lg">Request Re-upload</span>
+                  </button>
+                  <button id="btn-flag-doc" type="button" class="px-3.5 py-2.5 rounded-lg border border-dark-outline/35 bg-dark-surface text-dark-secondary font-label text-label-lg hover:bg-dark-surface-container-low focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="label-lg">Flag for Review</span>
+                  </button>
+                  <button id="btn-open-reject" type="button" class="px-3.5 py-2.5 rounded-lg bg-error text-on-error font-label text-label-lg hover:bg-error/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="label-lg">Reject Document</span>
+                  </button>
+                </div>
+
+                <!-- REJECTION WORKFLOW PANEL -->
+                <div id="reject-workflow-panel" hidden class="p-4 rounded-lg bg-dark-surface border border-error/50 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Confirm Document Rejection</h4>
+                    <button id="btn-cancel-reject" type="button" class="font-label text-label-sm text-dark-secondary hover:underline focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded px-1">Cancel</button>
+                  </div>
+                  <div>
+                    <label for="rej-reason" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Rejection Reason</label>
+                    <select id="rej-reason" class="w-full rounded-lg bg-dark-surface-container-low border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                      <option value>Select rejection reason...</option>
+                      <option value="Entity or Name Mismatch">Entity or Name Mismatch</option>
+                      <option value="Illegible or Cropped Scan">Illegible or Cropped Scan</option>
+                      <option value="Expired Document">Expired Document</option>
+                      <option value="Missing Authorized Seal">Missing Authorized Seal</option>
+                      <option value="Unverified Registry Number">Unverified Registry Number</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="rej-explanation" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Explanation for Applicant</label>
+                    <textarea id="rej-explanation" rows="2" placeholder="Explain what must be corrected..." class="w-full rounded-lg bg-dark-surface-container-low border border-dark-outline/30 text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary"></textarea>
+                  </div>
+                  <p id="rej-error" hidden data-design-text-token="label-sm" class="inline-block px-2.5 py-0.5 rounded bg-error text-on-error font-label text-label-sm"></p>
+                  <button id="btn-confirm-reject" type="button" class="w-full px-4 py-2 rounded-lg bg-error text-on-error font-label text-label-lg hover:bg-error/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="label-lg">Confirm Decision</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Audit Log -->
+              <div id="audit-log-section" class="p-5 rounded-lg bg-dark-surface-container border border-dark-outline/25 space-y-3">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Audit Log</h3>
+                <ul id="audit-trail-list" class="space-y-2">
+                  <li class="p-2.5 rounded bg-dark-surface border border-dark-outline/20">
+                    <p data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-secondary">18 Dec 2026 • System</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-0.5 text-pretty">DOC-2026-4418 opened in restricted preview by Ananya Rao.</p>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- STATUS TOAST -->
+  <div id="admin-toast" hidden role="status" class="fixed bottom-5 right-5 z-50 max-w-sm rounded-lg bg-dark-surface-container border border-dark-secondary/60 px-4 py-3 shadow-lg">
+    <p id="admin-toast-text" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface"></p>
+  </div>
+
+  <script>
+    (function () {
+      const documents = [
+        {
+          id: "DOC-2026-4418",
+          name: "GST Registration & Trade License",
+          account: "Godavari Agro Mills Pvt Ltd",
+          userType: "Business",
+          docType: "GST Registration",
+          uploadDate: "2026-12-18",
+          uploadLabel: "18 Dec 2026",
+          expiryLabel: "No Expiry",
+          status: "Pending Review",
+          reviewer: "Ananya Rao",
+          downloadPermitted: true,
+          requirements: "GSTIN must match registered entity legal name and active Andhra Pradesh trade address.",
+          pages: [
+            {
+              heading: "GST Registration Certificate",
+              sub: "Form GST REG-06 \u2022 State Jurisdiction: Andhra Pradesh",
+              fields: [
+                { label: "Legal Name", value: "Godavari Agro Mills Pvt Ltd" },
+                { label: "Masked GSTIN", value: "37AAACG\u2022\u2022\u2022\u20221Z5" },
+                { label: "Principal Place", value: "Plot 14, Industrial Estate, Kakinada, AP" },
+                { label: "Registry Status", value: "Active (Cross-check pending)" }
+              ]
+            },
+            {
+              heading: "Municipal Trade License",
+              sub: "Kakinada Municipal Corporation \u2022 Commercial Agro Unit",
+              fields: [
+                { label: "License Holder", value: "Venkateswara Rao M." },
+                { label: "Masked License ID", value: "KMC-TL-\u2022\u2022\u2022\u202284" },
+                { label: "Premises Zone", value: "East Godavari Industrial Zone" },
+                { label: "Assessment Year", value: "2026\u20132027" }
+              ]
+            }
+          ],
+          timeline: [
+            { label: "Uploaded by Business Owner", date: "18 Dec 2026" },
+            { label: "Queued for Compliance Review", date: "18 Dec 2026" }
+          ],
+          history: [
+            { decision: "Assigned to Ananya Rao", date: "18 Dec 2026", remarks: "Awaiting GSTIN registry cross-check." }
+          ]
+        },
+        {
+          id: "DOC-2026-4412",
+          name: "6-Month Bank Statement",
+          account: "Raghavendra Naidu",
+          userType: "Investor",
+          docType: "Bank Statement",
+          uploadDate: "2026-12-18",
+          uploadLabel: "18 Dec 2026",
+          expiryLabel: "18 Mar 2027",
+          status: "Pending Review",
+          reviewer: "Ananya Rao",
+          downloadPermitted: false,
+          requirements: "Confirm account holder name matches PAN record and statement covers June\u2013December 2026.",
+          pages: [
+            {
+              heading: "Bank Account Statement Summary",
+              sub: "HDFC Bank Visakhapatnam \u2022 PII-Minimized View",
+              fields: [
+                { label: "Account Holder", value: "Raghavendra Naidu" },
+                { label: "Masked Account", value: "XXXX XXXX 4910" },
+                { label: "Statement Period", value: "01 Jun 2026 \u2013 15 Dec 2026" },
+                { label: "Download Policy", value: "Restricted (View-only)" }
+              ]
+            },
+            {
+              heading: "Statement Verification Checksum",
+              sub: "Automated Integrity Metadata",
+              fields: [
+                { label: "PDF Signature", value: "Bank Digital Sign Present" },
+                { label: "Pages Detected", value: "2 Summary Views" }
+              ]
+            }
+          ],
+          timeline: [
+            { label: "Uploaded by Investor", date: "18 Dec 2026" },
+            { label: "Checksum Verified", date: "18 Dec 2026" }
+          ],
+          history: [
+            { decision: "Queued for Tier-2 Check", date: "18 Dec 2026", remarks: "Download restricted per privacy policy." }
+          ]
+        },
+        {
+          id: "DOC-2026-4405",
+          name: "SEBI AIF Registration Certificate",
+          account: "Coastal Angels Syndicate",
+          userType: "Investor",
+          docType: "SEBI Registration",
+          uploadDate: "2026-12-14",
+          uploadLabel: "14 Dec 2026",
+          expiryLabel: "31 Dec 2028",
+          status: "Flagged",
+          reviewer: "Meera Nair",
+          downloadPermitted: true,
+          requirements: "Verify AIF Category-I registration number against SEBI intermediary directory.",
+          pages: [
+            {
+              heading: "SEBI AIF Certificate",
+              sub: "Category-I Angel Fund \u2022 Kakinada, AP",
+              fields: [
+                { label: "Entity Name", value: "Coastal Angels Syndicate" },
+                { label: "Masked Reg No.", value: "IN/AIF1/\u2022\u2022\u2022\u2022" },
+                { label: "Valid Until", value: "31 Dec 2028" },
+                { label: "Flag Note", value: "Pending SEBI directory sync" }
+              ]
+            }
+          ],
+          timeline: [
+            { label: "Uploaded by Syndicate", date: "14 Dec 2026" },
+            { label: "Flagged for Secondary Check", date: "15 Dec 2026" }
+          ],
+          history: [
+            { decision: "Flagged for Review", date: "15 Dec 2026", remarks: "Awaiting SEBI registry confirmation." }
+          ]
+        },
+        {
+          id: "DOC-2026-4398",
+          name: "Certificate of Incorporation",
+          account: "Godavari Coastal Kitchen",
+          userType: "Business",
+          docType: "Certificate of Incorporation",
+          uploadDate: "2026-12-15",
+          uploadLabel: "15 Dec 2026",
+          expiryLabel: "No Expiry",
+          status: "Verified",
+          reviewer: "Karthik Varma",
+          downloadPermitted: true,
+          requirements: "CIN verified against MCA master data.",
+          pages: [
+            {
+              heading: "Certificate of Incorporation",
+              sub: "Ministry of Corporate Affairs \u2022 RoC Vijayawada",
+              fields: [
+                { label: "Company Name", value: "Godavari Coastal Kitchen Pvt Ltd" },
+                { label: "Masked CIN", value: "U55101AP\u2022\u2022\u2022\u2022PTC" },
+                { label: "MCA Status", value: "Active & Verified" },
+                { label: "Verified By", value: "Karthik Varma" }
+              ]
+            }
+          ],
+          timeline: [
+            { label: "Uploaded by Business", date: "15 Dec 2026" },
+            { label: "Verified against MCA", date: "16 Dec 2026" }
+          ],
+          history: [
+            { decision: "Marked as Verified", date: "16 Dec 2026", remarks: "MCA master data matched." }
+          ]
+        },
+        {
+          id: "DOC-2026-4382",
+          name: "Cold Storage FSSAI License",
+          account: "Amaravati Cold Storage",
+          userType: "Business",
+          docType: "Trade License",
+          uploadDate: "2026-12-11",
+          uploadLabel: "11 Dec 2026",
+          expiryLabel: "01 Dec 2026",
+          status: "Expired",
+          reviewer: "Karthik Varma",
+          downloadPermitted: false,
+          requirements: "Valid FSSAI & cold-chain storage license required.",
+          pages: [
+            {
+              heading: "FSSAI Storage License",
+              sub: "Guntur District Food Safety Authority",
+              fields: [
+                { label: "Business Name", value: "Amaravati Cold Storage" },
+                { label: "Expiry Date", value: "01 Dec 2026 (Expired)" }
+              ]
+            }
+          ],
+          timeline: [
+            { label: "Uploaded by Business", date: "11 Dec 2026" },
+            { label: "Marked Expired", date: "12 Dec 2026" }
+          ],
+          history: [
+            { decision: "Marked Expired", date: "12 Dec 2026", remarks: "Renewal certificate requested." }
+          ]
+        },
+        {
+          id: "DOC-2026-4375",
+          name: "PAN Card Verification",
+          account: "Venkatrao Deshmukh",
+          userType: "Investor",
+          docType: "PAN Card",
+          uploadDate: "2026-12-10",
+          uploadLabel: "10 Dec 2026",
+          expiryLabel: "No Expiry",
+          status: "Rejected",
+          reviewer: "Karthik Varma",
+          downloadPermitted: false,
+          requirements: "PAN holder name must match bank account.",
+          pages: [
+            {
+              heading: "PAN Verification Summary",
+              sub: "NSDL Cross-Check Result",
+              fields: [
+                { label: "Applicant", value: "Venkatrao Deshmukh" },
+                { label: "Masked PAN", value: "\u2022\u2022\u2022\u2022\u20221190M" }
+              ]
+            }
+          ],
+          timeline: [
+            { label: "Uploaded by Investor", date: "10 Dec 2026" },
+            { label: "Rejected (Name Mismatch)", date: "11 Dec 2026" }
+          ],
+          history: [
+            { decision: "Rejected Document", date: "11 Dec 2026", remarks: "Entity or Name Mismatch against bank record." }
+          ]
+        }
+      ];
+
+      let selectedDocId = documents[0].id;
+      let currentPage = 1;
+      const pageSize = 4;
+      let zoomPct = 100;
+      let docPageIndex = 0;
+
+      const tbody = document.getElementById("docs-tbody");
+      const tableCount = document.getElementById("table-count");
+      const tableEmpty = document.getElementById("table-empty");
+      const pageInfo = document.getElementById("page-info");
+      const btnPrevPage = document.getElementById("btn-prev-page");
+      const btnNextPage = document.getElementById("btn-next-page");
+
+      const fSearch = document.getElementById("f-search");
+      const fDocType = document.getElementById("f-doctype");
+      const fUserType = document.getElementById("f-usertype");
+      const fDate = document.getElementById("f-date");
+      const fStatus = document.getElementById("f-status");
+      const fReviewer = document.getElementById("f-reviewer");
+
+      function badgeClass(status) {
+        if (status === "Verified") return "bg-success text-on-success";
+        if (status === "Rejected" || status === "Expired") return "bg-error text-on-error";
+        return "bg-warning text-on-warning";
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("admin-toast");
+        document.getElementById("admin-toast-text").textContent = msg;
+        t.hidden = false;
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => { t.hidden = true; }, 3200);
+      }
+
+      function addAuditLog(actor, message) {
+        const list = document.getElementById("audit-trail-list");
+        const li = document.createElement("li");
+        li.className = "p-2.5 rounded bg-dark-surface border border-dark-outline/20";
+        li.innerHTML = `<p data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-secondary">18 Dec 2026 &bull; ${actor}</p>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-0.5 text-pretty">${message}</p>`;
+        list.prepend(li);
+      }
+
+      function getFiltered() {
+        const q = fSearch.value.trim().toLowerCase();
+        const dt = fDocType.value;
+        const ut = fUserType.value;
+        const d = fDate.value;
+        const s = fStatus.value;
+        const r = fReviewer.value;
+
+        return documents.filter((doc) => {
+          if (q && !doc.id.toLowerCase().includes(q) && !doc.name.toLowerCase().includes(q) && !doc.account.toLowerCase().includes(q)) return false;
+          if (dt && doc.docType !== dt) return false;
+          if (ut && doc.userType !== ut) return false;
+          if (d && doc.uploadDate !== d) return false;
+          if (s && doc.status !== s) return false;
+          if (r && doc.reviewer !== r) return false;
+          return true;
+        });
+      }
+
+      function renderTable() {
+        const filtered = getFiltered();
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const start = (currentPage - 1) * pageSize;
+        const pageItems = filtered.slice(start, start + pageSize);
+
+        tbody.innerHTML = "";
+        tableCount.textContent = `Showing ${pageItems.length} of ${filtered.length} records`;
+        pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+        btnPrevPage.disabled = currentPage <= 1;
+        btnNextPage.disabled = currentPage >= totalPages;
+        tableEmpty.hidden = filtered.length > 0;
+
+        pageItems.forEach((doc) => {
+          const isSelected = doc.id === selectedDocId;
+          const tr = document.createElement("tr");
+          tr.className = isSelected ? "bg-dark-surface-container/80" : "hover:bg-dark-surface-container/40";
+          tr.innerHTML = `
+            <td class="px-4 py-3.5 font-mono text-body-sm text-dark-secondary whitespace-nowrap tabular-nums">${doc.id}</td>
+            <td class="px-4 py-3.5 font-label text-label-lg text-dark-on-surface whitespace-nowrap">${doc.name}</td>
+            <td class="px-4 py-3.5 font-body text-body-sm text-dark-on-surface whitespace-nowrap">${doc.account}</td>
+            <td class="px-4 py-3.5 font-body text-body-sm text-dark-on-surface-variant whitespace-nowrap">${doc.docType}</td>
+            <td class="px-4 py-3.5 font-mono text-body-sm text-dark-on-surface-variant whitespace-nowrap tabular-nums">${doc.uploadLabel}</td>
+            <td class="px-4 py-3.5 font-mono text-body-sm text-dark-on-surface-variant whitespace-nowrap tabular-nums">${doc.expiryLabel}</td>
+            <td class="px-4 py-3.5 whitespace-nowrap">
+              <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full font-label text-label-sm ${badgeClass(doc.status)}">${doc.status}</span>
+            </td>
+            <td class="px-4 py-3.5 font-body text-body-sm text-dark-on-surface-variant whitespace-nowrap">${doc.reviewer}</td>
+            <td class="px-4 py-3.5 whitespace-nowrap text-right">
+              <button type="button" class="review-doc-btn px-2.5 py-1 rounded border border-dark-outline/35 bg-dark-surface text-dark-on-surface font-label text-label-sm hover:bg-dark-primary hover:text-dark-on-primary focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                Inspect
+              </button>
+            </td>
+          `;
+          tr.querySelector(".review-doc-btn").addEventListener("click", () => {
+            selectedDocId = doc.id;
+            docPageIndex = 0;
+            zoomPct = 100;
+            document.getElementById("reject-workflow-panel").hidden = true;
+            renderTable();
+            renderWorkspace(doc);
+            document.getElementById("preview-workspace").scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderWorkspace(doc) {
+        document.getElementById("ws-title").textContent = doc.name;
+        const badge = document.getElementById("ws-status-badge");
+        badge.textContent = doc.status;
+        badge.className = "px-2.5 py-0.5 rounded-full font-label text-label-sm " + badgeClass(doc.status);
+
+        document.getElementById("ws-meta").textContent = `${doc.id} \u2022 ${doc.account} (${doc.userType})`;
+        document.getElementById("ws-reviewer").textContent = `Assigned: ${doc.reviewer}`;
+
+        document.getElementById("ws-account").textContent = doc.account;
+        document.getElementById("ws-usertype").textContent = doc.userType;
+        document.getElementById("ws-doctype").textContent = doc.docType;
+        document.getElementById("ws-dates").textContent = `${doc.uploadLabel} \u2022 ${doc.expiryLabel}`;
+        document.getElementById("ws-requirements").textContent = doc.requirements;
+
+        const dlBtn = document.getElementById("btn-doc-download");
+        const dlLabel = document.getElementById("download-label");
+        if (doc.downloadPermitted) {
+          dlBtn.disabled = false;
+          dlBtn.classList.remove("opacity-40", "cursor-not-allowed");
+          dlLabel.textContent = "Authorized Download";
+        } else {
+          dlBtn.disabled = true;
+          dlBtn.classList.add("opacity-40", "cursor-not-allowed");
+          dlLabel.textContent = "Download Restricted";
+        }
+
+        renderPreviewPage(doc);
+
+        const tlEl = document.getElementById("ws-timeline");
+        tlEl.innerHTML = "";
+        doc.timeline.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "flex items-center justify-between gap-2 p-2.5 rounded bg-dark-surface border border-dark-outline/20";
+          li.innerHTML = `<span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">${item.label}</span>
+                          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-secondary tabular-nums shrink-0">${item.date}</span>`;
+          tlEl.appendChild(li);
+        });
+
+        const histEl = document.getElementById("ws-history");
+        histEl.innerHTML = "";
+        doc.history.forEach((h) => {
+          const li = document.createElement("li");
+          li.className = "p-2.5 rounded bg-dark-surface border border-dark-outline/20 space-y-0.5";
+          li.innerHTML = `<div class="flex items-center justify-between gap-2">
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">${h.decision}</span>
+                            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-secondary tabular-nums">${h.date}</span>
+                          </div>
+                          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">${h.remarks}</p>`;
+          histEl.appendChild(li);
+        });
+      }
+
+      function renderPreviewPage(doc) {
+        const total = doc.pages.length;
+        if (docPageIndex >= total) docPageIndex = 0;
+        const page = doc.pages[docPageIndex];
+
+        document.getElementById("zoom-label").textContent = zoomPct + "%";
+        document.getElementById("preview-sheet").style.transform = `scale(${zoomPct / 100})`;
+        document.getElementById("doc-page-label").textContent = `Page ${docPageIndex + 1} of ${total}`;
+        document.getElementById("sheet-page-tag").textContent = `Page ${docPageIndex + 1} / ${total}`;
+        document.getElementById("sheet-heading").textContent = page.heading;
+        document.getElementById("sheet-sub").textContent = page.sub;
+
+        const fieldsEl = document.getElementById("sheet-fields");
+        fieldsEl.innerHTML = "";
+        page.fields.forEach((f) => {
+          const div = document.createElement("div");
+          div.className = "p-3 rounded bg-dark-surface border border-dark-outline/20";
+          div.innerHTML = `<p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">${f.label}</p>
+                           <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface mt-0.5">${f.value}</p>`;
+          fieldsEl.appendChild(div);
+        });
+      }
+
+      document.getElementById("btn-zoom-in").addEventListener("click", () => {
+        zoomPct = Math.min(115, zoomPct + 5);
+        const doc = documents.find((d) => d.id === selectedDocId);
+        if (doc) renderPreviewPage(doc);
+      });
+      document.getElementById("btn-zoom-out").addEventListener("click", () => {
+        zoomPct = Math.max(85, zoomPct - 5);
+        const doc = documents.find((d) => d.id === selectedDocId);
+        if (doc) renderPreviewPage(doc);
+      });
+      document.getElementById("btn-doc-prev").addEventListener("click", () => {
+        const doc = documents.find((d) => d.id === selectedDocId);
+        if (!doc) return;
+        docPageIndex = (docPageIndex - 1 + doc.pages.length) % doc.pages.length;
+        renderPreviewPage(doc);
+      });
+      document.getElementById("btn-doc-next").addEventListener("click", () => {
+        const doc = documents.find((d) => d.id === selectedDocId);
+        if (!doc) return;
+        docPageIndex = (docPageIndex + 1) % doc.pages.length;
+        renderPreviewPage(doc);
+      });
+
+      document.getElementById("btn-doc-download").addEventListener("click", () => {
+        const doc = documents.find((d) => d.id === selectedDocId);
+        if (!doc || !doc.downloadPermitted) return;
+        addAuditLog("Ananya Rao", `Authorized download logged for ${doc.id}.`);
+        showToast(`Authorized export logged for ${doc.id}.`);
+      });
+
+      function updateDocStatus(newStatus, decisionLabel, remarksText) {
+        const doc = documents.find((d) => d.id === selectedDocId);
+        if (!doc) return;
+        doc.status = newStatus;
+        doc.timeline.push({ label: decisionLabel, date: "18 Dec 2026" });
+        doc.history.unshift({ decision: decisionLabel, date: "18 Dec 2026", remarks: remarksText });
+        addAuditLog("Ananya Rao", `${decisionLabel} for ${doc.id} (${doc.account}).`);
+        renderTable();
+        renderWorkspace(doc);
+        showToast(`${doc.id}: ${decisionLabel}`);
+      }
+
+      document.getElementById("btn-verify-doc").addEventListener("click", () => {
+        const err = document.getElementById("ws-error");
+        err.hidden = true;
+        const checked = document.getElementById("chk-registry").checked && document.getElementById("chk-legible").checked && document.getElementById("chk-validity").checked;
+        if (!checked) {
+          err.textContent = "Complete all three review checklist items (including registry cross-check) before marking as verified.";
+          err.hidden = false;
+          return;
+        }
+        const remarks = document.getElementById("ws-remarks").value.trim() || "Verified against official registry.";
+        document.getElementById("ws-remarks").value = "";
+        updateDocStatus("Verified", "Marked as Verified", remarks);
+      });
+
+      document.getElementById("btn-reupload-doc").addEventListener("click", () => {
+        const err = document.getElementById("ws-error");
+        err.hidden = true;
+        const remarks = document.getElementById("ws-remarks").value.trim();
+        if (!remarks) {
+          err.textContent = "Enter admin remarks specifying what must be re-uploaded.";
+          err.hidden = false;
+          return;
+        }
+        document.getElementById("ws-remarks").value = "";
+        updateDocStatus("Re-upload Requested", "Requested Re-upload", remarks);
+      });
+
+      document.getElementById("btn-flag-doc").addEventListener("click", () => {
+        const err = document.getElementById("ws-error");
+        err.hidden = true;
+        const remarks = document.getElementById("ws-remarks").value.trim() || "Flagged for secondary compliance review.";
+        document.getElementById("ws-remarks").value = "";
+        updateDocStatus("Flagged", "Flagged for Further Review", remarks);
+      });
+
+      document.getElementById("btn-open-reject").addEventListener("click", () => {
+        document.getElementById("reject-workflow-panel").hidden = false;
+      });
+      document.getElementById("btn-cancel-reject").addEventListener("click", () => {
+        document.getElementById("reject-workflow-panel").hidden = true;
+      });
+      document.getElementById("btn-confirm-reject").addEventListener("click", () => {
+        const reason = document.getElementById("rej-reason").value;
+        const explanation = document.getElementById("rej-explanation").value.trim();
+        const rejErr = document.getElementById("rej-error");
+        rejErr.hidden = true;
+        if (!reason || !explanation) {
+          rejErr.textContent = "Select a rejection reason and provide an explanation.";
+          rejErr.hidden = false;
+          return;
+        }
+        document.getElementById("reject-workflow-panel").hidden = true;
+        document.getElementById("rej-reason").value = "";
+        document.getElementById("rej-explanation").value = "";
+        updateDocStatus("Rejected", `Rejected (${reason})`, explanation);
+      });
+
+      [fSearch, fDocType, fUserType, fDate, fStatus, fReviewer].forEach((el) => {
+        el.addEventListener("input", () => { currentPage = 1; renderTable(); });
+        el.addEventListener("change", () => { currentPage = 1; renderTable(); });
+      });
+
+      document.getElementById("btn-clear-filters").addEventListener("click", () => {
+        fSearch.value = "";
+        fDocType.value = "";
+        fUserType.value = "";
+        fDate.value = "";
+        fStatus.value = "";
+        fReviewer.value = "";
+        currentPage = 1;
+        renderTable();
+      });
+
+      btnPrevPage.addEventListener("click", () => {
+        if (currentPage > 1) { currentPage--; renderTable(); }
+      });
+      btnNextPage.addEventListener("click", () => {
+        const totalPages = Math.max(1, Math.ceil(getFiltered().length / pageSize));
+        if (currentPage < totalPages) { currentPage++; renderTable(); }
+      });
+
+      const mobBtn = document.getElementById("mobile-sidebar-btn");
+      const mobDrawer = document.getElementById("mobile-sidebar");
+      mobBtn.addEventListener("click", () => {
+        const isOpen = !mobDrawer.hidden;
+        mobDrawer.hidden = isOpen;
+        mobBtn.setAttribute("aria-expanded", String(!isOpen));
+      });
+
+      document.querySelectorAll(".admin-logout-btn").forEach((btn) => {
+        btn.addEventListener("click", () => showToast("Admin session locked safely."));
+      });
+
+      renderTable();
+      renderWorkspace(documents[0]);
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,793 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Review — LBI Admin Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ADMIN SIDEBAR (Desktop) -->
+    <aside aria-label="Admin navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-dark-surface-container-low border-r border-dark-outline/25">
+      <div class="h-20 px-5 flex items-center gap-3 border-b border-dark-outline/25">
+        <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+            <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI Admin</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary leading-none mt-1">Operations Console</span>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-3 space-y-1">
+        <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#review-top" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">store</span>
+          <span>Business Review</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html#investor-overview" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">account_balance_wallet</span>
+          <span>Investor Review</span>
+        </a>
+        <a href="#details-documents" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">fact_check</span>
+          <span>Document Verification</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html#user-analytics" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">group</span>
+          <span>User Management</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html#security-overview" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">admin_panel_settings</span>
+          <span>Roles and Permissions</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html#complaints-overview" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">support_agent</span>
+          <span>Complaints and Support</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html#security-overview" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">shield</span>
+          <span>Security Monitoring</span>
+        </a>
+        <a href="#audit-trail-card" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">history</span>
+          <span>Audit Logs</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html#user-analytics" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">monitoring</span>
+          <span>Platform Analytics</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="p-3 border-t border-dark-outline/25">
+        <button type="button" class="admin-logout-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-40 h-20 bg-dark-surface border-b border-dark-outline/25 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 lg:hidden min-w-0">
+          <button id="mobile-sidebar-btn" type="button" aria-label="Toggle admin sidebar" aria-expanded="false" class="w-10 h-10 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface truncate">LBI Admin</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2 text-dark-on-surface-variant">
+          <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-sm" class="font-label text-label-sm hover:text-dark-on-surface">Admin</a>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Business Review</span>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <span data-design-text-token="label-sm" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/30 font-label text-label-sm text-dark-secondary">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
+            Authorized Reviewer
+          </span>
+          <div class="w-9 h-9 rounded-full bg-dark-primary border border-dark-secondary/60 text-dark-on-primary flex items-center justify-center font-headline text-label-sm">AR</div>
+          <div class="hidden sm:block">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface leading-none">Ananya Rao</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Compliance Lead</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- MOBILE SIDEBAR DRAWER -->
+      <div id="mobile-sidebar" hidden class="lg:hidden border-b border-dark-outline/25 bg-dark-surface-container-low px-4 py-4 space-y-1.5">
+        <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Dashboard</a>
+        <a href="#review-top" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg">Business Review</a>
+        <a href="#details-documents" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Document Verification</a>
+        <a href="#audit-trail-card" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Audit Logs</a>
+      </div>
+
+      <main id="review-top" class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
+
+        <!-- PAGE HEADER -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Business Review</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty mt-1">
+              Review submitted business registrations and business profile information.
+            </p>
+          </div>
+          <span data-design-text-token="label-sm" class="self-start sm:self-auto px-3 py-1 rounded-lg bg-dark-surface-container-low border border-dark-outline/30 font-mono text-label-sm text-dark-on-surface-variant">
+            Records synced: 18 Dec 2026
+          </span>
+        </div>
+
+        <!-- TOP SUMMARY CARDS (5 KPIs) -->
+        <section aria-label="Business application summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 space-y-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total Applications</span>
+            <p id="kpi-total" data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-on-surface">64</p>
+          </div>
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 space-y-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Pending Review</span>
+            <p id="kpi-pending" data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-secondary">19</p>
+          </div>
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 space-y-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Approved Businesses</span>
+            <p id="kpi-approved" data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-on-surface">34</p>
+          </div>
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 space-y-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Rejected Applications</span>
+            <p id="kpi-rejected" data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-on-surface">5</p>
+          </div>
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 space-y-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Additional Info Required</span>
+            <p id="kpi-moreinfo" data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-tertiary">6</p>
+          </div>
+        </section>
+
+        <!-- FILTER BAR -->
+        <section aria-label="Filter business applications" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 items-end">
+            <div class="lg:col-span-2">
+              <label for="f-search" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Search Business Name</label>
+              <input id="f-search" type="search" placeholder="Search by name or ID..." class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            </div>
+            <div>
+              <label for="f-industry" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Industry</label>
+              <select id="f-industry" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <option value>All Industries</option>
+                <option value="Agriculture &amp; Agro">Agriculture &amp; Agro</option>
+                <option value="Restaurants &amp; Food">Restaurants &amp; Food</option>
+                <option value="Retail &amp; Supermarkets">Retail &amp; Supermarkets</option>
+                <option value="Healthcare">Healthcare</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-state" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">State</label>
+              <select id="f-state" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <option value>All States</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-city" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">City</label>
+              <select id="f-city" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <option value>All Cities</option>
+                <option value="Kakinada">Kakinada</option>
+                <option value="Vijayawada">Vijayawada</option>
+                <option value="Guntur">Guntur</option>
+                <option value="Tirupati">Tirupati</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-status" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Verification Status</label>
+              <select id="f-status" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <option value>All Statuses</option>
+                <option value="Pending Review">Pending Review</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Additional Info Required">Additional Info Required</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 hidden">
+                <label for="f-date" class="sr-only">Submission Date</label>
+                <input id="f-date" type="date">
+              </div>
+              <button id="clear-filters-btn" type="button" class="w-full px-3 py-2 rounded-lg border border-dark-outline/35 bg-dark-surface-container text-dark-on-surface font-label text-label-sm hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                Clear Filters
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- BUSINESS APPLICATION TABLE -->
+        <section aria-label="Submitted business applications" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 overflow-hidden">
+          <div class="px-5 py-4 border-b border-dark-outline/25 flex items-center justify-between gap-3">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Submitted Applications</h2>
+            <span id="table-count" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Showing 4 records</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-dark-surface-container border-b border-dark-outline/25">
+                <tr>
+                  <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant">Business ID</th>
+                  <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant">Business Name</th>
+                  <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant">Owner Name</th>
+                  <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant">Industry</th>
+                  <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant">Location</th>
+                  <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant">Submission Date</th>
+                  <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant">Verification Status</th>
+                  <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant">Assigned Reviewer</th>
+                  <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="applications-tbody" class="divide-y divide-dark-outline/20 bg-dark-surface">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- BUSINESS REVIEW DETAILS PANEL -->
+        <section id="review-details-panel" aria-label="Selected business review details" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/35 p-6 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-dark-outline/25">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 id="det-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Godavari Agro Mills Pvt Ltd</h2>
+                <span id="det-status-badge" data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">Pending Review</span>
+              </div>
+              <p id="det-id-line" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant mt-1">BIZ-2026-0418 • Submitted 18 Dec 2026</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">Reviewer: Ananya Rao</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left 7 Cols: Business Info, Owner Info, Documents -->
+            <div class="lg:col-span-7 space-y-6">
+              <!-- Business Information -->
+              <div class="p-5 rounded-lg bg-dark-surface-container border border-dark-outline/25 space-y-3">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Business Information</h3>
+                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-body-sm">
+                  <div>
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Industry</dt>
+                    <dd id="det-industry" data-design-text-token="body-sm" class="font-body text-dark-on-surface mt-0.5">Agriculture &amp; Agro</dd>
+                  </div>
+                  <div>
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Registration Date</dt>
+                    <dd id="det-regdate" data-design-text-token="body-sm" class="font-mono text-dark-on-surface mt-0.5">18 Dec 2026</dd>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Business Address</dt>
+                    <dd id="det-address" data-design-text-token="body-sm" class="font-body text-dark-on-surface mt-0.5">Plot 14, Industrial Estate, Kakinada, East Godavari, Andhra Pradesh 533003</dd>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Public Contact Information</dt>
+                    <dd id="det-contact" data-design-text-token="body-sm" class="font-body text-dark-on-surface mt-0.5">+91 884 239 1120 • compliance@godavariagro.in</dd>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Business Description</dt>
+                    <dd id="det-desc" data-design-text-token="body-sm" class="font-body text-dark-on-surface-variant text-pretty mt-0.5">
+                      Regional paddy milling, cold-pressed oil processing, and agricultural supply unit serving East Godavari farmers and wholesale buyers.
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <!-- Owner Information -->
+              <div class="p-5 rounded-lg bg-dark-surface-container border border-dark-outline/25 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Owner Information</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Authorized View Only</span>
+                </div>
+                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-body-sm">
+                  <div>
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Owner Name</dt>
+                    <dd id="det-owner" data-design-text-token="body-sm" class="font-body text-dark-on-surface mt-0.5">Venkateswara Rao M.</dd>
+                  </div>
+                  <div>
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Authorized Contact</dt>
+                    <dd id="det-owner-contact" data-design-text-token="body-sm" class="font-mono text-dark-on-surface mt-0.5">+91 98481 44210</dd>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Ownership Details</dt>
+                    <dd id="det-ownership" data-design-text-token="body-sm" class="font-body text-dark-on-surface-variant mt-0.5">Private Limited • Managing Director (68% equity) • Sensitive KYC IDs masked</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <!-- Business Documents -->
+              <div id="details-documents" class="p-5 rounded-lg bg-dark-surface-container border border-dark-outline/25 space-y-3">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Business Documents</h3>
+                <div class="space-y-2.5">
+                  <div class="p-3 rounded-lg bg-dark-surface border border-dark-outline/20 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p data-design-text-token="body-sm" class="font-headline text-body-sm text-dark-on-surface">Certificate of Incorporation</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Corporate Registration • Uploaded 18 Dec 2026</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">Verified</span>
+                      <button type="button" data-doc-name="Certificate of Incorporation" class="preview-doc-btn px-3 py-1 rounded bg-dark-surface-container text-dark-tertiary font-label text-label-sm hover:text-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary">Preview</button>
+                    </div>
+                  </div>
+                  <div class="p-3 rounded-lg bg-dark-surface border border-dark-outline/20 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p data-design-text-token="body-sm" class="font-headline text-body-sm text-dark-on-surface">GST Registration &amp; Trade License</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Tax &amp; Municipal • Uploaded 18 Dec 2026</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">Pending Check</span>
+                      <button type="button" data-doc-name="GST Registration &amp; Trade License" class="preview-doc-btn px-3 py-1 rounded bg-dark-surface-container text-dark-tertiary font-label text-label-sm hover:text-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary">Preview</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Verification Checklist, Review Decision, Audit Trail -->
+            <div class="lg:col-span-5 space-y-6">
+              <!-- Verification Checklist -->
+              <div class="p-5 rounded-lg bg-dark-surface-container border border-dark-outline/25 space-y-3">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Verification Checklist</h3>
+                <div class="space-y-2.5">
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input id="chk-details" type="checkbox" class="rounded bg-dark-surface border-dark-outline/50 text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Business details checked</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input id="chk-docs" type="checkbox" class="rounded bg-dark-surface border-dark-outline/50 text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Required documents received</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input id="chk-consistency" type="checkbox" class="rounded bg-dark-surface border-dark-outline/50 text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Information consistency checked</span>
+                  </label>
+                </div>
+                <div class="pt-2">
+                  <label for="review-notes" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Review Notes</label>
+                  <textarea id="review-notes" rows="2" placeholder="Internal compliance notes..." class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary"></textarea>
+                </div>
+              </div>
+
+              <!-- Review Decision -->
+              <div class="p-5 rounded-lg bg-dark-surface-container border border-dark-outline/25 space-y-4">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Review Decision</h3>
+                <div>
+                  <label for="admin-remarks" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Admin Remarks / Rejection Reason</label>
+                  <textarea id="admin-remarks" rows="2" placeholder="Required if rejecting or requesting additional information..." class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary"></textarea>
+                  <p id="decision-error" hidden data-design-text-token="label-sm" class="mt-1.5 inline-block px-2.5 py-0.5 rounded bg-error text-on-error font-label text-label-sm"></p>
+                </div>
+                <div class="flex flex-col gap-2.5">
+                  <button id="btn-approve-app" type="button" class="w-full px-4 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">Approve Application</button>
+                  <button id="btn-moreinfo-app" type="button" class="w-full px-4 py-2.5 rounded-lg border border-dark-outline/35 bg-dark-surface text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container-low focus:outline-none focus:ring-2 focus:ring-dark-secondary">Request Additional Information</button>
+                  <button id="btn-reject-app" type="button" class="w-full px-4 py-2.5 rounded-lg bg-error text-on-error font-label text-label-lg hover:bg-error/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">Reject Application</button>
+                </div>
+              </div>
+
+              <!-- Audit Trail -->
+              <div id="audit-trail-card" class="p-5 rounded-lg bg-dark-surface-container border border-dark-outline/25 space-y-3">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Audit Trail</h3>
+                <ul id="audit-trail-list" class="space-y-2 text-body-sm">
+                  <li class="p-2.5 rounded bg-dark-surface border border-dark-outline/20">
+                    <p data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-secondary">18 Dec 2026, 10:05 AM • System</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-0.5">Application BIZ-2026-0418 assigned to Ananya Rao.</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- DOCUMENT PREVIEW MODAL -->
+  <div id="doc-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-dark-surface/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="dm-title">
+    <div class="w-full max-w-md rounded-xl bg-dark-surface-container border border-dark-outline/40 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="dm-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Document Preview</h3>
+        <button id="dm-close" type="button" aria-label="Close document preview" class="w-8 h-8 rounded-full bg-dark-surface-container-low text-dark-on-surface flex items-center justify-center hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-6 rounded-lg bg-dark-surface border border-dark-outline/25 text-center space-y-2">
+        <span class="material-symbols-outlined text-[36px] text-dark-secondary" aria-hidden="true">description</span>
+        <p id="dm-doc-name" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface"></p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Authorized compliance preview. Sensitive owner IDs remain masked.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-lg bg-dark-surface-container border border-dark-secondary/60 text-dark-on-surface shadow-xl">
+    <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" data-design-text-token="body-sm" class="font-label text-body-sm"></span>
+  </div>
+
+  <script>
+    (function () {
+      var mobileBtn = document.getElementById('mobile-sidebar-btn');
+      var mobileSidebar = document.getElementById('mobile-sidebar');
+      mobileBtn.addEventListener('click', function () {
+        var expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+        mobileBtn.setAttribute('aria-expanded', String(!expanded));
+        if (expanded) mobileSidebar.setAttribute('hidden', '');
+        else mobileSidebar.removeAttribute('hidden');
+      });
+
+      var toast = document.getElementById('toast');
+      var toastMsg = document.getElementById('toast-msg');
+      var toastTimer = null;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.removeAttribute('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.setAttribute('hidden', ''); }, 3200);
+      }
+
+      var records = [
+        {
+          id: 'BIZ-2026-0418',
+          name: 'Godavari Agro Mills Pvt Ltd',
+          owner: 'Venkateswara Rao M.',
+          ownerContact: '+91 98481 44210',
+          ownership: 'Private Limited • Managing Director (68% equity) • Sensitive KYC IDs masked',
+          industry: 'Agriculture & Agro',
+          state: 'Andhra Pradesh',
+          city: 'Kakinada',
+          address: 'Plot 14, Industrial Estate, Kakinada, East Godavari, Andhra Pradesh 533003',
+          contact: '+91 884 239 1120 • compliance@godavariagro.in',
+          desc: 'Regional paddy milling, cold-pressed oil processing, and agricultural supply unit serving East Godavari farmers and wholesale buyers.',
+          date: '18 Dec 2026',
+          status: 'Pending Review',
+          reviewer: 'Ananya Rao'
+        },
+        {
+          id: 'BIZ-2026-0417',
+          name: 'Amaravati Cold Storage',
+          owner: 'Srinivasulu Reddy K.',
+          ownerContact: '+91 98492 31022',
+          ownership: 'Partnership • Senior Partner (55% equity) • Sensitive KYC IDs masked',
+          industry: 'Agriculture & Agro',
+          state: 'Andhra Pradesh',
+          city: 'Guntur',
+          address: 'NH-16 Service Road, Mangalagiri, Guntur, Andhra Pradesh 522503',
+          contact: '+91 863 224 9080 • ops@amaravaticold.in',
+          desc: 'Temperature-controlled agricultural warehousing for chilli and horticulture produce across Guntur.',
+          date: '17 Dec 2026',
+          status: 'Additional Info Required',
+          reviewer: 'Ananya Rao'
+        },
+        {
+          id: 'BIZ-2026-0415',
+          name: 'Godavari Coastal Kitchen',
+          owner: 'Lakshmi Narayana P.',
+          ownerContact: '+91 98480 77812',
+          ownership: 'Sole Proprietorship • 100% Ownership • Sensitive KYC IDs masked',
+          industry: 'Restaurants & Food',
+          state: 'Andhra Pradesh',
+          city: 'Kakinada',
+          address: 'Door No. 4-12-8, Main Road, Suryaraopeta, Kakinada, Andhra Pradesh 533001',
+          contact: '+91 884 236 4810 • hello@godavaricoastal.in',
+          desc: 'Authentic Andhra coastal dining, traditional banana leaf thalis, and regional event catering.',
+          date: '15 Dec 2026',
+          status: 'Approved',
+          reviewer: 'Ananya Rao'
+        },
+        {
+          id: 'BIZ-2026-0412',
+          name: 'Tirupati Care Diagnostics',
+          owner: 'Dr. Madhavi Latha S.',
+          ownerContact: '+91 98485 11904',
+          ownership: 'LLP • Designated Partner (60% equity) • Sensitive KYC IDs masked',
+          industry: 'Healthcare',
+          state: 'Andhra Pradesh',
+          city: 'Tirupati',
+          address: '22-4-11, Air Bypass Road, Tirupati, Andhra Pradesh 517501',
+          contact: '+91 877 228 4500 • info@tirupaticare.in',
+          desc: 'NABL-aligned pathology and diagnostic imaging center serving Tirupati and Chittoor.',
+          date: '12 Dec 2026',
+          status: 'Approved',
+          reviewer: 'Karthik V.'
+        }
+      ];
+
+      var selectedId = 'BIZ-2026-0418';
+      var tbody = document.getElementById('applications-tbody');
+      var tableCount = document.getElementById('table-count');
+      var fSearch = document.getElementById('f-search');
+      var fIndustry = document.getElementById('f-industry');
+      var fState = document.getElementById('f-state');
+      var fCity = document.getElementById('f-city');
+      var fStatus = document.getElementById('f-status');
+
+      function badgeClass(status) {
+        if (status === 'Approved') return 'px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm whitespace-nowrap';
+        if (status === 'Rejected') return 'px-2.5 py-0.5 rounded-full bg-error text-on-error font-label text-label-sm whitespace-nowrap';
+        return 'px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm whitespace-nowrap';
+      }
+
+      function renderDetails(rec) {
+        document.getElementById('det-name').textContent = rec.name;
+        var badge = document.getElementById('det-status-badge');
+        badge.textContent = rec.status;
+        badge.className = badgeClass(rec.status);
+        document.getElementById('det-id-line').textContent = rec.id + ' • Submitted ' + rec.date;
+        document.getElementById('det-industry').textContent = rec.industry;
+        document.getElementById('det-regdate').textContent = rec.date;
+        document.getElementById('det-address').textContent = rec.address;
+        document.getElementById('det-contact').textContent = rec.contact;
+        document.getElementById('det-desc').textContent = rec.desc;
+        document.getElementById('det-owner').textContent = rec.owner;
+        document.getElementById('det-owner-contact').textContent = rec.ownerContact;
+        document.getElementById('det-ownership').textContent = rec.ownership;
+        document.getElementById('decision-error').setAttribute('hidden', '');
+      }
+
+      function renderTable() {
+        var q = fSearch.value.trim().toLowerCase();
+        var ind = fIndustry.value;
+        var st = fState.value;
+        var ct = fCity.value;
+        var stat = fStatus.value;
+
+        var filtered = records.filter(function (r) {
+          if (q && r.name.toLowerCase().indexOf(q) === -1 && r.id.toLowerCase().indexOf(q) === -1) return false;
+          if (ind && r.industry !== ind) return false;
+          if (st && r.state !== st) return false;
+          if (ct && r.city !== ct) return false;
+          if (stat && r.status !== stat) return false;
+          return true;
+        });
+
+        tableCount.textContent = 'Showing ' + filtered.length + ' record' + (filtered.length === 1 ? '' : 's');
+        tbody.innerHTML = '';
+
+        filtered.forEach(function (r) {
+          var tr = document.createElement('tr');
+          tr.className = r.id === selectedId ? 'bg-dark-surface-container/70' : 'hover:bg-dark-surface-container/40';
+          tr.innerHTML =
+            '<td data-design-text-token="body-sm" class="px-4 py-3 font-mono text-body-sm text-dark-secondary whitespace-nowrap">' + r.id + '</td>' +
+            '<td data-design-text-token="body-sm" class="px-4 py-3 font-headline text-body-sm text-dark-on-surface whitespace-nowrap">' + r.name + '</td>' +
+            '<td data-design-text-token="body-sm" class="px-4 py-3 font-body text-body-sm text-dark-on-surface-variant whitespace-nowrap">' + r.owner + '</td>' +
+            '<td data-design-text-token="body-sm" class="px-4 py-3 font-body text-body-sm text-dark-on-surface-variant whitespace-nowrap">' + r.industry + '</td>' +
+            '<td data-design-text-token="body-sm" class="px-4 py-3 font-body text-body-sm text-dark-on-surface-variant whitespace-nowrap">' + r.city + ', AP</td>' +
+            '<td data-design-text-token="body-sm" class="px-4 py-3 font-mono text-body-sm text-dark-on-surface-variant whitespace-nowrap">' + r.date + '</td>' +
+            '<td class="px-4 py-3"><span data-design-text-token="label-sm" class="' + badgeClass(r.status) + '">' + r.status + '</span></td>' +
+            '<td data-design-text-token="body-sm" class="px-4 py-3 font-body text-body-sm text-dark-on-surface-variant whitespace-nowrap">' + r.reviewer + '</td>' +
+            '<td class="px-4 py-3 text-right whitespace-nowrap">' +
+              '<button type="button" data-select-id="' + r.id + '" class="select-biz-btn px-3 py-1.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-sm hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">View Details</button>' +
+            '</td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      tbody.addEventListener('click', function (e) {
+        var btn = e.target.closest('.select-biz-btn');
+        if (!btn) return;
+        selectedId = btn.getAttribute('data-select-id');
+        var rec = records.find(function (x) { return x.id === selectedId; });
+        if (rec) {
+          renderDetails(rec);
+          renderTable();
+          document.getElementById('review-details-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      [fSearch, fIndustry, fState, fCity, fStatus].forEach(function (el) {
+        el.addEventListener('input', renderTable);
+        el.addEventListener('change', renderTable);
+      });
+
+      document.getElementById('clear-filters-btn').addEventListener('click', function () {
+        fSearch.value = '';
+        fIndustry.value = '';
+        fState.value = '';
+        fCity.value = '';
+        fStatus.value = '';
+        renderTable();
+      });
+
+      // Document Preview
+      var docModal = document.getElementById('doc-modal');
+      document.querySelectorAll('.preview-doc-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('dm-doc-name').textContent = btn.getAttribute('data-doc-name');
+          docModal.removeAttribute('hidden');
+        });
+      });
+      document.getElementById('dm-close').addEventListener('click', function () { docModal.setAttribute('hidden', ''); });
+
+      // Audit Trail & Decision Actions
+      var decisionError = document.getElementById('decision-error');
+      var adminRemarks = document.getElementById('admin-remarks');
+      var auditList = document.getElementById('audit-trail-list');
+
+      function recordDecision(newStatus, remarks) {
+        var rec = records.find(function (x) { return x.id === selectedId; });
+        if (!rec) return;
+        rec.status = newStatus;
+        renderDetails(rec);
+        renderTable();
+
+        var li = document.createElement('li');
+        li.className = 'p-2.5 rounded bg-dark-surface border border-dark-outline/20';
+        var timeStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        li.innerHTML =
+          '<p data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-secondary">18 Dec 2026, ' + timeStr + ' &bull; Ananya Rao</p>' +
+          '<p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-0.5">' + rec.id + ' marked as ' + newStatus + (remarks ? ': ' + remarks : '.') + '</p>';
+        auditList.prepend(li);
+        adminRemarks.value = '';
+        showToast(rec.name + ' marked as ' + newStatus + ' (Audit Trail recorded).');
+      }
+
+      document.getElementById('btn-approve-app').addEventListener('click', function () {
+        decisionError.setAttribute('hidden', '');
+        var c1 = document.getElementById('chk-details').checked;
+        var c2 = document.getElementById('chk-docs').checked;
+        var c3 = document.getElementById('chk-consistency').checked;
+        if (!c1 || !c2 || !c3) {
+          decisionError.textContent = 'Complete all three verification checklist items before approving.';
+          decisionError.removeAttribute('hidden');
+          return;
+        }
+        recordDecision('Approved', adminRemarks.value.trim());
+      });
+
+      document.getElementById('btn-reject-app').addEventListener('click', function () {
+        decisionError.setAttribute('hidden', '');
+        if (!adminRemarks.value.trim()) {
+          decisionError.textContent = 'A rejection reason is required in Admin Remarks.';
+          decisionError.removeAttribute('hidden');
+          return;
+        }
+        recordDecision('Rejected', adminRemarks.value.trim());
+      });
+
+      document.getElementById('btn-moreinfo-app').addEventListener('click', function () {
+        decisionError.setAttribute('hidden', '');
+        if (!adminRemarks.value.trim()) {
+          decisionError.textContent = 'Specify what additional information is needed in Admin Remarks.';
+          decisionError.removeAttribute('hidden');
+          return;
+        }
+        recordDecision('Additional Info Required', adminRemarks.value.trim());
+      });
+
+      document.querySelectorAll('.admin-logout-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast('Admin session lock initiated.');
+        });
+      });
+
+      renderTable();
+      renderDetails(records[0]);
+    })();
+  </script>
+
+
+</body></html>

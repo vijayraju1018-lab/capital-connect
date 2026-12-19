@@ -1,0 +1,574 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — LBI | Local Business Investor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    section[id] { scroll-margin-top: 5.5rem; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/80 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT NAVIGATION SIDEBAR -->
+    <aside id="settings-sidebar" aria-label="Account Settings Navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-surface-container-low border-r border-dark-outline/25 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-200" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <!-- BRAND LOGO -->
+        <div class="flex items-center justify-between">
+          <a href="../lbi-landing/LbiLandingPage.html" class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded-lg p-1">
+            <div class="w-9 h-9 rounded-lg bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant leading-none mt-1">Notifications Center</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden p-1.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- SETTINGS NAV ITEMS -->
+        <nav class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant px-3 pb-1">Account &amp; Activity</span>
+
+          <a href="../customer-account-settings/CustomerAccountSettings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Profile &amp; Identity</span>
+          </a>
+
+          <a href="#notifications-top" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-dark-primary text-dark-on-primary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Notifications</span>
+          </a>
+
+          <a href="../lbi-security-alerts/SecurityAlerts.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications_active</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Security Alerts</span>
+          </a>
+
+          <a href="../lbi-mfa-setup/MfaSetup.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_lock</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Multi-Factor Auth</span>
+          </a>
+
+          <a href="../lbi-active-sessions/ActiveSessions.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">devices</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Active Sessions</span>
+          </a>
+
+          <a href="../lbi-consent-management/ConsentManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Consent Management</span>
+          </a>
+
+          <a href="../lbi-help-and-support/HelpAndSupport.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Help &amp; Support</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- SIDEBAR FOOTER -->
+      <div class="p-5 border-t border-dark-outline/20 flex flex-col gap-2">
+        <a href="../lbi-login/LbiLogin.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Login</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- STICKY TOP BAR -->
+      <header class="sticky top-0 z-30 h-16 bg-dark-surface/95 backdrop-blur-sm border-b border-dark-outline/25 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open account settings menu" class="lg:hidden p-2 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2 min-w-0">
+            <span data-design-text-token="body-sm" class="hidden sm:inline font-body text-body-sm text-dark-on-surface-variant">Account</span>
+            <span class="hidden sm:inline text-dark-on-surface-variant">/</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface truncate">Notifications</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="#notification-settings-section" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Notification Settings</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- MAIN -->
+      <main id="notifications-top" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
+
+        <!-- PAGE HEADER -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-dark-surface-container border border-dark-outline/30 flex items-center justify-center text-dark-secondary shrink-0">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">notifications</span>
+            </div>
+            <div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">
+                Notifications
+              </h1>
+              <p data-design-text-token="body-md" class="mt-1 font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Stay updated with important activities across your LBI account.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button id="mark-all-read-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">done_all</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Mark All as Read</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- SUMMARY CARDS -->
+        <section aria-label="Notification Summary" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
+          <div class="h-full p-5 rounded-2xl bg-dark-surface-container border border-dark-outline/20 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Total Notifications</span>
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">inbox</span>
+            </div>
+            <div>
+              <p id="total-count" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">0</p>
+              <p data-design-text-token="label-sm" class="mt-1 font-label font-medium text-label-sm text-dark-on-surface-variant">Synced from backend feed</p>
+            </div>
+          </div>
+
+          <div class="h-full p-5 rounded-2xl bg-dark-surface-container border border-dark-outline/20 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Unread Notifications</span>
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">mark_email_unread</span>
+            </div>
+            <div>
+              <p id="unread-count" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-secondary tabular-nums">0</p>
+              <p data-design-text-token="label-sm" class="mt-1 font-label font-medium text-label-sm text-dark-on-surface-variant">Updated on server confirmation</p>
+            </div>
+          </div>
+
+          <div class="h-full p-5 rounded-2xl bg-dark-surface-container border border-dark-outline/20 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Important Notifications</span>
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">priority_high</span>
+            </div>
+            <div>
+              <p id="important-count" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">0</p>
+              <p data-design-text-token="label-sm" class="mt-1 font-label font-medium text-label-sm text-dark-on-surface-variant">High-priority account events</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- FILTERS & CATEGORY BAR -->
+        <section aria-label="Notification Filters" class="p-5 rounded-2xl bg-dark-surface-container-low border border-dark-outline/20 flex flex-col gap-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <!-- Quick Status Tabs -->
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Status Filter">
+              <button type="button" data-status-filter="all" class="status-filter-btn px-3.5 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label font-medium text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                <span data-design-text-token="label-sm">All</span>
+              </button>
+              <button type="button" data-status-filter="unread" class="status-filter-btn px-3.5 py-2 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface-variant hover:text-dark-on-surface font-label font-medium text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                <span data-design-text-token="label-sm">Unread</span>
+              </button>
+              <button type="button" data-status-filter="important" class="status-filter-btn px-3.5 py-2 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface-variant hover:text-dark-on-surface font-label font-medium text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                <span data-design-text-token="label-sm">Important</span>
+              </button>
+            </div>
+
+            <!-- Category & Date Range Selects -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="filter-category" class="sr-only">Filter by Category</label>
+                <select id="filter-category" class="w-full px-3.5 py-2 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <option value="all">All Categories</option>
+                  <option value="Account Updates">Account Updates</option>
+                  <option value="Business Updates">Business Updates</option>
+                  <option value="Investment Updates">Investment Updates</option>
+                  <option value="Payment Updates">Payment Updates</option>
+                  <option value="Customer Activity">Customer Activity</option>
+                  <option value="Security Alerts">Security Alerts</option>
+                  <option value="Platform Announcements">Platform Announcements</option>
+                </select>
+              </div>
+              <div>
+                <label for="filter-date-range" class="sr-only">Filter by Date Range</label>
+                <select id="filter-date-range" class="w-full px-3.5 py-2 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <option value="all">All Dates</option>
+                  <option value="7d">Last 7 Days</option>
+                  <option value="30d">Last 30 Days</option>
+                  <option value="90d">Last 90 Days</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Pills -->
+          <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-dark-outline/15">
+            <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant mr-1">Categories:</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/20 text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px] text-dark-secondary" aria-hidden="true">manage_accounts</span>
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Account Updates</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/20 text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px] text-dark-secondary" aria-hidden="true">storefront</span>
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Business Updates</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/20 text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px] text-dark-secondary" aria-hidden="true">trending_up</span>
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Investment Updates</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/20 text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px] text-dark-secondary" aria-hidden="true">payments</span>
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Payment Updates</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/20 text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px] text-dark-secondary" aria-hidden="true">group</span>
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Customer Activity</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/20 text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px] text-dark-secondary" aria-hidden="true">shield</span>
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Security Alerts</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/20 text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px] text-dark-secondary" aria-hidden="true">campaign</span>
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Platform Announcements</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- ACTION FEEDBACK BANNER -->
+        <div id="action-status-banner" hidden class="p-4 rounded-xl bg-dark-surface-container border border-dark-outline/30 flex items-start gap-3" role="status" aria-live="polite">
+          <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <p id="action-status-text" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant"></p>
+        </div>
+
+        <!-- NOTIFICATION LIST (BACKEND-VERIFIED ONLY) -->
+        <section aria-label="Notification Feed" class="rounded-2xl bg-dark-surface-container border border-dark-outline/20 p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-dark-outline/15">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">
+              Activity Feed
+            </h2>
+            <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">
+              Confidential financial figures are omitted from previews
+            </span>
+          </div>
+
+          <div id="notifications-list" class="mt-6 flex flex-col gap-3">
+            <!-- Backend-confirmed notification cards render here -->
+          </div>
+
+          <!-- Verified Empty State -->
+          <div id="notifications-empty-state" class="py-10 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary mx-auto mb-4">
+              <span class="material-symbols-outlined text-[28px]" aria-hidden="true">notifications_none</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">
+              No Notifications Received From Backend
+            </h3>
+            <p data-design-text-token="body-md" class="mt-2 font-body text-body-md text-dark-on-surface-variant max-w-xl mx-auto text-pretty">
+              Only verified notifications delivered by LBI backend services appear here. Read/unread status updates, View Details, and Delete actions take effect only after backend confirmation.
+            </p>
+            <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2.5 rounded-xl bg-dark-surface-container-low border border-dark-outline/20">
+              <span class="inline-flex items-center gap-1.5 text-dark-on-surface-variant">
+                <span class="w-2 h-2 rounded-full bg-dark-secondary"></span>
+                <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Unread indicator</span>
+              </span>
+              <span class="text-dark-outline/40">•</span>
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Mark as Read / Delete (when supported)</span>
+              <span class="text-dark-outline/40">•</span>
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">View Details</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- NOTIFICATION SETTINGS -->
+        <section id="notification-settings-section" class="rounded-2xl bg-dark-surface-container border border-dark-outline/20 p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-dark-outline/15">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">
+                Notification Settings
+              </h2>
+              <p data-design-text-token="body-sm" class="mt-1 font-body text-body-sm text-dark-on-surface-variant">
+                Manage how LBI delivers alerts across channels. Changes apply only after backend confirmation.
+              </p>
+            </div>
+            <button id="save-preferences-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="self-start sm:self-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+              <span data-design-text-token="label-lg">Save Preferences</span>
+            </button>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+            <!-- In-app notifications -->
+            <div class="h-full p-5 rounded-xl bg-dark-surface-container-low border border-dark-outline/20 flex items-center justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-[22px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">web_asset</span>
+                <div>
+                  <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">In-app notifications</p>
+                  <p data-design-text-token="body-sm" class="mt-1 font-body text-body-sm text-dark-on-surface-variant">Display account, business, and security updates inside your LBI workspace.</p>
+                </div>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Toggle In-app notifications" class="pref-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-dark-outline/30 bg-dark-primary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-dark-on-primary transition-transform"></span>
+              </button>
+            </div>
+
+            <!-- Email notifications -->
+            <div class="h-full p-5 rounded-xl bg-dark-surface-container-low border border-dark-outline/20 flex items-center justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-[22px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">mail</span>
+                <div>
+                  <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Email notifications</p>
+                  <p data-design-text-token="body-sm" class="mt-1 font-body text-body-sm text-dark-on-surface-variant">Receive verified summary updates and security notices at your registered email.</p>
+                </div>
+              </div>
+              <button type="button" role="switch" aria-checked="false" aria-label="Toggle Email notifications" class="pref-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-dark-outline/30 bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="pointer-events-none inline-block h-5 w-5 translate-x-0 rounded-full bg-dark-on-surface-variant transition-transform"></span>
+              </button>
+            </div>
+
+            <!-- SMS notifications -->
+            <div class="h-full p-5 rounded-xl bg-dark-surface-container-low border border-dark-outline/20 flex items-center justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-[22px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">sms</span>
+                <div>
+                  <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">SMS notifications</p>
+                  <p data-design-text-token="body-sm" class="mt-1 font-body text-body-sm text-dark-on-surface-variant">Receive critical verification and security alerts via SMS on your registered mobile.</p>
+                </div>
+              </div>
+              <button type="button" role="switch" aria-checked="false" aria-label="Toggle SMS notifications" class="pref-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-dark-outline/30 bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="pointer-events-none inline-block h-5 w-5 translate-x-0 rounded-full bg-dark-on-surface-variant transition-transform"></span>
+              </button>
+            </div>
+
+            <!-- Push notifications -->
+            <div class="h-full p-5 rounded-xl bg-dark-surface-container-low border border-dark-outline/20 flex items-center justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-[22px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">notifications_active</span>
+                <div>
+                  <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Push notifications</p>
+                  <p data-design-text-token="body-sm" class="mt-1 font-body text-body-sm text-dark-on-surface-variant">Deliver browser or device push alerts when authorized on your current device.</p>
+                </div>
+              </div>
+              <button type="button" role="switch" aria-checked="false" aria-label="Toggle Push notifications" class="pref-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-dark-outline/30 bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="pointer-events-none inline-block h-5 w-5 translate-x-0 rounded-full bg-dark-on-surface-variant transition-transform"></span>
+              </button>
+            </div>
+          </div>
+
+          <div id="prefs-status-banner" hidden class="mt-4 p-4 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 flex items-start gap-3" role="status" aria-live="polite">
+            <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">hourglass_top</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+              Preference updates require backend confirmation. Your saved notification settings remain unchanged until confirmed by the server.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('settings-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.removeAttribute('hidden');
+      }
+
+      function closeSidebar() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.add('-translate-x-full');
+        backdrop.setAttribute('hidden', '');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      // Status Filter Buttons
+      const filterBtns = document.querySelectorAll('.status-filter-btn');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('bg-dark-primary', active);
+            b.classList.toggle('text-dark-on-primary', active);
+            b.classList.toggle('bg-dark-surface-container', !active);
+            b.classList.toggle('text-dark-on-surface-variant', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-dark-outline/25', !active);
+          });
+        });
+      });
+
+      // Mark All as Read (honestly waits for backend confirmation)
+      const markAllBtn = document.getElementById('mark-all-read-btn');
+      const actionBanner = document.getElementById('action-status-banner');
+      const actionText = document.getElementById('action-status-text');
+      if (markAllBtn && actionBanner && actionText) {
+        markAllBtn.addEventListener('click', function () {
+          actionBanner.removeAttribute('hidden');
+          actionText.textContent = 'No backend-confirmed notifications are loaded to mark as read. Read statuses update only after a successful backend response.';
+        });
+      }
+
+      // Preference Toggles
+      document.querySelectorAll('.pref-toggle').forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+          const isChecked = toggle.getAttribute('aria-checked') === 'true';
+          const next = !isChecked;
+          toggle.setAttribute('aria-checked', String(next));
+          toggle.classList.toggle('bg-dark-primary', next);
+          toggle.classList.toggle('bg-dark-surface-container', !next);
+          const knob = toggle.querySelector('span');
+          if (knob) {
+            knob.classList.toggle('translate-x-5', next);
+            knob.classList.toggle('translate-x-0', !next);
+            knob.classList.toggle('bg-dark-on-primary', next);
+            knob.classList.toggle('bg-dark-on-surface-variant', !next);
+          }
+        });
+      });
+
+      // Save Preferences (never claims saved without backend response)
+      const savePrefsBtn = document.getElementById('save-preferences-btn');
+      const prefsBanner = document.getElementById('prefs-status-banner');
+      if (savePrefsBtn && prefsBanner) {
+        savePrefsBtn.addEventListener('click', function () {
+          prefsBanner.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

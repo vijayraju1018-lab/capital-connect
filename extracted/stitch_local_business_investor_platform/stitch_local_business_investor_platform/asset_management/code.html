@@ -1,0 +1,1193 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asset Management — LBI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .skeleton-pulse {
+      animation: pulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE/TABLET SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/75 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Exact Business Owner Dashboard Shell) -->
+    <aside id="app-sidebar" aria-label="Business Owner Portal Navigation" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 lg:static lg:z-auto shrink-0 min-h-[1024px] bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-surface-container dark:border-dark-outline/25 flex flex-col transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Sidebar Header: LBI Logo -->
+      <div class="h-20 px-5 flex items-center justify-between border-b border-light-surface-container dark:border-dark-outline/25 shrink-0">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-1">Business Portal</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Sidebar Nav Links -->
+      <nav id="sidebar-nav" aria-label="Sidebar Menu" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="../business-profile-management/BusinessProfileManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+          <span>Business Profile</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Accounting</span>
+        </div>
+        <a href="../revenue-management/RevenueManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+          <span>Revenue</span>
+        </a>
+        <a href="../expense-management/ExpenseManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+          <span>Expenses</span>
+        </a>
+        <a href="#asset-top" aria-current="page" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded bg-light-primary/10 dark:bg-dark-surface-container border border-light-primary/30 dark:border-dark-secondary/40 text-light-primary dark:text-dark-tertiary font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+          <span>Assets</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#liabilities" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_score</span>
+          <span>Liabilities</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#ledger" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+          <span>Financial Ledger</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Analytics &amp; AI</span>
+        </div>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#analytics" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+          <span>Analytics</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#pnl" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+          <span>Profit &amp; Loss</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#cashflow" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+          <span>Cash Flow</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#ai-analyst" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Financial Analyst</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#rca" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">troubleshoot</span>
+          <span>Root Cause Analysis</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#whatif" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span>What-if Scenarios</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#forecasting" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timeline</span>
+          <span>Forecasting</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Governance</span>
+        </div>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#reports" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">summarize</span>
+          <span>Reports</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#documents" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+          <span>Document Centre</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#disclosures" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">policy</span>
+          <span>Investor Disclosures</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#operations" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">engineering</span>
+          <span>Operations</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#settings" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-low dark:bg-dark-surface border-b border-light-surface-container dark:border-dark-outline/25">
+        <div class="px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline/30 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+
+            <!-- Search -->
+            <div class="relative hidden md:block w-56 xl:w-64">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="top-search" type="search" placeholder="Search assets, IDs, locations..." class="w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:border-light-primary dark:focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-light-secondary/30 dark:focus:ring-dark-secondary/30">
+            </div>
+
+            <!-- Business Selector -->
+            <select id="business-selector" aria-label="Select business entity" class="max-w-[170px] sm:max-w-[220px] rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">
+              <option value="coastal">Coastal Agro Processing</option>
+              <option value="vizag">Vizag Cold Chain Logistics</option>
+            </select>
+
+            <!-- Date Range Selector -->
+            <select id="top-date-selector" aria-label="Select valuation period" class="hidden sm:block rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              <option value="fy" selected>FY 2026–27</option>
+              <option value="q3">Q3 2026</option>
+              <option value="yearly">Calendar 2026</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <!-- Theme Indicator -->
+            <div role="status" aria-label="Active theme: Midnight Crisis" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" aria-hidden="true">dark_mode</span>
+              <span>Midnight Crisis</span>
+            </div>
+
+            <!-- Notifications -->
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-primary dark:bg-dark-secondary"></span>
+              </button>
+              <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-72 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-outline/40 p-3 shadow-lg z-50 flex flex-col gap-2">
+                <span class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface">Notifications</span>
+                <div class="rounded bg-light-surface dark:bg-dark-surface p-2.5 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Q3 WDV depreciation schedule calculated for 24 assets.
+                </div>
+                <div class="rounded bg-light-surface dark:bg-dark-surface p-2.5 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Boiler Unit #2 flagged for scheduled inspection.
+                </div>
+              </div>
+            </div>
+
+            <!-- Help -->
+            <a href="../contact-lbi/ContactLbi.html" aria-label="Help" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+            </a>
+
+            <!-- User Profile Dropdown -->
+            <div class="relative">
+              <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface">
+                <span class="w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm flex items-center justify-center">SR</span>
+                <span class="hidden sm:inline font-label text-label-sm">Srinivas Rao</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-outline/40 p-2 shadow-lg z-50 flex flex-col gap-1">
+                <a href="../business-profile-management/BusinessProfileManagement.html" class="px-3 py-2 rounded text-body-sm font-body text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface">Business Profile</a>
+                <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#settings" class="px-3 py-2 rounded text-body-sm font-body text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface">Account Settings</a>
+                <a href="../login-selection/LoginSelection.html" class="px-3 py-2 rounded text-body-sm font-body text-error hover:bg-light-surface dark:hover:bg-dark-surface">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN ASSET CONTENT -->
+      <main id="asset-top" class="flex-1 p-4 sm:p-6 flex flex-col gap-6">
+
+        <!-- PAGE HEADER + ACTIONS + STATE SWITCHER -->
+        <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+              Asset Management
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Track your business resources, ownership and asset values.
+            </p>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/40 font-mono text-label-sm text-light-on-surface dark:text-dark-tertiary">
+                Sample Asset Register • INR (₹)
+              </span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                FY 2026–27 • Updated 18 Dec 2026
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- State Switcher -->
+            <div class="flex flex-wrap items-center gap-1.5 mr-1" role="group" aria-label="Asset view state">
+              <button type="button" data-ast-state="populated" class="ast-state-btn px-2.5 py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Populated</button>
+              <button type="button" data-ast-state="loading" class="ast-state-btn px-2.5 py-1.5 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Loading</button>
+              <button type="button" data-ast-state="empty" class="ast-state-btn px-2.5 py-1.5 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Empty</button>
+              <button type="button" data-ast-state="error" class="ast-state-btn px-2.5 py-1.5 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">API Error</button>
+            </div>
+
+            <button id="export-report-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Export Asset Report</span>
+            </button>
+            <a href="#add-asset-section" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-95 font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span>Add Asset</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- FINANCIAL ACCOUNTING RULE BANNER -->
+        <div role="note" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/45 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">verified</span>
+            <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              <strong class="font-headline">Capitalization &amp; Valuation Rule:</strong> Asset acquisitions are capitalized on the Balance Sheet—never expensed in full as ordinary operating costs. LBI tracks <strong class="text-dark-tertiary">Original Purchase Cost (₹1,28,40,000)</strong>, <strong class="text-dark-tertiary">Accumulated Depreciation (₹13,60,000)</strong>, and <strong class="text-dark-tertiary">Current Book Value (₹1,14,80,000)</strong> separately.
+            </p>
+          </div>
+        </div>
+
+        <!-- SUBMISSION SUCCESS BANNER -->
+        <div id="submission-success-banner" hidden role="status" class="rounded-lg bg-success/15 border border-success/45 px-5 py-3.5 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-dark-tertiary" aria-hidden="true">check_circle</span>
+            <p id="submission-success-text" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              Asset register updated.
+            </p>
+          </div>
+          <button id="dismiss-success-btn" type="button" aria-label="Dismiss notification" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- API ERROR BANNER -->
+        <div id="api-error-banner" hidden role="alert" class="rounded-lg bg-error/15 border border-error/50 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[22px] text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <div>
+              <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Unable to sync asset register</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
+                The fixed asset &amp; depreciation service did not respond. Retry to reload your business asset records.
+              </p>
+            </div>
+          </div>
+          <button id="retry-api-btn" type="button" class="px-4 py-2 rounded bg-error text-on-error font-label text-label-lg shrink-0">Retry Sync</button>
+        </div>
+
+        <!-- LOADING SKELETON VIEW -->
+        <div id="loading-skeleton-view" hidden class="flex flex-col gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+            <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/25 p-5 flex flex-col gap-3">
+              <div class="h-3.5 w-24 rounded bg-light-surface-container dark:bg-dark-surface-container skeleton-pulse"></div>
+              <div class="h-7 w-32 rounded bg-light-surface-container dark:bg-dark-surface-container skeleton-pulse"></div>
+              <div class="h-4 w-20 rounded bg-light-surface-container dark:bg-dark-surface-container skeleton-pulse"></div>
+            </div>
+            <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/25 p-5 flex flex-col gap-3">
+              <div class="h-3.5 w-24 rounded bg-light-surface-container dark:bg-dark-surface-container skeleton-pulse"></div>
+              <div class="h-7 w-24 rounded bg-light-surface-container dark:bg-dark-surface-container skeleton-pulse"></div>
+              <div class="h-4 w-20 rounded bg-light-surface-container dark:bg-dark-surface-container skeleton-pulse"></div>
+            </div>
+            <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/25 p-5 flex flex-col gap-3">
+              <div class="h-3.5 w-24 rounded bg-light-surface-container dark:bg-dark-surface-container skeleton-pulse"></div>
+              <div class="h-7 w-32 rounded bg-light-surface-container dark:bg-dark-surface-container skeleton-pulse"></div>
+              <div class="h-4 w-20 rounded bg-light-surface-container dark:bg-dark-surface-container skeleton-pulse"></div>
+            </div>
+            <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/25 p-5 flex flex-col gap-3">
+              <div class="h-3.5 w-24 rounded bg-light-surface-container dark:bg-dark-surface-container skeleton-pulse"></div>
+              <div class="h-7 w-32 rounded bg-light-surface-container dark:bg-dark-surface-container skeleton-pulse"></div>
+              <div class="h-4 w-20 rounded bg-light-surface-container dark:bg-dark-surface-container skeleton-pulse"></div>
+            </div>
+            <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/25 p-5 flex flex-col gap-3">
+              <div class="h-3.5 w-24 rounded bg-light-surface-container dark:bg-dark-surface-container skeleton-pulse"></div>
+              <div class="h-7 w-24 rounded bg-light-surface-container dark:bg-dark-surface-container skeleton-pulse"></div>
+              <div class="h-4 w-20 rounded bg-light-surface-container dark:bg-dark-surface-container skeleton-pulse"></div>
+            </div>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/25 p-6 h-64 flex flex-col justify-between">
+            <div class="h-5 w-48 rounded bg-light-surface-container dark:bg-dark-surface-container skeleton-pulse"></div>
+            <div class="h-40 w-full rounded bg-light-surface-container dark:bg-dark-surface-container skeleton-pulse"></div>
+          </div>
+        </div>
+
+        <!-- EMPTY STATE VIEW -->
+        <div id="empty-state-view" hidden class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-10 text-center flex flex-col items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">account_balance</span>
+          </div>
+          <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">No business assets registered</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md">
+            Register Land, Buildings, Machinery, Vehicles, or Inventory to track book value and depreciation schedules.
+          </p>
+          <a href="#add-asset-section" id="empty-add-cta" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Register First Asset</span>
+          </a>
+        </div>
+
+        <!-- MAIN POPULATED WORKSPACE -->
+        <div id="populated-workspace" class="flex flex-col gap-6">
+
+          <!-- 5 SUMMARY CARDS -->
+          <section aria-label="Asset Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Asset Value</span>
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-secondary" aria-hidden="true">account_balance</span>
+              </div>
+              <div class="font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface">₹1,14,80,000</div>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-tertiary">Net Book Value</span>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Current Asset Count</span>
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-secondary" aria-hidden="true">inventory_2</span>
+              </div>
+              <div class="font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface">24 Assets</div>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">21 Active • 3 Service</span>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Fixed Assets</span>
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-secondary" aria-hidden="true">domain</span>
+              </div>
+              <div class="font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface">₹96,50,000</div>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">84.1% of portfolio</span>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Current Assets</span>
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-secondary" aria-hidden="true">warehouse</span>
+              </div>
+              <div class="font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface">₹18,30,000</div>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">15.9% • Inventory</span>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-2 sm:col-span-2 lg:col-span-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Added This Period</span>
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-secondary" aria-hidden="true">add_circle</span>
+              </div>
+              <div class="font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface">3 Assets</div>
+              <span class="inline-flex self-start items-center px-2 py-0.5 rounded bg-success text-on-success font-mono text-label-sm">+₹8,40,000</span>
+            </article>
+          </section>
+
+          <!-- 3 MAIN CHARTS ROW -->
+          <section aria-label="Asset Portfolio Charts" class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+            <!-- Chart 1: Asset Category Distribution – Donut Chart -->
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-4">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Asset Category Distribution</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Share of net book value (₹1.15Cr)</p>
+              </div>
+              <div class="flex flex-col sm:flex-row xl:flex-col 2xl:flex-row items-center gap-5">
+                <svg viewBox="0 0 170 170" class="w-36 h-36 shrink-0" role="img" aria-label="Asset category distribution donut chart">
+                  <circle cx="85" cy="85" r="60" fill="none" stroke="#0D2A50" stroke-width="22"></circle>
+                  <circle cx="85" cy="85" r="60" fill="none" stroke="#19C8F2" stroke-width="22" stroke-dasharray="165.9 377" stroke-dashoffset="0" transform="rotate(-90 85 85)"></circle>
+                  <circle cx="85" cy="85" r="60" fill="none" stroke="#0877D1" stroke-width="22" stroke-dasharray="98.0 377" stroke-dashoffset="-165.9" transform="rotate(-90 85 85)"></circle>
+                  <circle cx="85" cy="85" r="60" fill="none" stroke="#65DFFF" stroke-width="22" stroke-dasharray="60.3 377" stroke-dashoffset="-263.9" transform="rotate(-90 85 85)"></circle>
+                  <circle cx="85" cy="85" r="60" fill="none" stroke="#AFC3DC" stroke-width="22" stroke-dasharray="52.8 377" stroke-dashoffset="-324.2" transform="rotate(-90 85 85)"></circle>
+                  <text x="85" y="82" text-anchor="middle" fill="#F4F8FF" font-size="13" font-family="Reddit Mono" font-weight="600">₹1.15Cr</text>
+                  <text x="85" y="98" text-anchor="middle" fill="#AFC3DC" font-size="9.5" font-family="Commissioner">Book Value</text>
+                </svg>
+                <div class="flex-1 w-full grid grid-cols-1 gap-2 font-body text-body-sm">
+                  <div class="flex items-center justify-between"><span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-dark-secondary"></span>Land &amp; Buildings</span><span class="font-mono text-dark-tertiary">44%</span></div>
+                  <div class="flex items-center justify-between"><span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-dark-primary"></span>Machinery &amp; Equip.</span><span class="font-mono text-dark-tertiary">26%</span></div>
+                  <div class="flex items-center justify-between"><span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-dark-tertiary"></span>Inventory</span><span class="font-mono text-dark-tertiary">16%</span></div>
+                  <div class="flex items-center justify-between"><span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-dark-on-surface-variant"></span>Vehicles, IT &amp; Furn.</span><span class="font-mono text-dark-tertiary">14%</span></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Chart 2: Asset Value Trend – Line Chart -->
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Asset Value Trend</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Net book value trajectory (INR)</p>
+                </div>
+                <span id="asset-line-tooltip" class="inline-flex items-center px-2 py-0.5 rounded bg-dark-surface-container border border-dark-secondary/40 font-mono text-label-sm text-dark-tertiary">
+                  Q4 26: ₹1.15Cr
+                </span>
+              </div>
+              <svg id="asset-trend-svg" viewBox="0 0 380 185" class="w-full h-44" role="img" aria-label="Asset value trend line chart"></svg>
+            </article>
+
+            <!-- Chart 3: Asset Allocation – Horizontal Bar Chart -->
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-4">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Asset Allocation</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Book value vs original cost by group</p>
+              </div>
+              <div class="flex flex-col gap-3">
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-body text-body-sm"><span>Land &amp; Buildings</span><span class="font-mono text-dark-tertiary">₹50.5L</span></div>
+                  <div class="h-2.5 rounded-full bg-dark-surface-container overflow-hidden"><div class="h-full bg-dark-secondary rounded-full" style="width: 82%"></div></div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-body text-body-sm"><span>Machinery &amp; Equipment</span><span class="font-mono text-dark-tertiary">₹29.8L</span></div>
+                  <div class="h-2.5 rounded-full bg-dark-surface-container overflow-hidden"><div class="h-full bg-dark-primary rounded-full" style="width: 58%"></div></div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-body text-body-sm"><span>Inventory</span><span class="font-mono text-dark-tertiary">₹18.3L</span></div>
+                  <div class="h-2.5 rounded-full bg-dark-surface-container overflow-hidden"><div class="h-full bg-dark-tertiary rounded-full" style="width: 38%"></div></div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-body text-body-sm"><span>Vehicles, Computers &amp; Furniture</span><span class="font-mono text-dark-tertiary">₹16.2L</span></div>
+                  <div class="h-2.5 rounded-full bg-dark-surface-container overflow-hidden"><div class="h-full bg-dark-secondary/70 rounded-full" style="width: 30%"></div></div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- 8 ASSET CATEGORIES STRIP -->
+          <section aria-label="Asset Categories" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 sm:p-6 flex flex-col gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  Asset Categories
+                </h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Select a category to filter the asset register below.
+                </p>
+              </div>
+              <button id="clear-cat-filter-btn" type="button" class="self-start sm:self-auto px-3 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface font-label text-label-sm text-light-on-surface dark:text-dark-tertiary">
+                All 8 Categories
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <button type="button" data-cat="Land" class="cat-card text-left rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline/25 dark:border-dark-outline/30 hover:border-dark-secondary/60 p-3.5 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Land</span>
+                <span class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">₹28,00,000</span>
+              </button>
+              <button type="button" data-cat="Buildings" class="cat-card text-left rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline/25 dark:border-dark-outline/30 hover:border-dark-secondary/60 p-3.5 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Buildings</span>
+                <span class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">₹22,50,000</span>
+              </button>
+              <button type="button" data-cat="Vehicles" class="cat-card text-left rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline/25 dark:border-dark-outline/30 hover:border-dark-secondary/60 p-3.5 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Vehicles</span>
+                <span class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">₹9,40,000</span>
+              </button>
+              <button type="button" data-cat="Machinery" class="cat-card text-left rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline/25 dark:border-dark-outline/30 hover:border-dark-secondary/60 p-3.5 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Machinery</span>
+                <span class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">₹21,20,000</span>
+              </button>
+              <button type="button" data-cat="Furniture" class="cat-card text-left rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline/25 dark:border-dark-outline/30 hover:border-dark-secondary/60 p-3.5 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Furniture</span>
+                <span class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">₹2,90,000</span>
+              </button>
+              <button type="button" data-cat="Computers" class="cat-card text-left rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline/25 dark:border-dark-outline/30 hover:border-dark-secondary/60 p-3.5 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Computers</span>
+                <span class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">₹3,90,000</span>
+              </button>
+              <button type="button" data-cat="Equipment" class="cat-card text-left rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline/25 dark:border-dark-outline/30 hover:border-dark-secondary/60 p-3.5 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Equipment</span>
+                <span class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">₹8,60,000</span>
+              </button>
+              <button type="button" data-cat="Inventory" class="cat-card text-left rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline/25 dark:border-dark-outline/30 hover:border-dark-secondary/60 p-3.5 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Inventory</span>
+                <span class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">₹18,30,000</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ASSET REGISTER TABLE -->
+          <section aria-label="Asset Table" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 sm:p-6 flex flex-col gap-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  Asset Register
+                </h2>
+                <p id="table-count-label" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Showing 5 of 8 registered assets
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="filter-search" type="search" placeholder="Search ID, name, location..." aria-label="Search assets" class="w-48 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-2.5 py-1.5 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+
+                <select id="filter-category" aria-label="Filter by asset category" class="rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                  <option value="all">All Categories</option>
+                  <option value="Land">Land</option>
+                  <option value="Buildings">Buildings</option>
+                  <option value="Vehicles">Vehicles</option>
+                  <option value="Machinery">Machinery</option>
+                  <option value="Furniture">Furniture</option>
+                  <option value="Computers">Computers</option>
+                  <option value="Equipment">Equipment</option>
+                  <option value="Inventory">Inventory</option>
+                </select>
+
+                <select id="filter-status" aria-label="Filter by asset status" class="rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                  <option value="all">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Under Maintenance">Under Maintenance</option>
+                  <option value="Archived">Archived</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded border border-light-outline/20 dark:border-dark-outline/25">
+              <table class="w-full text-left border-collapse min-w-[1060px]">
+                <thead>
+                  <tr class="bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline/25 dark:border-dark-outline/30 font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <th class="px-3.5 py-3">Asset ID</th>
+                    <th class="px-3.5 py-3">Asset Name</th>
+                    <th class="px-3.5 py-3">Category</th>
+                    <th class="px-3.5 py-3">Purchase Date</th>
+                    <th class="px-3.5 py-3 text-right">Purchase Value</th>
+                    <th class="px-3.5 py-3 text-right">Current Book Value</th>
+                    <th class="px-3.5 py-3">Location</th>
+                    <th class="px-3.5 py-3">Condition</th>
+                    <th class="px-3.5 py-3">Depreciation</th>
+                    <th class="px-3.5 py-3">Status</th>
+                    <th class="px-3.5 py-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="asset-table-body" class="divide-y divide-light-outline/20 dark:divide-dark-outline/20 font-body text-body-sm">
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <span id="pagination-info" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Page 1 of 2</span>
+              <div class="flex items-center gap-1.5">
+                <button id="prev-page-btn" type="button" class="px-3 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface font-label text-label-sm text-light-on-surface dark:text-dark-on-surface disabled:opacity-40">Previous</button>
+                <span id="page-indicator" class="px-3 py-1.5 rounded bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface dark:text-dark-tertiary">1 / 2</span>
+                <button id="next-page-btn" type="button" class="px-3 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface font-label text-label-sm text-light-on-surface dark:text-dark-on-surface disabled:opacity-40">Next</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ADD ASSET FORM -->
+          <section id="add-asset-section" aria-label="Add Asset" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 sm:p-6 flex flex-col gap-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-light-outline/20 dark:border-dark-outline/25 pb-4">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  Add Asset
+                </h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Capitalize a business resource with depreciation schedule and ownership documents.
+                </p>
+              </div>
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-tertiary">Capitalized Balance Sheet Entry • INR (₹)</span>
+            </div>
+
+            <form id="add-asset-form" novalidate class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="ast-name" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Asset Name *</label>
+                <input id="ast-name" type="text" placeholder="e.g. Hydraulic Oil Expeller Unit #3" required class="rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3 py-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                <p id="err-name" hidden role="alert" class="font-body text-body-sm text-error">Please enter an asset name.</p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="ast-category" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Asset Category *</label>
+                <select id="ast-category" required class="rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3 py-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value>Select category...</option>
+                  <option value="Land">Land</option>
+                  <option value="Buildings">Buildings</option>
+                  <option value="Vehicles">Vehicles</option>
+                  <option value="Machinery">Machinery</option>
+                  <option value="Furniture">Furniture</option>
+                  <option value="Computers">Computers</option>
+                  <option value="Equipment">Equipment</option>
+                  <option value="Inventory">Inventory</option>
+                </select>
+                <p id="err-category" hidden role="alert" class="font-body text-body-sm text-error">Please select an asset category.</p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="ast-date" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Purchase Date *</label>
+                <input id="ast-date" type="date" value="2026-12-18" required class="rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3 py-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                <p id="err-date" hidden role="alert" class="font-body text-body-sm text-error">Please enter a valid purchase date.</p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="ast-cost" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Purchase Cost (INR ₹) *</label>
+                <input id="ast-cost" type="number" min="1" step="1" placeholder="e.g. 450000" required class="rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3 py-2 font-mono text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                <p id="err-cost" hidden role="alert" class="font-body text-body-sm text-error">Enter a valid purchase cost greater than ₹0.</p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="ast-life" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Useful Life (Years) *</label>
+                <input id="ast-life" type="number" min="1" max="99" value="10" required class="rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3 py-2 font-mono text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                <p id="err-life" hidden role="alert" class="font-body text-body-sm text-error">Enter a useful life of at least 1 year.</p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="ast-method" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Depreciation Method</label>
+                <select id="ast-method" class="rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3 py-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value="SLM">Straight-Line (SLM)</option>
+                  <option value="WDV">Written-Down Value (WDV)</option>
+                  <option value="Non-Depreciable">Non-Depreciable (Land / Inventory)</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="ast-location" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Location *</label>
+                <input id="ast-location" type="text" placeholder="e.g. Kakinada Plant — Bay 2" required class="rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3 py-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                <p id="err-location" hidden role="alert" class="font-body text-body-sm text-error">Please specify the asset location.</p>
+              </div>
+
+              <div class="flex flex-col gap-1.5 md:col-span-2">
+                <label for="ast-docs" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Supporting Documents (Invoice / Deed / RC)</label>
+                <input id="ast-docs" type="file" accept=".pdf,.png,.jpg,.jpeg" class="rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant file:mr-3 file:rounded file:border-0 file:bg-dark-surface-container file:px-2.5 file:py-1 file:font-label file:text-label-sm file:text-dark-tertiary">
+              </div>
+
+              <div class="flex flex-col gap-1.5 md:col-span-2 lg:col-span-3">
+                <label for="ast-desc" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Description</label>
+                <textarea id="ast-desc" rows="2" placeholder="Serial number, warranty period, vendor details, or capitalization notes..." class="rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3 py-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30"></textarea>
+              </div>
+
+              <div class="md:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-end gap-3 pt-2">
+                <button type="reset" class="px-4 py-2 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Reset Form</button>
+                <button type="submit" class="px-5 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Register Asset</button>
+              </div>
+            </form>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ASSET DETAILS / EDIT / CONDITION MODAL -->
+  <div id="ast-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ast-modal-title" class="fixed inset-0 z-50 bg-dark-surface/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xl rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-outline/40 p-6 flex flex-col gap-4 shadow-xl max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline/20 dark:border-dark-outline/25 pb-3">
+        <h3 id="ast-modal-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Asset Details</h3>
+        <button id="ast-modal-close" type="button" aria-label="Close dialog" class="p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-dark-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="ast-modal-body" class="flex flex-col gap-4 font-body text-body-sm"></div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-light-outline/20 dark:border-dark-outline/25">
+        <button id="ast-modal-cancel" type="button" class="px-4 py-2 rounded border border-light-outline/35 dark:border-dark-outline/35 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Close</button>
+        <button id="ast-modal-save" hidden type="button" class="px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION DIALOG -->
+  <div id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" class="fixed inset-0 z-50 bg-dark-surface/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-outline/40 p-6 flex flex-col gap-4 shadow-xl">
+      <h3 id="confirm-modal-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Confirm Action</h3>
+      <p id="confirm-modal-message" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="confirm-modal-cancel" type="button" class="px-4 py-2 rounded border border-light-outline/35 dark:border-dark-outline/35 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Cancel</button>
+        <button id="confirm-modal-ok" type="button" class="px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('sidebar-open-btn');
+      const closeBtn = document.getElementById('sidebar-close-btn');
+
+      function openSidebar() { sidebar.classList.remove('-translate-x-full'); backdrop.hidden = false; }
+      function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      const notifBtn = document.getElementById('notif-btn');
+      const notifDropdown = document.getElementById('notif-dropdown');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      if (notifBtn) {
+        notifBtn.addEventListener('click', function () {
+          notifDropdown.hidden = !notifDropdown.hidden;
+          profileDropdown.hidden = true;
+        });
+      }
+      if (profileBtn) {
+        profileBtn.addEventListener('click', function () {
+          profileDropdown.hidden = !profileDropdown.hidden;
+          notifDropdown.hidden = true;
+        });
+      }
+
+      // View State Switcher
+      const stateBtns = document.querySelectorAll('.ast-state-btn');
+      const populatedView = document.getElementById('populated-workspace');
+      const loadingView = document.getElementById('loading-skeleton-view');
+      const emptyView = document.getElementById('empty-state-view');
+      const errorBanner = document.getElementById('api-error-banner');
+
+      function setViewState(state) {
+        stateBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-ast-state') === state;
+          btn.className = active
+            ? 'ast-state-btn px-2.5 py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm'
+            : 'ast-state-btn px-2.5 py-1.5 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+        });
+        populatedView.hidden = state !== 'populated';
+        loadingView.hidden = state !== 'loading';
+        emptyView.hidden = state !== 'empty';
+        errorBanner.hidden = state !== 'error';
+      }
+
+      stateBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () { setViewState(btn.getAttribute('data-ast-state')); });
+      });
+      document.getElementById('retry-api-btn').addEventListener('click', function () { setViewState('populated'); });
+      document.getElementById('empty-add-cta').addEventListener('click', function () { setViewState('populated'); });
+
+      function formatINR(num) {
+        return '₹' + Number(num).toLocaleString('en-IN');
+      }
+
+      // Asset Value Trend Line Chart
+      const trendPts = [
+        ['Q1 25', 9200000], ['Q3 25', 9850000], ['Q1 26', 10420000],
+        ['Q2 26', 10780000], ['Q3 26', 11050000], ['Q4 26', 11480000]
+      ];
+      const trendSvg = document.getElementById('asset-trend-svg');
+      const trendTooltip = document.getElementById('asset-line-tooltip');
+
+      function renderAssetTrend() {
+        const left = 62, right = 355, top = 20, bottom = 152;
+        const stepX = (right - left) / (trendPts.length - 1);
+        const minV = 8500000, maxV = 12200000;
+        const coords = trendPts.map(function (p, i) {
+          const x = left + i * stepX;
+          const y = bottom - ((p[1] - minV) / (maxV - minV)) * (bottom - top);
+          return { x: x, y: y, label: p[0], val: p[1] };
+        });
+        const pathD = coords.map(function (c, i) { return (i === 0 ? 'M' : 'L') + c.x.toFixed(1) + ',' + c.y.toFixed(1); }).join(' ');
+        const areaD = pathD + ' L' + coords[coords.length - 1].x.toFixed(1) + ',' + bottom + ' L' + coords[0].x.toFixed(1) + ',' + bottom + ' Z';
+
+        let html = '<defs><linearGradient id="astAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#19C8F2" stop-opacity="0.28"/><stop offset="100%" stop-color="#19C8F2" stop-opacity="0.02"/></linearGradient></defs>';
+        [9000000, 10500000, 12000000].forEach(function (v) {
+          const gy = bottom - ((v - minV) / (maxV - minV)) * (bottom - top);
+          html += '<line x1="' + left + '" y1="' + gy + '" x2="' + right + '" y2="' + gy + '" stroke="#1D4772" stroke-width="0.7" stroke-dasharray="3 3"/>';
+          html += '<text x="4" y="' + (gy + 4) + '" fill="#AFC3DC" font-size="9.5" font-family="Reddit Mono">₹' + (v / 100000).toFixed(0) + 'L</text>';
+        });
+        html += '<line x1="' + left + '" y1="' + bottom + '" x2="' + right + '" y2="' + bottom + '" stroke="#1D4772" stroke-width="1"/>';
+        html += '<path d="' + areaD + '" fill="url(#astAreaGrad)"/>';
+        html += '<path d="' + pathD + '" fill="none" stroke="#19C8F2" stroke-width="2.5" stroke-linecap="round"/>';
+        coords.forEach(function (c, idx) {
+          html += '<text x="' + c.x + '" y="172" text-anchor="middle" fill="#AFC3DC" font-size="9.5" font-family="Commissioner">' + c.label + '</text>';
+          html += '<circle cx="' + c.x + '" cy="' + c.y + '" r="4.8" fill="#061B3A" stroke="#65DFFF" stroke-width="2.2" class="cursor-pointer ast-pt" data-idx="' + idx + '" tabindex="0" role="button" aria-label="' + c.label + ': ' + formatINR(c.val) + '"/>';
+        });
+        trendSvg.innerHTML = html;
+        trendSvg.querySelectorAll('.ast-pt').forEach(function (el) {
+          function show() {
+            const c = coords[Number(el.getAttribute('data-idx'))];
+            trendTooltip.textContent = c.label + ': ₹' + (c.val / 10000000).toFixed(2) + 'Cr';
+          }
+          el.addEventListener('mouseenter', show);
+          el.addEventListener('focus', show);
+        });
+      }
+      renderAssetTrend();
+
+      // Asset Register Data
+      const assets = [
+        { id: 'AST-101', name: 'APIIC Industrial Plot #14 (1.2 Acres)', category: 'Land', date: '2021-06-15', purchaseCost: 2800000, bookValue: 2800000, accumDepr: 0, life: 0, location: 'Kakinada SEZ', condition: 'Excellent', method: 'Non-Depreciable', status: 'Active', doc: 'sale_deed_apiic_14.pdf', history: 'Registered under Coastal Agro Processing LLP in 2021.' },
+        { id: 'AST-102', name: 'Main Processing Shed & Cold Room', category: 'Buildings', date: '2022-03-10', purchaseCost: 2600000, bookValue: 2250000, accumDepr: 350000, life: 30, location: 'Kakinada SEZ', condition: 'Good', method: 'SLM', status: 'Active', doc: 'building_completion_cert.pdf', history: 'Annual 3.3% SLM depreciation applied through Dec 2026.' },
+        { id: 'AST-103', name: 'Solvent Extraction & Boiler Plant', category: 'Machinery', date: '2023-08-22', purchaseCost: 2750000, bookValue: 2120000, accumDepr: 630000, life: 12, location: 'Plant Bay 1', condition: 'Good', method: 'WDV', status: 'Active', doc: 'machinery_inv_2023.pdf', history: 'Scheduled valve inspection completed Dec 2026.' },
+        { id: 'AST-104', name: 'Ashok Leyland Refrigerated Van', category: 'Vehicles', date: '2024-04-12', purchaseCost: 1180000, bookValue: 940000, accumDepr: 240000, life: 8, location: 'Vizag Hub', condition: 'Good', method: 'WDV', status: 'Active', doc: 'rc_ap31_coldvan.pdf', history: 'Fitness & insurance renewed Oct 2026.' },
+        { id: 'AST-105', name: 'Automated Packaging & Sealing Line', category: 'Equipment', date: '2026-10-05', purchaseCost: 890000, bookValue: 860000, accumDepr: 30000, life: 10, location: 'Plant Bay 2', condition: 'Excellent', method: 'SLM', status: 'Active', doc: 'equip_inv_oct26.pdf', history: 'Capitalized Q3 2026; 2-year OEM warranty active.' },
+        { id: 'AST-106', name: 'ERP Workstations & Lab Terminals (8)', category: 'Computers', date: '2025-02-18', purchaseCost: 480000, bookValue: 390000, accumDepr: 90000, life: 5, location: 'Admin Office', condition: 'Excellent', method: 'WDV', status: 'Active', doc: 'it_batch_inv25.pdf', history: 'Standard 40% IT WDV block.' },
+        { id: 'AST-107', name: 'Office Workstations & Conference Suite', category: 'Furniture', date: '2023-11-01', purchaseCost: 310000, bookValue: 290000, accumDepr: 20000, life: 10, location: 'Admin Office', condition: 'Fair', method: 'SLM', status: 'Under Maintenance', doc: 'furn_inv_23.pdf', history: '2 chairs sent for upholstery repair.' },
+        { id: 'AST-108', name: 'Refined Oil & Raw Bran Stock', category: 'Inventory', date: '2026-12-15', purchaseCost: 1830000, bookValue: 1830000, accumDepr: 0, life: 0, location: 'Warehouse B', condition: 'Excellent', method: 'Non-Depreciable', status: 'Active', doc: 'stock_valuation_dec26.pdf', history: 'Weighted average inventory valuation as of 15 Dec 2026.' }
+      ];
+
+      let currentPage = 1;
+      const pageSize = 5;
+      const tableBody = document.getElementById('asset-table-body');
+      const filterSearch = document.getElementById('filter-search');
+      const filterCat = document.getElementById('filter-category');
+      const filterStatus = document.getElementById('filter-status');
+      const tableCountLabel = document.getElementById('table-count-label');
+      const paginationInfo = document.getElementById('pagination-info');
+      const pageIndicator = document.getElementById('page-indicator');
+      const prevBtn = document.getElementById('prev-page-btn');
+      const nextBtn = document.getElementById('next-page-btn');
+
+      function statusBadge(status) {
+        if (status === 'Active') return '<span class="inline-flex items-center px-2 py-0.5 rounded bg-success text-on-success font-label text-label-sm">Active</span>';
+        if (status === 'Under Maintenance') return '<span class="inline-flex items-center px-2 py-0.5 rounded bg-warning text-on-warning font-label text-label-sm">Service</span>';
+        return '<span class="inline-flex items-center px-2 py-0.5 rounded bg-dark-surface-container border border-dark-outline/35 text-dark-on-surface-variant font-label text-label-sm">Archived</span>';
+      }
+
+      function renderTable() {
+        const q = (filterSearch.value || '').trim().toLowerCase();
+        const c = filterCat.value;
+        const s = filterStatus.value;
+
+        const filtered = assets.filter(function (a) {
+          if (c !== 'all' && a.category !== c) return false;
+          if (s !== 'all' && a.status !== s) return false;
+          if (q && !a.id.toLowerCase().includes(q) && !a.name.toLowerCase().includes(q) && !a.location.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * pageSize;
+        const slice = filtered.slice(start, start + pageSize);
+
+        tableCountLabel.textContent = 'Showing ' + slice.length + ' of ' + filtered.length + ' registered assets';
+        paginationInfo.textContent = 'Page ' + currentPage + ' of ' + totalPages;
+        pageIndicator.textContent = currentPage + ' / ' + totalPages;
+        prevBtn.disabled = currentPage <= 1;
+        nextBtn.disabled = currentPage >= totalPages;
+
+        if (slice.length === 0) {
+          tableBody.innerHTML = '<tr><td colspan="11" class="px-4 py-8 text-center text-light-on-surface-variant dark:text-dark-on-surface-variant">No assets match the active filters.</td></tr>';
+          return;
+        }
+
+        tableBody.innerHTML = slice.map(function (a) {
+          return '<tr class="hover:bg-light-surface dark:hover:bg-dark-surface/60">' +
+            '<td class="px-3.5 py-3 font-mono text-dark-tertiary">' + a.id + '</td>' +
+            '<td class="px-3.5 py-3 font-label">' + a.name + '</td>' +
+            '<td class="px-3.5 py-3">' + a.category + '</td>' +
+            '<td class="px-3.5 py-3 font-mono text-dark-on-surface-variant">' + a.date + '</td>' +
+            '<td class="px-3.5 py-3 text-right font-mono">' + formatINR(a.purchaseCost) + '</td>' +
+            '<td class="px-3.5 py-3 text-right font-mono text-dark-tertiary">' + formatINR(a.bookValue) + '</td>' +
+            '<td class="px-3.5 py-3 text-dark-on-surface-variant">' + a.location + '</td>' +
+            '<td class="px-3.5 py-3">' + a.condition + '</td>' +
+            '<td class="px-3.5 py-3 font-mono text-label-sm">' + a.method + '</td>' +
+            '<td class="px-3.5 py-3">' + statusBadge(a.status) + '</td>' +
+            '<td class="px-3.5 py-3 text-right whitespace-nowrap">' +
+              '<button type="button" data-action="view" data-id="' + a.id + '" class="ast-action-btn px-2 py-1 rounded border border-dark-outline/35 font-label text-label-sm text-dark-tertiary mr-1">View</button>' +
+              '<button type="button" data-action="edit" data-id="' + a.id + '" class="ast-action-btn px-2 py-1 rounded border border-dark-outline/35 font-label text-label-sm text-dark-on-surface mr-1">Edit</button>' +
+              '<button type="button" data-action="archive" data-id="' + a.id + '" class="ast-action-btn px-2 py-1 rounded border border-warning/50 font-label text-label-sm text-warning">Archive</button>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+
+        tableBody.querySelectorAll('.ast-action-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-id');
+            const action = btn.getAttribute('data-action');
+            if (action === 'archive') {
+              openConfirm(
+                'Archive Asset',
+                'Mark ' + id + ' as Archived? Historical depreciation and book value records will remain in the audit log.',
+                function () {
+                  const item = assets.find(function (x) { return x.id === id; });
+                  if (item) item.status = 'Archived';
+                  renderTable();
+                  showSuccess('Asset ' + id + ' archived.');
+                }
+              );
+            } else {
+              openAstModal(id, action);
+            }
+          });
+        });
+      }
+
+      [filterSearch, filterCat, filterStatus].forEach(function (el) {
+        el.addEventListener('input', function () { currentPage = 1; renderTable(); });
+        el.addEventListener('change', function () { currentPage = 1; renderTable(); });
+      });
+      prevBtn.addEventListener('click', function () { if (currentPage > 1) { currentPage--; renderTable(); } });
+      nextBtn.addEventListener('click', function () { currentPage++; renderTable(); });
+
+      document.querySelectorAll('.cat-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          filterCat.value = card.getAttribute('data-cat');
+          currentPage = 1;
+          renderTable();
+          tableBody.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+      document.getElementById('clear-cat-filter-btn').addEventListener('click', function () {
+        filterCat.value = 'all';
+        currentPage = 1;
+        renderTable();
+      });
+
+      // Asset Details / Edit Modal
+      const astModal = document.getElementById('ast-modal');
+      const astModalTitle = document.getElementById('ast-modal-title');
+      const astModalBody = document.getElementById('ast-modal-body');
+      const astModalSave = document.getElementById('ast-modal-save');
+      let editingId = null;
+
+      function openAstModal(id, mode) {
+        const a = assets.find(function (x) { return x.id === id; });
+        if (!a) return;
+        editingId = mode === 'edit' ? id : null;
+        astModalTitle.textContent = mode === 'edit' ? 'Edit & Update Condition — ' + a.id : 'Asset Details — ' + a.id;
+        astModalSave.hidden = mode !== 'edit';
+
+        if (mode === 'edit') {
+          astModalBody.innerHTML =
+            '<label class="flex flex-col gap-1"><span class="font-label text-label-sm">Asset Name</span><input id="edit-ast-name" type="text" value="' + a.name + '" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 text-dark-on-surface"></label>' +
+            '<label class="flex flex-col gap-1"><span class="font-label text-label-sm">Location</span><input id="edit-ast-loc" type="text" value="' + a.location + '" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 text-dark-on-surface"></label>' +
+            '<label class="flex flex-col gap-1"><span class="font-label text-label-sm">Condition</span><select id="edit-ast-cond" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 text-dark-on-surface"><option ' + (a.condition === 'Excellent' ? 'selected' : '') + '>Excellent</option><option ' + (a.condition === 'Good' ? 'selected' : '') + '>Good</option><option ' + (a.condition === 'Fair' ? 'selected' : '') + '>Fair</option><option ' + (a.condition === 'Needs Service' ? 'selected' : '') + '>Needs Service</option></select></label>';
+        } else {
+          astModalBody.innerHTML =
+            '<div class="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3.5 rounded bg-dark-surface border border-dark-outline/25">' +
+              '<div><span class="block font-label text-label-sm text-dark-on-surface-variant">Purchase Cost</span><span class="font-mono">' + formatINR(a.purchaseCost) + '</span></div>' +
+              '<div><span class="block font-label text-label-sm text-dark-on-surface-variant">Accum. Depreciation</span><span class="font-mono text-warning">' + formatINR(a.accumDepr) + '</span></div>' +
+              '<div><span class="block font-label text-label-sm text-dark-on-surface-variant">Current Book Value</span><span class="font-mono text-dark-tertiary">' + formatINR(a.bookValue) + '</span></div>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              '<div><span class="block font-label text-label-sm text-dark-on-surface-variant">Category</span><span>' + a.category + '</span></div>' +
+              '<div><span class="block font-label text-label-sm text-dark-on-surface-variant">Purchase Date</span><span class="font-mono">' + a.date + '</span></div>' +
+              '<div><span class="block font-label text-label-sm text-dark-on-surface-variant">Depreciation Method</span><span class="font-mono">' + a.method + (a.life ? ' (' + a.life + ' yrs)' : '') + '</span></div>' +
+              '<div><span class="block font-label text-label-sm text-dark-on-surface-variant">Location &amp; Condition</span><span>' + a.location + ' • ' + a.condition + '</span></div>' +
+            '</div>' +
+            '<div><span class="block font-label text-label-sm text-dark-on-surface-variant">Asset History &amp; Depreciation Notes</span><span>' + a.history + '</span></div>' +
+            '<div><span class="block font-label text-label-sm text-dark-on-surface-variant">Associated Document</span><span class="font-mono text-dark-tertiary">' + (a.doc || 'None') + '</span></div>';
+        }
+        astModal.hidden = false;
+      }
+
+      document.getElementById('ast-modal-close').addEventListener('click', function () { astModal.hidden = true; });
+      document.getElementById('ast-modal-cancel').addEventListener('click', function () { astModal.hidden = true; });
+      astModalSave.addEventListener('click', function () {
+        if (!editingId) return;
+        const a = assets.find(function (x) { return x.id === editingId; });
+        const n = document.getElementById('edit-ast-name').value.trim();
+        const l = document.getElementById('edit-ast-loc').value.trim();
+        const c = document.getElementById('edit-ast-cond').value;
+        if (a && n && l) {
+          a.name = n;
+          a.location = l;
+          a.condition = c;
+          astModal.hidden = true;
+          renderTable();
+          showSuccess('Updated asset ' + a.id + '.');
+        }
+      });
+
+      // Success & Confirmation Modals
+      const successBanner = document.getElementById('submission-success-banner');
+      const successText = document.getElementById('submission-success-text');
+      function showSuccess(msg) {
+        successText.textContent = msg;
+        successBanner.hidden = false;
+      }
+      document.getElementById('dismiss-success-btn').addEventListener('click', function () { successBanner.hidden = true; });
+
+      const confirmModal = document.getElementById('confirm-modal');
+      const confirmTitle = document.getElementById('confirm-modal-title');
+      const confirmMsg = document.getElementById('confirm-modal-message');
+      let pendingAction = null;
+
+      function openConfirm(title, msg, onConfirm) {
+        confirmTitle.textContent = title;
+        confirmMsg.textContent = msg;
+        pendingAction = onConfirm;
+        confirmModal.hidden = false;
+      }
+      document.getElementById('confirm-modal-cancel').addEventListener('click', function () { confirmModal.hidden = true; pendingAction = null; });
+      document.getElementById('confirm-modal-ok').addEventListener('click', function () {
+        confirmModal.hidden = true;
+        if (pendingAction) pendingAction();
+        pendingAction = null;
+      });
+
+      document.getElementById('export-report-btn').addEventListener('click', function () {
+        openConfirm(
+          'Export Asset Report',
+          'Prepare a Fixed & Current Asset Register report showing purchase cost, accumulated depreciation, and net book value?',
+          function () { showSuccess('Asset register report prepared for export via your workspace toolbar.'); }
+        );
+      });
+
+      // Add Asset Form Validation & Submission
+      const addForm = document.getElementById('add-asset-form');
+      addForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('ast-name').value.trim();
+        const cat = document.getElementById('ast-category').value;
+        const date = document.getElementById('ast-date').value;
+        const cost = Number(document.getElementById('ast-cost').value);
+        const life = Number(document.getElementById('ast-life').value);
+        const method = document.getElementById('ast-method').value;
+        const loc = document.getElementById('ast-location').value.trim();
+        const desc = document.getElementById('ast-desc').value.trim();
+        const docs = document.getElementById('ast-docs');
+        const docName = docs.files && docs.files[0] ? docs.files[0].name : 'asset_record.pdf';
+
+        document.getElementById('err-name').hidden = name.length > 0;
+        document.getElementById('err-category').hidden = !!cat;
+        document.getElementById('err-date').hidden = !!date && !isNaN(Date.parse(date));
+        document.getElementById('err-cost').hidden = !isNaN(cost) && cost > 0;
+        document.getElementById('err-life').hidden = !isNaN(life) && life >= 1;
+        document.getElementById('err-location').hidden = loc.length > 0;
+
+        if (!name || !cat || !date || !(cost > 0) || !(life >= 1) || !loc) {
+          return;
+        }
+
+        openConfirm(
+          'Capitalize New Asset',
+          'Register "' + name + '" at purchase cost ' + formatINR(cost) + ' under ' + cat + ' (' + method + ')?',
+          function () {
+            const nextId = 'AST-' + (109 + assets.length - 8);
+            assets.unshift({
+              id: nextId,
+              name: name,
+              category: cat,
+              date: date,
+              purchaseCost: cost,
+              bookValue: cost,
+              accumDepr: 0,
+              life: life,
+              location: loc,
+              condition: 'Excellent',
+              method: method,
+              status: 'Active',
+              doc: docName,
+              history: desc || 'Capitalized on ' + date + ' via Asset Management.'
+            });
+            currentPage = 1;
+            renderTable();
+            addForm.reset();
+            document.getElementById('ast-date').value = '2026-12-18';
+            document.getElementById('ast-life').value = '10';
+            showSuccess('Asset ' + nextId + ' (' + formatINR(cost) + ') capitalized and added to register.');
+          }
+        );
+      });
+
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>

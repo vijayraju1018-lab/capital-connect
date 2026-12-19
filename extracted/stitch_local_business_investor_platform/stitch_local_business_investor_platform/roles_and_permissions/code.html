@@ -1,0 +1,794 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roles and Permissions — LBI Admin Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ADMIN SIDEBAR (Desktop) -->
+    <aside aria-label="Admin navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-dark-surface-container-low border-r border-dark-outline/25">
+      <div class="h-20 px-5 flex items-center gap-3 border-b border-dark-outline/25">
+        <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+            <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI Admin</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary leading-none mt-1">Operations Console</span>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-3 space-y-1">
+        <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../admin-business-review/BusinessReview.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">store</span>
+          <span>Business Review</span>
+        </a>
+        <a href="../admin-investor-review/InvestorReview.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">account_balance_wallet</span>
+          <span>Investor Review</span>
+        </a>
+        <a href="../admin-document-verification/DocumentVerification.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">fact_check</span>
+          <span>Document Verification</span>
+        </a>
+        <a href="../admin-user-management/UserManagement.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">group</span>
+          <span>User Management</span>
+        </a>
+        <a href="#roles-top" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">admin_panel_settings</span>
+          <span>Roles and Permissions</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html#complaints-overview" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">support_agent</span>
+          <span>Complaints and Support</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html#security-overview" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">shield</span>
+          <span>Security Monitoring</span>
+        </a>
+        <a href="#audit-logs-card" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">history</span>
+          <span>Audit Logs</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html#user-analytics" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">monitoring</span>
+          <span>Platform Analytics</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="p-3 border-t border-dark-outline/25">
+        <button type="button" class="admin-logout-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-40 h-20 bg-dark-surface border-b border-dark-outline/25 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 lg:hidden min-w-0">
+          <button id="mobile-sidebar-btn" type="button" aria-label="Toggle admin sidebar" aria-expanded="false" class="w-10 h-10 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface truncate">LBI Admin</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2 text-dark-on-surface-variant">
+          <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-sm" class="font-label text-label-sm hover:text-dark-on-surface">Admin</a>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Roles and Permissions</span>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <span data-design-text-token="label-sm" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/30 font-label text-label-sm text-dark-secondary">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">policy</span>
+            Least-Privilege Enforced
+          </span>
+          <div class="w-9 h-9 rounded-full bg-dark-primary border border-dark-secondary/60 text-dark-on-primary flex items-center justify-center font-headline text-label-sm">AR</div>
+          <div class="hidden sm:block">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface leading-none">Ananya Rao</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Verification Administrator</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- MOBILE SIDEBAR DRAWER -->
+      <div id="mobile-sidebar" hidden class="lg:hidden border-b border-dark-outline/25 bg-dark-surface-container-low px-4 py-4 space-y-1.5">
+        <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Dashboard</a>
+        <a href="../admin-business-review/BusinessReview.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Business Review</a>
+        <a href="../admin-investor-review/InvestorReview.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Investor Review</a>
+        <a href="../admin-document-verification/DocumentVerification.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Document Verification</a>
+        <a href="../admin-user-management/UserManagement.html" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">User Management</a>
+        <a href="#roles-top" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg">Roles and Permissions</a>
+      </div>
+
+      <main id="roles-top" class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
+
+        <!-- PAGE HEADER -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface text-balance">Roles and Permissions</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty mt-1">
+              Control access to LBI features and sensitive platform information.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+            <span data-design-text-token="label-sm" class="px-3 py-1.5 rounded-lg bg-dark-surface-container-low border border-dark-outline/30 font-mono text-label-sm text-dark-on-surface-variant tabular-nums">
+              Synced: 18 Dec 2026
+            </span>
+            <button id="btn-open-create-role" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_moderator</span>
+              <span data-design-text-token="label-lg">Create New Role</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUMMARY CARDS (4 KPIs) -->
+        <section aria-label="Access control summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col justify-between gap-1.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total Roles</span>
+            <p id="kpi-roles" data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-on-surface tabular-nums">6</p>
+          </div>
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col justify-between gap-1.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total Permissions</span>
+            <p id="kpi-perms" data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-secondary tabular-nums">12</p>
+          </div>
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col justify-between gap-1.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Active Admin Accounts</span>
+            <p id="kpi-admins" data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-on-surface tabular-nums">12</p>
+          </div>
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col justify-between gap-1.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Custom Roles</span>
+            <p id="kpi-custom" data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-tertiary tabular-nums">0</p>
+          </div>
+        </section>
+
+        <!-- ROLE LIST -->
+        <section aria-label="Platform role definitions" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Role Directory</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Critical system roles are protected from accidental deletion and self-escalation.</span>
+          </div>
+          <div id="role-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch">
+            <!-- Populated by script -->
+          </div>
+        </section>
+
+        <!-- PERMISSION MATRIX -->
+        <section aria-label="Permission matrix" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 overflow-hidden">
+          <div class="px-5 py-4 border-b border-dark-outline/25 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Permission Matrix</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">Cross-portal capability matrix enforcing least-privilege access across all user roles.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">Allowed</span>
+              <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">Restricted</span>
+              <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-dark-surface-container border border-dark-outline/30 text-dark-on-surface-variant font-label text-label-sm">Not Applicable</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-dark-outline/25 bg-dark-surface-container/60">
+                  <th scope="col" data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap">Permission</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-3 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap text-center">Super Administrator</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-3 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap text-center">Verification Administrator</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-3 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap text-center">Support Administrator</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-3 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap text-center">Business Owner</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-3 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap text-center">Investor</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-3 py-3 font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap text-center">Customer</th>
+                </tr>
+              </thead>
+              <tbody id="matrix-tbody" class="divide-y divide-dark-outline/20">
+                <!-- Populated by script -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ROLE MANAGEMENT & AUDIT WORKSPACE -->
+        <section id="role-editor-panel" aria-label="Role management workspace" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-5 sm:p-6 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-dark-outline/25">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 id="ed-role-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Verification Administrator</h2>
+                <span id="ed-protected-badge" data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-dark-surface-container border border-dark-outline/35 text-dark-secondary font-label text-label-sm">Protected System Role</span>
+              </div>
+              <p id="ed-role-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">Reviews business registrations, investor KYC records, and compliance documents.</p>
+            </div>
+            <button id="btn-save-role" type="button" class="self-start sm:self-auto px-4 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-lg">Save Changes</span>
+            </button>
+          </div>
+
+          <div id="self-escalation-banner" hidden class="p-3.5 rounded-lg bg-dark-surface border border-warning/60 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[18px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">gpp_maybe</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface text-pretty">
+              Least-privilege guard: You cannot modify your own active role&#39;s sensitive permissions or escalate privileges on Super Administrator.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Assign Permissions -->
+            <div class="lg:col-span-2 p-5 rounded-lg bg-dark-surface-container border border-dark-outline/25 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Assign Permissions</h3>
+                <span id="ed-perm-count" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-secondary tabular-nums">6 Allowed</span>
+              </div>
+              <div id="ed-perm-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Populated by script -->
+              </div>
+            </div>
+
+            <!-- Assign Users & Audit Logs -->
+            <div class="space-y-6">
+              <div class="p-5 rounded-lg bg-dark-surface-container border border-dark-outline/25 space-y-3">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Assign Users</h3>
+                <div class="flex gap-2">
+                  <input id="assign-user-input" type="text" placeholder="User email or ID..." class="flex-1 min-w-0 rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <button id="btn-assign-user" type="button" class="px-3 py-2 rounded-lg border border-dark-outline/35 bg-dark-surface text-dark-secondary font-label text-label-sm hover:bg-dark-surface-container-low focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    Assign
+                  </button>
+                </div>
+                <ul id="ed-assigned-users" class="space-y-1.5">
+                  <!-- Populated by script -->
+                </ul>
+              </div>
+
+              <div id="audit-logs-card" class="p-5 rounded-lg bg-dark-surface-container border border-dark-outline/25 space-y-3">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Permission Audit Logs</h3>
+                <ul id="audit-trail-list" class="space-y-2">
+                  <li class="p-2.5 rounded bg-dark-surface border border-dark-outline/20">
+                    <p data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-secondary">18 Dec 2026 • System</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-0.5 text-pretty">Least-privilege RBAC matrix loaded for Ananya Rao.</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- CREATE NEW ROLE MODAL -->
+  <div id="create-role-modal" hidden role="dialog" aria-modal="true" aria-labelledby="create-role-title" class="fixed inset-0 z-50 bg-dark-surface/85 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-xl bg-dark-surface-container-low border border-dark-outline/35 p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="create-role-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Create New Role</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-0.5">Define a scoped custom role following least-privilege defaults.</p>
+        </div>
+        <button id="create-modal-close" type="button" aria-label="Close modal" class="w-9 h-9 rounded-lg border border-dark-outline/30 text-dark-on-surface flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="new-role-name" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Role Name</label>
+          <input id="new-role-name" type="text" placeholder="e.g. Regional Audit Analyst" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+        </div>
+        <div>
+          <label for="new-role-desc" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Role Description</label>
+          <textarea id="new-role-desc" rows="2" placeholder="Describe scope and responsibilities..." class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary"></textarea>
+        </div>
+        <p id="create-role-error" hidden data-design-text-token="label-sm" class="inline-block px-2.5 py-0.5 rounded bg-error text-on-error font-label text-label-sm"></p>
+      </div>
+      <div class="flex justify-end gap-2.5">
+        <button id="create-modal-cancel" type="button" class="px-4 py-2 rounded-lg border border-dark-outline/35 bg-dark-surface text-dark-on-surface font-label text-label-lg focus:outline-none focus:ring-2 focus:ring-dark-secondary">Cancel</button>
+        <button id="btn-create-role-submit" type="button" class="px-4 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg focus:outline-none focus:ring-2 focus:ring-dark-secondary">Create Role</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SENSITIVE PERMISSION CONFIRMATION MODAL -->
+  <div id="confirm-perm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-perm-title" class="fixed inset-0 z-50 bg-dark-surface/85 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-xl bg-dark-surface-container-low border border-dark-outline/35 p-6 space-y-4">
+      <h3 id="confirm-perm-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Confirm Permission Changes</h3>
+      <p id="confirm-perm-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+        Sensitive permission updates require confirmation and are recorded in the security audit log.
+      </p>
+      <div class="flex justify-end gap-2.5">
+        <button id="confirm-perm-cancel" type="button" class="px-4 py-2 rounded-lg border border-dark-outline/35 bg-dark-surface text-dark-on-surface font-label text-label-lg focus:outline-none focus:ring-2 focus:ring-dark-secondary">Cancel</button>
+        <button id="confirm-perm-proceed" type="button" class="px-4 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg focus:outline-none focus:ring-2 focus:ring-dark-secondary">Confirm &amp; Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATUS TOAST -->
+  <div id="admin-toast" hidden role="status" class="fixed bottom-5 right-5 z-50 max-w-sm rounded-lg bg-dark-surface-container border border-dark-secondary/60 px-4 py-3 shadow-lg">
+    <p id="admin-toast-text" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface"></p>
+  </div>
+
+  <script>
+    (function () {
+      const permissionsList = [
+        { key: "view_dashboard", label: "View Dashboard", sensitive: false },
+        { key: "manage_biz_profiles", label: "Manage Business Profiles", sensitive: false },
+        { key: "review_biz_apps", label: "Review Business Applications", sensitive: true },
+        { key: "manage_investors", label: "Manage Investor Accounts", sensitive: true },
+        { key: "review_kyc", label: "Review KYC", sensitive: true },
+        { key: "verify_docs", label: "Verify Documents", sensitive: true },
+        { key: "manage_users", label: "Manage Users", sensitive: true },
+        { key: "view_reports", label: "View Reports", sensitive: false },
+        { key: "manage_complaints", label: "Manage Complaints", sensitive: false },
+        { key: "view_audit_logs", label: "View Audit Logs", sensitive: true },
+        { key: "security_monitoring", label: "Security Monitoring", sensitive: true },
+        { key: "manage_settings", label: "Manage Platform Settings", sensitive: true }
+      ];
+
+      const roles = [
+        {
+          id: "super_admin",
+          name: "Super Administrator",
+          desc: "Full platform governance, security policy, and critical system configuration.",
+          usersCount: 2,
+          protected: true,
+          selfLocked: true,
+          assignedUsers: ["Meera Nair (USR-2026-1001)", "Suresh Babu (USR-2026-1002)"],
+          matrix: {
+            view_dashboard: "Allowed", manage_biz_profiles: "Allowed", review_biz_apps: "Allowed",
+            manage_investors: "Allowed", review_kyc: "Allowed", verify_docs: "Allowed",
+            manage_users: "Allowed", view_reports: "Allowed", manage_complaints: "Allowed",
+            view_audit_logs: "Allowed", security_monitoring: "Allowed", manage_settings: "Allowed"
+          }
+        },
+        {
+          id: "verification_admin",
+          name: "Verification Administrator",
+          desc: "Reviews business registrations, investor KYC records, and compliance documents.",
+          usersCount: 6,
+          protected: true,
+          selfLocked: true,
+          assignedUsers: ["Ananya Rao (You)", "Karthik Varma (USR-2026-1090)"],
+          matrix: {
+            view_dashboard: "Allowed", manage_biz_profiles: "Restricted", review_biz_apps: "Allowed",
+            manage_investors: "Restricted", review_kyc: "Allowed", verify_docs: "Allowed",
+            manage_users: "Restricted", view_reports: "Allowed", manage_complaints: "Not Applicable",
+            view_audit_logs: "Allowed", security_monitoring: "Restricted", manage_settings: "Not Applicable"
+          }
+        },
+        {
+          id: "support_admin",
+          name: "Support Administrator",
+          desc: "Handles customer and business support tickets, complaints, and account inquiries.",
+          usersCount: 4,
+          protected: true,
+          selfLocked: false,
+          assignedUsers: ["Divya Sharma (USR-2026-1098)", "Prakash Reddy (USR-2026-1103)"],
+          matrix: {
+            view_dashboard: "Allowed", manage_biz_profiles: "Restricted", review_biz_apps: "Not Applicable",
+            manage_investors: "Not Applicable", review_kyc: "Not Applicable", verify_docs: "Restricted",
+            manage_users: "Restricted", view_reports: "Allowed", manage_complaints: "Allowed",
+            view_audit_logs: "Restricted", security_monitoring: "Not Applicable", manage_settings: "Not Applicable"
+          }
+        },
+        {
+          id: "business_owner",
+          name: "Business Owner",
+          desc: "Manages own business profile, financial ledger, disclosures, and documents.",
+          usersCount: 284,
+          protected: false,
+          selfLocked: false,
+          assignedUsers: ["Venkateswara Rao M. (USR-2026-1142)"],
+          matrix: {
+            view_dashboard: "Allowed", manage_biz_profiles: "Allowed", review_biz_apps: "Not Applicable",
+            manage_investors: "Not Applicable", review_kyc: "Not Applicable", verify_docs: "Not Applicable",
+            manage_users: "Not Applicable", view_reports: "Allowed", manage_complaints: "Not Applicable",
+            view_audit_logs: "Not Applicable", security_monitoring: "Not Applicable", manage_settings: "Not Applicable"
+          }
+        },
+        {
+          id: "investor",
+          name: "Investor",
+          desc: "Discovers verified local businesses, submits KYC, and tracks portfolio holdings.",
+          usersCount: 148,
+          protected: false,
+          selfLocked: false,
+          assignedUsers: ["Raghavendra Naidu (USR-2026-1138)"],
+          matrix: {
+            view_dashboard: "Allowed", manage_biz_profiles: "Not Applicable", review_biz_apps: "Not Applicable",
+            manage_investors: "Not Applicable", review_kyc: "Not Applicable", verify_docs: "Not Applicable",
+            manage_users: "Not Applicable", view_reports: "Allowed", manage_complaints: "Not Applicable",
+            view_audit_logs: "Not Applicable", security_monitoring: "Not Applicable", manage_settings: "Not Applicable"
+          }
+        },
+        {
+          id: "customer",
+          name: "Customer",
+          desc: "Explores local businesses across Andhra Pradesh and submits public enquiries.",
+          usersCount: 1038,
+          protected: false,
+          selfLocked: false,
+          assignedUsers: ["Sai Kiran (USR-2026-1129)"],
+          matrix: {
+            view_dashboard: "Allowed", manage_biz_profiles: "Not Applicable", review_biz_apps: "Not Applicable",
+            manage_investors: "Not Applicable", review_kyc: "Not Applicable", verify_docs: "Not Applicable",
+            manage_users: "Not Applicable", view_reports: "Not Applicable", manage_complaints: "Not Applicable",
+            view_audit_logs: "Not Applicable", security_monitoring: "Not Applicable", manage_settings: "Not Applicable"
+          }
+        }
+      ];
+
+      let selectedRoleId = "verification_admin";
+      let draftMatrix = Object.assign({}, roles[1].matrix);
+      let customRolesCount = 0;
+
+      function stateBadgeClass(val) {
+        if (val === "Allowed") return "bg-success text-on-success";
+        if (val === "Restricted") return "bg-warning text-on-warning";
+        return "bg-dark-surface-container border border-dark-outline/30 text-dark-on-surface-variant";
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("admin-toast");
+        document.getElementById("admin-toast-text").textContent = msg;
+        t.hidden = false;
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => { t.hidden = true; }, 3200);
+      }
+
+      function addAuditLog(actor, message) {
+        const list = document.getElementById("audit-trail-list");
+        const li = document.createElement("li");
+        li.className = "p-2.5 rounded bg-dark-surface border border-dark-outline/20";
+        li.innerHTML = `<p data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-secondary">18 Dec 2026 &bull; ${actor}</p>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-0.5 text-pretty">${message}</p>`;
+        list.prepend(li);
+      }
+
+      function countAllowed(role) {
+        return Object.values(role.matrix).filter((v) => v === "Allowed").length;
+      }
+
+      function renderRoleCards() {
+        const grid = document.getElementById("role-cards-grid");
+        grid.innerHTML = "";
+        roles.forEach((role) => {
+          const isSel = role.id === selectedRoleId;
+          const allowedCount = countAllowed(role);
+          const card = document.createElement("article");
+          card.className = `h-full rounded-xl bg-dark-surface-container-low border ${isSel ? "border-dark-secondary" : "border-dark-outline/30"} p-5 flex flex-col justify-between gap-4`;
+          card.innerHTML = `
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">${role.name}</h3>
+                ${role.protected ? '<span data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-dark-surface-container border border-dark-outline/30 font-label text-label-sm text-dark-secondary">Protected</span>' : ''}
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">${role.desc}</p>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-dark-outline/20">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums">${role.usersCount.toLocaleString()} users</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-secondary tabular-nums">${allowedCount} permissions</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-action="edit" class="flex-1 px-3 py-1.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-sm hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  Edit Role
+                </button>
+                <button type="button" data-action="view" class="flex-1 px-3 py-1.5 rounded-lg border border-dark-outline/35 bg-dark-surface text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  View Details
+                </button>
+              </div>
+            </div>
+          `;
+          card.querySelector('[data-action="edit"]').addEventListener("click", () => selectRole(role.id));
+          card.querySelector('[data-action="view"]').addEventListener("click", () => selectRole(role.id));
+          grid.appendChild(card);
+        });
+      }
+
+      function renderMatrix() {
+        const tbody = document.getElementById("matrix-tbody");
+        tbody.innerHTML = "";
+        const matrixCols = ["super_admin", "verification_admin", "support_admin", "business_owner", "investor", "customer"];
+        permissionsList.forEach((perm) => {
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-dark-surface-container/40";
+          const cells = matrixCols.map((rid) => {
+            const role = roles.find((r) => r.id === rid);
+            const val = role ? role.matrix[perm.key] : "Not Applicable";
+            return `<td class="px-3 py-3 text-center whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="inline-block px-2.5 py-0.5 rounded-full font-label text-label-sm ${stateBadgeClass(val)}">${val}</span>
+                    </td>`;
+          }).join("");
+          tr.innerHTML = `<td class="px-4 py-3 font-label text-label-lg text-dark-on-surface whitespace-nowrap">${perm.label}</td>${cells}`;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function selectRole(roleId) {
+        selectedRoleId = roleId;
+        const role = roles.find((r) => r.id === roleId);
+        if (!role) return;
+        draftMatrix = Object.assign({}, role.matrix);
+        renderRoleCards();
+        renderEditor(role);
+        document.getElementById("role-editor-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function renderEditor(role) {
+        document.getElementById("ed-role-name").textContent = role.name;
+        document.getElementById("ed-role-desc").textContent = role.desc;
+        document.getElementById("ed-protected-badge").hidden = !role.protected;
+        document.getElementById("self-escalation-banner").hidden = !role.selfLocked;
+
+        const saveBtn = document.getElementById("btn-save-role");
+        saveBtn.disabled = role.selfLocked;
+        saveBtn.classList.toggle("opacity-40", role.selfLocked);
+        saveBtn.classList.toggle("cursor-not-allowed", role.selfLocked);
+
+        const allowedCount = Object.values(draftMatrix).filter((v) => v === "Allowed").length;
+        document.getElementById("ed-perm-count").textContent = `${allowedCount} Allowed`;
+
+        const grid = document.getElementById("ed-perm-grid");
+        grid.innerHTML = "";
+        permissionsList.forEach((perm) => {
+          const val = draftMatrix[perm.key] || "Not Applicable";
+          const row = document.createElement("div");
+          row.className = "p-3 rounded bg-dark-surface border border-dark-outline/20 flex items-center justify-between gap-2";
+          row.innerHTML = `
+            <div class="min-w-0">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface truncate">${perm.label}</p>
+              <p data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">${perm.sensitive ? "Sensitive" : "Standard"}</p>
+            </div>
+            <select ${role.selfLocked ? "disabled" : ""} class="rounded bg-dark-surface-container-low border border-dark-outline/30 text-dark-on-surface font-label text-label-sm px-2 py-1 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <option value="Allowed" ${val === "Allowed" ? "selected" : ""}>Allowed</option>
+              <option value="Restricted" ${val === "Restricted" ? "selected" : ""}>Restricted</option>
+              <option value="Not Applicable" ${val === "Not Applicable" ? "selected" : ""}>Not Applicable</option>
+            </select>
+          `;
+          row.querySelector("select").addEventListener("change", (e) => {
+            draftMatrix[perm.key] = e.target.value;
+            const c = Object.values(draftMatrix).filter((v) => v === "Allowed").length;
+            document.getElementById("ed-perm-count").textContent = `${c} Allowed`;
+          });
+          grid.appendChild(row);
+        });
+
+        const usersList = document.getElementById("ed-assigned-users");
+        usersList.innerHTML = "";
+        role.assignedUsers.forEach((u) => {
+          const li = document.createElement("li");
+          li.className = "p-2 rounded bg-dark-surface border border-dark-outline/20 font-body text-body-sm text-dark-on-surface";
+          li.textContent = u;
+          usersList.appendChild(li);
+        });
+      }
+
+      document.getElementById("btn-assign-user").addEventListener("click", () => {
+        const input = document.getElementById("assign-user-input");
+        const val = input.value.trim();
+        const role = roles.find((r) => r.id === selectedRoleId);
+        if (!val || !role) return;
+        if (role.selfLocked) {
+          showToast("Protected role assignments require Super Administrator approval.");
+          return;
+        }
+        role.assignedUsers.unshift(val);
+        role.usersCount++;
+        input.value = "";
+        renderRoleCards();
+        renderEditor(role);
+        addAuditLog("Ananya Rao", `Assigned ${val} to ${role.name}.`);
+        showToast(`Assigned ${val} to ${role.name}.`);
+      });
+
+      document.getElementById("btn-save-role").addEventListener("click", () => {
+        const role = roles.find((r) => r.id === selectedRoleId);
+        if (!role || role.selfLocked) return;
+        document.getElementById("confirm-perm-desc").textContent = `Save updated permissions for ${role.name}? Changes take effect immediately and are logged.`;
+        document.getElementById("confirm-perm-modal").hidden = false;
+      });
+      document.getElementById("confirm-perm-cancel").addEventListener("click", () => {
+        document.getElementById("confirm-perm-modal").hidden = true;
+      });
+      document.getElementById("confirm-perm-proceed").addEventListener("click", () => {
+        const role = roles.find((r) => r.id === selectedRoleId);
+        if (!role) return;
+        role.matrix = Object.assign({}, draftMatrix);
+        document.getElementById("confirm-perm-modal").hidden = true;
+        renderRoleCards();
+        renderMatrix();
+        renderEditor(role);
+        addAuditLog("Ananya Rao", `Updated permissions for ${role.name}.`);
+        showToast(`Permissions saved for ${role.name}.`);
+      });
+
+      // Create New Role Modal
+      const createModal = document.getElementById("create-role-modal");
+      document.getElementById("btn-open-create-role").addEventListener("click", () => {
+        document.getElementById("create-role-error").hidden = true;
+        createModal.hidden = false;
+      });
+      document.getElementById("create-modal-close").addEventListener("click", () => { createModal.hidden = true; });
+      document.getElementById("create-modal-cancel").addEventListener("click", () => { createModal.hidden = true; });
+      document.getElementById("btn-create-role-submit").addEventListener("click", () => {
+        const name = document.getElementById("new-role-name").value.trim();
+        const desc = document.getElementById("new-role-desc").value.trim();
+        const err = document.getElementById("create-role-error");
+        err.hidden = true;
+        if (!name || !desc) {
+          err.textContent = "Enter both a role name and description.";
+          err.hidden = false;
+          return;
+        }
+        const id = "custom_" + Date.now();
+        const newRole = {
+          id,
+          name,
+          desc,
+          usersCount: 0,
+          protected: false,
+          selfLocked: false,
+          assignedUsers: ["No users assigned yet"],
+          matrix: {
+            view_dashboard: "Allowed", manage_biz_profiles: "Not Applicable", review_biz_apps: "Not Applicable",
+            manage_investors: "Not Applicable", review_kyc: "Not Applicable", verify_docs: "Not Applicable",
+            manage_users: "Not Applicable", view_reports: "Restricted", manage_complaints: "Not Applicable",
+            view_audit_logs: "Not Applicable", security_monitoring: "Not Applicable", manage_settings: "Not Applicable"
+          }
+        };
+        roles.push(newRole);
+        customRolesCount++;
+        document.getElementById("kpi-roles").textContent = String(roles.length);
+        document.getElementById("kpi-custom").textContent = String(customRolesCount);
+        createModal.hidden = true;
+        document.getElementById("new-role-name").value = "";
+        document.getElementById("new-role-desc").value = "";
+        selectRole(id);
+        addAuditLog("Ananya Rao", `Created custom role "${name}" with least-privilege defaults.`);
+        showToast(`Created role "${name}".`);
+      });
+
+      const mobBtn = document.getElementById("mobile-sidebar-btn");
+      const mobDrawer = document.getElementById("mobile-sidebar");
+      mobBtn.addEventListener("click", () => {
+        const isOpen = !mobDrawer.hidden;
+        mobDrawer.hidden = isOpen;
+        mobBtn.setAttribute("aria-expanded", String(!isOpen));
+      });
+      document.querySelectorAll(".admin-logout-btn").forEach((btn) => {
+        btn.addEventListener("click", () => showToast("Admin session locked safely."));
+      });
+
+      renderRoleCards();
+      renderMatrix();
+      renderEditor(roles[1]);
+    })();
+  </script>
+
+
+</body></html>

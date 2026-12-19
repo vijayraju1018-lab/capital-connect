@@ -1,0 +1,587 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investor Registration — LBI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@5&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP BAR -->
+    <header class="border-b border-dark-outline/25 bg-dark-surface/95 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded">
+          <div class="w-10 h-10 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Local Business Investor</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-3 sm:gap-4">
+          <a href="../registration-selection/RegistrationSelection.html" class="hidden sm:inline-flex items-center gap-1.5 font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Registration Options</span>
+          </a>
+          <a href="../login-selection/LoginSelection.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container">
+            <span>Login</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN TWO-COLUMN REGISTRATION WORKSPACE -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+        <!-- LEFT COLUMN: BRANDING, VALUE PROPOSITION & ABSTRACT FINANCIAL NETWORK ILLUSTRATION -->
+        <section class="lg:col-span-5 lg:sticky lg:top-8 flex flex-col gap-6">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full border border-dark-outline/35 bg-dark-surface-container-low">
+            <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-sm text-dark-tertiary">Investor Onboarding</span>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">
+              Partner with Verified Local Businesses
+            </h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant leading-relaxed text-balance">
+              Create your LBI Investor account to access audited financial statements, AI-verified risk disclosures, and direct growth opportunities across regional enterprises.
+            </p>
+          </div>
+
+          <!-- ABSTRACT FINANCIAL-NETWORK ILLUSTRATION -->
+          <div class="rounded-xl border border-dark-outline/30 bg-dark-surface-container-low p-5 overflow-hidden">
+            <svg viewBox="0 0 420 230" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract financial network connecting investors and verified local businesses">
+              <defs>
+                <linearGradient id="netGrad" x1="0" y1="0" x2="420" y2="230" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0877D1" stop-opacity="0.28"></stop>
+                  <stop offset="100%" stop-color="#19C8F2" stop-opacity="0.06"></stop>
+                </linearGradient>
+                <linearGradient id="lineGrad" x1="40" y1="170" x2="380" y2="45" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0877D1"></stop>
+                  <stop offset="100%" stop-color="#65DFFF"></stop>
+                </linearGradient>
+              </defs>
+
+              <!-- Subtle grid -->
+              <rect x="0.5" y="0.5" width="419" height="229" rx="10" fill="url(#netGrad)" stroke="#1D4772" stroke-opacity="0.6"></rect>
+              <path d="M0 58H420M0 115H420M0 172H420" stroke="#1D4772" stroke-opacity="0.35" stroke-dasharray="4 4"></path>
+              <path d="M105 0V230M210 0V230M315 0V230" stroke="#1D4772" stroke-opacity="0.35" stroke-dasharray="4 4"></path>
+
+              <!-- Network edges -->
+              <path d="M64 156L146 92L224 134L306 62L364 102" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M64 156L158 176L224 134L296 168L364 102" stroke="#19C8F2" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"></path>
+              <path d="M146 92L232 48L306 62" stroke="#65DFFF" stroke-opacity="0.4" stroke-width="1.5"></path>
+
+              <!-- Nodes -->
+              <circle cx="64" cy="156" r="10" fill="#0D2A50" stroke="#0877D1" stroke-width="2.5"></circle>
+              <circle cx="64" cy="156" r="4" fill="#19C8F2"></circle>
+
+              <circle cx="146" cy="92" r="12" fill="#0D2A50" stroke="#19C8F2" stroke-width="2.5"></circle>
+              <circle cx="146" cy="92" r="5" fill="#65DFFF"></circle>
+
+              <circle cx="158" cy="176" r="8" fill="#0D2A50" stroke="#1D4772" stroke-width="2"></circle>
+              <circle cx="158" cy="176" r="3" fill="#AFC3DC"></circle>
+
+              <circle cx="224" cy="134" r="14" fill="#0877D1" fill-opacity="0.22" stroke="#19C8F2" stroke-width="2.5"></circle>
+              <circle cx="224" cy="134" r="6" fill="#65DFFF"></circle>
+
+              <circle cx="232" cy="48" r="8" fill="#0D2A50" stroke="#19C8F2" stroke-width="2"></circle>
+              <circle cx="232" cy="48" r="3" fill="#65DFFF"></circle>
+
+              <circle cx="306" cy="62" r="13" fill="#0D2A50" stroke="#65DFFF" stroke-width="2.5"></circle>
+              <circle cx="306" cy="62" r="5" fill="#65DFFF"></circle>
+
+              <circle cx="296" cy="168" r="9" fill="#0D2A50" stroke="#0877D1" stroke-width="2"></circle>
+              <circle cx="296" cy="168" r="3.5" fill="#19C8F2"></circle>
+
+              <circle cx="364" cy="102" r="11" fill="#0D2A50" stroke="#19C8F2" stroke-width="2.5"></circle>
+              <circle cx="364" cy="102" r="4.5" fill="#65DFFF"></circle>
+
+              <!-- Minimal data labels -->
+              <rect x="24" y="18" width="118" height="26" rx="5" fill="#061B3A" stroke="#1D4772"></rect>
+              <text x="34" y="35" fill="#AFC3DC" font-family="Commissioner, sans-serif" font-size="10">Verified MSME Network</text>
+
+              <rect x="278" y="188" width="124" height="26" rx="5" fill="#061B3A" stroke="#1D4772"></rect>
+              <text x="288" y="205" fill="#65DFFF" font-family="Reddit Mono, monospace" font-size="10">Audited Disclosures</text>
+            </svg>
+          </div>
+
+          <!-- TRUST INDICATORS -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+            <div class="rounded-lg border border-dark-outline/25 bg-dark-surface-container-low p-4 flex items-start gap-3">
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary mt-0.5 shrink-0" aria-hidden="true">fact_check</span>
+              <div>
+                <h2 class="font-headline text-title-md text-dark-on-surface">Audited Financial Transparency</h2>
+                <p class="font-body text-body-sm text-dark-on-surface-variant mt-0.5 text-balance">Inspect owner-authorized P&amp;L, cash-flow, and compliance records before committing capital.</p>
+              </div>
+            </div>
+            <div class="rounded-lg border border-dark-outline/25 bg-dark-surface-container-low p-4 flex items-start gap-3">
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary mt-0.5 shrink-0" aria-hidden="true">lock</span>
+              <div>
+                <h2 class="font-headline text-title-md text-dark-on-surface text-balance">Encrypted KYC &amp; Data Privacy</h2>
+                <p class="font-body text-body-sm text-dark-on-surface-variant mt-0.5 text-balance">Your identity and investment preferences remain encrypted and confidential.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: PREMIUM REGISTRATION CARD -->
+        <section class="lg:col-span-7">
+          <div class="rounded-xl border border-dark-outline/35 bg-dark-surface-container p-6 sm:p-8 shadow-xl flex flex-col gap-6">
+
+            <!-- SECURE REGISTRATION INDICATOR & PROGRESS STEPS -->
+            <div class="flex flex-col gap-4 border-b border-dark-outline/25 pb-6">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Create Investor Account</h2>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-dark-surface border border-dark-outline/35">
+                  <span class="material-symbols-outlined text-[15px] text-dark-secondary" aria-hidden="true">lock</span>
+                  <span class="font-label text-label-sm text-dark-on-surface-variant">256-bit Secure Registration</span>
+                </div>
+              </div>
+
+              <!-- PROGRESS INDICATOR -->
+              <nav aria-label="Registration Progress" class="grid grid-cols-3 gap-2 sm:gap-3">
+                <div class="rounded-lg border border-dark-secondary/60 bg-dark-surface-container-low px-3 py-2.5 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-dark-primary text-dark-on-primary font-mono text-label-sm flex items-center justify-center shrink-0">1</span>
+                  <div class="min-w-0">
+                    <span class="font-label text-label-sm text-dark-tertiary block truncate">Step 1</span>
+                    <span class="font-body text-label-sm text-dark-on-surface block truncate">Account Details</span>
+                  </div>
+                </div>
+                <div class="rounded-lg border border-dark-outline/25 bg-dark-surface/60 px-3 py-2.5 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-dark-surface-container-low border border-dark-outline/35 text-dark-on-surface-variant font-mono text-label-sm flex items-center justify-center shrink-0">2</span>
+                  <div class="min-w-0">
+                    <span class="font-label text-label-sm text-dark-on-surface-variant block truncate">Step 2</span>
+                    <span class="font-body text-label-sm text-dark-on-surface-variant block truncate">KYC Verification</span>
+                  </div>
+                </div>
+                <div class="rounded-lg border border-dark-outline/25 bg-dark-surface/60 px-3 py-2.5 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-dark-surface-container-low border border-dark-outline/35 text-dark-on-surface-variant font-mono text-label-sm flex items-center justify-center shrink-0">3</span>
+                  <div class="min-w-0">
+                    <span class="font-label text-label-sm text-dark-on-surface-variant block truncate">Step 3</span>
+                    <span class="font-body text-label-sm text-dark-on-surface-variant block truncate">Investor Portal</span>
+                  </div>
+                </div>
+              </nav>
+            </div>
+
+            <!-- VALIDATION SUMMARY BANNER -->
+            <div id="form-error-banner" hidden role="alert" class="rounded-lg border border-error/70 bg-dark-surface px-4 py-3 flex items-center gap-3">
+              <span class="inline-flex items-center px-2 py-0.5 rounded bg-error text-on-error font-label text-label-sm shrink-0">Check Fields</span>
+              <p id="form-error-summary" class="font-body text-body-sm text-dark-on-surface">Please complete all required fields and accept the Terms &amp; Privacy Policy.</p>
+            </div>
+
+            <!-- SUCCESS BANNER -->
+            <div id="form-success-banner" hidden role="status" class="rounded-lg border border-success/70 bg-dark-surface px-4 py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center px-2 py-0.5 rounded bg-success text-on-success font-label text-label-sm shrink-0">Verified</span>
+                <p class="font-body text-body-sm text-dark-on-surface">Account details validated. Proceeding to KYC verification...</p>
+              </div>
+            </div>
+
+            <!-- REGISTRATION FORM -->
+            <form id="investor-reg-form" novalidate class="flex flex-col gap-6">
+
+              <!-- SECTION A: PERSONAL & SECURITY CREDENTIALS -->
+              <div class="flex flex-col gap-4">
+                <span class="font-label text-label-sm uppercase text-dark-secondary tracking-wider">1. Personal &amp; Account Credentials</span>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="sm:col-span-2 flex flex-col gap-1.5">
+                    <label for="full-name" class="font-label text-label-lg text-dark-on-surface">Full Name <span class="text-dark-secondary">*</span></label>
+                    <input id="full-name" name="fullName" type="text" required placeholder="e.g., Venkata Ramana Murthy" class="rounded border border-dark-outline/35 bg-dark-surface px-3.5 py-2.5 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                    <p id="err-full-name" hidden class="font-label text-label-sm text-dark-tertiary">Please enter your full legal name.</p>
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label for="email" class="font-label text-label-lg text-dark-on-surface">Email Address <span class="text-dark-secondary">*</span></label>
+                    <input id="email" name="email" type="email" required placeholder="investor@domain.in" class="rounded border border-dark-outline/35 bg-dark-surface px-3.5 py-2.5 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                    <p id="err-email" hidden class="font-label text-label-sm text-dark-tertiary">Enter a valid email address.</p>
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label for="mobile" class="font-label text-label-lg text-dark-on-surface">Mobile Number <span class="text-dark-secondary">*</span></label>
+                    <div class="flex gap-2">
+                      <select id="country-code" aria-label="Country code" class="w-24 shrink-0 rounded border border-dark-outline/35 bg-dark-surface px-2 py-2.5 font-mono text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                        <option value="+91" selected>+91</option>
+                        <option value="+1">+1</option>
+                        <option value="+44">+44</option>
+                        <option value="+971">+971</option>
+                        <option value="+65">+65</option>
+                      </select>
+                      <input id="mobile" name="mobile" type="tel" required placeholder="98480 12345" class="min-w-0 flex-1 rounded border border-dark-outline/35 bg-dark-surface px-3.5 py-2.5 font-mono text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                    </div>
+                    <p id="err-mobile" hidden class="font-label text-label-sm text-dark-tertiary">Enter a valid 10-digit mobile number.</p>
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label for="password" class="font-label text-label-lg text-dark-on-surface">Password <span class="text-dark-secondary">*</span></label>
+                    <div class="relative">
+                      <input id="password" name="password" type="password" required placeholder="Minimum 8 characters" class="w-full rounded border border-dark-outline/35 bg-dark-surface pl-3.5 pr-10 py-2.5 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                      <button type="button" data-toggle-pw="password" aria-label="Show password" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-dark-on-surface-variant hover:text-dark-on-surface">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                      </button>
+                    </div>
+                    <p id="err-password" hidden class="font-label text-label-sm text-dark-tertiary">Password must be at least 8 characters.</p>
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label for="confirm-password" class="font-label text-label-lg text-dark-on-surface">Confirm Password <span class="text-dark-secondary">*</span></label>
+                    <div class="relative">
+                      <input id="confirm-password" name="confirmPassword" type="password" required placeholder="Re-enter password" class="w-full rounded border border-dark-outline/35 bg-dark-surface pl-3.5 pr-10 py-2.5 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                      <button type="button" data-toggle-pw="confirm-password" aria-label="Show confirm password" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-dark-on-surface-variant hover:text-dark-on-surface">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                      </button>
+                    </div>
+                    <p id="err-confirm-password" hidden class="font-label text-label-sm text-dark-tertiary">Passwords do not match.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SECTION B: LOCATION -->
+              <div class="flex flex-col gap-4 border-t border-dark-outline/20 pt-5">
+                <span class="font-label text-label-sm uppercase text-dark-secondary tracking-wider">2. Location</span>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="country" class="font-label text-label-lg text-dark-on-surface">Country <span class="text-dark-secondary">*</span></label>
+                    <select id="country" name="country" class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2.5 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                      <option value="India" selected>India</option>
+                      <option value="United States">United States</option>
+                      <option value="United Kingdom">United Kingdom</option>
+                      <option value="United Arab Emirates">United Arab Emirates</option>
+                      <option value="Singapore">Singapore</option>
+                    </select>
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label for="state" class="font-label text-label-lg text-dark-on-surface">State <span class="text-dark-secondary">*</span></label>
+                    <input id="state" name="state" type="text" required value="Andhra Pradesh" placeholder="e.g., Andhra Pradesh" class="rounded border border-dark-outline/35 bg-dark-surface px-3.5 py-2.5 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                    <p id="err-state" hidden class="font-label text-label-sm text-dark-tertiary">State is required.</p>
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label for="city" class="font-label text-label-lg text-dark-on-surface">City <span class="text-dark-secondary">*</span></label>
+                    <input id="city" name="city" type="text" required placeholder="e.g., Visakhapatnam" class="rounded border border-dark-outline/35 bg-dark-surface px-3.5 py-2.5 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                    <p id="err-city" hidden class="font-label text-label-sm text-dark-tertiary">City is required.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SECTION C: INVESTOR PROFILE & PREFERENCES -->
+              <div class="flex flex-col gap-4 border-t border-dark-outline/20 pt-5">
+                <span class="font-label text-label-sm uppercase text-dark-secondary tracking-wider">3. Investor Profile &amp; Preferences</span>
+
+                <div class="flex flex-col gap-2">
+                  <span class="font-label text-label-lg text-dark-on-surface">Investor Type <span class="text-dark-secondary">*</span></span>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="investorType" value="Individual" checked class="peer sr-only">
+                      <div class="rounded-lg border border-dark-outline/35 bg-dark-surface px-3.5 py-2.5 flex items-center gap-2.5 peer-checked:border-dark-secondary peer-checked:bg-dark-surface-container-low peer-focus-visible:ring-2 peer-focus-visible:ring-dark-secondary">
+                        <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">person</span>
+                        <span class="font-label text-body-sm text-dark-on-surface">Individual</span>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="investorType" value="Business" class="peer sr-only">
+                      <div class="rounded-lg border border-dark-outline/35 bg-dark-surface px-3.5 py-2.5 flex items-center gap-2.5 peer-checked:border-dark-secondary peer-checked:bg-dark-surface-container-low peer-focus-visible:ring-2 peer-focus-visible:ring-dark-secondary">
+                        <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">storefront</span>
+                        <span class="font-label text-body-sm text-dark-on-surface">Business</span>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="investorType" value="Institution" class="peer sr-only">
+                      <div class="rounded-lg border border-dark-outline/35 bg-dark-surface px-3.5 py-2.5 flex items-center gap-2.5 peer-checked:border-dark-secondary peer-checked:bg-dark-surface-container-low peer-focus-visible:ring-2 peer-focus-visible:ring-dark-secondary">
+                        <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">account_balance</span>
+                        <span class="font-label text-body-sm text-dark-on-surface">Institution</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="experience" class="font-label text-label-lg text-dark-on-surface">Investment Experience <span class="text-dark-secondary">*</span></label>
+                    <select id="experience" name="experience" class="rounded border border-dark-outline/35 bg-dark-surface px-3.5 py-2.5 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                      <option value="Beginner">Beginner (First-time private investor)</option>
+                      <option value="Intermediate" selected>Intermediate (1–5 years experience)</option>
+                      <option value="Experienced">Experienced (5+ years / Accredited)</option>
+                    </select>
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label for="interest-range" class="font-label text-label-lg text-dark-on-surface">Investment Interest Range <span class="text-dark-on-surface-variant font-body text-label-sm">(Optional)</span></label>
+                    <select id="interest-range" name="interestRange" class="rounded border border-dark-outline/35 bg-dark-surface px-3.5 py-2.5 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                      <option value>Select range (Optional)</option>
+                      <option value="1L-5L">₹1,00,000 – ₹5,00,000</option>
+                      <option value="5L-25L">₹5,00,000 – ₹25,00,000</option>
+                      <option value="25L-1Cr">₹25,00,000 – ₹1,00,00,000</option>
+                      <option value="1Cr+">₹1,00,00,000+</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                  <span class="font-label text-label-lg text-dark-on-surface">Preferred Business Industries</span>
+                  <div class="flex flex-wrap gap-2">
+                    <label class="cursor-pointer">
+                      <input type="checkbox" name="industries" value="Agro-Processing" checked class="peer sr-only">
+                      <span class="inline-flex items-center px-3 py-1.5 rounded-full border border-dark-outline/35 bg-dark-surface font-label text-label-sm text-dark-on-surface-variant peer-checked:border-dark-secondary peer-checked:bg-dark-surface-container-low peer-checked:text-dark-tertiary">Agro-Processing</span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="checkbox" name="industries" value="Cold Chain &amp; Logistics" checked class="peer sr-only">
+                      <span class="inline-flex items-center px-3 py-1.5 rounded-full border border-dark-outline/35 bg-dark-surface font-label text-label-sm text-dark-on-surface-variant peer-checked:border-dark-secondary peer-checked:bg-dark-surface-container-low peer-checked:text-dark-tertiary">Cold Chain &amp; Logistics</span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="checkbox" name="industries" value="Manufacturing" class="peer sr-only">
+                      <span class="inline-flex items-center px-3 py-1.5 rounded-full border border-dark-outline/35 bg-dark-surface font-label text-label-sm text-dark-on-surface-variant peer-checked:border-dark-secondary peer-checked:bg-dark-surface-container-low peer-checked:text-dark-tertiary">Manufacturing</span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="checkbox" name="industries" value="Healthcare &amp; Diagnostics" class="peer sr-only">
+                      <span class="inline-flex items-center px-3 py-1.5 rounded-full border border-dark-outline/35 bg-dark-surface font-label text-label-sm text-dark-on-surface-variant peer-checked:border-dark-secondary peer-checked:bg-dark-surface-container-low peer-checked:text-dark-tertiary">Healthcare &amp; Diagnostics</span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="checkbox" name="industries" value="Clean Energy" class="peer sr-only">
+                      <span class="inline-flex items-center px-3 py-1.5 rounded-full border border-dark-outline/35 bg-dark-surface font-label text-label-sm text-dark-on-surface-variant peer-checked:border-dark-secondary peer-checked:bg-dark-surface-container-low peer-checked:text-dark-tertiary">Clean Energy</span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="checkbox" name="industries" value="Retail &amp; FMCG" class="peer sr-only">
+                      <span class="inline-flex items-center px-3 py-1.5 rounded-full border border-dark-outline/35 bg-dark-surface font-label text-label-sm text-dark-on-surface-variant peer-checked:border-dark-secondary peer-checked:bg-dark-surface-container-low peer-checked:text-dark-tertiary">Retail &amp; FMCG</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CONSENT & SUBMIT -->
+              <div class="flex flex-col gap-3 border-t border-dark-outline/20 pt-5">
+                <label class="flex items-start gap-2.5 cursor-pointer">
+                  <input id="terms-check" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-dark-outline/40 bg-dark-surface text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                  <span class="font-body text-body-sm text-dark-on-surface-variant">
+                    I agree to the LBI <a href="../security-trust/SecurityAndTrust.html" class="text-dark-secondary hover:underline">Terms and Conditions</a> for investor onboarding.
+                  </span>
+                </label>
+
+                <label class="flex items-start gap-2.5 cursor-pointer">
+                  <input id="privacy-check" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-dark-outline/40 bg-dark-surface text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                  <span class="font-body text-body-sm text-dark-on-surface-variant">
+                    I consent to the <a href="../security-trust/SecurityAndTrust.html" class="text-dark-secondary hover:underline">Privacy Policy</a> and encrypted KYC identity processing.
+                  </span>
+                </label>
+                <p id="err-consent" hidden class="font-label text-label-sm text-dark-tertiary">You must accept both the Terms &amp; Conditions and Privacy Policy to continue.</p>
+
+                <button id="continue-btn" type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span>Continue</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-2 text-body-sm">
+                  <span class="text-dark-on-surface-variant">
+                    Already have an account?
+                    <a href="../login-selection/LoginSelection.html" class="font-label text-dark-secondary hover:underline ml-1">Login</a>
+                  </span>
+                  <span class="inline-flex items-center gap-1 font-label text-label-sm text-dark-on-surface-variant">
+                    <span class="material-symbols-outlined text-[15px] text-dark-secondary" aria-hidden="true">verified</span>
+                    <span>Encrypted &amp; KYC-Ready</span>
+                  </span>
+                </div>
+              </div>
+            </form>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Password visibility toggles
+    document.querySelectorAll('[data-toggle-pw]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-toggle-pw');
+        const input = document.getElementById(targetId);
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (!input || !icon) return;
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      });
+    });
+
+    // Form validation
+    const form = document.getElementById('investor-reg-form');
+    const errBanner = document.getElementById('form-error-banner');
+    const successBanner = document.getElementById('form-success-banner');
+
+    function setFieldError(errId, show) {
+      const el = document.getElementById(errId);
+      if (el) el.hidden = !show;
+    }
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errBanner.hidden = true;
+      successBanner.hidden = true;
+
+      const fullName = document.getElementById('full-name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mobile = document.getElementById('mobile').value.replace(/\D/g, '');
+      const password = document.getElementById('password').value;
+      const confirmPw = document.getElementById('confirm-password').value;
+      const stateVal = document.getElementById('state').value.trim();
+      const cityVal = document.getElementById('city').value.trim();
+      const termsOk = document.getElementById('terms-check').checked;
+      const privacyOk = document.getElementById('privacy-check').checked;
+
+      const badName = fullName.length < 2;
+      const badEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const badMobile = mobile.length < 10;
+      const badPw = password.length < 8;
+      const badConfirm = confirmPw !== password || confirmPw.length === 0;
+      const badState = stateVal.length === 0;
+      const badCity = cityVal.length === 0;
+      const badConsent = !termsOk || !privacyOk;
+
+      setFieldError('err-full-name', badName);
+      setFieldError('err-email', badEmail);
+      setFieldError('err-mobile', badMobile);
+      setFieldError('err-password', badPw);
+      setFieldError('err-confirm-password', badConfirm);
+      setFieldError('err-state', badState);
+      setFieldError('err-city', badCity);
+      setFieldError('err-consent', badConsent);
+
+      if (badName || badEmail || badMobile || badPw || badConfirm || badState || badCity || badConsent) {
+        errBanner.hidden = false;
+        errBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+
+      successBanner.hidden = false;
+      successBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+
+
+</body></html>

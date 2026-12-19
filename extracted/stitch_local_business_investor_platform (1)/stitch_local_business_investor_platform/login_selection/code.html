@@ -1,0 +1,585 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome Back to LBI — Login Selection</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 1s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP SECTION: LBI logo, Back to Home, Theme indicator, Help link -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-low dark:bg-dark-surface border-b border-light-surface-container dark:border-dark-outline/25">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 sm:gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-1">Local Business Investor</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
+          <a href="../lbi-landing/LbiLandingPage.html#home" class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded border border-light-outline/40 dark:border-dark-outline/35 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm transition-colors hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline">Back to Home</span>
+          </a>
+
+          <div role="status" aria-label="Active theme: Midnight Crisis" class="inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-2 rounded border border-light-outline/40 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" aria-hidden="true">dark_mode</span>
+            <span data-design-text-token="label-sm" class="hidden md:inline whitespace-nowrap">Midnight Crisis</span>
+          </div>
+
+          <a href="../contact-lbi/ContactLbi.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded border border-light-outline/40 dark:border-dark-outline/35 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm transition-colors hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">help_outline</span>
+            <span data-design-text-token="label-sm">Help</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CENTERED LOGIN SELECTION INTERFACE -->
+    <main id="top" class="flex-1 flex flex-col justify-center py-10 md:py-14">
+      <div class="max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+
+        <!-- HEADING & SUBHEADING -->
+        <div class="max-w-2xl mx-auto text-center flex flex-col gap-3">
+          <div class="flex justify-center">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-outline/35 text-light-on-surface dark:text-dark-tertiary">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Portal Sign In</span>
+            </span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">Welcome Back to LBI</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Choose your portal to continue.</p>
+        </div>
+
+        <!-- FOUR PORTAL CARDS: 2x2 desktop grid, stacked on mobile -->
+        <section aria-label="Portal Selection" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+
+          <!-- 1. BUSINESS OWNER -->
+          <article data-portal-card="business-owner" class="portal-card h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-light-primary dark:border-dark-secondary ring-2 ring-light-primary/15 dark:ring-dark-secondary/20 p-6 flex flex-col justify-between gap-6 transition-all duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-secondary hover:shadow-[0_0_24px_rgba(25,200,242,0.12)]">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-11 h-11 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/20 dark:border-dark-outline/30 flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+                </div>
+                <span data-portal-badge="business-owner" data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/40 font-label text-label-sm text-light-on-surface dark:text-dark-tertiary">Selected</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Business Owner</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Manage your business, financial records and performance.
+                </p>
+              </div>
+            </div>
+
+            <button type="button" data-portal-select="business-owner" aria-pressed="true" class="portal-select-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-all duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+              <span data-design-text-token="label-lg">Business Owner Login</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </article>
+
+          <!-- 2. INVESTOR -->
+          <article data-portal-card="investor" class="portal-card h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-6 flex flex-col justify-between gap-6 transition-all duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-secondary/80 hover:shadow-[0_0_24px_rgba(25,200,242,0.12)]">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-11 h-11 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/20 dark:border-dark-outline/30 flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">trending_up</span>
+                </div>
+                <span data-portal-badge="investor" hidden data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/40 font-label text-label-sm text-light-on-surface dark:text-dark-tertiary">Selected</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Investor</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Discover businesses and explore investment opportunities.
+                </p>
+              </div>
+            </div>
+
+            <button type="button" data-portal-select="investor" aria-pressed="false" class="portal-select-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-all duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+              <span data-design-text-token="label-lg">Investor Login</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </article>
+
+          <!-- 3. CUSTOMER -->
+          <article data-portal-card="customer" class="portal-card h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-6 flex flex-col justify-between gap-6 transition-all duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-secondary/80 hover:shadow-[0_0_24px_rgba(25,200,242,0.12)]">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-11 h-11 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/20 dark:border-dark-outline/30 flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+                </div>
+                <span data-portal-badge="customer" hidden data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/40 font-label text-label-sm text-light-on-surface dark:text-dark-tertiary">Selected</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Customer</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Explore local businesses, products and services.
+                </p>
+              </div>
+            </div>
+
+            <button type="button" data-portal-select="customer" aria-pressed="false" class="portal-select-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-all duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+              <span data-design-text-token="label-lg">Customer Login</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </article>
+
+          <!-- 4. ADMINISTRATOR -->
+          <article data-portal-card="admin" class="portal-card h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-6 flex flex-col justify-between gap-6 transition-all duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-secondary/80 hover:shadow-[0_0_24px_rgba(25,200,242,0.12)]">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-11 h-11 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/20 dark:border-dark-outline/30 flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified_user</span>
+                </div>
+                <span data-portal-badge="admin" hidden data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/40 font-label text-label-sm text-light-on-surface dark:text-dark-tertiary">Selected</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Administrator</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Authorized platform administration.
+                </p>
+              </div>
+            </div>
+
+            <button type="button" data-portal-select="admin" aria-pressed="false" class="portal-select-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-all duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+              <span data-design-text-token="label-lg">Admin Login</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </article>
+
+        </section>
+
+        <!-- CORRESPONDING PORTAL LOGIN FORM PANEL -->
+        <section id="login-form-panel" aria-live="polite" class="max-w-xl w-full mx-auto rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-6 sm:p-8 flex flex-col gap-6">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-light-surface-container dark:border-dark-outline/25 pb-4">
+            <div class="flex flex-col gap-1">
+              <span id="portal-eyebrow" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-secondary">Business Owner Portal</span>
+              <h3 id="portal-form-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Business Owner Login</h3>
+            </div>
+
+            <!-- Interactive State Switcher: Ready, Loading, Error, Navigating, Disabled -->
+            <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Login state preview">
+              <button type="button" data-state-btn="ready" class="state-btn px-2 py-1 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors">Ready</button>
+              <button type="button" data-state-btn="loading" class="state-btn px-2 py-1 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Loading</button>
+              <button type="button" data-state-btn="error" class="state-btn px-2 py-1 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Error</button>
+              <button type="button" data-state-btn="navigating" class="state-btn px-2 py-1 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Navigating</button>
+              <button type="button" data-state-btn="disabled" class="state-btn px-2 py-1 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Disabled</button>
+            </div>
+          </div>
+
+          <!-- Admin Restricted Notice (shown only when Administrator is selected) -->
+          <div id="admin-notice" hidden class="rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-outline/35 p-3.5 flex items-start gap-3">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">admin_panel_settings</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Authorized personnel only. Multi-factor authentication is required after sign-in, and public registration is disabled for Administrator access.
+            </p>
+          </div>
+
+          <!-- Loading State Banner -->
+          <div id="state-loading-banner" hidden class="rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/40 p-3.5 flex items-center gap-3">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-secondary animate-spin-slow shrink-0" aria-hidden="true">progress_activity</span>
+            <p id="loading-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              Verifying portal credentials and session security...
+            </p>
+          </div>
+
+          <!-- Error State Banner -->
+          <div id="state-error-banner" hidden role="alert" class="rounded bg-error/15 border border-error/50 p-3.5 flex items-start gap-3">
+            <span class="material-symbols-outlined text-[18px] text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <p id="error-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              Unable to sign in. Please verify your email or mobile identifier and password for this portal.
+            </p>
+          </div>
+
+          <!-- Navigation State Banner -->
+          <div id="state-navigating-banner" hidden role="status" class="rounded bg-success/15 border border-success/50 p-3.5 flex items-center gap-3">
+            <span class="material-symbols-outlined text-[18px] text-success shrink-0" aria-hidden="true">check_circle</span>
+            <p id="navigating-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              Authentication verified. Navigating to Business Owner Portal...
+            </p>
+          </div>
+
+          <!-- Disabled State Banner -->
+          <div id="state-disabled-banner" hidden role="status" class="rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-outline/30 p-3.5 flex items-center gap-3">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">block</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Portal sign-in is temporarily disabled during scheduled maintenance.
+            </p>
+          </div>
+
+          <!-- Login Form -->
+          <form id="portal-login-form" class="flex flex-col gap-4" novalidate>
+            <div class="flex flex-col gap-1.5">
+              <label for="login-identifier" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+                Email or Mobile Number
+              </label>
+              <input id="login-identifier" type="text" required placeholder="name@organization.in or +91 98XXX XXXXX" class="w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:border-light-primary dark:focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-light-secondary/30 dark:focus:ring-dark-secondary/30 disabled:opacity-50 disabled:cursor-not-allowed">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="login-password" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+                  Password
+                </label>
+                <a href="#forgot-password" id="inline-forgot-link" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-tertiary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary rounded">
+                  Forgot password?
+                </a>
+              </div>
+              <div class="relative">
+                <input id="login-password" type="password" required placeholder="Enter your password" class="w-full rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface px-3.5 py-2.5 pr-11 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:border-light-primary dark:focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-light-secondary/30 dark:focus:ring-dark-secondary/30 disabled:opacity-50 disabled:cursor-not-allowed">
+                <button type="button" id="toggle-password-btn" aria-label="Show password" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed">
+                  <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" id="login-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-all duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed">
+              <span id="submit-btn-spinner" hidden class="material-symbols-outlined text-[18px] animate-spin-slow" aria-hidden="true">progress_activity</span>
+              <span id="submit-btn-text" data-design-text-token="label-lg">Continue to Business Owner Login</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- BOTTOM SECTION: Create an account, Forgot password, Privacy Policy, Terms and Conditions -->
+        <section aria-label="Account and Legal Links" class="max-w-xl w-full mx-auto flex flex-col items-center gap-4 text-center pt-2">
+          <p id="create-account-row" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            New to LBI?
+            <a href="../auth-selection/AuthSelection.html" class="font-label text-light-primary dark:text-dark-tertiary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary rounded">Create an account.</a>
+          </p>
+
+          <p id="admin-no-register-row" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Administrator access is provisioned internally. Public registration is not available.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <a href="#forgot-password" id="bottom-forgot-link" class="hover:text-light-on-surface dark:hover:text-dark-tertiary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary rounded">Forgot password?</a>
+            <span aria-hidden="true" class="text-light-outline/40 dark:text-dark-outline/40">|</span>
+            <a href="../security-trust/SecurityAndTrust.html#privacy" class="hover:text-light-on-surface dark:hover:text-dark-tertiary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary rounded">Privacy Policy</a>
+            <span aria-hidden="true" class="text-light-outline/40 dark:text-dark-outline/40">|</span>
+            <a href="../security-trust/SecurityAndTrust.html#terms" class="hover:text-light-on-surface dark:hover:text-dark-tertiary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary rounded">Terms and Conditions</a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- COMPACT FOOTER -->
+    <footer class="bg-light-surface-container-low dark:bg-dark-surface border-t border-light-surface-container dark:border-dark-outline/25 py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          © 2026 LBI — Local Business Investor. All rights reserved.
+        </p>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Midnight Crisis Theme
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const portals = {
+        'business-owner': {
+          eyebrow: 'Business Owner Portal',
+          heading: 'Business Owner Login',
+          submitLabel: 'Continue to Business Owner Login',
+          targetName: 'Business Owner Dashboard',
+          isAdmin: false
+        },
+        investor: {
+          eyebrow: 'Investor Portal',
+          heading: 'Investor Login',
+          submitLabel: 'Continue to Investor Login',
+          targetName: 'Investor Terminal',
+          isAdmin: false
+        },
+        customer: {
+          eyebrow: 'Customer Portal',
+          heading: 'Customer Login',
+          submitLabel: 'Continue to Customer Login',
+          targetName: 'Local Business Directory',
+          isAdmin: false
+        },
+        admin: {
+          eyebrow: 'Authorized Administration',
+          heading: 'Admin Login',
+          submitLabel: 'Continue to Admin Login',
+          targetName: 'Platform Administration Console',
+          isAdmin: true
+        }
+      };
+
+      let activePortal = 'business-owner';
+      let currentState = 'ready';
+
+      const portalCards = document.querySelectorAll('.portal-card');
+      const portalButtons = document.querySelectorAll('.portal-select-btn');
+      const stateButtons = document.querySelectorAll('.state-btn');
+
+      const portalEyebrow = document.getElementById('portal-eyebrow');
+      const portalFormHeading = document.getElementById('portal-form-heading');
+      const submitBtnText = document.getElementById('submit-btn-text');
+      const submitBtnSpinner = document.getElementById('submit-btn-spinner');
+      const submitBtn = document.getElementById('login-submit-btn');
+
+      const adminNotice = document.getElementById('admin-notice');
+      const createAccountRow = document.getElementById('create-account-row');
+      const adminNoRegisterRow = document.getElementById('admin-no-register-row');
+
+      const loadingBanner = document.getElementById('state-loading-banner');
+      const errorBanner = document.getElementById('state-error-banner');
+      const navigatingBanner = document.getElementById('state-navigating-banner');
+      const disabledBanner = document.getElementById('state-disabled-banner');
+      const navigatingText = document.getElementById('navigating-text');
+      const errorText = document.getElementById('error-text');
+
+      const identifierInput = document.getElementById('login-identifier');
+      const passwordInput = document.getElementById('login-password');
+      const togglePasswordBtn = document.getElementById('toggle-password-btn');
+      const togglePasswordIcon = document.getElementById('toggle-password-icon');
+      const loginForm = document.getElementById('portal-login-form');
+
+      function applyState(state) {
+        currentState = state;
+        loadingBanner.hidden = state !== 'loading';
+        errorBanner.hidden = state !== 'error';
+        navigatingBanner.hidden = state !== 'navigating';
+        disabledBanner.hidden = state !== 'disabled';
+
+        const isBusyOrDisabled = state === 'loading' || state === 'disabled' || state === 'navigating';
+        identifierInput.disabled = isBusyOrDisabled;
+        passwordInput.disabled = isBusyOrDisabled;
+        togglePasswordBtn.disabled = isBusyOrDisabled;
+        submitBtn.disabled = isBusyOrDisabled;
+        submitBtnSpinner.hidden = state !== 'loading';
+
+        const cfg = portals[activePortal];
+        if (state === 'loading') {
+          submitBtnText.textContent = 'Signing in...';
+        } else if (state === 'navigating') {
+          navigatingText.textContent = 'Authentication verified. Navigating to ' + cfg.targetName + '...';
+          submitBtnText.textContent = 'Redirecting...';
+        } else {
+          submitBtnText.textContent = cfg.submitLabel;
+        }
+
+        stateButtons.forEach((btn) => {
+          const active = btn.getAttribute('data-state-btn') === state;
+          btn.className = active
+            ? 'state-btn px-2 py-1 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors'
+            : 'state-btn px-2 py-1 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors';
+        });
+      }
+
+      function selectPortal(portalKey, shouldScroll) {
+        if (!portals[portalKey]) return;
+        activePortal = portalKey;
+        const cfg = portals[portalKey];
+
+        portalCards.forEach((card) => {
+          const isSelected = card.getAttribute('data-portal-card') === portalKey;
+          const badge = card.querySelector('[data-portal-badge]');
+          if (badge) badge.hidden = !isSelected;
+
+          if (isSelected) {
+            card.classList.remove('border', 'border-light-outline/30', 'dark:border-dark-outline/35');
+            card.classList.add('border-2', 'border-light-primary', 'dark:border-dark-secondary', 'ring-2', 'ring-light-primary/15', 'dark:ring-dark-secondary/20');
+          } else {
+            card.classList.remove('border-2', 'border-light-primary', 'dark:border-dark-secondary', 'ring-2', 'ring-light-primary/15', 'dark:ring-dark-secondary/20');
+            card.classList.add('border', 'border-light-outline/30', 'dark:border-dark-outline/35');
+          }
+        });
+
+        portalButtons.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-portal-select') === portalKey;
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            btn.className = 'portal-select-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-all duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary';
+          } else {
+            btn.className = 'portal-select-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-all duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary';
+          }
+        });
+
+        portalEyebrow.textContent = cfg.eyebrow;
+        portalFormHeading.textContent = cfg.heading;
+        adminNotice.hidden = !cfg.isAdmin;
+        createAccountRow.hidden = cfg.isAdmin;
+        adminNoRegisterRow.hidden = !cfg.isAdmin;
+
+        applyState('ready');
+
+        if (shouldScroll) {
+          document.getElementById('login-form-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      portalButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectPortal(btn.getAttribute('data-portal-select'), true);
+        });
+      });
+
+      stateButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyState(btn.getAttribute('data-state-btn'));
+        });
+      });
+
+      if (togglePasswordBtn && passwordInput) {
+        togglePasswordBtn.addEventListener('click', () => {
+          const isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          togglePasswordIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          togglePasswordBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
+      }
+
+      if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (currentState === 'disabled') return;
+          if (!identifierInput.value.trim() || !passwordInput.value.trim()) {
+            errorText.textContent = 'Please enter both your email or mobile number and password to continue.';
+            applyState('error');
+            return;
+          }
+          applyState('loading');
+          setTimeout(() => {
+            applyState('navigating');
+          }, 700);
+        });
+      }
+
+      selectPortal('business-owner', false);
+    })();
+  </script>
+
+
+</body></html>

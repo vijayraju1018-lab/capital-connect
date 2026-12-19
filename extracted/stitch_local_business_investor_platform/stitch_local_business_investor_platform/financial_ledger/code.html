@@ -1,0 +1,1609 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Ledger — LBI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .skeleton-pulse {
+      animation: pulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE/TABLET SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/75 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Exact Business Owner Portal Shell) -->
+    <aside id="app-sidebar" aria-label="Business Owner Portal Navigation" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 lg:static lg:z-auto shrink-0 min-h-[1024px] bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-surface-container dark:border-dark-outline/25 flex flex-col transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Sidebar Header: LBI Logo -->
+      <div class="h-20 px-5 flex items-center justify-between border-b border-light-surface-container dark:border-dark-outline/25 shrink-0">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-1">Business Portal</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Sidebar Nav Links -->
+      <nav id="sidebar-nav" aria-label="Sidebar Menu" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="../business-profile-management/BusinessProfileManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+          <span>Business Profile</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Accounting</span>
+        </div>
+        <a href="../revenue-management/RevenueManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+          <span>Revenue</span>
+        </a>
+        <a href="../expense-management/ExpenseManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+          <span>Expenses</span>
+        </a>
+        <a href="../asset-management/AssetManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+          <span>Assets</span>
+        </a>
+        <a href="../liabilities-management/LiabilitiesManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_score</span>
+          <span>Liabilities</span>
+        </a>
+        <a href="#ledger-top" aria-current="page" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded bg-light-primary/10 dark:bg-dark-surface-container border border-light-primary/30 dark:border-dark-secondary/40 text-light-primary dark:text-dark-tertiary font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+          <span>Financial Ledger</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Analytics &amp; AI</span>
+        </div>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#analytics" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+          <span>Analytics</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#pnl" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+          <span>Profit &amp; Loss</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#cashflow" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+          <span>Cash Flow</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#ai-analyst" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Financial Analyst</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#rca" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">troubleshoot</span>
+          <span>Root Cause Analysis</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#whatif" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span>What-if Scenarios</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#forecasting" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timeline</span>
+          <span>Forecasting</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Governance</span>
+        </div>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#reports" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">summarize</span>
+          <span>Reports</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#documents" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+          <span>Document Centre</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#disclosures" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">policy</span>
+          <span>Investor Disclosures</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#operations" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">engineering</span>
+          <span>Operations</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#settings" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-low dark:bg-dark-surface border-b border-light-surface-container dark:border-dark-outline/25">
+        <div class="px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline/30 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+
+            <!-- Search -->
+            <div class="relative hidden md:block w-56 xl:w-64">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="top-search" type="search" placeholder="Search ledger ID, description..." class="w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:border-light-primary dark:focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-light-secondary/30 dark:focus:ring-dark-secondary/30">
+            </div>
+
+            <!-- Business Selector -->
+            <select id="business-selector" aria-label="Select business entity" class="max-w-[170px] sm:max-w-[220px] rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">
+              <option value="coastal">Coastal Agro Processing</option>
+              <option value="vizag">Vizag Cold Chain Logistics</option>
+            </select>
+
+            <!-- Date Range Selector -->
+            <select id="top-date-selector" aria-label="Select reporting period" class="hidden sm:block rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              <option value="fy" selected>FY 2026–27</option>
+              <option value="q3">Q3 2026</option>
+              <option value="yearly">Calendar 2026</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <!-- Theme Indicator -->
+            <div role="status" aria-label="Active theme: Midnight Crisis" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" aria-hidden="true">dark_mode</span>
+              <span>Midnight Crisis</span>
+            </div>
+
+            <!-- Notifications -->
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-primary dark:bg-dark-secondary"></span>
+              </button>
+              <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-72 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-outline/40 p-3 shadow-lg z-50 flex flex-col gap-2">
+                <span class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface">Notifications</span>
+                <div class="rounded bg-light-surface dark:bg-dark-surface p-2.5 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  4 new bank-reconciled entries posted to SBI Current A/c.
+                </div>
+                <div class="rounded bg-light-surface dark:bg-dark-surface p-2.5 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  1 pending vendor settlement awaiting approval.
+                </div>
+              </div>
+            </div>
+
+            <!-- Help -->
+            <a href="../contact-lbi/ContactLbi.html" aria-label="Help" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+            </a>
+
+            <!-- User Profile Dropdown -->
+            <div class="relative">
+              <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface">
+                <span class="w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm flex items-center justify-center">SR</span>
+                <span class="hidden sm:inline font-label text-label-sm">Srinivas Rao</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-outline/40 p-2 shadow-lg z-50 flex flex-col gap-1">
+                <a href="../business-profile-management/BusinessProfileManagement.html" class="px-3 py-2 rounded text-body-sm font-body text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface">Business Profile</a>
+                <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#settings" class="px-3 py-2 rounded text-body-sm font-body text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface">Account Settings</a>
+                <a href="../login-selection/LoginSelection.html" class="px-3 py-2 rounded text-body-sm font-body text-error hover:bg-light-surface dark:hover:bg-dark-surface">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN FINANCIAL LEDGER CONTENT -->
+      <main id="ledger-top" class="flex-1 p-4 sm:p-6 flex flex-col gap-6">
+
+        <!-- PAGE HEADER + ACTIONS + STATE SWITCHER -->
+        <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+              Financial Ledger
+            </h1>
+            <p class="font-body text-body-md text-balance text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Track every recorded financial transaction in one place.
+            </p>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/40 font-mono text-label-sm text-light-on-surface dark:text-dark-tertiary">
+                Sample Ledger Register • INR (₹)
+              </span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                FY 2026–27 • Backend-Synced Running Balance
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- View State Switcher -->
+            <div class="flex flex-wrap items-center gap-1.5 mr-1" role="group" aria-label="Ledger view state">
+              <button type="button" data-ledger-state="populated" class="ledger-state-btn px-2.5 py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Populated</button>
+              <button type="button" data-ledger-state="loading" class="ledger-state-btn px-2.5 py-1.5 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Loading</button>
+              <button type="button" data-ledger-state="empty" class="ledger-state-btn px-2.5 py-1.5 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Empty</button>
+              <button type="button" data-ledger-state="error" class="ledger-state-btn px-2.5 py-1.5 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">API Error</button>
+            </div>
+
+            <!-- Export Dropdown -->
+            <div class="relative">
+              <button id="export-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>Export</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="export-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-outline/40 p-1.5 shadow-lg z-40 flex flex-col gap-1">
+                <button type="button" data-export-format="CSV" class="export-option-btn w-full text-left px-3 py-2 rounded text-body-sm font-body text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">table_view</span>
+                  <span>Export Filtered CSV</span>
+                </button>
+                <button type="button" data-export-format="PDF" class="export-option-btn w-full text-left px-3 py-2 rounded text-body-sm font-body text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">picture_as_pdf</span>
+                  <span>Export Filtered PDF</span>
+                </button>
+              </div>
+            </div>
+
+            <button id="toggle-filters-btn" type="button" aria-expanded="true" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">filter_list</span>
+              <span>Filter</span>
+            </button>
+
+            <button id="open-add-txn-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span>Add Transaction</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ACCOUNTING CLASSIFICATION & LEDGER INTEGRITY BANNER -->
+        <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/40 px-4 py-3 flex items-start gap-3">
+          <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-tertiary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed">
+            <strong class="text-light-on-surface dark:text-dark-on-surface">Double-Entry Ledger Accuracy:</strong>
+            LBI strictly separates <span class="text-dark-tertiary font-medium">Income</span>, <span class="text-dark-tertiary font-medium">Operating Expenses</span>, <span class="text-dark-tertiary font-medium">Asset Purchases</span> (capitalized on the Balance Sheet, never expensed), <span class="text-dark-tertiary font-medium">Liability Proceeds</span>, <span class="text-dark-tertiary font-medium">Principal Repayments</span>, and <span class="text-dark-tertiary font-medium">Interest Expenses</span>. Running balances reflect verified accounting data from the backend.
+          </p>
+        </div>
+
+        <!-- FEEDBACK TOAST -->
+        <div id="ledger-toast" hidden role="status" aria-live="polite" class="rounded-lg bg-dark-surface-container border border-dark-secondary/60 px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-dark-tertiary" aria-hidden="true">check_circle</span>
+            <span id="ledger-toast-text" class="font-body text-body-sm text-dark-on-surface"></span>
+          </div>
+          <button id="ledger-toast-close" type="button" aria-label="Dismiss message" class="text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- LOADING SKELETON STATE -->
+        <section id="state-loading" hidden aria-label="Loading ledger data" class="flex flex-col gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="h-28 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-4 skeleton-pulse"></div>
+            <div class="h-28 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-4 skeleton-pulse"></div>
+            <div class="h-28 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-4 skeleton-pulse"></div>
+            <div class="h-28 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-4 skeleton-pulse"></div>
+          </div>
+          <div class="h-20 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-4 skeleton-pulse"></div>
+          <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col gap-3">
+            <div class="h-6 w-48 rounded bg-dark-surface-container skeleton-pulse"></div>
+            <div class="h-12 rounded bg-dark-surface-container skeleton-pulse"></div>
+            <div class="h-12 rounded bg-dark-surface-container skeleton-pulse"></div>
+            <div class="h-12 rounded bg-dark-surface-container skeleton-pulse"></div>
+            <div class="h-12 rounded bg-dark-surface-container skeleton-pulse"></div>
+            <div class="h-12 rounded bg-dark-surface-container skeleton-pulse"></div>
+          </div>
+        </section>
+
+        <!-- EMPTY STATE -->
+        <section id="state-empty" hidden aria-label="Empty financial ledger" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-10 text-center flex flex-col items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-dark-outline/30 flex items-center justify-center text-light-primary dark:text-dark-tertiary">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">menu_book</span>
+          </div>
+          <div class="max-w-md flex flex-col gap-1.5">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">No Ledger Transactions Yet</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Start recording income, operating expenses, asset purchases, or loan movements to build your double-entry financial ledger.
+            </p>
+          </div>
+          <button id="empty-add-txn-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Add Transaction</span>
+          </button>
+        </section>
+
+        <!-- API ERROR STATE -->
+        <section id="state-error" hidden aria-label="Ledger load error" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-error/50 p-10 text-center flex flex-col items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-error text-on-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">cloud_off</span>
+          </div>
+          <div class="max-w-md flex flex-col gap-1.5">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Unable to Load Financial Ledger</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              We could not sync the latest backend ledger entries and running balances. Please retry to restore your transaction register.
+            </p>
+          </div>
+          <button id="retry-ledger-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span>Retry</span>
+          </button>
+        </section>
+
+        <!-- POPULATED LEDGER CONTENT -->
+        <div id="state-populated" class="flex flex-col gap-6">
+
+          <!-- 4 SUMMARY CARDS -->
+          <section aria-label="Ledger Summary Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Income</span>
+                <span class="material-symbols-outlined text-[18px] text-dark-tertiary" aria-hidden="true">south_west</span>
+              </div>
+              <span id="kpi-total-income" class="font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface">₹28,45,000</span>
+              <span class="inline-flex w-fit items-center px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">Operating inflows</span>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Expenses</span>
+                <span class="material-symbols-outlined text-[18px] text-dark-tertiary" aria-hidden="true">north_east</span>
+              </div>
+              <span id="kpi-total-expenses" class="font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface">₹11,82,400</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Operating &amp; interest costs</span>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Net Movement</span>
+                <span class="material-symbols-outlined text-[18px] text-dark-tertiary" aria-hidden="true">swap_vert</span>
+              </div>
+              <span id="kpi-net-movement" class="font-mono text-title-lg text-light-on-surface dark:text-dark-tertiary">+₹16,62,600</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Income minus expenses</span>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Number of Transactions</span>
+                <span class="material-symbols-outlined text-[18px] text-dark-tertiary" aria-hidden="true">receipt_long</span>
+              </div>
+              <span id="kpi-txn-count" class="font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface">12</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Verified ledger entries</span>
+            </article>
+          </section>
+
+          <!-- FILTERS BAR & SELECTED FILTER CHIPS -->
+          <section id="ledger-filter-panel" aria-label="Ledger Filters" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-4 flex flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3">
+              <!-- Search -->
+              <div class="xl:col-span-2 flex flex-col gap-1">
+                <label for="filter-search" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Search</label>
+                <div class="relative">
+                  <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                  <input id="filter-search" type="search" placeholder="Search ID or description..." class="w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface pl-8 pr-3 py-1.5 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                </div>
+              </div>
+
+              <!-- Date Range -->
+              <div class="flex flex-col gap-1">
+                <label for="filter-date-range" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Date Range</label>
+                <select id="filter-date-range" class="rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value="all">All Dates (FY 2026–27)</option>
+                  <option value="dec2026">December 2026</option>
+                  <option value="nov2026">November 2026</option>
+                  <option value="oct2026">October 2026</option>
+                </select>
+              </div>
+
+              <!-- Transaction Type -->
+              <div class="flex flex-col gap-1">
+                <label for="filter-type" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Transaction Type</label>
+                <select id="filter-type" class="rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value="all">All Types</option>
+                  <option value="Income">Income</option>
+                  <option value="Expense">Expense</option>
+                  <option value="Asset Purchase">Asset Purchase</option>
+                  <option value="Liability Proceeds">Liability Proceeds</option>
+                  <option value="Principal Repayment">Principal Repayment</option>
+                  <option value="Interest Expense">Interest Expense</option>
+                </select>
+              </div>
+
+              <!-- Category -->
+              <div class="flex flex-col gap-1">
+                <label for="filter-category" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Category</label>
+                <select id="filter-category" class="rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value="all">All Categories</option>
+                  <option value="Product Sales">Product Sales</option>
+                  <option value="Service Income">Service Income</option>
+                  <option value="Raw Materials">Raw Materials</option>
+                  <option value="Employee Salaries">Employee Salaries</option>
+                  <option value="Machinery &amp; Equipment">Machinery &amp; Equipment</option>
+                  <option value="Term Loan">Term Loan</option>
+                  <option value="Interest &amp; Finance">Interest &amp; Finance</option>
+                  <option value="Utilities">Utilities</option>
+                </select>
+              </div>
+
+              <!-- Account -->
+              <div class="flex flex-col gap-1">
+                <label for="filter-account" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Account</label>
+                <select id="filter-account" class="rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value="all">All Accounts</option>
+                  <option value="SBI Current A/c ••••4821">SBI Current A/c ••••4821</option>
+                  <option value="HDFC Operating A/c ••••9104">HDFC Operating A/c ••••9104</option>
+                  <option value="SBI Term Loan A/c ••••3309">SBI Term Loan A/c ••••3309</option>
+                  <option value="Petty Cash Register">Petty Cash Register</option>
+                </select>
+              </div>
+
+              <!-- Payment Method & Status -->
+              <div class="grid grid-cols-2 sm:grid-cols-2 gap-2 xl:col-span-1">
+                <div class="flex flex-col gap-1">
+                  <label for="filter-method" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Method</label>
+                  <select id="filter-method" class="rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-2 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                    <option value="all">All</option>
+                    <option value="NEFT / RTGS">NEFT / RTGS</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Bank Auto-Debit">Auto-Debit</option>
+                    <option value="Cheque">Cheque</option>
+                    <option value="Cash">Cash</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="filter-status" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Status</label>
+                  <select id="filter-status" class="rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-2 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                    <option value="all">All</option>
+                    <option value="Posted">Posted</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Reversed">Reversed</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Filter Chips Row -->
+            <div id="active-filter-chips" class="flex flex-wrap items-center gap-2 pt-1 border-t border-light-outline/15 dark:border-dark-outline/20">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Active Filters:</span>
+              <span id="no-filters-label" class="font-body text-body-sm text-light-on-surface-variant/75 dark:text-dark-on-surface-variant/75">None (showing all FY 2026–27 entries)</span>
+              <div id="chips-container" class="flex flex-wrap items-center gap-1.5"></div>
+              <button id="clear-all-filters-btn" type="button" hidden class="ml-auto font-label text-label-sm text-dark-tertiary hover:underline">Clear all</button>
+            </div>
+          </section>
+
+          <!-- MAIN SECTION: TRANSACTION LEDGER TABLE -->
+          <section aria-label="Transaction Ledger Table" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Transaction Ledger</h2>
+                <p id="ledger-count-label" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Showing 1–8 of 12 recorded transactions • Click any row to inspect details</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-label-sm text-dark-tertiary bg-dark-surface-container px-2.5 py-1 rounded border border-dark-outline/30">
+                  Closing Ledger Balance: ₹38,94,600
+                </span>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded border border-light-outline/20 dark:border-dark-outline/25">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline/25 dark:border-dark-outline/30">
+                    <th class="px-3 py-3 font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">Transaction ID</th>
+                    <th class="px-3 py-3 font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">Date</th>
+                    <th class="px-3 py-3 font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Description</th>
+                    <th class="px-3 py-3 font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">Category</th>
+                    <th class="px-3 py-3 font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">Transaction Type</th>
+                    <th class="px-3 py-3 font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">Account</th>
+                    <th class="px-3 py-3 font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant text-right whitespace-nowrap">Debit</th>
+                    <th class="px-3 py-3 font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant text-right whitespace-nowrap">Credit</th>
+                    <th class="px-3 py-3 font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant text-right whitespace-nowrap">Balance</th>
+                    <th class="px-3 py-3 font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">Status</th>
+                    <th class="px-3 py-3 font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant text-right whitespace-nowrap">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ledger-tbody" class="divide-y divide-light-outline/15 dark:divide-dark-outline/20">
+                  <!-- Populated by script -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- No matching filter results state -->
+            <div id="filter-empty-banner" hidden class="rounded bg-dark-surface-container/60 border border-dark-outline/25 p-6 text-center flex flex-col items-center gap-2">
+              <p class="font-body text-body-md text-dark-on-surface">No transactions match your current filters.</p>
+              <button id="reset-filters-inline-btn" type="button" class="px-3 py-1.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm">Reset Filters</button>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <span id="pagination-info" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Page 1 of 2</span>
+              <div id="pagination-controls" class="flex items-center gap-1.5">
+                <button id="prev-page-btn" type="button" class="px-3 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm disabled:opacity-40">Previous</button>
+                <div id="page-numbers" class="flex items-center gap-1"></div>
+                <button id="next-page-btn" type="button" class="px-3 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm disabled:opacity-40">Next</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- RIGHT-SIDE TRANSACTION DETAILS DRAWER -->
+  <div id="detail-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-dark-surface/75 backdrop-blur-sm flex justify-end">
+    <aside id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="w-full max-w-md min-h-[1024px] bg-light-surface-container-low dark:bg-dark-surface-container-low border-l border-dark-outline/35 p-6 overflow-y-auto flex flex-col justify-between gap-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-start justify-between gap-3 border-b border-dark-outline/25 pb-4">
+          <div>
+            <span id="drawer-txn-id" class="font-mono text-label-sm text-dark-tertiary">TXN-8842</span>
+            <h2 id="drawer-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface mt-0.5">Transaction Details</h2>
+          </div>
+          <button id="drawer-close-btn" type="button" aria-label="Close transaction details" class="p-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="rounded-lg bg-dark-surface-container border border-dark-outline/30 p-4 flex items-center justify-between gap-3">
+          <div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant block">Amount</span>
+            <span id="drawer-amount" class="font-mono text-title-lg text-dark-on-surface">₹1,84,500</span>
+          </div>
+          <span id="drawer-status-badge" class="px-2.5 py-1 rounded-full bg-success text-on-success font-label text-label-sm">Posted</span>
+        </div>
+
+        <dl class="grid grid-cols-1 gap-3 text-body-sm">
+          <div class="flex justify-between gap-4 border-b border-dark-outline/20 pb-2">
+            <dt class="text-dark-on-surface-variant">Date</dt>
+            <dd id="drawer-date" class="font-mono text-dark-on-surface">18 Dec 2026</dd>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-dark-outline/20 pb-2">
+            <dt class="text-dark-on-surface-variant">Description</dt>
+            <dd id="drawer-description" class="text-right text-dark-on-surface font-medium">—</dd>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-dark-outline/20 pb-2">
+            <dt class="text-dark-on-surface-variant">Transaction Type</dt>
+            <dd id="drawer-type" class="text-dark-tertiary font-medium">—</dd>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-dark-outline/20 pb-2">
+            <dt class="text-dark-on-surface-variant">Category</dt>
+            <dd id="drawer-category" class="text-dark-on-surface">—</dd>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-dark-outline/20 pb-2">
+            <dt class="text-dark-on-surface-variant">Account</dt>
+            <dd id="drawer-account" class="text-dark-on-surface">—</dd>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-dark-outline/20 pb-2">
+            <dt class="text-dark-on-surface-variant">Payment Method</dt>
+            <dd id="drawer-method" class="text-dark-on-surface">—</dd>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-dark-outline/20 pb-2">
+            <dt class="text-dark-on-surface-variant">Backend Ledger Balance</dt>
+            <dd id="drawer-balance" class="font-mono text-dark-on-surface">—</dd>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-dark-outline/20 pb-2">
+            <dt class="text-dark-on-surface-variant">Edit Permission</dt>
+            <dd id="drawer-permission" class="text-dark-on-surface">—</dd>
+          </div>
+        </dl>
+
+        <div class="rounded-lg bg-dark-surface border border-dark-outline/25 p-3.5 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-dark-tertiary">Accounting Treatment</span>
+          <p id="drawer-treatment" class="font-body text-body-sm text-dark-on-surface-variant leading-relaxed">—</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-4 border-t border-dark-outline/25">
+        <button id="drawer-reverse-btn" type="button" class="px-3.5 py-2 rounded bg-error text-on-error font-label text-label-sm hover:opacity-90">
+          Reverse / Delete
+        </button>
+        <button id="drawer-edit-btn" type="button" class="px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm disabled:opacity-40 disabled:cursor-not-allowed">
+          Edit Transaction
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ADD / EDIT TRANSACTION MODAL -->
+  <div id="txn-modal-backdrop" hidden class="fixed inset-0 z-50 bg-dark-surface/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="txn-modal-title" class="w-full max-w-2xl rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-dark-outline/40 p-6 flex flex-col gap-5 max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between gap-3 border-b border-dark-outline/25 pb-3">
+        <div>
+          <h2 id="txn-modal-title" class="font-headline text-title-lg text-dark-on-surface">Add Transaction</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Record a classified double-entry ledger transaction in INR (₹).</p>
+        </div>
+        <button id="txn-modal-close" type="button" aria-label="Close modal" class="p-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="txn-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4" novalidate>
+        <input type="hidden" id="txn-edit-id" value>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="txn-date" class="font-label text-label-sm text-dark-on-surface">Date *</label>
+          <input id="txn-date" type="date" value="2026-12-18" required class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="txn-type" class="font-label text-label-sm text-dark-on-surface">Transaction Type *</label>
+          <select id="txn-type" required class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+            <option value="Income">Income (Credit)</option>
+            <option value="Expense">Expense (Debit)</option>
+            <option value="Asset Purchase">Asset Purchase (Capitalized)</option>
+            <option value="Liability Proceeds">Liability Proceeds (Loan Credit)</option>
+            <option value="Principal Repayment">Principal Repayment (Reduces Liability)</option>
+            <option value="Interest Expense">Interest Expense (Financing Cost)</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-2 rounded bg-dark-surface-container border border-dark-secondary/35 px-3 py-2 text-body-sm text-dark-on-surface-variant" id="txn-type-hint">
+          Classified as Operating Income (Credit). Increases Cash/Bank and Revenue.
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="txn-category" class="font-label text-label-sm text-dark-on-surface">Category *</label>
+          <select id="txn-category" required class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+            <option value="Product Sales">Product Sales</option>
+            <option value="Service Income">Service Income</option>
+            <option value="Raw Materials">Raw Materials</option>
+            <option value="Employee Salaries">Employee Salaries</option>
+            <option value="Machinery &amp; Equipment">Machinery &amp; Equipment</option>
+            <option value="Term Loan">Term Loan</option>
+            <option value="Interest &amp; Finance">Interest &amp; Finance</option>
+            <option value="Utilities">Utilities</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="txn-amount" class="font-label text-label-sm text-dark-on-surface">Amount (INR ₹) *</label>
+          <input id="txn-amount" type="number" min="1" step="1" placeholder="e.g. 45000" required class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-mono text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+        </div>
+
+        <div class="sm:col-span-2 flex flex-col gap-1.5">
+          <label for="txn-description" class="font-label text-label-sm text-dark-on-surface">Description *</label>
+          <input id="txn-description" type="text" placeholder="e.g. Kakinada Rice Mill Bulk Order #INV-904" required class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="txn-account" class="font-label text-label-sm text-dark-on-surface">Account *</label>
+          <select id="txn-account" required class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+            <option value="SBI Current A/c ••••4821">SBI Current A/c ••••4821</option>
+            <option value="HDFC Operating A/c ••••9104">HDFC Operating A/c ••••9104</option>
+            <option value="SBI Term Loan A/c ••••3309">SBI Term Loan A/c ••••3309</option>
+            <option value="Petty Cash Register">Petty Cash Register</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="txn-method" class="font-label text-label-sm text-dark-on-surface">Payment Method *</label>
+          <select id="txn-method" required class="rounded border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+            <option value="NEFT / RTGS">NEFT / RTGS</option>
+            <option value="UPI">UPI</option>
+            <option value="Bank Auto-Debit">Bank Auto-Debit</option>
+            <option value="Cheque">Cheque</option>
+            <option value="Cash">Cash</option>
+          </select>
+        </div>
+
+        <p id="txn-form-error" hidden class="sm:col-span-2 rounded bg-error text-on-error px-3 py-2 font-body text-body-sm"></p>
+
+        <div class="sm:col-span-2 flex items-center justify-end gap-2 pt-2 border-t border-dark-outline/25">
+          <button id="txn-cancel-btn" type="button" class="px-4 py-2 rounded border border-dark-outline/40 bg-dark-surface text-dark-on-surface font-label text-label-sm">Cancel</button>
+          <button id="txn-save-btn" type="submit" class="px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRM REVERSE / DELETE MODAL -->
+  <div id="confirm-modal-backdrop" hidden class="fixed inset-0 z-50 bg-dark-surface/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" class="w-full max-w-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-dark-outline/40 p-6 flex flex-col gap-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-error text-on-error flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+        </div>
+        <div>
+          <h2 id="confirm-modal-title" class="font-headline text-title-md text-dark-on-surface">Confirm Ledger Action</h2>
+          <p id="confirm-modal-message" class="font-body text-body-sm text-dark-on-surface-variant mt-1">
+            Are you sure you want to reverse or delete this transaction?
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-dark-outline/25">
+        <button id="confirm-cancel-btn" type="button" class="px-3.5 py-2 rounded border border-dark-outline/40 bg-dark-surface text-dark-on-surface font-label text-label-sm">Cancel</button>
+        <button id="confirm-proceed-btn" type="button" class="px-4 py-2 rounded bg-error text-on-error font-label text-label-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Sidebar mobile drawer
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('sidebar-open-btn');
+      const closeBtn = document.getElementById('sidebar-close-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      // Top dropdowns
+      const notifBtn = document.getElementById('notif-btn');
+      const notifDropdown = document.getElementById('notif-dropdown');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      const exportBtn = document.getElementById('export-menu-btn');
+      const exportDropdown = document.getElementById('export-dropdown');
+
+      if (notifBtn) {
+        notifBtn.addEventListener('click', function () {
+          notifDropdown.hidden = !notifDropdown.hidden;
+          profileDropdown.hidden = true;
+          exportDropdown.hidden = true;
+        });
+      }
+      if (profileBtn) {
+        profileBtn.addEventListener('click', function () {
+          profileDropdown.hidden = !profileDropdown.hidden;
+          notifDropdown.hidden = true;
+          exportDropdown.hidden = true;
+        });
+      }
+      if (exportBtn) {
+        exportBtn.addEventListener('click', function () {
+          const isHidden = exportDropdown.hidden;
+          exportDropdown.hidden = !isHidden;
+          exportBtn.setAttribute('aria-expanded', String(isHidden));
+          notifDropdown.hidden = true;
+          profileDropdown.hidden = true;
+        });
+      }
+
+      // Toast helper
+      const toastEl = document.getElementById('ledger-toast');
+      const toastText = document.getElementById('ledger-toast-text');
+      const toastClose = document.getElementById('ledger-toast-close');
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toastEl.hidden = false;
+      }
+      if (toastClose) toastClose.addEventListener('click', () => { toastEl.hidden = true; });
+
+      // Export actions
+      document.querySelectorAll('.export-option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const fmt = btn.getAttribute('data-export-format');
+          exportDropdown.hidden = true;
+          exportBtn.setAttribute('aria-expanded', 'false');
+          showToast('Prepared ' + fmt + ' export for ' + getFilteredTransactions().length + ' filtered ledger records.');
+        });
+      });
+
+      // Toggle filter panel
+      const toggleFilterBtn = document.getElementById('toggle-filters-btn');
+      const filterPanel = document.getElementById('ledger-filter-panel');
+      if (toggleFilterBtn && filterPanel) {
+        toggleFilterBtn.addEventListener('click', () => {
+          const willHide = !filterPanel.hidden;
+          filterPanel.hidden = willHide;
+          toggleFilterBtn.setAttribute('aria-expanded', String(!willHide));
+        });
+      }
+
+      // State switcher
+      const stateContainers = {
+        populated: document.getElementById('state-populated'),
+        loading: document.getElementById('state-loading'),
+        empty: document.getElementById('state-empty'),
+        error: document.getElementById('state-error')
+      };
+      const stateBtns = document.querySelectorAll('.ledger-state-btn');
+
+      function setLedgerState(target) {
+        Object.keys(stateContainers).forEach(k => {
+          stateContainers[k].hidden = k !== target;
+        });
+        stateBtns.forEach(btn => {
+          const active = btn.getAttribute('data-ledger-state') === target;
+          btn.className = active
+            ? 'ledger-state-btn px-2.5 py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm'
+            : 'ledger-state-btn px-2.5 py-1.5 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+        });
+      }
+      stateBtns.forEach(btn => {
+        btn.addEventListener('click', () => setLedgerState(btn.getAttribute('data-ledger-state')));
+      });
+      const retryBtn = document.getElementById('retry-ledger-btn');
+      if (retryBtn) retryBtn.addEventListener('click', () => setLedgerState('populated'));
+
+      // INR formatter
+      function formatINR(num) {
+        if (num === null || num === undefined) return '—';
+        return '₹' + Number(num).toLocaleString('en-IN');
+      }
+
+      // Backend-supplied ledger data (strictly separating Income, Expense, Asset Purchase, Liability Proceeds, Principal Repayment, Interest Expense)
+      let transactions = [
+        {
+          id: 'TXN-8842',
+          date: '2026-12-18',
+          dateLabel: '18 Dec 2026',
+          monthKey: 'dec2026',
+          description: 'Kakinada Agro Mart — Paddy Batch #412',
+          category: 'Product Sales',
+          type: 'Income',
+          account: 'SBI Current A/c ••••4821',
+          method: 'NEFT / RTGS',
+          debit: null,
+          credit: 285000,
+          balance: 3894600,
+          status: 'Posted',
+          editable: false,
+          treatment: 'Recognized as operating revenue (Credit). Reconciled with SBI bank feed; editing locked.'
+        },
+        {
+          id: 'TXN-8841',
+          date: '2026-12-16',
+          dateLabel: '16 Dec 2026',
+          monthKey: 'dec2026',
+          description: 'SBI Term Loan — Principal Repayment (Dec)',
+          category: 'Term Loan',
+          type: 'Principal Repayment',
+          account: 'SBI Term Loan A/c ••••3309',
+          method: 'Bank Auto-Debit',
+          debit: 50200,
+          credit: null,
+          balance: 3609600,
+          status: 'Posted',
+          editable: false,
+          treatment: 'Reduces Term Loan liability on the Balance Sheet. Never treated as an operating expense.'
+        },
+        {
+          id: 'TXN-8840',
+          date: '2026-12-16',
+          dateLabel: '16 Dec 2026',
+          monthKey: 'dec2026',
+          description: 'SBI Term Loan — Interest Component (Dec)',
+          category: 'Interest & Finance',
+          type: 'Interest Expense',
+          account: 'SBI Current A/c ••••4821',
+          method: 'Bank Auto-Debit',
+          debit: 12300,
+          credit: null,
+          balance: 3659800,
+          status: 'Posted',
+          editable: false,
+          treatment: 'Recorded as Financing Interest Expense in Profit & Loss, separate from loan principal.'
+        },
+        {
+          id: 'TXN-8839',
+          date: '2026-12-14',
+          dateLabel: '14 Dec 2026',
+          monthKey: 'dec2026',
+          description: 'Automated Sortex Grain Cleaner (Capital Asset)',
+          category: 'Machinery & Equipment',
+          type: 'Asset Purchase',
+          account: 'HDFC Operating A/c ••••9104',
+          method: 'NEFT / RTGS',
+          debit: 420000,
+          credit: null,
+          balance: 3672100,
+          status: 'Posted',
+          editable: true,
+          treatment: 'Capitalized as a Fixed Asset on the Balance Sheet. Excluded from ordinary operating expenses.'
+        },
+        {
+          id: 'TXN-8838',
+          date: '2026-12-11',
+          dateLabel: '11 Dec 2026',
+          monthKey: 'dec2026',
+          description: 'Sri Lakshmi Agro Mills — Raw Paddy Supply',
+          category: 'Raw Materials',
+          type: 'Expense',
+          account: 'HDFC Operating A/c ••••9104',
+          method: 'NEFT / RTGS',
+          debit: 148000,
+          credit: null,
+          balance: 4092100,
+          status: 'Pending',
+          editable: true,
+          treatment: 'Operating cost of goods sold (Debit). Pending final GRN settlement.'
+        },
+        {
+          id: 'TXN-8837',
+          date: '2026-12-08',
+          dateLabel: '08 Dec 2026',
+          monthKey: 'dec2026',
+          description: 'Vizag Cold Storage — Cold Chain Handling Fee',
+          category: 'Service Income',
+          type: 'Income',
+          account: 'SBI Current A/c ••••4821',
+          method: 'UPI',
+          debit: null,
+          credit: 164000,
+          balance: 4240100,
+          status: 'Posted',
+          editable: true,
+          treatment: 'Recognized as operating service income (Credit).'
+        },
+        {
+          id: 'TXN-8836',
+          date: '2026-12-03',
+          dateLabel: '03 Dec 2026',
+          monthKey: 'dec2026',
+          description: 'Plant Staff Payroll — November Cycle',
+          category: 'Employee Salaries',
+          type: 'Expense',
+          account: 'SBI Current A/c ••••4821',
+          method: 'NEFT / RTGS',
+          debit: 192000,
+          credit: null,
+          balance: 4076100,
+          status: 'Posted',
+          editable: false,
+          treatment: 'Operating payroll expense (Debit). Locked after statutory PF/ESI filing.'
+        },
+        {
+          id: 'TXN-8835',
+          date: '2026-11-28',
+          dateLabel: '28 Nov 2026',
+          monthKey: 'nov2026',
+          description: 'SIDBI Working Capital Tranche Disbursal',
+          category: 'Term Loan',
+          type: 'Liability Proceeds',
+          account: 'SBI Current A/c ••••4821',
+          method: 'NEFT / RTGS',
+          debit: null,
+          credit: 500000,
+          balance: 4268100,
+          status: 'Posted',
+          editable: false,
+          treatment: 'Loan proceeds credited to bank and recorded as a Liability—not operating revenue.'
+        },
+        {
+          id: 'TXN-8834',
+          date: '2026-11-22',
+          dateLabel: '22 Nov 2026',
+          monthKey: 'nov2026',
+          description: 'APEPDCL Industrial Power Bill',
+          category: 'Utilities',
+          type: 'Expense',
+          account: 'HDFC Operating A/c ••••9104',
+          method: 'UPI',
+          debit: 34600,
+          credit: null,
+          balance: 3768100,
+          status: 'Posted',
+          editable: true,
+          treatment: 'Operating utility expense (Debit).'
+        },
+        {
+          id: 'TXN-8833',
+          date: '2026-11-15',
+          dateLabel: '15 Nov 2026',
+          monthKey: 'nov2026',
+          description: 'Rajahmundry Wholesale — Duplicate Invoice Reversal',
+          category: 'Product Sales',
+          type: 'Income',
+          account: 'SBI Current A/c ••••4821',
+          method: 'Cheque',
+          debit: 42000,
+          credit: null,
+          balance: 3802700,
+          status: 'Reversed',
+          editable: false,
+          treatment: 'Reversed entry offsetting duplicate invoice posting.'
+        },
+        {
+          id: 'TXN-8832',
+          date: '2026-10-29',
+          dateLabel: '29 Oct 2026',
+          monthKey: 'oct2026',
+          description: 'Petty Cash — Local Transport & Diesel',
+          category: 'Utilities',
+          type: 'Expense',
+          account: 'Petty Cash Register',
+          method: 'Cash',
+          debit: 8400,
+          credit: null,
+          balance: 3844700,
+          status: 'Posted',
+          editable: true,
+          treatment: 'Operating logistics expense paid via petty cash.'
+        },
+        {
+          id: 'TXN-8831',
+          date: '2026-10-18',
+          dateLabel: '18 Oct 2026',
+          monthKey: 'oct2026',
+          description: 'Guntur Spice Exports — Bulk Milling Contract',
+          category: 'Product Sales',
+          type: 'Income',
+          account: 'SBI Current A/c ••••4821',
+          method: 'NEFT / RTGS',
+          debit: null,
+          credit: 312000,
+          balance: 3853100,
+          status: 'Posted',
+          editable: false,
+          treatment: 'Recognized as operating revenue (Credit).'
+        }
+      ];
+
+      let currentPage = 1;
+      const pageSize = 8;
+      let selectedTxnId = null;
+      let pendingConfirmId = null;
+
+      // Filter DOM elements
+      const filterSearch = document.getElementById('filter-search');
+      const topSearch = document.getElementById('top-search');
+      const filterDateRange = document.getElementById('filter-date-range');
+      const filterType = document.getElementById('filter-type');
+      const filterCategory = document.getElementById('filter-category');
+      const filterAccount = document.getElementById('filter-account');
+      const filterMethod = document.getElementById('filter-method');
+      const filterStatus = document.getElementById('filter-status');
+
+      const chipsContainer = document.getElementById('chips-container');
+      const noFiltersLabel = document.getElementById('no-filters-label');
+      const clearAllBtn = document.getElementById('clear-all-filters-btn');
+      const tbody = document.getElementById('ledger-tbody');
+      const filterEmptyBanner = document.getElementById('filter-empty-banner');
+      const ledgerCountLabel = document.getElementById('ledger-count-label');
+      const paginationInfo = document.getElementById('pagination-info');
+      const pageNumbers = document.getElementById('page-numbers');
+      const prevPageBtn = document.getElementById('prev-page-btn');
+      const nextPageBtn = document.getElementById('next-page-btn');
+
+      function getFilteredTransactions() {
+        const q = (filterSearch.value || '').trim().toLowerCase();
+        const dr = filterDateRange.value;
+        const tp = filterType.value;
+        const cat = filterCategory.value;
+        const acc = filterAccount.value;
+        const mtd = filterMethod.value;
+        const st = filterStatus.value;
+
+        return transactions.filter(t => {
+          if (q && !t.id.toLowerCase().includes(q) && !t.description.toLowerCase().includes(q)) return false;
+          if (dr !== 'all' && t.monthKey !== dr) return false;
+          if (tp !== 'all' && t.type !== tp) return false;
+          if (cat !== 'all' && t.category !== cat) return false;
+          if (acc !== 'all' && t.account !== acc) return false;
+          if (mtd !== 'all' && t.method !== mtd) return false;
+          if (st !== 'all' && t.status !== st) return false;
+          return true;
+        });
+      }
+
+      function renderFilterChips() {
+        const active = [];
+        if (filterSearch.value.trim()) active.push({ key: 'search', label: 'Search: "' + filterSearch.value.trim() + '"' });
+        if (filterDateRange.value !== 'all') active.push({ key: 'date', label: 'Period: ' + filterDateRange.options[filterDateRange.selectedIndex].text });
+        if (filterType.value !== 'all') active.push({ key: 'type', label: 'Type: ' + filterType.value });
+        if (filterCategory.value !== 'all') active.push({ key: 'category', label: 'Category: ' + filterCategory.value });
+        if (filterAccount.value !== 'all') active.push({ key: 'account', label: 'Account: ' + filterAccount.value });
+        if (filterMethod.value !== 'all') active.push({ key: 'method', label: 'Method: ' + filterMethod.value });
+        if (filterStatus.value !== 'all') active.push({ key: 'status', label: 'Status: ' + filterStatus.value });
+
+        chipsContainer.innerHTML = '';
+        noFiltersLabel.hidden = active.length > 0;
+        clearAllBtn.hidden = active.length === 0;
+
+        active.forEach(item => {
+          const chip = document.createElement('span');
+          chip.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-dark-surface-container border border-dark-secondary/40 text-dark-tertiary font-label text-label-sm';
+          chip.innerHTML = '<span>' + item.label + '</span><button type="button" aria-label="Remove filter ' + item.label + '" class="hover:text-dark-on-surface ml-0.5">&times;</button>';
+          chip.querySelector('button').addEventListener('click', () => {
+            if (item.key === 'search') { filterSearch.value = ''; if (topSearch) topSearch.value = ''; }
+            if (item.key === 'date') filterDateRange.value = 'all';
+            if (item.key === 'type') filterType.value = 'all';
+            if (item.key === 'category') filterCategory.value = 'all';
+            if (item.key === 'account') filterAccount.value = 'all';
+            if (item.key === 'method') filterMethod.value = 'all';
+            if (item.key === 'status') filterStatus.value = 'all';
+            currentPage = 1;
+            renderLedger();
+          });
+          chipsContainer.appendChild(chip);
+        });
+      }
+
+      function clearAllFilters() {
+        filterSearch.value = '';
+        if (topSearch) topSearch.value = '';
+        filterDateRange.value = 'all';
+        filterType.value = 'all';
+        filterCategory.value = 'all';
+        filterAccount.value = 'all';
+        filterMethod.value = 'all';
+        filterStatus.value = 'all';
+        currentPage = 1;
+        renderLedger();
+      }
+      clearAllBtn.addEventListener('click', clearAllFilters);
+      document.getElementById('reset-filters-inline-btn').addEventListener('click', clearAllFilters);
+
+      function statusBadgeClass(status) {
+        if (status === 'Posted') return 'bg-success text-on-success';
+        if (status === 'Pending') return 'bg-warning text-on-warning';
+        return 'bg-error text-on-error';
+      }
+
+      function typeBadgeClass(type) {
+        if (type === 'Income') return 'bg-dark-surface-container border border-dark-secondary/40 text-dark-tertiary';
+        if (type === 'Asset Purchase') return 'bg-dark-primary/20 border border-dark-primary/50 text-dark-tertiary';
+        if (type === 'Liability Proceeds') return 'bg-dark-surface-container border border-dark-outline/40 text-dark-on-surface';
+        return 'bg-dark-surface border border-dark-outline/30 text-dark-on-surface-variant';
+      }
+
+      function renderLedger() {
+        renderFilterChips();
+        const filtered = getFilteredTransactions();
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const startIdx = (currentPage - 1) * pageSize;
+        const pageRows = filtered.slice(startIdx, startIdx + pageSize);
+
+        document.getElementById('kpi-txn-count').textContent = String(transactions.length);
+
+        tbody.innerHTML = '';
+        filterEmptyBanner.hidden = total > 0;
+
+        if (total === 0) {
+          ledgerCountLabel.textContent = 'Showing 0 of ' + transactions.length + ' recorded transactions';
+        } else {
+          ledgerCountLabel.textContent = 'Showing ' + (startIdx + 1) + '–' + Math.min(startIdx + pageSize, total) + ' of ' + total + ' recorded transactions • Click any row to inspect details';
+        }
+
+        pageRows.forEach(t => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-dark-surface-container/50 cursor-pointer transition-colors';
+          tr.tabIndex = 0;
+
+          tr.innerHTML = `
+            <td class="px-3 py-3 font-mono text-body-sm text-dark-tertiary whitespace-nowrap">${t.id}</td>
+            <td class="px-3 py-3 font-mono text-body-sm text-dark-on-surface-variant whitespace-nowrap">${t.dateLabel}</td>
+            <td class="px-3 py-3 font-body text-body-sm text-dark-on-surface min-w-[200px]">${t.description}</td>
+            <td class="px-3 py-3 font-body text-body-sm text-dark-on-surface-variant whitespace-nowrap">${t.category}</td>
+            <td class="px-3 py-3 whitespace-nowrap">
+              <span class="inline-flex px-2 py-0.5 rounded font-label text-label-sm ${typeBadgeClass(t.type)}">${t.type}</span>
+            </td>
+            <td class="px-3 py-3 font-body text-body-sm text-dark-on-surface-variant whitespace-nowrap">${t.account}</td>
+            <td class="px-3 py-3 font-mono text-body-sm text-dark-on-surface text-right whitespace-nowrap">${formatINR(t.debit)}</td>
+            <td class="px-3 py-3 font-mono text-body-sm text-dark-tertiary text-right whitespace-nowrap">${formatINR(t.credit)}</td>
+            <td class="px-3 py-3 font-mono text-body-sm text-dark-on-surface text-right whitespace-nowrap">${formatINR(t.balance)}</td>
+            <td class="px-3 py-3 whitespace-nowrap">
+              <span class="inline-flex px-2.5 py-0.5 rounded-full font-label text-label-sm ${statusBadgeClass(t.status)}">${t.status}</span>
+            </td>
+            <td class="px-3 py-3 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" data-action="view" class="px-2 py-1 rounded border border-dark-outline/35 bg-dark-surface text-dark-on-surface hover:bg-dark-surface-container font-label text-label-sm">View</button>
+                ${t.editable ? '<button type="button" data-action="edit" class="px-2 py-1 rounded border border-dark-outline/35 bg-dark-surface text-dark-tertiary hover:bg-dark-surface-container font-label text-label-sm">Edit</button>' : ''}
+                ${t.status !== 'Reversed' ? '<button type="button" data-action="reverse" class="px-2 py-1 rounded border border-dark-outline/35 bg-dark-surface text-dark-on-surface-variant hover:bg-dark-surface-container font-label text-label-sm">Reverse</button>' : ''}
+              </div>
+            </td>
+          `;
+
+          tr.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-action]');
+            if (btn) {
+              e.stopPropagation();
+              const action = btn.getAttribute('data-action');
+              if (action === 'view') openDrawer(t.id);
+              if (action === 'edit') openTxnModal(t.id);
+              if (action === 'reverse') openConfirmModal(t.id);
+              return;
+            }
+            openDrawer(t.id);
+          });
+
+          tr.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openDrawer(t.id);
+            }
+          });
+
+          tbody.appendChild(tr);
+        });
+
+        // Pagination
+        paginationInfo.textContent = 'Page ' + currentPage + ' of ' + totalPages;
+        prevPageBtn.disabled = currentPage <= 1;
+        nextPageBtn.disabled = currentPage >= totalPages;
+        pageNumbers.innerHTML = '';
+        for (let p = 1; p <= totalPages; p++) {
+          const pBtn = document.createElement('button');
+          pBtn.type = 'button';
+          pBtn.textContent = String(p);
+          pBtn.className = p === currentPage
+            ? 'px-2.5 py-1 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm'
+            : 'px-2.5 py-1 rounded border border-dark-outline/35 bg-dark-surface text-dark-on-surface font-label text-label-sm';
+          pBtn.addEventListener('click', () => {
+            currentPage = p;
+            renderLedger();
+          });
+          pageNumbers.appendChild(pBtn);
+        }
+      }
+
+      prevPageBtn.addEventListener('click', () => {
+        if (currentPage > 1) { currentPage--; renderLedger(); }
+      });
+      nextPageBtn.addEventListener('click', () => {
+        const totalPages = Math.max(1, Math.ceil(getFilteredTransactions().length / pageSize));
+        if (currentPage < totalPages) { currentPage++; renderLedger(); }
+      });
+
+      [filterSearch, filterDateRange, filterType, filterCategory, filterAccount, filterMethod, filterStatus].forEach(el => {
+        el.addEventListener('input', () => { currentPage = 1; renderLedger(); });
+        el.addEventListener('change', () => { currentPage = 1; renderLedger(); });
+      });
+      if (topSearch) {
+        topSearch.addEventListener('input', () => {
+          filterSearch.value = topSearch.value;
+          currentPage = 1;
+          renderLedger();
+        });
+      }
+
+      // Drawer logic
+      const drawerBackdrop = document.getElementById('detail-drawer-backdrop');
+      const drawerCloseBtn = document.getElementById('drawer-close-btn');
+      const drawerEditBtn = document.getElementById('drawer-edit-btn');
+      const drawerReverseBtn = document.getElementById('drawer-reverse-btn');
+
+      function openDrawer(id) {
+        const t = transactions.find(x => x.id === id);
+        if (!t) return;
+        selectedTxnId = id;
+        document.getElementById('drawer-txn-id').textContent = t.id;
+        document.getElementById('drawer-amount').textContent = t.credit ? '+' + formatINR(t.credit) : '-' + formatINR(t.debit);
+        const badge = document.getElementById('drawer-status-badge');
+        badge.textContent = t.status;
+        badge.className = 'px-2.5 py-1 rounded-full font-label text-label-sm ' + statusBadgeClass(t.status);
+
+        document.getElementById('drawer-date').textContent = t.dateLabel;
+        document.getElementById('drawer-description').textContent = t.description;
+        document.getElementById('drawer-type').textContent = t.type;
+        document.getElementById('drawer-category').textContent = t.category;
+        document.getElementById('drawer-account').textContent = t.account;
+        document.getElementById('drawer-method').textContent = t.method;
+        document.getElementById('drawer-balance').textContent = formatINR(t.balance);
+        document.getElementById('drawer-permission').textContent = t.editable ? 'Editable (Manual Entry)' : 'Locked (Bank / Statutory Reconciled)';
+        document.getElementById('drawer-treatment').textContent = t.treatment;
+
+        drawerEditBtn.disabled = !t.editable;
+        drawerReverseBtn.disabled = t.status === 'Reversed';
+        drawerBackdrop.hidden = false;
+      }
+
+      function closeDrawer() {
+        drawerBackdrop.hidden = true;
+      }
+      drawerCloseBtn.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', (e) => {
+        if (e.target === drawerBackdrop) closeDrawer();
+      });
+      drawerEditBtn.addEventListener('click', () => {
+        if (selectedTxnId) {
+          closeDrawer();
+          openTxnModal(selectedTxnId);
+        }
+      });
+      drawerReverseBtn.addEventListener('click', () => {
+        if (selectedTxnId) {
+          closeDrawer();
+          openConfirmModal(selectedTxnId);
+        }
+      });
+
+      // Add / Edit Transaction Modal
+      const txnModalBackdrop = document.getElementById('txn-modal-backdrop');
+      const txnModalTitle = document.getElementById('txn-modal-title');
+      const txnForm = document.getElementById('txn-form');
+      const txnEditId = document.getElementById('txn-edit-id');
+      const txnTypeSelect = document.getElementById('txn-type');
+      const txnTypeHint = document.getElementById('txn-type-hint');
+      const txnFormError = document.getElementById('txn-form-error');
+
+      const typeHints = {
+        'Income': 'Classified as Operating Income (Credit). Increases Cash/Bank and Revenue.',
+        'Expense': 'Classified as Operating Expense (Debit). Reduces Cash/Bank and Profit.',
+        'Asset Purchase': 'Capitalized as a Fixed Asset on the Balance Sheet. Not counted as an operating expense.',
+        'Liability Proceeds': 'Credited as Loan / Liability Proceeds. Increases Cash and Liabilities, not Revenue.',
+        'Principal Repayment': 'Reduces Outstanding Liability on the Balance Sheet. Never mixed with Interest Expense.',
+        'Interest Expense': 'Recorded as Financing Interest Expense in Profit & Loss, separate from loan principal.'
+      };
+      txnTypeSelect.addEventListener('change', () => {
+        txnTypeHint.textContent = typeHints[txnTypeSelect.value] || '';
+      });
+
+      function openTxnModal(editId) {
+        txnFormError.hidden = true;
+        if (editId) {
+          const t = transactions.find(x => x.id === editId);
+          if (!t || !t.editable) return;
+          txnModalTitle.textContent = 'Edit Transaction (' + t.id + ')';
+          txnEditId.value = t.id;
+          document.getElementById('txn-date').value = t.date;
+          txnTypeSelect.value = t.type;
+          txnTypeHint.textContent = typeHints[t.type] || '';
+          document.getElementById('txn-category').value = t.category;
+          document.getElementById('txn-amount').value = t.credit || t.debit || '';
+          document.getElementById('txn-description').value = t.description;
+          document.getElementById('txn-account').value = t.account;
+          document.getElementById('txn-method').value = t.method;
+        } else {
+          txnModalTitle.textContent = 'Add Transaction';
+          txnEditId.value = '';
+          txnForm.reset();
+          document.getElementById('txn-date').value = '2026-12-18';
+          txnTypeHint.textContent = typeHints['Income'];
+        }
+        txnModalBackdrop.hidden = false;
+      }
+
+      function closeTxnModal() {
+        txnModalBackdrop.hidden = true;
+      }
+      document.getElementById('open-add-txn-btn').addEventListener('click', () => openTxnModal(null));
+      document.getElementById('empty-add-txn-btn').addEventListener('click', () => {
+        setLedgerState('populated');
+        openTxnModal(null);
+      });
+      document.getElementById('txn-modal-close').addEventListener('click', closeTxnModal);
+      document.getElementById('txn-cancel-btn').addEventListener('click', closeTxnModal);
+
+      txnForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const dateVal = document.getElementById('txn-date').value;
+        const typeVal = txnTypeSelect.value;
+        const catVal = document.getElementById('txn-category').value;
+        const amtVal = Number(document.getElementById('txn-amount').value);
+        const descVal = document.getElementById('txn-description').value.trim();
+        const accVal = document.getElementById('txn-account').value;
+        const mtdVal = document.getElementById('txn-method').value;
+
+        if (!dateVal || !descVal || !amtVal || amtVal <= 0) {
+          txnFormError.textContent = 'Please enter a valid date, description, and positive INR amount.';
+          txnFormError.hidden = false;
+          return;
+        }
+
+        const isCredit = typeVal === 'Income' || typeVal === 'Liability Proceeds';
+        const editId = txnEditId.value;
+
+        if (editId) {
+          const idx = transactions.findIndex(x => x.id === editId);
+          if (idx !== -1) {
+            transactions[idx] = {
+              ...transactions[idx],
+              date: dateVal,
+              dateLabel: dateVal,
+              type: typeVal,
+              category: catVal,
+              description: descVal,
+              account: accVal,
+              method: mtdVal,
+              debit: isCredit ? null : amtVal,
+              credit: isCredit ? amtVal : null,
+              treatment: typeHints[typeVal]
+            };
+            showToast('Updated transaction ' + editId + '.');
+          }
+        } else {
+          const newId = 'TXN-' + (8843 + transactions.length);
+          const latestBal = transactions.length ? transactions[0].balance : 0;
+          const nextBal = isCredit ? latestBal + amtVal : latestBal - amtVal;
+          transactions.unshift({
+            id: newId,
+            date: dateVal,
+            dateLabel: dateVal,
+            monthKey: 'dec2026',
+            description: descVal,
+            category: catVal,
+            type: typeVal,
+            account: accVal,
+            method: mtdVal,
+            debit: isCredit ? null : amtVal,
+            credit: isCredit ? amtVal : null,
+            balance: nextBal,
+            status: 'Posted',
+            editable: true,
+            treatment: typeHints[typeVal]
+          });
+          showToast('Recorded ' + newId + ' (' + typeVal + ') in Financial Ledger.');
+        }
+
+        closeTxnModal();
+        currentPage = 1;
+        renderLedger();
+      });
+
+      // Confirm Reverse / Delete Modal
+      const confirmBackdrop = document.getElementById('confirm-modal-backdrop');
+      const confirmMessage = document.getElementById('confirm-modal-message');
+      const confirmProceedBtn = document.getElementById('confirm-proceed-btn');
+      const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
+
+      function openConfirmModal(id) {
+        const t = transactions.find(x => x.id === id);
+        if (!t) return;
+        pendingConfirmId = id;
+        confirmMessage.textContent = t.editable
+          ? 'Delete manual transaction ' + t.id + ' (' + t.description + ')? This action cannot be undone.'
+          : 'Mark reconciled transaction ' + t.id + ' (' + t.description + ') as Reversed in the audit trail?';
+        confirmProceedBtn.textContent = t.editable ? 'Delete Entry' : 'Reverse Entry';
+        confirmBackdrop.hidden = false;
+      }
+
+      confirmCancelBtn.addEventListener('click', () => {
+        pendingConfirmId = null;
+        confirmBackdrop.hidden = true;
+      });
+      confirmProceedBtn.addEventListener('click', () => {
+        if (!pendingConfirmId) return;
+        const idx = transactions.findIndex(x => x.id === pendingConfirmId);
+        if (idx !== -1) {
+          if (transactions[idx].editable) {
+            const removedId = transactions[idx].id;
+            transactions.splice(idx, 1);
+            showToast('Deleted transaction ' + removedId + '.');
+          } else {
+            transactions[idx].status = 'Reversed';
+            showToast('Marked transaction ' + transactions[idx].id + ' as Reversed.');
+          }
+        }
+        pendingConfirmId = null;
+        confirmBackdrop.hidden = true;
+        renderLedger();
+      });
+
+      // Initial render
+      renderLedger();
+    })();
+  </script>
+
+
+</body></html>

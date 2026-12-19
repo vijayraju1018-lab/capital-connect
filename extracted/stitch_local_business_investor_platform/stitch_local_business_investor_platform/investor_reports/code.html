@@ -1,0 +1,842 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investor Reports — LBI Investor Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE/TABLET SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/75 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (LBI Investor Portal Shell) -->
+    <aside id="app-sidebar" aria-label="Investor Portal Navigation" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 lg:static lg:z-auto shrink-0 min-h-[1024px] bg-dark-surface-container-low border-r border-dark-outline/25 flex flex-col transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-5 flex items-center justify-between border-b border-dark-outline/25 shrink-0">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Investor Portal</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" aria-label="Sidebar Menu" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../investor-dashboard/InvestorDashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../business-discovery/BusinessDiscovery.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+          <span>Discover Businesses</span>
+        </a>
+        <a href="../investor-watchlists/InvestorWatchlists.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+          <span>Watchlist</span>
+        </a>
+        <a href="../investor-investment-application/InvestmentApplication.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+          <span>Investment Applications</span>
+        </a>
+        <a href="../investor-portfolio/InvestorPortfolio.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pie_chart</span>
+          <span>Portfolio</span>
+        </a>
+        <a href="../investor-transaction-history/TransactionHistory.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+          <span>Transaction History</span>
+        </a>
+        <a href="../investor-paper-ticket/PaperInvestmentTicket.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+          <span>Paper Ticket (Virtual)</span>
+        </a>
+        <a href="../investor-financial-research/InvestorFinancialResearch.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+          <span>Financial Research</span>
+        </a>
+        <a href="../investor-ai-analyst/AiInvestorAnalyst.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Investor Analyst</span>
+        </a>
+        <a href="../investor-reports/InvestorReports.html" aria-current="page" class="flex items-center gap-2.5 px-3 py-2 rounded bg-dark-surface-container border border-dark-secondary/40 text-dark-tertiary font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">summarize</span>
+          <span>Investor Reports</span>
+        </a>
+        <a href="../investor-profile/InvestorProfile.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline/25">
+        <div class="px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface shrink-0 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+
+            <a href="../lbi-landing/LbiLandingPage.html#home" class="lg:hidden flex items-center gap-2 shrink-0">
+              <div class="w-8 h-8 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                  <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+                </svg>
+              </div>
+              <span class="font-headline text-title-md text-dark-on-surface">LBI</span>
+            </a>
+
+            <div class="relative hidden md:block w-72 lg:w-80">
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="topbar-search" type="search" placeholder="Search generated reports or businesses..." class="w-full rounded border border-dark-outline/35 bg-dark-surface-container-low pl-9 pr-3 py-2 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-dark-secondary"></span>
+              </button>
+              <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-72 rounded-lg bg-dark-surface-container border border-dark-outline/40 p-3 shadow-lg z-50 flex flex-col gap-2">
+                <span class="font-headline text-label-lg text-dark-on-surface">Report Notifications</span>
+                <div class="rounded bg-dark-surface p-2.5 text-body-sm font-body text-dark-on-surface-variant">
+                  Q3 FY26 Portfolio Summary (PDF) is ready for preview.
+                </div>
+              </div>
+            </div>
+
+            <a href="../contact-lbi/ContactLbi.html" aria-label="Help" class="inline-flex items-center justify-center w-9 h-9 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+            </a>
+
+            <div class="relative">
+              <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="w-6 h-6 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm flex items-center justify-center">VR</span>
+                <span class="hidden sm:inline font-label text-label-sm">Venkata Ramana</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-lg bg-dark-surface-container border border-dark-outline/40 p-2 shadow-lg z-50 flex flex-col gap-1">
+                <a href="../investor-profile/InvestorProfile.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">Investor Profile</a>
+                <a href="../kyc-verification-status/KycVerificationStatus.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">KYC Verification</a>
+                <a href="../login-selection/LoginSelection.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN BODY -->
+      <main class="flex-1 px-4 sm:px-6 py-6 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+
+        <!-- PAGE HEADER -->
+        <section aria-label="Investor Reports Header" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="font-headline text-headline-lg-mobile sm:text-headline-md text-dark-on-surface">Investor Reports</h1>
+              <span class="px-2.5 py-0.5 rounded bg-dark-surface border border-dark-outline/40 font-mono text-label-sm text-dark-tertiary whitespace-nowrap">DEMO DATA</span>
+            </div>
+            <p class="text-body-sm text-dark-on-surface-variant text-balance">
+              Access portfolio summaries, investment records, and research reports. Generated strictly from authorized backend records with real and virtual paper activity separated.
+            </p>
+          </div>
+          <a href="#report-generator" id="header-generate-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary shrink-0 self-start sm:self-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_chart</span>
+            <span>Generate New Report</span>
+          </a>
+        </section>
+
+        <!-- REPORT CATEGORIES (4 CARDS) -->
+        <section aria-label="Report Categories" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- 1. Portfolio Reports -->
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-4 flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded bg-dark-surface-container border border-dark-secondary/40 flex items-center justify-center text-dark-tertiary shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pie_chart</span>
+              </span>
+              <h2 class="font-headline text-title-md text-dark-on-surface">Portfolio Reports</h2>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <button type="button" data-report-type="Portfolio Summary" class="cat-pick text-left px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/50 font-body text-body-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Portfolio Summary</button>
+              <button type="button" data-report-type="Investment Allocation" class="cat-pick text-left px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/50 font-body text-body-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Investment Allocation</button>
+              <button type="button" data-report-type="Business-wise Investment Summary" class="cat-pick text-left px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/50 font-body text-body-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Business-wise Investment Summary</button>
+              <button type="button" data-report-type="Portfolio Activity" class="cat-pick text-left px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/50 font-body text-body-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Portfolio Activity</button>
+            </div>
+          </article>
+
+          <!-- 2. Transaction Reports -->
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-4 flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded bg-dark-surface-container border border-dark-secondary/40 flex items-center justify-center text-dark-tertiary shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+              </span>
+              <h2 class="font-headline text-title-md text-dark-on-surface">Transaction Reports</h2>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <button type="button" data-report-type="Transaction History" class="cat-pick text-left px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/50 font-body text-body-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Transaction History</button>
+              <button type="button" data-report-type="Investment Application History" class="cat-pick text-left px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/50 font-body text-body-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Investment Application History</button>
+              <button type="button" data-report-type="Paper Investment History" class="cat-pick text-left px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/50 font-body text-body-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Paper Investment History</button>
+            </div>
+          </article>
+
+          <!-- 3. Business Research Reports -->
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-4 flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded bg-dark-surface-container border border-dark-secondary/40 flex items-center justify-center text-dark-tertiary shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+              </span>
+              <h2 class="font-headline text-title-md text-dark-on-surface">Business Research</h2>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <button type="button" data-report-type="Business Financial Summary" class="cat-pick text-left px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/50 font-body text-body-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Business Financial Summary</button>
+              <button type="button" data-report-type="Revenue Analysis" class="cat-pick text-left px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/50 font-body text-body-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Revenue Analysis</button>
+              <button type="button" data-report-type="Profit and Loss Summary" class="cat-pick text-left px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/50 font-body text-body-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Profit and Loss Summary</button>
+              <button type="button" data-report-type="Cash Flow Analysis" class="cat-pick text-left px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/50 font-body text-body-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Cash Flow Analysis</button>
+              <button type="button" data-report-type="Business Comparison" class="cat-pick text-left px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/50 font-body text-body-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Business Comparison</button>
+            </div>
+          </article>
+
+          <!-- 4. Verification Reports -->
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-4 flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded bg-dark-surface-container border border-dark-secondary/40 flex items-center justify-center text-dark-tertiary shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+              </span>
+              <h2 class="font-headline text-title-md text-dark-on-surface">Verification Reports</h2>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <button type="button" data-report-type="KYC Status Summary" class="cat-pick text-left px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/50 font-body text-body-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">KYC Status Summary</button>
+              <button type="button" data-report-type="Document Submission History" class="cat-pick text-left px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/50 font-body text-body-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Document Submission History</button>
+              <button type="button" data-report-type="Account Verification History" class="cat-pick text-left px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container border border-dark-outline/20 hover:border-dark-secondary/50 font-body text-body-sm text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Account Verification History</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- REPORT GENERATION WORKFLOW -->
+        <section id="report-generator" aria-label="Report Generation Workflow" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-dark-outline/20 pb-3">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-headline text-title-lg text-dark-on-surface">Generate Custom Report</h2>
+              <p class="text-body-sm text-dark-on-surface-variant">Select parameters to compile a report from authorized backend disclosures. Restricted business documents are excluded.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-dark-surface border border-dark-secondary/35 font-mono text-label-sm text-dark-tertiary self-start sm:self-center">Authorized Records Only</span>
+          </div>
+
+          <form id="generate-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+            <div class="flex flex-col gap-1 lg:col-span-3">
+              <label for="gen-type" class="font-label text-label-sm text-dark-on-surface-variant">Report Type</label>
+              <select id="gen-type" class="rounded-lg border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                <optgroup label="Portfolio Reports">
+                  <option value="Portfolio Summary">Portfolio Summary</option>
+                  <option value="Investment Allocation">Investment Allocation</option>
+                  <option value="Business-wise Investment Summary">Business-wise Investment Summary</option>
+                  <option value="Portfolio Activity">Portfolio Activity</option>
+                </optgroup>
+                <optgroup label="Transaction Reports">
+                  <option value="Transaction History">Transaction History</option>
+                  <option value="Investment Application History">Investment Application History</option>
+                  <option value="Paper Investment History">Paper Investment History</option>
+                </optgroup>
+                <optgroup label="Business Research Reports">
+                  <option value="Business Financial Summary">Business Financial Summary</option>
+                  <option value="Revenue Analysis">Revenue Analysis</option>
+                  <option value="Profit and Loss Summary">Profit and Loss Summary</option>
+                  <option value="Cash Flow Analysis">Cash Flow Analysis</option>
+                  <option value="Business Comparison">Business Comparison</option>
+                </optgroup>
+                <optgroup label="Verification Reports">
+                  <option value="KYC Status Summary">KYC Status Summary</option>
+                  <option value="Document Submission History">Document Submission History</option>
+                  <option value="Account Verification History">Account Verification History</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1 lg:col-span-2">
+              <label for="gen-range" class="font-label text-label-sm text-dark-on-surface-variant">Date Range</label>
+              <select id="gen-range" class="rounded-lg border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                <option value="Q3 FY26 (Oct–Dec 2026)">Q3 FY26 (Oct–Dec 2026)</option>
+                <option value="9M FY26 (Apr–Dec 2026)">9M FY26 (Apr–Dec 2026)</option>
+                <option value="FY25–26 YTD">FY25–26 YTD</option>
+                <option value="All Disclosed Periods">All Disclosed Periods</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1 lg:col-span-2">
+              <label for="gen-biz" class="font-label text-label-sm text-dark-on-surface-variant">Business (If Applicable)</label>
+              <select id="gen-biz" class="rounded-lg border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                <option value="All Portfolio Businesses">All Portfolio Businesses</option>
+                <option value="Coastal Agro Processing Pvt Ltd">Coastal Agro Processing</option>
+                <option value="Vizag Cold Chain Logistics">Vizag Cold Chain Logistics</option>
+                <option value="Kakinada Solar Microgrids">Kakinada Solar Microgrids</option>
+                <option value="Godavari Aqua Feed &amp; Hatcheries">Godavari Aqua Feed</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1 lg:col-span-2">
+              <label for="gen-portfolio" class="font-label text-label-sm text-dark-on-surface-variant">Portfolio Type</label>
+              <select id="gen-portfolio" class="rounded-lg border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                <option value="Real">Real Investments Only</option>
+                <option value="Paper">Paper / Virtual Only</option>
+                <option value="Separated">Separated (Real + Paper)</option>
+              </select>
+            </div>
+
+            <div class="flex items-end gap-2 lg:col-span-3">
+              <div class="flex flex-col gap-1 flex-1 min-w-[84px]">
+                <label for="gen-format" class="font-label text-label-sm text-dark-on-surface-variant">Format</label>
+                <select id="gen-format" class="rounded-lg border border-dark-outline/35 bg-dark-surface px-2.5 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value="PDF">PDF</option>
+                  <option value="Excel">Excel</option>
+                </select>
+              </div>
+              <button id="btn-generate-report" type="submit" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-dark-secondary text-dark-on-secondary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-tertiary shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+                <span>Generate</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- REPORT HISTORY TABLE SECTION -->
+        <section aria-label="Report History" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col gap-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <h2 class="font-headline text-title-lg text-dark-on-surface">Generated Reports</h2>
+              <span id="reports-count" class="px-2 py-0.5 rounded bg-dark-surface font-mono text-label-sm text-dark-tertiary">6</span>
+            </div>
+
+            <!-- SEARCH, CATEGORY FILTER, SORT & STATE TOGGLES -->
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="relative w-full sm:w-56">
+                <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                <input id="flt-search" type="search" placeholder="Search reports..." class="w-full rounded-lg border border-dark-outline/35 bg-dark-surface pl-8 pr-3 py-1.5 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+              </div>
+
+              <select id="flt-category" aria-label="Filter by report category" class="rounded-lg border border-dark-outline/35 bg-dark-surface px-2.5 py-1.5 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                <option value>All Categories</option>
+                <option value="Portfolio">Portfolio Reports</option>
+                <option value="Transaction">Transaction Reports</option>
+                <option value="Research">Business Research</option>
+                <option value="Verification">Verification Reports</option>
+              </select>
+
+              <button id="btn-sort-date" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-dark-outline/35 bg-dark-surface text-dark-on-surface hover:border-dark-secondary/60 font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">swap_vert</span>
+                <span id="sort-label">Newest First</span>
+              </button>
+
+              <button id="btn-toggle-loading" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-dark-outline/35 bg-dark-surface text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hourglass_top</span>
+                <span>Loading State</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- LOADING STATE -->
+          <div id="loading-state" hidden class="rounded-lg bg-dark-surface border border-dark-outline/25 p-6 flex flex-col gap-3">
+            <div class="flex items-center gap-2 text-dark-tertiary font-label text-body-sm">
+              <span class="material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">progress_activity</span>
+              <span>Compiling authorized backend records...</span>
+            </div>
+            <div class="h-8 rounded bg-dark-surface-container animate-pulse"></div>
+            <div class="h-8 rounded bg-dark-surface-container animate-pulse"></div>
+            <div class="h-8 rounded bg-dark-surface-container animate-pulse"></div>
+          </div>
+
+          <!-- EMPTY STATE -->
+          <div id="empty-state" hidden class="rounded-lg bg-dark-surface border border-dark-outline/25 p-8 text-center flex flex-col items-center gap-2">
+            <span class="material-symbols-outlined text-[28px] text-dark-on-surface-variant" aria-hidden="true">folder_off</span>
+            <h3 class="font-headline text-title-md text-dark-on-surface">No matching reports found</h3>
+            <p class="text-body-sm text-dark-on-surface-variant max-w-md">Try clearing your search or category filter, or generate a new report above.</p>
+            <button id="btn-reset-filters" type="button" class="mt-1 px-3.5 py-1.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">Reset Filters</button>
+          </div>
+
+          <!-- TABLE -->
+          <div id="table-wrap" class="overflow-x-auto rounded-lg border border-dark-outline/25 bg-dark-surface">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-dark-outline/25 bg-dark-surface-container-low font-label text-label-sm text-dark-on-surface-variant">
+                  <th class="py-3 px-3.5">Report Name</th>
+                  <th class="py-3 px-3">Report Type</th>
+                  <th class="py-3 px-3">Generated</th>
+                  <th class="py-3 px-3">Period</th>
+                  <th class="py-3 px-3">Format</th>
+                  <th class="py-3 px-3">Status</th>
+                  <th class="py-3 px-3.5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="reports-tbody" class="divide-y divide-dark-outline/20 text-body-sm">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- REPORT PREVIEW MODAL -->
+  <div id="preview-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="preview-title" class="w-full max-w-2xl rounded-xl bg-dark-surface-container-low border border-dark-outline/40 p-5 sm:p-6 flex flex-col gap-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 border-b border-dark-outline/25 pb-3">
+        <div class="flex flex-col gap-0.5">
+          <h2 id="preview-title" class="font-headline text-title-lg text-dark-on-surface">Report Preview</h2>
+          <span id="preview-meta" class="font-mono text-label-sm text-dark-tertiary">Portfolio Summary · Q3 FY26</span>
+        </div>
+        <button id="preview-close" type="button" aria-label="Close preview" class="p-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="preview-body" class="rounded-lg bg-dark-surface border border-dark-outline/25 p-4 flex flex-col gap-3 text-body-sm">
+        <div class="flex items-center justify-between border-b border-dark-outline/20 pb-2">
+          <span class="font-label text-dark-on-surface-variant">Portfolio Separation</span>
+          <span id="preview-scope" class="font-mono text-dark-tertiary">Real Investments Only</span>
+        </div>
+        <p id="preview-summary" class="text-dark-on-surface-variant leading-relaxed">
+          Compiled from authorized backend records for Venkata Ramana. Restricted business documents are excluded.
+        </p>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-dark-outline/20">
+        <button id="preview-download" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">ios_share</span>
+          <span>Download Report</span>
+        </button>
+        <button id="preview-done" type="button" class="px-4 py-2 rounded-lg border border-dark-outline/35 bg-dark-surface text-dark-on-surface font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" hidden class="fixed bottom-5 right-5 z-50 rounded-lg bg-dark-surface-container border border-dark-secondary/50 px-4 py-3 shadow-xl flex items-center gap-2.5">
+    <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" class="font-label text-body-sm text-dark-on-surface">Action completed.</span>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('sidebar-open-btn');
+      const closeBtn = document.getElementById('sidebar-close-btn');
+
+      if (openBtn) openBtn.addEventListener('click', function () {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      });
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      // Header dropdowns
+      const notifBtn = document.getElementById('notif-btn');
+      const notifDropdown = document.getElementById('notif-dropdown');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+
+      if (notifBtn) notifBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        notifDropdown.hidden = !notifDropdown.hidden;
+        profileDropdown.hidden = true;
+      });
+      if (profileBtn) profileBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        profileDropdown.hidden = !profileDropdown.hidden;
+        notifDropdown.hidden = true;
+      });
+      document.addEventListener('click', function () {
+        if (notifDropdown) notifDropdown.hidden = true;
+        if (profileDropdown) profileDropdown.hidden = true;
+      });
+
+      // Toast
+      const toast = document.getElementById('toast-banner');
+      const toastMsg = document.getElementById('toast-msg');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.hidden = true; }, 2800);
+      }
+
+      // Report records
+      let reports = [
+        {
+          id: 'RPT-2026-104',
+          name: 'Q3 FY26 Real Portfolio Summary',
+          type: 'Portfolio Summary',
+          category: 'Portfolio',
+          date: '2026-12-17',
+          dateLabel: '17 Dec 2026',
+          period: 'Q3 FY26 (Oct–Dec)',
+          format: 'PDF',
+          scope: 'Real Investments Only',
+          status: 'Ready'
+        },
+        {
+          id: 'RPT-2026-103',
+          name: 'Coastal Agro Financial Summary',
+          type: 'Business Financial Summary',
+          category: 'Research',
+          date: '2026-12-15',
+          dateLabel: '15 Dec 2026',
+          period: '9M FY26 (Apr–Dec)',
+          format: 'PDF',
+          scope: 'Authorized Disclosures',
+          status: 'Ready'
+        },
+        {
+          id: 'RPT-2026-102',
+          name: 'Virtual Paper Investment Ledger',
+          type: 'Paper Investment History',
+          category: 'Transaction',
+          date: '2026-12-12',
+          dateLabel: '12 Dec 2026',
+          period: 'FY25–26 YTD',
+          format: 'Excel',
+          scope: 'Paper / Virtual Only',
+          status: 'Ready'
+        },
+        {
+          id: 'RPT-2026-101',
+          name: 'Investor KYC & Verification Dossier',
+          type: 'KYC Status Summary',
+          category: 'Verification',
+          date: '2026-12-08',
+          dateLabel: '08 Dec 2026',
+          period: 'All Disclosed Periods',
+          format: 'PDF',
+          scope: 'Account Verification',
+          status: 'Ready'
+        },
+        {
+          id: 'RPT-2026-099',
+          name: 'Real Transaction & Application Log',
+          type: 'Transaction History',
+          category: 'Transaction',
+          date: '2026-12-04',
+          dateLabel: '04 Dec 2026',
+          period: 'Q3 FY26 (Oct–Dec)',
+          format: 'Excel',
+          scope: 'Real Investments Only',
+          status: 'Ready'
+        },
+        {
+          id: 'RPT-2026-096',
+          name: 'AP Agro & Cold Chain Comparison',
+          type: 'Business Comparison',
+          category: 'Research',
+          date: '2026-11-28',
+          dateLabel: '28 Nov 2026',
+          period: '9M FY26 (Apr–Dec)',
+          format: 'PDF',
+          scope: 'Authorized Disclosures',
+          status: 'Ready'
+        }
+      ];
+
+      let sortDesc = true;
+      const tbody = document.getElementById('reports-tbody');
+      const tableWrap = document.getElementById('table-wrap');
+      const emptyState = document.getElementById('empty-state');
+      const loadingState = document.getElementById('loading-state');
+      const countBadge = document.getElementById('reports-count');
+      const fltSearch = document.getElementById('flt-search');
+      const fltCategory = document.getElementById('flt-category');
+
+      function renderTable() {
+        const q = (fltSearch.value || '').trim().toLowerCase();
+        const cat = fltCategory.value;
+
+        let filtered = reports.filter(function (r) {
+          const matchQ = !q || r.name.toLowerCase().includes(q) || r.type.toLowerCase().includes(q);
+          const matchCat = !cat || r.category === cat;
+          return matchQ && matchCat;
+        });
+
+        filtered.sort(function (a, b) {
+          return sortDesc ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date);
+        });
+
+        countBadge.textContent = String(filtered.length);
+
+        if (filtered.length === 0) {
+          tableWrap.hidden = true;
+          emptyState.hidden = false;
+          return;
+        }
+        tableWrap.hidden = false;
+        emptyState.hidden = true;
+
+        tbody.innerHTML = '';
+        filtered.forEach(function (r) {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-dark-surface-container-low/60';
+          tr.innerHTML =
+            '<td class="py-3 px-3.5 font-label text-dark-on-surface">' +
+            '  <div class="flex flex-col">' +
+            '    <span>' + r.name + '</span>' +
+            '    <span class="font-mono text-label-sm text-dark-on-surface-variant">' + r.scope + '</span>' +
+            '  </div>' +
+            '</td>' +
+            '<td class="py-3 px-3 text-dark-on-surface-variant">' + r.type + '</td>' +
+            '<td class="py-3 px-3 font-mono text-dark-on-surface-variant whitespace-nowrap">' + r.dateLabel + '</td>' +
+            '<td class="py-3 px-3 font-mono text-dark-on-surface-variant whitespace-nowrap">' + r.period + '</td>' +
+            '<td class="py-3 px-3 font-mono text-dark-tertiary">' + r.format + '</td>' +
+            '<td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-success text-on-success font-label text-label-sm">' + r.status + '</span></td>' +
+            '<td class="py-3 px-3.5 text-right whitespace-nowrap">' +
+            '  <div class="inline-flex items-center gap-1.5">' +
+            '    <button type="button" data-action="preview" data-id="' + r.id + '" class="px-2 py-1 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:border-dark-secondary font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">Preview</button>' +
+            '    <button type="button" data-action="regen" data-id="' + r.id + '" class="px-2 py-1 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">Regenerate</button>' +
+            '    <button type="button" data-action="download" data-id="' + r.id + '" class="px-2.5 py-1 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">Download</button>' +
+            '  </div>' +
+            '</td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      renderTable();
+
+      fltSearch.addEventListener('input', renderTable);
+      fltCategory.addEventListener('change', renderTable);
+
+      document.getElementById('btn-sort-date').addEventListener('click', function () {
+        sortDesc = !sortDesc;
+        document.getElementById('sort-label').textContent = sortDesc ? 'Newest First' : 'Oldest First';
+        renderTable();
+      });
+
+      document.getElementById('btn-reset-filters').addEventListener('click', function () {
+        fltSearch.value = '';
+        fltCategory.value = '';
+        renderTable();
+      });
+
+      document.getElementById('btn-toggle-loading').addEventListener('click', function () {
+        const isShowing = !loadingState.hidden;
+        if (isShowing) {
+          loadingState.hidden = true;
+          renderTable();
+        } else {
+          tableWrap.hidden = true;
+          emptyState.hidden = true;
+          loadingState.hidden = false;
+        }
+      });
+
+      // Category quick-pick
+      document.querySelectorAll('.cat-pick').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const type = btn.getAttribute('data-report-type');
+          const select = document.getElementById('gen-type');
+          select.value = type;
+          document.getElementById('report-generator').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast('Selected "' + type + '" in report generator.');
+        });
+      });
+
+      // Generate Report
+      document.getElementById('generate-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const type = document.getElementById('gen-type').value;
+        const range = document.getElementById('gen-range').value;
+        const biz = document.getElementById('gen-biz').value;
+        const portfolio = document.getElementById('gen-portfolio').value;
+        const format = document.getElementById('gen-format').value;
+
+        let category = 'Portfolio';
+        if (type.includes('Transaction') || type.includes('Application') || type.includes('Paper')) category = 'Transaction';
+        else if (type.includes('Business') || type.includes('Revenue') || type.includes('Profit') || type.includes('Cash Flow')) category = 'Research';
+        else if (type.includes('KYC') || type.includes('Document') || type.includes('Verification')) category = 'Verification';
+
+        const scopeLabel = portfolio === 'Paper' ? 'Paper / Virtual Only' : (portfolio === 'Separated' ? 'Separated (Real + Paper)' : 'Real Investments Only');
+        const newReport = {
+          id: 'RPT-2026-' + String(Math.floor(200 + Math.random() * 700)),
+          name: (biz === 'All Portfolio Businesses' ? '' : biz.split(' ')[0] + ' ') + type,
+          type: type,
+          category: category,
+          date: '2026-12-18',
+          dateLabel: '18 Dec 2026',
+          period: range,
+          format: format,
+          scope: scopeLabel,
+          status: 'Ready'
+        };
+
+        reports.unshift(newReport);
+        renderTable();
+        showToast('Generated ' + type + ' (' + format + ') from authorized records.');
+      });
+
+      // Table actions & preview modal
+      const previewModal = document.getElementById('preview-modal');
+      function openPreview(r) {
+        document.getElementById('preview-title').textContent = r.name;
+        document.getElementById('preview-meta').textContent = r.type + ' · ' + r.period + ' · ' + r.format;
+        document.getElementById('preview-scope').textContent = r.scope;
+        document.getElementById('preview-summary').textContent =
+          'Generated on ' + r.dateLabel + ' from authorized LBI backend records for Venkata Ramana. Real investments and virtual paper transactions are strictly separated, and restricted business documents are excluded.';
+        previewModal.hidden = false;
+      }
+
+      tbody.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        const r = reports.find(function (item) { return item.id === id; });
+        if (!r) return;
+
+        if (action === 'preview') {
+          openPreview(r);
+        } else if (action === 'regen') {
+          showToast('Regenerated ' + r.name + ' with latest authorized disclosures.');
+        } else if (action === 'download') {
+          showToast('Use Canvas Export (Cmd/Ctrl+Shift+E) or View Code to export ' + r.format + ' report.');
+        }
+      });
+
+      document.getElementById('preview-close').addEventListener('click', function () { previewModal.hidden = true; });
+      document.getElementById('preview-done').addEventListener('click', function () { previewModal.hidden = true; });
+      document.getElementById('preview-download').addEventListener('click', function () {
+        showToast('Use Canvas Export (Cmd/Ctrl+Shift+E) or View Code to export report.');
+      });
+      previewModal.addEventListener('click', function (e) {
+        if (e.target === previewModal) previewModal.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>

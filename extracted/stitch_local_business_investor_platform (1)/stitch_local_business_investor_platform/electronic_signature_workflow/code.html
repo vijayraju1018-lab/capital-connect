@@ -1,0 +1,665 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review and Sign Documents — LBI – Local Business Investor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 0.9s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/80 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT NAVIGATION SIDEBAR -->
+    <aside id="settings-sidebar" aria-label="Account Settings Navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-surface-container-low border-r border-dark-outline/25 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-200" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <!-- BRAND LOGO -->
+        <div class="flex items-center justify-between">
+          <a href="../lbi-landing/LbiLandingPage.html" class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded-lg p-1">
+            <div class="w-9 h-9 rounded-lg bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant leading-none mt-1">Legal &amp; Signing</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden p-1.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- SETTINGS NAV ITEMS -->
+        <nav class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant px-3 pb-1">Account &amp; Security</span>
+
+          <a href="../customer-account-settings/CustomerAccountSettings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Profile &amp; Identity</span>
+          </a>
+
+          <a href="../lbi-mfa-setup/MfaSetup.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_lock</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Multi-Factor Auth</span>
+          </a>
+
+          <a href="../lbi-user-agreements/UserAgreements.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contract</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">User Agreements</span>
+          </a>
+
+          <a href="../lbi-consent-management/ConsentManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Consent Management</span>
+          </a>
+
+          <a href="#e-signature" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-dark-primary text-dark-on-primary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">draw</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">E-Signature Workflow</span>
+          </a>
+
+          <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant px-3 pt-3 pb-1">Legal Documents</span>
+
+          <a href="../lbi-terms-and-conditions/TermsAndConditions.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">gavel</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Terms &amp; Conditions</span>
+          </a>
+
+          <a href="../lbi-privacy-policy/PrivacyPolicy.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Privacy Policy</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- SIDEBAR FOOTER -->
+      <div class="p-5 border-t border-dark-outline/20 flex flex-col gap-2">
+        <a href="../lbi-login/LbiLogin.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Login</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP BAR -->
+      <header class="sticky top-0 z-30 h-16 bg-dark-surface/95 backdrop-blur border-b border-dark-outline/20 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden p-2 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface truncate">Electronic Signature</span>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning text-on-warning">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit_document</span>
+            <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Draft Document</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- MAIN BODY -->
+      <main id="e-signature" class="flex-1 px-4 sm:px-6 lg:px-8 py-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- PAGE HEADING & WORKFLOW STATUS -->
+        <div class="flex flex-col gap-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">
+              Review and Sign Documents
+            </h1>
+            <p data-design-text-token="body-md" class="mt-2 text-body-md text-dark-on-surface-variant">
+              Review the document carefully before completing the signing process.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Preview workflow status states">
+            <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant mr-1">Workflow State:</span>
+            <button type="button" data-state-btn="awaiting-review" class="state-btn px-2.5 py-1 rounded-lg bg-dark-primary text-dark-on-primary font-label font-medium text-label-sm transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">Awaiting Review</button>
+            <button type="button" data-state-btn="review-progress" class="state-btn px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface-variant font-label font-medium text-label-sm transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">Review in Progress</button>
+            <button type="button" data-state-btn="awaiting-signature" class="state-btn px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface-variant font-label font-medium text-label-sm transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">Awaiting Signature</button>
+            <button type="button" data-state-btn="processing" class="state-btn px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface-variant font-label font-medium text-label-sm transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">Signature Processing</button>
+            <button type="button" data-state-btn="completed" class="state-btn px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface-variant font-label font-medium text-label-sm transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">Completed</button>
+            <button type="button" data-state-btn="failed" class="state-btn px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface-variant font-label font-medium text-label-sm transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">Failed</button>
+          </div>
+        </div>
+
+        <!-- SECTION 1: DOCUMENT INFORMATION -->
+        <section aria-labelledby="doc-info-heading" class="rounded-xl bg-dark-surface-container border border-dark-outline/25 p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-dark-outline/20">
+            <h2 id="doc-info-heading" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">
+              1. Document Information
+            </h2>
+            <span id="doc-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline/30 text-dark-secondary shrink-0">
+              <span id="doc-status-text" data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Awaiting Review</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Document Title</p>
+              <p data-design-text-token="body-md" class="text-body-md text-dark-on-surface mt-1">LBI Platform Participation Agreement (Draft)</p>
+            </div>
+            <div>
+              <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Document Type</p>
+              <p data-design-text-token="body-md" class="text-body-md text-dark-on-surface mt-1">Legal Agreement — Draft Placeholder</p>
+            </div>
+            <div>
+              <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Version</p>
+              <p data-design-text-token="body-md" class="font-mono text-body-md text-dark-on-surface tabular-nums mt-1">v1.0-draft</p>
+            </div>
+            <div>
+              <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Uploaded Date</p>
+              <p data-design-text-token="body-md" class="text-body-md text-dark-on-surface-variant tabular-nums mt-1">Supplied by Backend</p>
+            </div>
+            <div>
+              <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Issued By</p>
+              <p data-design-text-token="body-md" class="text-body-md text-dark-on-surface mt-1">LBI — Local Business Investor</p>
+            </div>
+            <div>
+              <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Current Status</p>
+              <p id="info-status-value" data-design-text-token="body-md" class="text-body-md text-dark-secondary font-medium mt-1">Awaiting Review</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTIONS 2 & 3: DOCUMENT PREVIEW + SIGNATURE PANEL -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- SECTION 2: DOCUMENT PREVIEW -->
+          <section aria-labelledby="doc-preview-heading" class="lg:col-span-8 rounded-xl bg-dark-surface-container border border-dark-outline/25 overflow-hidden flex flex-col">
+            <!-- Preview Toolbar -->
+            <div class="p-4 bg-dark-surface-container-low border-b border-dark-outline/20 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <h2 id="doc-preview-heading" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">
+                  2. Document Preview
+                </h2>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <!-- Page Navigation -->
+                <div class="inline-flex items-center rounded-lg border border-dark-outline/25 bg-dark-surface-container overflow-hidden">
+                  <button id="prev-page-btn" type="button" aria-label="Previous page" class="px-2.5 py-1.5 text-dark-on-surface-variant hover:text-dark-on-surface disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+                  </button>
+                  <span id="page-indicator" data-design-text-token="label-sm" class="px-2.5 py-1.5 font-label font-medium text-label-sm text-dark-on-surface tabular-nums border-x border-dark-outline/20">
+                    Page 1 of 3
+                  </span>
+                  <button id="next-page-btn" type="button" aria-label="Next page" class="px-2.5 py-1.5 text-dark-on-surface-variant hover:text-dark-on-surface disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+                  </button>
+                </div>
+
+                <!-- Zoom Controls -->
+                <div class="inline-flex items-center rounded-lg border border-dark-outline/25 bg-dark-surface-container overflow-hidden">
+                  <button id="zoom-out-btn" type="button" aria-label="Zoom out" class="px-2.5 py-1.5 text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_out</span>
+                  </button>
+                  <span id="zoom-indicator" data-design-text-token="label-sm" class="px-2.5 py-1.5 font-label font-medium text-label-sm text-dark-on-surface tabular-nums border-x border-dark-outline/20">
+                    100%
+                  </span>
+                  <button id="zoom-in-btn" type="button" aria-label="Zoom in" class="px-2.5 py-1.5 text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
+                  </button>
+                </div>
+
+                <!-- Download Document -->
+                <button id="download-doc-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container text-dark-on-surface font-label font-medium text-label-sm hover:border-dark-secondary hover:text-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                  <span data-design-text-token="label-sm">Download Document</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Download Notice -->
+            <div id="download-notice" hidden role="status" class="mx-4 mt-4 p-3.5 rounded-lg bg-dark-surface-container-low border border-dark-outline/30 flex items-start justify-between gap-3">
+              <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant">
+                Verified document downloads are served from the LBI backend document store once published. Draft previews are not exported client-side.
+              </p>
+              <button id="close-download-notice" type="button" aria-label="Dismiss download notice" class="text-dark-on-surface-variant hover:text-dark-on-surface rounded p-0.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+
+            <!-- Document Viewport -->
+            <div class="p-4 sm:p-6 bg-dark-surface/60 overflow-auto max-h-[640px]">
+              <div id="doc-sheet" class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-6 sm:p-10 mx-auto max-w-2xl shadow-lg transition-transform origin-top">
+                <!-- Draft Watermark Header -->
+                <div class="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-dark-outline/25">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary uppercase tracking-wider">DRAFT DOCUMENT — NOT FINALIZED</span>
+                  <span id="sheet-page-tag" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant tabular-nums">Page 1 / 3</span>
+                </div>
+
+                <h3 id="sheet-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface mb-4">
+                  LBI Platform Participation Agreement (Draft Placeholder)
+                </h3>
+
+                <div class="space-y-4">
+                  <p id="sheet-p1" data-design-text-token="body-md" class="text-body-md text-dark-on-surface-variant leading-relaxed">
+                    [Draft Placeholder — Page 1] This draft agreement outlines the proposed terms for participating in the LBI — Local Business Investor ecosystem. All clauses are placeholder text for electronic signature workflow review and are not legally binding until replaced by counsel-approved documents.
+                  </p>
+                  <p id="sheet-p2" data-design-text-token="body-md" class="text-body-md text-dark-on-surface-variant leading-relaxed">
+                    [Draft Placeholder] Document versions, signer identity verification, and cryptographic audit trails are maintained by the authorized e-signature provider and LBI backend services.
+                  </p>
+                  <p id="sheet-p3" data-design-text-token="body-md" class="text-body-md text-dark-on-surface-variant leading-relaxed">
+                    [Draft Placeholder] Please review all three pages before confirming your intent to proceed to the authorized e-signature provider session.
+                  </p>
+                </div>
+
+                <!-- Signature Block Area (No Fake Signature) -->
+                <div class="mt-8 pt-6 border-t border-dark-outline/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant uppercase tracking-wider">Electronic Signature Block</p>
+                    <p id="sheet-sig-status" data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface mt-1">
+                      Pending authorized e-signature provider confirmation.
+                    </p>
+                  </div>
+                  <div class="px-3.5 py-2 rounded-lg border border-dashed border-dark-outline/40 bg-dark-surface text-dark-on-surface-variant">
+                    <span id="sheet-sig-badge" data-design-text-token="label-sm" class="font-label font-medium text-label-sm">No Signature Recorded</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 3: SIGNATURE PANEL -->
+          <aside aria-labelledby="sig-panel-heading" class="lg:col-span-4 rounded-xl bg-dark-surface-container border border-dark-outline/25 p-6 flex flex-col gap-5">
+            <div class="pb-4 border-b border-dark-outline/20">
+              <h2 id="sig-panel-heading" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">
+                3. Signature Panel
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant mt-1">
+                Verify your account details and confirm review before launching the signing session.
+              </p>
+            </div>
+
+            <!-- User's Registered Name -->
+            <div class="p-4 rounded-lg bg-dark-surface-container-low border border-dark-outline/20">
+              <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Registered Account Name</p>
+              <p data-design-text-token="body-md" class="text-body-md text-dark-on-surface mt-1">
+                Authenticated Account Holder (From Backend Profile)
+              </p>
+            </div>
+
+            <!-- Signature Method Information -->
+            <div class="p-4 rounded-lg bg-dark-surface-container-low border border-dark-outline/20 flex items-start gap-3">
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">verified</span>
+              <div>
+                <p data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface">Signature Method</p>
+                <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant mt-1 leading-relaxed">
+                  Executed securely via LBI&#39;s authorized e-signature provider integration. No client-side or fake signatures are generated.
+                </p>
+              </div>
+            </div>
+
+            <!-- Agreement Confirmation Checkbox -->
+            <label for="sign-confirm-checkbox" class="flex items-start gap-3 cursor-pointer select-none p-3.5 rounded-lg bg-dark-surface-container-low border border-dark-outline/25">
+              <input id="sign-confirm-checkbox" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-dark-outline/40 bg-dark-surface text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface leading-snug">
+                I have reviewed the document and agree to proceed to the authorized electronic signature provider.
+              </span>
+            </label>
+
+            <!-- Continue to Signing Button -->
+            <button id="continue-signing-btn" type="button" disabled data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg disabled:opacity-45 disabled:cursor-not-allowed hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span id="signing-spinner" hidden class="material-symbols-outlined text-[18px] animate-spin-slow" aria-hidden="true">progress_activity</span>
+              <span id="signing-btn-label" data-design-text-token="label-lg">Continue to Signing</span>
+            </button>
+
+            <!-- Provider / Audit Status Card -->
+            <div id="signing-status-card" class="p-4 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span id="status-card-icon" class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">schedule</span>
+                <p id="status-card-title" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface">
+                  Awaiting Review
+                </p>
+              </div>
+              <p id="status-card-desc" data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant leading-relaxed">
+                Audit timestamps and completion records appear only after confirmation from the authorized e-signature provider.
+              </p>
+            </div>
+          </aside>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('settings-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function toggleSidebar(open) {
+        if (!sidebar || !backdrop) return;
+        if (open) {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.removeAttribute('hidden');
+        } else {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.setAttribute('hidden', '');
+        }
+      }
+
+      if (openBtn) openBtn.addEventListener('click', () => toggleSidebar(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggleSidebar(false));
+      if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
+
+      // Page Navigation & Zoom
+      const pages = [
+        {
+          heading: 'LBI Platform Participation Agreement (Draft Placeholder)',
+          p1: '[Draft Placeholder — Page 1] This draft agreement outlines the proposed terms for participating in the LBI — Local Business Investor ecosystem. All clauses are placeholder text for electronic signature workflow review and are not legally binding until replaced by counsel-approved documents.',
+          p2: '[Draft Placeholder] Document versions, signer identity verification, and cryptographic audit trails are maintained by the authorized e-signature provider and LBI backend services.',
+          p3: '[Draft Placeholder] Please review all three pages before confirming your intent to proceed to the authorized e-signature provider session.'
+        },
+        {
+          heading: 'Section 2: Roles, Responsibilities & Disclosures (Draft)',
+          p1: '[Draft Placeholder — Page 2] Signers confirm that information provided during account onboarding and verification is accurate and authorized.',
+          p2: '[Draft Placeholder] LBI operates as a technology platform connecting local businesses, investors, and customers, and does not provide legal or investment advice.',
+          p3: '[Draft Placeholder] Any material updates to this agreement require a new versioned signature record.'
+        },
+        {
+          heading: 'Section 3: Electronic Signature Consent & Audit Trail (Draft)',
+          p1: '[Draft Placeholder — Page 3] By proceeding to the authorized e-signature provider, you consent to conduct this transaction electronically.',
+          p2: '[Draft Placeholder] Upon completion, the provider returns a verified completion certificate, version hash, and timestamp stored securely by LBI.',
+          p3: '[Draft Placeholder] End of draft document preview.'
+        }
+      ];
+
+      let currentPage = 0;
+      let zoomLevel = 100;
+
+      const prevBtn = document.getElementById('prev-page-btn');
+      const nextBtn = document.getElementById('next-page-btn');
+      const pageIndicator = document.getElementById('page-indicator');
+      const sheetPageTag = document.getElementById('sheet-page-tag');
+      const sheetHeading = document.getElementById('sheet-heading');
+      const sheetP1 = document.getElementById('sheet-p1');
+      const sheetP2 = document.getElementById('sheet-p2');
+      const sheetP3 = document.getElementById('sheet-p3');
+      const zoomOutBtn = document.getElementById('zoom-out-btn');
+      const zoomInBtn = document.getElementById('zoom-in-btn');
+      const zoomIndicator = document.getElementById('zoom-indicator');
+      const docSheet = document.getElementById('doc-sheet');
+
+      function renderPage() {
+        const p = pages[currentPage];
+        pageIndicator.textContent = 'Page ' + (currentPage + 1) + ' of ' + pages.length;
+        sheetPageTag.textContent = 'Page ' + (currentPage + 1) + ' / ' + pages.length;
+        sheetHeading.textContent = p.heading;
+        sheetP1.textContent = p.p1;
+        sheetP2.textContent = p.p2;
+        sheetP3.textContent = p.p3;
+        prevBtn.disabled = currentPage === 0;
+        nextBtn.disabled = currentPage === pages.length - 1;
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', () => { if (currentPage > 0) { currentPage--; renderPage(); } });
+      if (nextBtn) nextBtn.addEventListener('click', () => { if (currentPage < pages.length - 1) { currentPage++; renderPage(); } });
+
+      function applyZoom() {
+        zoomIndicator.textContent = zoomLevel + '%';
+        if (docSheet) {
+          docSheet.style.transform = 'scale(' + (zoomLevel / 100) + ')';
+        }
+      }
+
+      if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => { if (zoomLevel > 80) { zoomLevel -= 10; applyZoom(); } });
+      if (zoomInBtn) zoomInBtn.addEventListener('click', () => { if (zoomLevel < 120) { zoomLevel += 10; applyZoom(); } });
+
+      renderPage();
+
+      // Download notice
+      const downloadBtn = document.getElementById('download-doc-btn');
+      const downloadNotice = document.getElementById('download-notice');
+      const closeDownloadNotice = document.getElementById('close-download-notice');
+      if (downloadBtn && downloadNotice) {
+        downloadBtn.addEventListener('click', () => downloadNotice.removeAttribute('hidden'));
+      }
+      if (closeDownloadNotice && downloadNotice) {
+        closeDownloadNotice.addEventListener('click', () => downloadNotice.setAttribute('hidden', ''));
+      }
+
+      // Workflow State Switcher
+      const stateConfig = {
+        'awaiting-review': {
+          label: 'Awaiting Review',
+          badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline/30 text-dark-secondary shrink-0',
+          icon: 'schedule',
+          desc: 'Audit timestamps and completion records appear only after confirmation from the authorized e-signature provider.',
+          sigStatus: 'Pending authorized e-signature provider confirmation.',
+          sigBadge: 'No Signature Recorded'
+        },
+        'review-progress': {
+          label: 'Review in Progress',
+          badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline/30 text-dark-secondary shrink-0',
+          icon: 'visibility',
+          desc: 'Document review is active. Confirm review below when ready to initiate the signing session.',
+          sigStatus: 'Document under review.',
+          sigBadge: 'Review in Progress'
+        },
+        'awaiting-signature': {
+          label: 'Awaiting Signature',
+          badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning text-on-warning shrink-0',
+          icon: 'draw',
+          desc: 'Ready to launch the authorized e-signature provider session once you confirm below.',
+          sigStatus: 'Awaiting signer handoff to authorized provider.',
+          sigBadge: 'Awaiting Signature'
+        },
+        'processing': {
+          label: 'Signature Processing',
+          badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline/40 text-dark-secondary shrink-0',
+          icon: 'hourglass_top',
+          desc: 'Signing session initiated. Waiting for verified webhook confirmation from the authorized e-signature provider.',
+          sigStatus: 'Processing via authorized e-signature provider...',
+          sigBadge: 'Processing'
+        },
+        'completed': {
+          label: 'Completed',
+          badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success text-on-success shrink-0',
+          icon: 'verified',
+          desc: 'Confirmed by authorized e-signature provider. Backend-supplied timestamp and audit record stored.',
+          sigStatus: 'Verified by authorized e-signature provider (backend record).',
+          sigBadge: 'Provider Confirmed'
+        },
+        'failed': {
+          label: 'Failed',
+          badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error text-on-error shrink-0',
+          icon: 'error',
+          desc: 'Signing session did not complete or provider verification failed. Please retry or contact support.',
+          sigStatus: 'Signing did not complete — no signature recorded.',
+          sigBadge: 'Failed'
+        }
+      };
+
+      const stateBtns = Array.from(document.querySelectorAll('.state-btn'));
+      const docStatusBadge = document.getElementById('doc-status-badge');
+      const docStatusText = document.getElementById('doc-status-text');
+      const infoStatusValue = document.getElementById('info-status-value');
+      const statusCardIcon = document.getElementById('status-card-icon');
+      const statusCardTitle = document.getElementById('status-card-title');
+      const statusCardDesc = document.getElementById('status-card-desc');
+      const sheetSigStatus = document.getElementById('sheet-sig-status');
+      const sheetSigBadge = document.getElementById('sheet-sig-badge');
+
+      function setState(key) {
+        const cfg = stateConfig[key];
+        if (!cfg) return;
+        stateBtns.forEach((b) => {
+          const active = b.getAttribute('data-state-btn') === key;
+          if (active) {
+            b.classList.add('bg-dark-primary', 'text-dark-on-primary');
+            b.classList.remove('bg-dark-surface-container', 'border', 'border-dark-outline/25', 'text-dark-on-surface-variant');
+          } else {
+            b.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+            b.classList.add('bg-dark-surface-container', 'border', 'border-dark-outline/25', 'text-dark-on-surface-variant');
+          }
+        });
+        docStatusBadge.className = cfg.badgeClass;
+        docStatusText.textContent = cfg.label;
+        infoStatusValue.textContent = cfg.label;
+        statusCardIcon.textContent = cfg.icon;
+        statusCardTitle.textContent = cfg.label;
+        statusCardDesc.textContent = cfg.desc;
+        sheetSigStatus.textContent = cfg.sigStatus;
+        sheetSigBadge.textContent = cfg.sigBadge;
+      }
+
+      stateBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setState(btn.getAttribute('data-state-btn')));
+      });
+
+      // Signature Panel Checkbox & Continue Button
+      const confirmCheckbox = document.getElementById('sign-confirm-checkbox');
+      const continueBtn = document.getElementById('continue-signing-btn');
+      const signingSpinner = document.getElementById('signing-spinner');
+      const signingBtnLabel = document.getElementById('signing-btn-label');
+
+      if (confirmCheckbox && continueBtn) {
+        confirmCheckbox.addEventListener('change', () => {
+          continueBtn.disabled = !confirmCheckbox.checked;
+        });
+      }
+
+      if (continueBtn) {
+        continueBtn.addEventListener('click', () => {
+          if (!confirmCheckbox.checked) return;
+          continueBtn.disabled = true;
+          signingSpinner.removeAttribute('hidden');
+          signingBtnLabel.textContent = 'Awaiting Provider...';
+          setState('processing');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
