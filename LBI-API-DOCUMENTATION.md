@@ -12,8 +12,8 @@
 ```json
 {
   "success": true,
-  "message": "Admin governance dashboard fetched",
-  "data": { "kpis": { "totalUsers": 18 } },
+  "message": "Investor research dossier fetched",
+  "data": { "businessId": "67...", "financialsPaise": { "revenuePaise": 25000000 } },
   "requestId": "9f459f6a-6e04-40ed-8738-044680351ded"
 }
 ```
@@ -54,46 +54,45 @@
 | `GET` | `/api/v1/auth/sessions` | Bearer | Active/recent sessions with `currentSessionId` |
 | `DELETE` | `/api/v1/auth/sessions/:sessionId` | Bearer | Revoke a specific session |
 
-## 3. Admin Governance Portal (`/api/v1/admin`)
+## 3. Investor Portal (`/api/v1/investor`)
 | Method | Endpoint | Required Permission | Description |
 | --- | --- | --- | --- |
-| `GET` | `/api/v1/admin/dashboard` | `admin:dashboard:read` | Real DB KPIs, verification workload, monthly growth, recent activity |
-| `GET` | `/api/v1/admin/rbac/matrix` | `admin:dashboard:read` | Canonical roles, admin roles, permission mappings |
-| `GET` | `/api/v1/admin/users/directory` | `admin:users:read` | Searchable, filterable, paginated user directory |
-| `POST` | `/api/v1/admin/users/:userId/suspend` | `admin:users:suspend` | Suspend user & revoke active sessions (admin-boundary guarded) |
-| `POST` | `/api/v1/admin/users/:userId/reactivate` | `admin:users:reactivate` | Reactivate suspended user |
-| `PATCH` | `/api/v1/admin/users/:userId/status` | `admin:users:suspend` | Update user account status with audit reason |
-| `POST` | `/api/v1/admin/users/:userId/sessions/revoke` | `admin:users:sessions:revoke` | Force-revoke all user sessions |
-| `PATCH` | `/api/v1/admin/users/:userId/role` | `super_admin:role:assign` | Assign canonical role (`SUPER_ADMIN` only, no self-change) |
-| `PATCH` | `/api/v1/admin/users/:userId/permissions` | `super_admin:permission:assign` | Assign custom permissions (blocks privilege escalation) |
-| `GET` | `/api/v1/admin/businesses` | `admin:business:read` | Searchable business directory & verification queue |
-| `POST` | `/api/v1/admin/businesses/:businessId/verification/review` | `admin:business:verify` | Approve / Reject / Request Info / Under Review |
-| `POST` | `/api/v1/admin/businesses/:businessId/suspend` | `admin:business:manage` | Suspend business & hide from public/investor discovery |
-| `POST` | `/api/v1/admin/businesses/:businessId/reactivate` | `admin:business:manage` | Reactivate suspended business |
-| `PATCH` | `/api/v1/admin/businesses/:businessId/disclosure` | `admin:business:manage` | Manage `visibilityTier` (`OWNER_PRIVATE` / `INVESTOR_DISCLOSED` / `PUBLIC`) |
-| `GET` | `/api/v1/admin/investors` | `admin:investor:read` | Investor directory with KYC status & compliance flag counts |
-| `POST` | `/api/v1/admin/investors/:userId/verification/review` | `admin:investor:kyc:review` | Manual investor KYC review |
-| `POST` | `/api/v1/admin/investors/:userId/compliance-flags` | `admin:investor:compliance` | Attach structured compliance flag to investor |
-| `GET` / `POST` | `/api/v1/admin/opportunities` | `admin:opportunity:review` | List or queue informational investment opportunities |
-| `POST` | `/api/v1/admin/opportunities/:opportunityId/review` | `admin:opportunity:review` | Publish / Correction Required / Reject / Unpublish (requires verified business) |
-| `GET` | `/api/v1/admin/documents` | `admin:document:review` | List canonical business documents & active agreements |
-| `POST` | `/api/v1/admin/documents/business/:documentId/review` | `admin:document:review` | Approve / Reject / Under Review business document + audit |
-| `GET` | `/api/v1/admin/documents/business/:documentId/download` | `admin:document:review` | Authorized download metadata + `document_review_audits` entry |
-| `GET` / `POST` | `/api/v1/admin/compliance/cases` | `admin:compliance:manage` | List or open compliance cases |
-| `PATCH` | `/api/v1/admin/compliance/cases/:caseId` | `admin:compliance:manage` | Transition compliance case status with audit note |
-| `GET` | `/api/v1/admin/compliance/audit-stream` | `admin:audit:read` | Read-only immutable admin actions, document accesses, security events |
-| `GET` / `PATCH` / `POST` | `/api/v1/admin/support/tickets*` | `admin:support:manage` | Support queue, status updates, user-visible & internal notes |
-| `GET` | `/api/v1/admin/analytics` | `admin:analytics:read` | Platform BI aggregations (industry, geo, turnaround, revenue/expense in paise) |
-| `POST` | `/api/v1/admin/ai-analyst` | `admin:ai:use` | Advisory-only PII-free Admin AI Analyst with deterministic fallback |
-| `GET` / `PATCH` | `/api/v1/admin/config` | `admin:dashboard:read` / `admin:config:manage` | Non-secret platform configuration & announcements |
+| `GET` | `/api/v1/investor/onboarding-status` | `investor:profile:read:own` | Persisted investor onboarding & KYC checklist |
+| `GET` / `PUT` | `/api/v1/investor/profile` | `investor:profile:read:own` / `write:own` | Individual/organization investor profile |
+| `GET` / `PUT` | `/api/v1/investor/preferences` | `investor:profile:read:own` / `write:own` | Sector, geography, ticket range (paise), risk appetite |
+| `GET` / `PUT` | `/api/v1/investor/financial-profile` | `investor:profile:read:own` / `write:own` | Financial suitability declaration |
+| `POST` | `/api/v1/investor/kyc` | `investor:verification:manage:own` | Hashed PAN + KYC documents submission for manual admin review |
+| `GET` | `/api/v1/investor/opportunities` | `investor:discovery:read` | Search/filter verified & disclosed businesses (`q`, `industry`, `category`, `state`, `district`, `city`, `businessStage`, `maxTargetPaise`, `onlyPublished`) |
+| `GET` | `/api/v1/investor/opportunities/:businessId/dossier` | `investor:discovery:read` | Full research dossier (integer-paise financials, operational indicators, risk score, approved docs, own DD notes) |
+| `GET` | `/api/v1/investor/opportunities/:businessId/risk-assessment` | `investor:discovery:read` | Deterministic risk score & evidence factors |
+| `GET` | `/api/v1/investor/opportunities/:businessId/financial-summary` | `investor:discovery:read` | Lasya disclosed financial summary facade |
+| `GET` | `/api/v1/investor/opportunities/:businessId/documents` | `investor:discovery:read` | Lasya approved disclosable documents facade |
+| `POST` | `/api/v1/investor/opportunities/:businessId/ai-research` | `investor:ai:use:own` | Persisted AI + deterministic research report (graceful fallback when LLM unconfigured) |
+| `GET` | `/api/v1/investor/reports` | `investor:research:manage:own` | List caller's saved investment research reports |
+| `GET` / `POST` / `DELETE` | `/api/v1/investor/comparisons*` | `investor:research:manage:own` | Side-by-side comparison of 2–4 verified businesses (persisted integer-paise snapshots) |
+| `GET` / `POST` / `DELETE` | `/api/v1/investor/watchlist*` | `investor:watchlist:manage:own` | Named watchlist folders, private notes & update alerts |
+| `GET` / `POST` / `PATCH` | `/api/v1/investor/due-diligence*` | `investor:research:manage:own` | Strictly investor-isolated due-diligence notes |
+| `GET` / `POST` / `PATCH` | `/api/v1/investor/interests*` | `investor:interest:manage:own` | Non-binding EOIs (`isNonBindingExpressionOnly: true`) & withdrawal |
+| `GET` / `POST` | `/api/v1/investor/interests/:interestId/messages` | `investor:interest:manage:own` | Participant-isolated investor-owner conversation thread |
+| `GET` | `/api/v1/investor/portfolio` | `investor:portfolio:read:own` | Informational non-binding portfolio summary (integer paise) |
+| `GET` | `/api/v1/investor/analytics` | `investor:portfolio:read:own` | Engagement funnel, risk-band distribution & watchlist sectors |
+| `GET` / `PATCH` | `/api/v1/investor/notifications*` | `investor:profile:read:own` | Investor notifications & read-state tracking |
 
-## 4. Other Authoritative Platform Prefixes
-- **Business Owner Enterprise Engine (`/api/v1/business-owner`):** Profile, Businesses, Documents, Verification submit, Double-entry Financial Accounts/Ledger/Revenues/Expenses/Assets/Liabilities/Periods, Inventory/Suppliers/POs/Receipts/Payments, Projects/Work Orders/Machinery/Maintenance/Production, BI Analytics, AI Business Analyst, PDF Reports, Notifications, Investor Disclosure, and Website Builder (`/businesses/:businessId/website*`, `/businesses/:businessId/enquiries*`).
-- **Investor Foundation (`/api/v1/investor`):** Profile, KYC submission, Verified Opportunity Discovery, Lasya Business & Financial Read Facades, Watchlist, Non-Binding Expressions of Interest, Private Due Diligence Notes.
-- **Agreements & Consent (`/api/v1/agreements`):** Templates, Versions, User Acceptance, Revocable Consents.
-- **Support Tickets (`/api/v1/support`):** User ticket submission, participant-isolated thread viewing (strips `INTERNAL_NOTE`).
-- **Public Discovery & Customer Portal (`/api/v1/public`, `/api/v1/customer`):** Public Directory, `/b/:slug`, `/sitemap.xml`, Customer Profile, Saved Businesses, Recent Searches, Customer Enquiries.
+## 4. Business Owner Portal (`/api/v1/business-owner`)
+- **Enterprise Modules (Lasya):** Owner Profile, Businesses, Documents, Verification Submit, Double-Entry Financial Accounts/Ledger/Revenues/Expenses/Assets/Liabilities/Periods, Inventory/Suppliers/POs/Receipts/Payments, Projects/Work Orders/Machinery/Maintenance/Production, BI Analytics, AI Business Analyst, PDF Reports, Notifications, Investor Disclosure.
+- **Owner Website Builder (Srinu):** `/businesses/:businessId/website`, `/website/publish`, `/website/unpublish`, `/website/analytics`, `/enquiries`, `/enquiries/:enquiryId/respond`.
+- **Owner Investor Relations (Unified):**
+  - `POST` / `GET /api/v1/business-owner/businesses/:businessId/opportunities` (`business:investor-relations:manage:own`) — Submit investment opportunity on verified business for Admin approval.
+  - `GET` / `PATCH /api/v1/business-owner/businesses/:businessId/investor-interests*` — Review & accept/decline investor EOIs (creates investor notifications + audit logs).
+  - `GET` / `POST /api/v1/business-owner/businesses/:businessId/investor-interests/:interestId/messages` — Reply to investor on active interest thread.
 
-## 5. Frontend API Alignment Notes (For Suprajah)
-- **Already aligned to authoritative root `src/`:** `authApi.ts`, `adminApi.ts`, `healthApi.ts`, `types/auth.ts`, `customerPublicApi.ts` (public/customer/support routes; owner website paths use `/api/v1/business-owner/businesses/:id/website*` on root `src/`).
-- **Pending path alignment for Suprajah's Frontend:** `ownerApi.ts` (`/api/v1/businesses` & `/api/v1/owner/:id/*` -> Lasya's `/api/v1/business-owner/businesses*`) and `investorApi.ts` (`/api/v1/investors/*` -> `/api/v1/investor/*` + Vijay's upcoming extensions).
+## 5. Admin Governance (`/api/v1/admin`), Agreements (`/api/v1/agreements`), Support (`/api/v1/support`), Public & Customer (`/api/v1/public`, `/api/v1/customer`)
+- Full 24-endpoint Admin Governance suite (Dashboard, RBAC matrix, Users directory/suspend/reactivate/sessions revoke/roles/permissions, Businesses verify/suspend/reactivate/disclosure, Investors directory/KYC/compliance flags, Opportunities governance, Documents review/download audit, Compliance cases, Support queue, Platform BI Analytics, Advisory Admin AI Analyst, Platform Config, Immutable Audit Stream).
+- Agreements & Revocable Consent, Participant-Isolated Support Tickets, Public Business Directory + SEO `/b/:slug` + `/sitemap.xml`, Customer Portal profile/saved businesses/enquiries.
+
+## 6. Frontend Migration Checklist for Suprajah
+- **Already aligned to authoritative root `src/`:** `authApi.ts`, `adminApi.ts`, `healthApi.ts`, `types/auth.ts`, public/customer/support calls in `customerPublicApi.ts`.
+- **Remaining path migrations for Suprajah:**
+  1. `frontend/src/api/investorApi.ts`: change base path `/api/v1/investors/*` -> `/api/v1/investor/*` and update opportunity dossier path `/opportunities/:businessId/dossier`.
+  2. `frontend/src/api/ownerApi.ts`: migrate legacy `/api/v1/businesses` & `/api/v1/owner/:id/*` calls to Lasya's `/api/v1/business-owner/businesses/*` endpoints.
+  3. `frontend/src/api/customerPublicApi.ts`: migrate owner website helper paths `/api/v1/owner/businesses/:id/*` -> `/api/v1/business-owner/businesses/:id/*`.

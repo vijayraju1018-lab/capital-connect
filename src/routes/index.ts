@@ -15,7 +15,10 @@ import {
   createBusinessOwnerRouter,
 } from '../modules/business-owner';
 import { healthRouter } from '../modules/health';
-import { createInvestorFoundationRouter } from '../modules/investor/investor-foundation.module';
+import {
+  createInvestorFoundationRouter,
+  createOwnerInvestorRelationsSubRouter,
+} from '../modules/investor/investor-foundation.module';
 import {
   createCustomerPortalRouter,
   createOwnerWebsiteSubRouter,
@@ -78,9 +81,10 @@ export function buildModuleRegistrations(
     emailProvider: options.emailProvider,
   });
 
-  // Mount Srinu owner public-website & customer-enquiry management sub-routes only when real auth is wired
+  // Mount Srinu owner public-website, customer-enquiry & investor-relations sub-routes only when real auth is wired
   if (options.auth) {
     businessOwnerCombinedRouter.use(createOwnerWebsiteSubRouter(options.authConfig));
+    businessOwnerCombinedRouter.use(createOwnerInvestorRelationsSubRouter(options.authConfig));
   }
 
   return [
