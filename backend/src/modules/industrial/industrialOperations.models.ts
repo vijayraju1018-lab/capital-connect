@@ -33,7 +33,7 @@ const purchaseOrderSchema = new Schema<PurchaseOrderDoc>(
   {
     businessId: { type: Schema.Types.ObjectId, ref: 'Business', required: true },
     ownerUserId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
-    supplierId: { type: Schema.Types.ObjectId, ref: 'Supplier', required: true },
+    supplierId: { type: Schema.Types.ObjectId, ref: 'CoreIndustrialSupplier', required: true },
     poNumber: { type: String, required: true, trim: true, uppercase: true, maxlength: 40 },
     financialYear: { type: String, required: true, match: INDIAN_FY_REGEX },
     orderDate: { type: Date, required: true, default: () => new Date() },
@@ -69,8 +69,8 @@ purchaseOrderSchema.index({ businessId: 1, poNumber: 1 }, { unique: true });
 purchaseOrderSchema.index({ businessId: 1, financialYear: 1, status: 1 });
 
 export const PurchaseOrderModel =
-  (mongoose.models.PurchaseOrder as mongoose.Model<PurchaseOrderDoc> | undefined) ??
-  mongoose.model<PurchaseOrderDoc>('PurchaseOrder', purchaseOrderSchema);
+  (mongoose.models.CoreIndustrialPurchaseOrder as mongoose.Model<PurchaseOrderDoc> | undefined) ??
+  mongoose.model<PurchaseOrderDoc>('CoreIndustrialPurchaseOrder', purchaseOrderSchema);
 
 // 9. StockMovement
 export interface StockMovementDoc extends Document {
@@ -121,8 +121,8 @@ stockMovementSchema.index({ businessId: 1, rawMaterialId: 1, movementDate: -1 })
 stockMovementSchema.index({ businessId: 1, financialYear: 1, movementType: 1 });
 
 export const StockMovementModel =
-  (mongoose.models.StockMovement as mongoose.Model<StockMovementDoc> | undefined) ??
-  mongoose.model<StockMovementDoc>('StockMovement', stockMovementSchema);
+  (mongoose.models.CoreIndustrialStockMovement as mongoose.Model<StockMovementDoc> | undefined) ??
+  mongoose.model<StockMovementDoc>('CoreIndustrialStockMovement', stockMovementSchema);
 
 // 10. ProductionOrder
 export interface ProductionOrderDoc extends Document {
@@ -221,8 +221,8 @@ projectSchema.index({ businessId: 1, projectCode: 1 }, { unique: true });
 projectSchema.index({ businessId: 1, status: 1, financialYear: 1 });
 
 export const ProjectModel =
-  (mongoose.models.Project as mongoose.Model<ProjectDoc> | undefined) ??
-  mongoose.model<ProjectDoc>('Project', projectSchema);
+  (mongoose.models.CoreIndustrialProject as mongoose.Model<ProjectDoc> | undefined) ??
+  mongoose.model<ProjectDoc>('CoreIndustrialProject', projectSchema);
 
 // 12. WorkOrder
 export interface WorkOrderDoc extends Document {
@@ -247,7 +247,7 @@ const workOrderSchema = new Schema<WorkOrderDoc>(
   {
     businessId: { type: Schema.Types.ObjectId, ref: 'Business', required: true },
     ownerUserId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
-    projectId: { type: Schema.Types.ObjectId, ref: 'Project', required: true },
+    projectId: { type: Schema.Types.ObjectId, ref: 'CoreIndustrialProject', required: true },
     machineId: { type: Schema.Types.ObjectId, ref: 'Machine' },
     workOrderNumber: { type: String, required: true, trim: true, uppercase: true, maxlength: 40 },
     title: { type: String, required: true, trim: true, maxlength: 180 },
@@ -270,8 +270,8 @@ workOrderSchema.index({ businessId: 1, workOrderNumber: 1 }, { unique: true });
 workOrderSchema.index({ businessId: 1, projectId: 1, status: 1 });
 
 export const WorkOrderModel =
-  (mongoose.models.WorkOrder as mongoose.Model<WorkOrderDoc> | undefined) ??
-  mongoose.model<WorkOrderDoc>('WorkOrder', workOrderSchema);
+  (mongoose.models.CoreIndustrialWorkOrder as mongoose.Model<WorkOrderDoc> | undefined) ??
+  mongoose.model<WorkOrderDoc>('CoreIndustrialWorkOrder', workOrderSchema);
 
 // 13. ProjectMilestone
 export interface ProjectMilestoneDoc extends Document {
@@ -293,8 +293,8 @@ const projectMilestoneSchema = new Schema<ProjectMilestoneDoc>(
   {
     businessId: { type: Schema.Types.ObjectId, ref: 'Business', required: true },
     ownerUserId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
-    projectId: { type: Schema.Types.ObjectId, ref: 'Project', required: true },
-    workOrderId: { type: Schema.Types.ObjectId, ref: 'WorkOrder' },
+    projectId: { type: Schema.Types.ObjectId, ref: 'CoreIndustrialProject', required: true },
+    workOrderId: { type: Schema.Types.ObjectId, ref: 'CoreIndustrialWorkOrder' },
     title: { type: String, required: true, trim: true, maxlength: 160 },
     dueDate: { type: Date, required: true },
     completedAt: { type: Date },
@@ -339,10 +339,10 @@ const materialConsumptionSchema = new Schema<MaterialConsumptionDoc>(
     businessId: { type: Schema.Types.ObjectId, ref: 'Business', required: true },
     ownerUserId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     rawMaterialId: { type: Schema.Types.ObjectId, ref: 'RawMaterial', required: true },
-    projectId: { type: Schema.Types.ObjectId, ref: 'Project' },
-    workOrderId: { type: Schema.Types.ObjectId, ref: 'WorkOrder' },
+    projectId: { type: Schema.Types.ObjectId, ref: 'CoreIndustrialProject' },
+    workOrderId: { type: Schema.Types.ObjectId, ref: 'CoreIndustrialWorkOrder' },
     productionOrderId: { type: Schema.Types.ObjectId, ref: 'ProductionOrder' },
-    stockMovementId: { type: Schema.Types.ObjectId, ref: 'StockMovement' },
+    stockMovementId: { type: Schema.Types.ObjectId, ref: 'CoreIndustrialStockMovement' },
     quantity: { type: Number, required: true, min: 0.0001 },
     unit: { type: String, enum: INDUSTRIAL_UNITS, required: true },
     unitCostPaise: { type: Number, required: true, validate: paiseValidator },

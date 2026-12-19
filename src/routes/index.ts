@@ -1,5 +1,7 @@
 import { Router } from 'express';
 import { AuthMiddlewareContract } from '../core/types';
+import { createExtendedAdminRouter } from '../modules/admin/admin-governance.module';
+import { createAgreementsRouter } from '../modules/agreements/agreements.module';
 import {
   AuthEmailAdapter,
   createAuthRouter,
@@ -13,6 +15,13 @@ import {
   createBusinessOwnerRouter,
 } from '../modules/business-owner';
 import { healthRouter } from '../modules/health';
+import { createInvestorFoundationRouter } from '../modules/investor/investor-foundation.module';
+import {
+  createCustomerPortalRouter,
+  createOwnerWebsiteSubRouter,
+  createPublicWebsiteRouter,
+} from '../modules/public-website/public-website.module';
+import { createSupportRouter } from '../modules/support/support.module';
 
 export interface ModuleRouteRegistration {
   name: string;
@@ -52,6 +61,28 @@ export function registerModuleRoutes(
 export function buildModuleRegistrations(
   options: ApiRouterOptions = {}
 ): readonly ModuleRouteRegistration[] {
+  const adminCombinedRouter = Router();
+  adminCombinedRouter.use(
+    createCoreAdminRouter({
+      config: options.authConfig,
+      emailAdapter: options.authEmailAdapter,
+    }),
+  );
+  adminCombinedRouter.use(createExtendedAdminRouter(options.authConfig));
+
+  const businessOwnerCombinedRouter = createBusinessOwnerRouter({
+    auth: options.auth,
+    storage: options.documentStorage,
+    aiProvider: options.aiProvider,
+    aiRateLimitMaxPerMinute: options.aiRateLimitMaxPerMinute,
+    emailProvider: options.emailProvider,
+  });
+
+  // Mount Srinu owner public-website & customer-enquiry management sub-routes only when real auth is wired
+  if (options.auth) {
+    businessOwnerCombinedRouter.use(createOwnerWebsiteSubRouter(options.authConfig));
+  }
+
   return [
     {
       name: 'health',
@@ -69,28 +100,47 @@ export function buildModuleRegistrations(
       }),
     },
     {
+      name: 'agreements',
+      owner: 'Srinu',
+      basePath: '/agreements',
+      router: createAgreementsRouter(options.authConfig),
+    },
+    {
+      name: 'support',
+      owner: 'Srinu',
+      basePath: '/support',
+      router: createSupportRouter(options.authConfig),
+    },
+    {
       name: 'admin',
       owner: 'Srinu',
       basePath: '/admin',
-      router: createCoreAdminRouter({
-        config: options.authConfig,
-        emailAdapter: options.authEmailAdapter,
-      }),
+      router: adminCombinedRouter,
+    },
+    {
+      name: 'public',
+      owner: 'Srinu',
+      basePath: '/public',
+      router: createPublicWebsiteRouter(),
+    },
+    {
+      name: 'customer',
+      owner: 'Srinu',
+      basePath: '/customer',
+      router: createCustomerPortalRouter(options.authConfig),
+    },
+    {
+      name: 'investor',
+      owner: 'Srinu + Vijay Raju',
+      basePath: '/investor',
+      router: createInvestorFoundationRouter(options.authConfig),
     },
     {
       name: 'business-owner',
       owner: 'Lasya',
       basePath: '/business-owner',
-      router: createBusinessOwnerRouter({
-        auth: options.auth,
-        storage: options.documentStorage,
-        aiProvider: options.aiProvider,
-        aiRateLimitMaxPerMinute: options.aiRateLimitMaxPerMinute,
-        emailProvider: options.emailProvider,
-      }),
+      router: businessOwnerCombinedRouter,
     },
-    // Future team module mount (next phase — Vijay Raju):
-    // { name: 'investor', owner: 'Vijay Raju', basePath: '/investor', router: investorRouter },
   ];
 }
 

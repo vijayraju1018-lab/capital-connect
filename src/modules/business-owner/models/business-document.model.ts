@@ -1,4 +1,4 @@
-import { Document, Model, Schema, Types, model } from 'mongoose';
+import mongoose, { Document, Model, Schema, Types, model } from 'mongoose';
 import {
   ALLOWED_DOCUMENT_MIME_TYPES,
   AllowedDocumentMimeType,
@@ -112,4 +112,5 @@ businessDocumentSchema.index({ ownerId: 1, businessId: 1, isActive: 1 });
 businessDocumentSchema.index({ businessId: 1, verificationStatus: 1 });
 
 export const BusinessDocumentRecordModel: Model<BusinessUploadedDocument> =
+  (mongoose.models.BusinessDocument as Model<BusinessUploadedDocument> | undefined) ??
   model<BusinessUploadedDocument>('BusinessDocument', businessDocumentSchema);

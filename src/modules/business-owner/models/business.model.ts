@@ -1,4 +1,4 @@
-import { Document, Model, Schema, model } from 'mongoose';
+import mongoose, { Document, Model, Schema, model } from 'mongoose';
 import {
   BUSINESS_CATEGORIES,
   BUSINESS_TYPES,
@@ -51,10 +51,19 @@ export interface BusinessInvestorDisclosure {
   financialSummaryEnabled: boolean;
 }
 
+export type BusinessVisibilityTier = 'OWNER_PRIVATE' | 'INVESTOR_DISCLOSED' | 'PUBLIC';
+export type BusinessLifecycleStatus =
+  | 'DRAFT'
+  | 'PENDING_VERIFICATION'
+  | 'ACTIVE'
+  | 'SUSPENDED'
+  | 'ARCHIVED';
+
 export interface BusinessDocumentModel extends Document {
   ownerId: string;
   businessName: string;
   normalizedBusinessName: string;
+  slug?: string;
   description: string;
   businessType: BusinessType;
   industry: string;
@@ -66,6 +75,8 @@ export interface BusinessDocumentModel extends Document {
   verificationStatus: VerificationStatus;
   verification: BusinessVerificationMeta;
   investorDisclosure: BusinessInvestorDisclosure;
+  visibilityTier: BusinessVisibilityTier;
+  lifecycleStatus: BusinessLifecycleStatus;
   isActive: boolean;
   createdAt: Date;
   updatedAt: Date;
@@ -132,6 +143,13 @@ const businessSchema = new Schema<BusinessDocumentModel>(
     ownerId: { type: String, required: true, trim: true, index: true },
     businessName: { type: String, required: true, trim: true },
     normalizedBusinessName: { type: String, required: true, trim: true, lowercase: true },
+    slug: {
+      type: String,
+      trim: true,
+      lowercase: true,
+      match: /^[a-z0-9-]+$/,
+      maxlength: 120,
+    },
     description: { type: String, required: true, trim: true },
     businessType: { type: String, enum: BUSINESS_TYPES, required: true },
     industry: { type: String, required: true, trim: true },
@@ -153,6 +171,18 @@ const businessSchema = new Schema<BusinessDocumentModel>(
     investorDisclosure: {
       type: investorDisclosureSchema,
       default: () => ({}),
+    },
+    visibilityTier: {
+      type: String,
+      enum: ['OWNER_PRIVATE', 'INVESTOR_DISCLOSED', 'PUBLIC'],
+      default: 'OWNER_PRIVATE',
+      required: true,
+    },
+    lifecycleStatus: {
+      type: String,
+      enum: ['DRAFT', 'PENDING_VERIFICATION', 'ACTIVE', 'SUSPENDED', 'ARCHIVED'],
+      default: 'ACTIVE',
+      required: true,
     },
     isActive: { type: Boolean, default: true, required: true },
   },
@@ -179,8 +209,9 @@ businessSchema.index({ 'identifiers.udyamNumber': 1 }, { unique: true, sparse: t
 businessSchema.index({ 'identifiers.pan': 1 }, { unique: true, sparse: true });
 businessSchema.index({ ownerId: 1, verificationStatus: 1 });
 businessSchema.index({ category: 1, verificationStatus: 1 });
+businessSchema.index({ slug: 1 }, { unique: true, sparse: true });
+businessSchema.index({ visibilityTier: 1, lifecycleStatus: 1 });
 
-export const BusinessModel: Model<BusinessDocumentModel> = model<BusinessDocumentModel>(
-  'Business',
-  businessSchema
-);
+export const BusinessModel: Model<BusinessDocumentModel> =
+  (mongoose.models.Business as Model<BusinessDocumentModel> | undefined) ??
+  model<BusinessDocumentModel>('Business', businessSchema);

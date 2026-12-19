@@ -314,5 +314,5 @@ const supplierSchema = new Schema<SupplierDoc>(
 supplierSchema.index({ businessId: 1, supplierCode: 1 }, { unique: true });
 
 export const SupplierModel =
-  (mongoose.models.Supplier as mongoose.Model<SupplierDoc> | undefined) ??
-  mongoose.model<SupplierDoc>('Supplier', supplierSchema);
+  (mongoose.models.CoreIndustrialSupplier as mongoose.Model<SupplierDoc> | undefined) ??
+  mongoose.model<SupplierDoc>('CoreIndustrialSupplier', supplierSchema);

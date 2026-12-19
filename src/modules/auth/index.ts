@@ -21,6 +21,7 @@ export {
   hashPassword,
   InMemoryAuthEmailAdapter,
   SafeNoopAuthEmailAdapter,
+  sha256Hex,
   SharedAuthService,
   toSafeUserView,
   verifyPassword,
