@@ -261,6 +261,46 @@ describe('Phase 5 Financial Statements, Reconciliation & Period Closing Integrat
     await replSet.stop();
   });
 
+  it('reports working capital as current assets less current liabilities', async () => {
+    const payableAccount = await request(app)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/financial-accounts`)
+      .set(OWNER_A)
+      .send({
+        accountCode: 'AP-2000',
+        name: 'Accounts Payable',
+        accountType: 'liability',
+        subType: 'accounts_payable',
+      });
+    expect(payableAccount.status).toBe(201);
+
+    const accruedExpense = await request(app)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/ledger/transactions`)
+      .set(OWNER_A)
+      .send({
+        transactionDate: '2026-07-01T10:00:00.000Z',
+        description: 'Accrued supplier expense',
+        category: 'general_journal',
+        currency: 'INR',
+        status: 'posted',
+        lines: [
+          { accountId: accounts['OPEX-5100'], side: 'debit', amount: '125.37' },
+          { accountId: payableAccount.body.data.id, side: 'credit', amount: '125.37' },
+        ],
+      });
+    expect(accruedExpense.status).toBe(201);
+
+    const dashboard = await request(app)
+      .get(`/api/v1/business-owner/businesses/${businessAId}/financials/dashboard?financialYear=FY2026-27&currency=INR`)
+      .set(OWNER_A);
+
+    expect(dashboard.status).toBe(200);
+    expect(dashboard.body.data.annualSummary.balanceSheet.assets.currentAssets).toBe('129500.00');
+    expect(dashboard.body.data.annualSummary.balanceSheet.liabilities.currentLiabilities).toBe(
+      '125.37'
+    );
+    expect(dashboard.body.data.kpis.workingCapital).toBe('129374.63');
+  });
+
   it('generates FY-isolated P&L, Balance Sheet (Assets = Liabilities + Equity), and Cash Flow statements', async () => {
     // 1. P&L for FY2026-27 excludes FY2025-26 revenue
     const pnlRes = await request(app)
@@ -374,6 +414,336 @@ describe('Phase 5 Financial Statements, Reconciliation & Period Closing Integrat
     expect(dirtyRec.body.data.checks.revenueReconciliation.isReconciled).toBe(false);
     expect(dirtyRec.body.data.checks.revenueReconciliation.difference).toBe('2500.00');
     expect(dirtyRec.body.data.discrepancies[0].code).toBe('REVENUE_LEDGER_MISMATCH');
+  });
+
+  it('reports the gross paise imbalance when unequal journal entries cancel in aggregate', async () => {
+    const decimal = (amount: string) => mongoose.Types.Decimal128.fromString(amount);
+    const baseTransaction = {
+      businessId: new mongoose.Types.ObjectId(businessAId),
+      ownerId: 'p5-owner-a',
+      entryType: 'journal',
+      transactionDate: new Date('2026-07-01T10:00:00.000Z'),
+      category: 'adjustment',
+      currency: 'INR',
+      status: 'posted',
+      createdBy: 'p5-owner-a',
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+
+    await mongoose.connection.collection('ledger_transactions').insertMany([
+      {
+        ...baseTransaction,
+        transactionNumber: 'CORRUPT-JE-001',
+        description: 'Test-only debit-side imbalance',
+        totalDebit: decimal('100.07'),
+        totalCredit: decimal('100.00'),
+        lines: [
+          {
+            accountId: new mongoose.Types.ObjectId(accounts['BANK-1010']),
+            accountCode: 'BANK-1010',
+            accountName: 'Bank Current Account',
+            accountType: 'asset',
+            side: 'debit',
+            amount: decimal('100.07'),
+          },
+          {
+            accountId: new mongoose.Types.ObjectId(accounts['REV-4000']),
+            accountCode: 'REV-4000',
+            accountName: 'Sales Revenue',
+            accountType: 'revenue',
+            side: 'credit',
+            amount: decimal('100.00'),
+          },
+        ],
+      },
+      {
+        ...baseTransaction,
+        transactionNumber: 'CORRUPT-JE-002',
+        description: 'Test-only credit-side imbalance',
+        totalDebit: decimal('200.00'),
+        totalCredit: decimal('200.07'),
+        lines: [
+          {
+            accountId: new mongoose.Types.ObjectId(accounts['BANK-1010']),
+            accountCode: 'BANK-1010',
+            accountName: 'Bank Current Account',
+            accountType: 'asset',
+            side: 'debit',
+            amount: decimal('200.00'),
+          },
+          {
+            accountId: new mongoose.Types.ObjectId(accounts['REV-4000']),
+            accountCode: 'REV-4000',
+            accountName: 'Sales Revenue',
+            accountType: 'revenue',
+            side: 'credit',
+            amount: decimal('200.07'),
+          },
+        ],
+      },
+    ]);
+
+    const transactionCount = await mongoose.connection
+      .collection('ledger_transactions')
+      .countDocuments({ businessId: new mongoose.Types.ObjectId(businessAId) });
+    const response = await request(app)
+      .get(`/api/v1/business-owner/businesses/${businessAId}/financials/reconciliation?financialYear=FY2026-27&currency=INR`)
+      .set(OWNER_A);
+
+    expect(response.status).toBe(200);
+    expect(response.body.data.checks.trialBalance.totalDebits).toBe(
+      response.body.data.checks.trialBalance.totalCredits
+    );
+    expect(response.body.data.checks.trialBalance.isBalanced).toBe(false);
+    expect(response.body.data.checks.trialBalance.unbalancedTransactionCount).toBe(2);
+    expect(
+      response.body.data.discrepancies.find(
+        (discrepancy: { code: string }) => discrepancy.code === 'TRIAL_BALANCE_MISMATCH'
+      ).difference
+    ).toBe('0.14');
+    expect(
+      await mongoose.connection
+        .collection('ledger_transactions')
+        .countDocuments({ businessId: new mongoose.Types.ObjectId(businessAId) })
+    ).toBe(transactionCount);
+  });
+
+  it('reports ledger lines whose account is missing from the business chart', async () => {
+    const decimal = mongoose.Types.Decimal128.fromString;
+    await mongoose.connection.collection('ledger_transactions').insertOne({
+      businessId: new mongoose.Types.ObjectId(businessAId),
+      ownerId: 'p5-owner-a',
+      transactionNumber: 'CORRUPT-JE-MISSING-ACCOUNT',
+      entryType: 'journal',
+      transactionDate: new Date('2026-07-02T10:00:00.000Z'),
+      description: 'Test-only missing account reference',
+      category: 'adjustment',
+      currency: 'INR',
+      status: 'posted',
+      totalDebit: decimal('42.11'),
+      totalCredit: decimal('42.11'),
+      lines: [
+        {
+          accountId: new mongoose.Types.ObjectId(accounts['BANK-1010']),
+          accountCode: 'BANK-1010',
+          accountName: 'Bank Current Account',
+          accountType: 'asset',
+          side: 'debit',
+          amount: decimal('42.11'),
+        },
+        {
+          accountId: new mongoose.Types.ObjectId(),
+          accountCode: 'MISSING-ACCOUNT',
+          accountName: 'Missing account fixture',
+          accountType: 'equity',
+          side: 'credit',
+          amount: decimal('42.11'),
+        },
+      ],
+      createdBy: 'p5-owner-a',
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
+
+    const response = await request(app)
+      .get(`/api/v1/business-owner/businesses/${businessAId}/financials/reconciliation?financialYear=FY2026-27&currency=INR`)
+      .set(OWNER_A);
+    expect(response.status).toBe(200);
+    expect(
+      response.body.data.discrepancies.find(
+        (discrepancy: { code: string }) => discrepancy.code === 'MISSING_LEDGER_ACCOUNT'
+      )
+    ).toMatchObject({
+      difference: '42.11',
+      explanation: expect.stringContaining('1 ledger line'),
+    });
+  });
+
+  it('excludes and discloses revenue lines whose account is missing instead of classifying them as operating', async () => {
+    const decimal = mongoose.Types.Decimal128.fromString;
+    await mongoose.connection.collection('ledger_transactions').insertOne({
+      businessId: new mongoose.Types.ObjectId(businessAId),
+      ownerId: 'p5-owner-a',
+      transactionNumber: 'CORRUPT-JE-MISSING-REVENUE',
+      entryType: 'journal',
+      transactionDate: new Date('2026-07-03T10:00:00.000Z'),
+      description: 'Test-only unclassified revenue account',
+      category: 'general_journal',
+      currency: 'INR',
+      status: 'posted',
+      totalDebit: decimal('99.99'),
+      totalCredit: decimal('99.99'),
+      lines: [
+        {
+          accountId: new mongoose.Types.ObjectId(accounts['BANK-1010']),
+          accountCode: 'BANK-1010',
+          accountName: 'Bank Current Account',
+          accountType: 'asset',
+          side: 'debit',
+          amount: decimal('99.99'),
+        },
+        {
+          accountId: new mongoose.Types.ObjectId(),
+          accountCode: 'MISSING-REVENUE',
+          accountName: 'Missing revenue account fixture',
+          accountType: 'revenue',
+          side: 'credit',
+          amount: decimal('99.99'),
+        },
+      ],
+      createdBy: 'p5-owner-a',
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
+
+    const response = await request(app)
+      .get(`/api/v1/business-owner/businesses/${businessAId}/financials/statements/profit-and-loss?financialYear=FY2026-27&currency=INR`)
+      .set(OWNER_A);
+
+    expect(response.status).toBe(200);
+    expect(response.body.data.totals.totalRevenue).toBe('50000.00');
+    expect(response.body.data.totals.grossProfit).toBeNull();
+    expect(response.body.data.dataAvailability.financialTotalsComplete).toBe(false);
+    expect(response.body.data.dataAvailability.unclassifiedLineCount).toBe(1);
+    expect(response.body.data.dataAvailability.unavailableFields).toContain(
+      '1 revenue/expense ledger line(s) excluded (missing or mismatched account)'
+    );
+
+    const summaryResponse = await request(app)
+      .get(`/api/v1/business-owner/businesses/${businessAId}/financials/summary?fromDate=2026-04-01T00:00:00.000Z&toDate=2027-03-31T23:59:59.999Z&currency=INR`)
+      .set(OWNER_A);
+    expect(summaryResponse.status).toBe(200);
+    expect(summaryResponse.body.data.profitAndLoss.totalRevenue).toBe('50000.00');
+    expect(summaryResponse.body.data.dataAvailability).toEqual({
+      financialTotalsComplete: false,
+      unclassifiedLineCount: 1,
+    });
+
+    const cashFlowResponse = await request(app)
+      .get(`/api/v1/business-owner/businesses/${businessAId}/financials/statements/cash-flow?financialYear=FY2026-27&currency=INR`)
+      .set(OWNER_A);
+    expect(cashFlowResponse.status).toBe(200);
+    expect(cashFlowResponse.body.data.activities.unclassified.inflows).toBe('99.99');
+    expect(cashFlowResponse.body.data.activities.operating.inflows).toBe('50000.00');
+    expect(cashFlowResponse.body.data.reconciliation.isReconciled).toBe(true);
+  });
+
+  it('rejects account-type mismatches across P&L, summary, balance sheet, and dashboard series', async () => {
+    const decimal = mongoose.Types.Decimal128.fromString;
+    await mongoose.connection.collection('ledger_transactions').insertOne({
+      businessId: new mongoose.Types.ObjectId(businessAId),
+      ownerId: 'p5-owner-a',
+      transactionNumber: 'CORRUPT-JE-MISMATCHED-ACCOUNT-TYPES',
+      entryType: 'journal',
+      transactionDate: new Date('2026-04-02T10:00:00.000Z'),
+      description: 'Test-only mismatched account classifications',
+      category: 'general_journal',
+      currency: 'INR',
+      status: 'posted',
+      totalDebit: decimal('10.01'),
+      totalCredit: decimal('10.01'),
+      lines: [
+        {
+          accountId: new mongoose.Types.ObjectId(accounts['BANK-1010']),
+          accountCode: 'BANK-1010',
+          accountName: 'Bank Current Account',
+          accountType: 'revenue',
+          side: 'debit',
+          amount: decimal('10.01'),
+        },
+        {
+          accountId: new mongoose.Types.ObjectId(accounts['REV-4000']),
+          accountCode: 'REV-4000',
+          accountName: 'Sales Revenue',
+          accountType: 'asset',
+          side: 'credit',
+          amount: decimal('10.01'),
+        },
+      ],
+      createdBy: 'p5-owner-a',
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
+
+    const [pnl, summary, balanceSheet, dashboard, analytics] = await Promise.all([
+      request(app)
+        .get(`/api/v1/business-owner/businesses/${businessAId}/financials/statements/profit-and-loss?financialYear=FY2026-27&currency=INR`)
+        .set(OWNER_A),
+      request(app)
+        .get(`/api/v1/business-owner/businesses/${businessAId}/financials/summary?fromDate=2026-04-01T00:00:00.000Z&toDate=2027-03-31T23:59:59.999Z&currency=INR`)
+        .set(OWNER_A),
+      request(app)
+        .get(`/api/v1/business-owner/businesses/${businessAId}/financials/statements/balance-sheet?financialYear=FY2026-27&currency=INR`)
+        .set(OWNER_A),
+      request(app)
+        .get(`/api/v1/business-owner/businesses/${businessAId}/financials/dashboard?financialYear=FY2026-27&currency=INR`)
+        .set(OWNER_A),
+      request(app)
+        .get(`/api/v1/business-owner/businesses/${businessAId}/analytics/financial?financialYear=FY2026-27&currency=INR`)
+        .set(OWNER_A),
+    ]);
+
+    expect(pnl.status).toBe(200);
+    expect(pnl.body.data.totals.totalRevenue).toBe('50000.00');
+    expect(pnl.body.data.dataAvailability).toMatchObject({
+      financialTotalsComplete: false,
+      unclassifiedLineCount: 2,
+    });
+    expect(summary.status).toBe(200);
+    expect(summary.body.data.profitAndLoss.totalRevenue).toBe('50000.00');
+    expect(summary.body.data.dataAvailability).toEqual({
+      financialTotalsComplete: false,
+      unclassifiedLineCount: 2,
+    });
+    expect(balanceSheet.status).toBe(200);
+    expect(balanceSheet.body.data.dataAvailability).toEqual({
+      retainedEarningsComplete: false,
+      unclassifiedProfitLossLineCount: 2,
+    });
+    expect(dashboard.status).toBe(200);
+    expect(dashboard.body.data.monthlySeries[0].revenue).toBe('50000.00');
+    expect(dashboard.body.data.dataAvailability.financialTotalsComplete).toBe(false);
+    expect(analytics.status).toBe(200);
+    expect(analytics.body.data.charts.assetAndLiabilityTrend.series[0].values[11]).toBe(
+      balanceSheet.body.data.assets.totalAssets
+    );
+  });
+
+  it('does not count transfers between cash accounts as gross cash inflows or outflows', async () => {
+    const cashAccount = await request(app)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/financial-accounts`)
+      .set(OWNER_A)
+      .send({
+        accountCode: 'CASH-1020',
+        name: 'Cash on Hand',
+        accountType: 'asset',
+        subType: 'cash',
+      });
+    expect(cashAccount.status).toBe(201);
+
+    const summaryUrl = `/api/v1/business-owner/businesses/${businessAId}/financials/summary?fromDate=2026-04-01T00:00:00.000Z&toDate=2027-03-31T23:59:59.999Z&currency=INR`;
+    const before = await request(app).get(summaryUrl).set(OWNER_A);
+    expect(before.status).toBe(200);
+
+    const transfer = await request(app)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/ledger/transactions`)
+      .set(OWNER_A)
+      .send({
+        transactionDate: '2026-04-02T10:00:00.000Z',
+        description: 'Transfer between cash accounts',
+        category: 'general_journal',
+        status: 'posted',
+        lines: [
+          { accountId: cashAccount.body.data.id, side: 'debit', amount: '10.01' },
+          { accountId: accounts['BANK-1010'], side: 'credit', amount: '10.01' },
+        ],
+      });
+    expect(transfer.status).toBe(201);
+
+    const after = await request(app).get(summaryUrl).set(OWNER_A);
+    expect(after.status).toBe(200);
+    expect(after.body.data.cashFlow).toEqual(before.body.data.cashFlow);
   });
 
   it('enforces financial period closing, blocks drafts & post-close writes, permits authorized adjustments, and returns dashboard data', async () => {

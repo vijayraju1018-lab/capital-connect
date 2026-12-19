@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import { BadRequestError, UnauthorizedError } from '../../../core/errors';
 import { asyncHandler, sendPaginated, sendSuccess } from '../../../core/utils';
 import { AiProviderContract } from '../ai/ai-provider.interface';
+import { MasterAiAgentAdapter } from '../ai/master-ai-agent.interface';
 import {
   deleteAiConversation,
   getAiConversationById,
@@ -25,7 +26,10 @@ function parseParamId(value: string, field: string): string {
   return parsed.data;
 }
 
-export function createPhase9AiControllers(aiProvider: AiProviderContract) {
+export function createPhase9AiControllers(
+  aiProvider: AiProviderContract,
+  masterAiAgent?: MasterAiAgentAdapter
+) {
   return {
     chatWithAiAnalystHandler: asyncHandler(async (req: Request, res: Response) => {
       if (!req.user) throw new UnauthorizedError('Authentication required', 'UNAUTHORIZED');
@@ -92,7 +96,7 @@ export function createPhase9AiControllers(aiProvider: AiProviderContract) {
         req.params.businessId,
         query,
         req.user,
-        aiProvider,
+        masterAiAgent,
         req.requestId
       );
       sendSuccess(res, { message: 'Business insights generated successfully', data });
@@ -105,7 +109,7 @@ export function createPhase9AiControllers(aiProvider: AiProviderContract) {
         req.params.businessId,
         input,
         req.user,
-        aiProvider,
+        masterAiAgent,
         req.requestId
       );
       sendSuccess(res, {

@@ -237,6 +237,20 @@ describe('Phase 3 Financial Records & Ledger Integration (lbi_test)', () => {
       });
     expect(unbalanced.status).toBe(422);
 
+    const zeroValue = await request(app)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/ledger/transactions`)
+      .set(OWNER_A_HEADERS)
+      .send({
+        transactionDate: '2026-12-05T10:00:00.000Z',
+        description: 'Zero-value journal',
+        category: 'general_journal',
+        lines: [
+          { accountId: accountsA['BANK-1010'], side: 'debit', amount: '0.00' },
+          { accountId: accountsA['REV-4000'], side: 'credit', amount: '0.00' },
+        ],
+      });
+    expect(zeroValue.status).toBe(422);
+
     // Referencing Business B's account inside Business A's ledger fails (400)
     const crossAccRes = await request(app)
       .post(`/api/v1/business-owner/businesses/${businessAId}/ledger/transactions`)
@@ -303,6 +317,32 @@ describe('Phase 3 Financial Records & Ledger Integration (lbi_test)', () => {
       });
     expect(dupIdem.status).toBe(409);
     expect(dupIdem.body.error.code).toBe('DUPLICATE_IDEMPOTENCY_KEY');
+
+    const journalEntry = {
+      transactionDate: '2026-12-05T11:00:00.000Z',
+      description: 'Paise-precision duplicate journal test',
+      category: 'general_journal',
+      currency: 'INR',
+      status: 'posted',
+      idempotencyKey: 'journal-idem-101',
+      lines: [
+        { accountId: accountsA['BANK-1010'], side: 'debit', amount: '1.07' },
+        { accountId: accountsA['REV-4000'], side: 'credit', amount: '1.07' },
+      ],
+    };
+    const firstJournal = await request(app)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/ledger/transactions`)
+      .set(OWNER_A_HEADERS)
+      .send(journalEntry);
+    expect(firstJournal.status).toBe(201);
+    expect(firstJournal.body.data.lines[0].amount).toBe('1.07');
+
+    const duplicateJournal = await request(app)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/ledger/transactions`)
+      .set(OWNER_A_HEADERS)
+      .send(journalEntry);
+    expect(duplicateJournal.status).toBe(409);
+    expect(duplicateJournal.body.error.code).toBe('DUPLICATE_IDEMPOTENCY_KEY');
 
     // Cross-business access denied for Owner B on Owner A's endpoints
     const crossList = await request(app)

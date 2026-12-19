@@ -32,6 +32,7 @@ export type AuditEntityType =
   | 'notification'
   | 'notification_preference'
   | 'investor_disclosure'
+  | 'funding_requirement'
   | 'reminder_run';
 
 export interface BusinessAuditLogDocument extends Document {
@@ -90,6 +91,7 @@ const businessAuditLogSchema = new Schema<BusinessAuditLogDocument>(
         'notification',
         'notification_preference',
         'investor_disclosure',
+        'funding_requirement',
         'reminder_run',
       ],
       required: true,

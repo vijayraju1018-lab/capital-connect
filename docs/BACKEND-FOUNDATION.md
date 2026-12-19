@@ -96,6 +96,10 @@ Copy `.env.example` to `.env` before running locally (`cp .env.example .env`).
 | `MONGODB_DB_NAME` | Per-env default | `lbi_dev`, `lbi_demo`, `lbi_test`, or `lbi_prod` |
 | `MONGODB_MAX_POOL_SIZE` | `10` | Mongoose connection pool size (`1–100`) |
 | `MONGODB_SERVER_SELECTION_TIMEOUT_MS` | `10000` | Atlas server selection timeout in ms (`1000–60000`) |
+| `MONGODB_CONNECT_MAX_RETRIES` | `3` | Maximum retries for transient initial connection failures (`0–5`) |
+| `MONGODB_CONNECT_RETRY_DELAY_MS` | `1000` | Initial exponential retry delay in ms (`100–10000`; capped at 30 seconds per attempt) |
+| `UPLOAD_DIR` | `uploads/business-documents` | Private local storage fallback directory; not served as static content |
+| `MAX_DOCUMENT_SIZE_MB` | `5` | Maximum uploaded document size (`1–25 MB`) |
 | `AI_PROVIDER` | `none` | Active AI backend (`none` \| `openai` \| `grok`) |
 | `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL` | `gpt-4o-mini` | OpenAI credentials & model (blank by default) |
 | `GROK_API_KEY`, `GROK_BASE_URL`, `GROK_MODEL` | `grok-2-latest` | Grok (xAI) credentials & model (blank by default) |
@@ -103,7 +107,7 @@ Copy `.env.example` to `.env` before running locally (`cp .env.example .env`).
 | `REPORT_EXPIRY_HOURS`, `DEFAULT_BUSINESS_TIMEZONE` | `72`, `Asia/Kolkata` | PDF expiry TTL in hours and default IANA timezone for scheduled reminders |
 | `EMAIL_PROVIDER` | `none` | Notification email transport mode (`none` \| `smtp` \| `api`; fail-honest `UnconfiguredEmailDeliveryProvider` by default) |
 
-> **Database Isolation Guard:** When `NODE_ENV=test`, `src/config/env.ts` and `src/config/database.ts` enforce that `MONGODB_DB_NAME` must be `lbi_test`.
+> **Database Isolation Guard:** When `NODE_ENV=test`, configuration and connection startup enforce `lbi_test`. Production requires `lbi_prod`, a MongoDB URI, and exact approved HTTPS CORS origins. Initial transient MongoDB connection failures use bounded retries; authentication/configuration failures fail immediately.
 
 ---
 
@@ -175,6 +179,10 @@ npm run clean      # Remove dist/
 |---|---|---|
 | Express app, server, graceful shutdown | Implemented & verified | `src/app.ts`, `src/server.ts` |
 | Zod env validation & DB isolation (`lbi_dev`/`lbi_demo`/`lbi_test`/`lbi_prod`) | Implemented & verified | `src/config/env.ts`, `src/config/database.ts` |
+| MongoDB initial-connection retry policy | Implemented & unit-tested | Bounded exponential retries for transient selection/network failures only |
+| Multer upload middleware | Multer 2.5.0; regression-tested | Memory storage, existing MIME/extension/signature checks, and configured size limit retained |
+| Email notification delivery | Fail-honest abstraction; delivery failure isolated | In-app notification persists first; up to 3 attempts with provider idempotency key. No concrete provider or durable outbox configured. |
+| Reminder scheduler locking | Optional MongoDB lease lock implemented/tested | Requires production unique `background_job_locks.lockName` index and explicit scheduler registration; distributed production readiness is pending. |
 | Centralized errors, request ID, response & pagination helpers | Implemented & verified | `src/core/errors/*`, `src/core/middlewares/*`, `src/core/utils/*` |
 | Phase 11 Security & Hardening (NoSQL/prototype-pollution sanitizer, Helmet headers, log secret redaction, production env fail-safe, upload extension validation, compound query indexes) | Implemented & verified | `src/core/middlewares/nosqlSanitizer.ts`, `src/core/utils/logger.ts`, `src/app.ts`, `src/config/env.ts`, `LBI-SECURITY-AUDIT-REPORT.md` |
 | Health liveness & readiness endpoints (`/api/v1/health`, `/health/ready`) | Implemented & verified | `src/modules/health/*` |

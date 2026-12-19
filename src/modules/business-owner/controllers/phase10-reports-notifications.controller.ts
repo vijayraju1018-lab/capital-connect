@@ -1,7 +1,6 @@
 import { Request, Response } from 'express';
 import { BadRequestError, UnauthorizedError } from '../../../core/errors';
 import { asyncHandler, sendPaginated, sendSuccess } from '../../../core/utils';
-import { AiProviderContract } from '../ai/ai-provider.interface';
 import { NotificationDeliveryProvider } from '../notifications/notification-delivery.interface';
 import {
   createNotification,
@@ -45,7 +44,6 @@ function sanitizeDispositionFilename(filename: string): string {
 
 export function createPhase10Controllers(deps: {
   storage: DocumentStorageProvider;
-  aiProvider: AiProviderContract;
   emailProvider: NotificationDeliveryProvider;
 }) {
   return {
@@ -60,7 +58,7 @@ export function createPhase10Controllers(deps: {
         req.params.businessId,
         input,
         req.user,
-        { storage: deps.storage, aiProvider: deps.aiProvider },
+        { storage: deps.storage },
         req.requestId
       );
       sendSuccess(res, {

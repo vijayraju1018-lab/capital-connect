@@ -26,11 +26,21 @@ const moneyAmountSchema = z
     invalid_type_error: 'Monetary amount must be passed as a decimal string (e.g. "1250.50"), not a float',
   })
   .trim()
-  .refine((val) => POSITIVE_DECIMAL_REGEX.test(val), {
-    message: 'Amount must be a non-negative decimal string with up to 2 decimal places',
-  })
-  .refine((val) => parseMoneyToMinorUnits(val) > 0n, {
-    message: 'Amount must be greater than 0.00',
+  .superRefine((val, ctx) => {
+    if (!POSITIVE_DECIMAL_REGEX.test(val)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Amount must be a non-negative decimal string with up to 2 decimal places',
+      });
+      return;
+    }
+
+    if (parseMoneyToMinorUnits(val, { allowZero: true }) === 0n) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Amount must be greater than 0.00',
+      });
+    }
   });
 
 const transactionDateSchema = z.coerce
@@ -121,10 +131,14 @@ function validateBalancedLines(lines: LedgerLineInput[], ctx: z.RefinementCtx): 
     return;
   }
 
+  if (lines.some((line) => !POSITIVE_DECIMAL_REGEX.test(line.amount))) {
+    return;
+  }
+
   const totals = computeBalancedTotals(
     lines.map((line) => ({
       side: line.side,
-      amountMinor: parseMoneyToMinorUnits(line.amount),
+      amountMinor: parseMoneyToMinorUnits(line.amount, { allowZero: true }),
     }))
   );
 

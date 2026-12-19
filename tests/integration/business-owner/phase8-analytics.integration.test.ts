@@ -142,14 +142,26 @@ describe('Phase 8 Business Intelligence, Dashboard & Chart APIs Integration (lbi
     }
 
     expect(dash.body.data.kpis.totalRevenue).toBe('0.00');
+    expect(dash.body.data.kpis.grossProfitMarginPercent).toBeNull();
+    expect(dash.body.data.kpis.operatingProfitMarginPercent).toBeNull();
+    expect(dash.body.data.kpis.netProfitMarginPercent).toBeNull();
+    expect(dash.body.data.kpis.workingCapital).toBe('0.00');
     expect(dash.body.data.kpis.inventoryValuation).toBe('0.00');
     expect(dash.body.data.dataAvailability.hasFinancialData).toBe(false);
+    expect(dash.body.data.dataAvailability.financialTotalsComplete).toBe(true);
     expect(dash.body.data.productionOverview.yieldPercent).toBeNull();
 
     // Undefined ratios must be null (never fabricated)
     expect(fin.body.data.healthIndicators.netProfitMarginPercent).toBeNull();
+    expect(fin.body.data.healthIndicators.financialTotalsComplete).toBe(true);
     expect(fin.body.data.healthIndicators.currentRatio).toBeNull();
     expect(fin.body.data.financialYearComparison.revenue.percentageChange).toBeNull();
+    expect(rev.body.data.dataAvailability.hasData).toBe(false);
+    expect(rev.body.data.dataAvailability.valueBasis).toBe('actual_posted_revenue_records');
+    expect(rev.body.data.dataAvailability.missingCategories.length).toBeGreaterThan(0);
+    expect(exp.body.data.dataAvailability.hasData).toBe(false);
+    expect(exp.body.data.dataAvailability.valueBasis).toBe('actual_incurred_expense_records');
+    expect(exp.body.data.dataAvailability.missingCategories.length).toBeGreaterThan(0);
     expect(ops.body.data.summary.workOrderCompletionRatePercent).toBeNull();
     expect(prod.body.data.summary.overallYieldPercent).toBeNull();
 
@@ -187,6 +199,83 @@ describe('Phase 8 Business Intelligence, Dashboard & Chart APIs Integration (lbi
       .get(`/api/v1/business-owner/businesses/${businessAId}/analytics/performance`)
       .set(OWNER_B);
     expect(crossPerf.status).toBe(403);
+  });
+
+  it('scopes quarterly financial metrics, growth comparisons, and margins to the requested FY quarter', async () => {
+    const revenue = await request(app)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/revenues`)
+      .set(OWNER_A)
+      .send({
+        source: 'direct_sales',
+        category: 'product_sales',
+        description: 'Quarterly product sale',
+        amount: '100.00',
+        revenueDate: '2026-04-01T10:00:00.000Z',
+        paymentMethod: 'bank_transfer',
+        debitAccountId: accounts['BANK-1010'],
+        revenueAccountId: accounts['REV-4000'],
+      });
+    expect(revenue.status).toBe(201);
+
+    const expense = await request(app)
+      .post(`/api/v1/business-owner/businesses/${businessAId}/expenses`)
+      .set(OWNER_A)
+      .send({
+        category: 'rent_and_utilities',
+        vendorName: 'Quarterly Utility Provider',
+        description: 'Quarterly operating expense',
+        amount: '25.25',
+        expenseDate: '2026-04-02T10:00:00.000Z',
+        paymentMethod: 'bank_transfer',
+        paymentStatus: 'paid',
+        expenseAccountId: accounts['EXP-5200'],
+        paymentAccountId: accounts['BANK-1010'],
+      });
+    expect(expense.status).toBe(201);
+
+    const quarter = { financialYear: 'FY2026-27', quarter: 'Q1' };
+    const [financial, financialMonth, dashboard] = await Promise.all([
+      request(app)
+        .get(`/api/v1/business-owner/businesses/${businessAId}/analytics/financial`)
+        .set(OWNER_A)
+        .query(quarter),
+      request(app)
+        .get(`/api/v1/business-owner/businesses/${businessAId}/analytics/financial`)
+        .set(OWNER_A)
+        .query({ month: '2026-04' }),
+      request(app)
+        .get(`/api/v1/business-owner/businesses/${businessAId}/dashboard/overview`)
+        .set(OWNER_A)
+        .query(quarter),
+    ]);
+
+    expect(financial.status).toBe(200);
+    expect(financial.body.data.financialPeriodComparison.revenue).toMatchObject({
+      previousTotal: '0.00',
+      currentTotal: '100.00',
+      percentageChange: null,
+    });
+    expect(financial.body.data.financialPeriodComparison.expenses.currentTotal).toBe('25.25');
+    expect(financial.body.data.healthIndicators.grossProfitMarginPercent).toBe('100.00');
+    expect(financial.body.data.healthIndicators.operatingProfitMarginPercent).toBe('74.75');
+    expect(financial.body.data.healthIndicators.netProfitMarginPercent).toBe('74.75');
+    expect(financial.body.data.healthIndicators.workingCapital).toBe('74.75');
+    expect(financial.body.data.healthIndicators.financialTotalsComplete).toBe(true);
+
+    expect(financialMonth.status).toBe(200);
+    expect(financialMonth.body.data.reportingPeriod.month).toBe('2026-04');
+    expect(financialMonth.body.data.financialPeriodComparison.revenue.currentTotal).toBe(
+      '100.00'
+    );
+    expect(financialMonth.body.data.healthIndicators.netProfitMarginPercent).toBe('74.75');
+
+    expect(dashboard.status).toBe(200);
+    expect(dashboard.body.data.kpis.totalRevenue).toBe('100.00');
+    expect(dashboard.body.data.kpis.totalExpenses).toBe('25.25');
+    expect(dashboard.body.data.kpis.netProfit).toBe('74.75');
+    expect(dashboard.body.data.kpis.netProfitMarginPercent).toBe('74.75');
+    expect(dashboard.body.data.kpis.workingCapital).toBe('74.75');
+    expect(dashboard.body.data.financialPeriodComparison.revenue.currentTotal).toBe('100.00');
   });
 
   it('computes accurate cross-phase dashboard, FY boundaries, financial/revenue/expense/cash-flow charts, industrial velocity, and production/project performance', async () => {
@@ -578,6 +667,10 @@ describe('Phase 8 Business Intelligence, Dashboard & Chart APIs Integration (lbi
     expect(fin.financialYearComparison.revenue.percentageChange).toBe('25.00');
     expect(fin.outstandingPayments.unpaidBillsTotal).toBe('2000.00');
     expect(fin.outstandingPayments.supplierPayablesOutstanding).toBe('4000.00');
+    expect(fin.outstandingPayments.totalObligationsTracked).toBeNull();
+    expect(fin.outstandingPayments.totalObligationsAvailability).toBe(
+      'unavailable_due_to_possible_overlap'
+    );
     expect(fin.healthIndicators.netProfitMarginPercent).not.toBeNull();
     expect(fin.charts.assetAndLiabilityTrend.labels).toHaveLength(12);
 
@@ -593,7 +686,12 @@ describe('Phase 8 Business Intelligence, Dashboard & Chart APIs Integration (lbi
 
     // 5. Cash Flow Analytics (Cash Received != Revenue! Cash revenue was 10,000, while accrual was 25,000)
     expect(cfRes.body.data.summary.reconciliation.isReconciled).toBe(true);
-    expect(cfRes.body.data.charts.activityBreakdown.labels).toEqual(['operating', 'investing', 'financing']);
+    expect(cfRes.body.data.charts.activityBreakdown.labels).toEqual([
+      'operating',
+      'investing',
+      'financing',
+      'unclassified',
+    ]);
 
     // 6. Inventory Analytics (Fast-moving, Category filter, Charts)
     expect(invRes.body.data.summary.fastMovingCount).toBe(1); // RM-BAR-20 has 3 outbound movements (40 kg)
@@ -617,5 +715,24 @@ describe('Phase 8 Business Intelligence, Dashboard & Chart APIs Integration (lbi
     expect(perfRes.body.data.scorecard.financial.totalRevenue).toBe('25000.00');
     expect(perfRes.body.data.scorecard.workOrders.completionRatePercent).toBe('100.00');
     expect(perfRes.body.data.scorecard.production.yieldPercent).toBe('90.00');
+
+    const monthRevenue = await request(app)
+      .get(`/api/v1/business-owner/businesses/${businessAId}/analytics/revenue`)
+      .set(OWNER_A)
+      .query({ month: '2026-04' });
+    expect(monthRevenue.status).toBe(200);
+    expect(monthRevenue.body.data.summary.comparison).toMatchObject({
+      comparisonPeriod: '2025-04',
+      previousTotal: '0.00',
+      currentTotal: '10000.00',
+      percentageChange: null,
+    });
+
+    const monthCashFlow = await request(app)
+      .get(`/api/v1/business-owner/businesses/${businessAId}/analytics/cash-flow`)
+      .set(OWNER_A)
+      .query({ month: '2026-04' });
+    expect(monthCashFlow.status).toBe(200);
+    expect(monthCashFlow.body.data.summary.comparison.comparisonPeriod).toBe('2025-04');
   });
 });

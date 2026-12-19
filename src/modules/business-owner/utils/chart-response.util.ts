@@ -67,6 +67,12 @@ export interface ResolvedBiPeriod {
   monthKeys: string[];
 }
 
+export interface ComparablePriorPeriod {
+  label: string;
+  fromDate: Date;
+  toDate: Date;
+}
+
 export const MONTH_KEY_REGEX = /^(\d{4})-(0[1-9]|1[0-2])$/;
 
 /**
@@ -77,6 +83,54 @@ export function getPreviousFinancialYear(fy: string): string {
   const prevStart = parsed.startYear - 1;
   const prevEndShort = String(parsed.startYear % 100).padStart(2, '0');
   return `FY${prevStart}-${prevEndShort}`;
+}
+
+/**
+ * Resolves the equivalent previous-year month/quarter/FY, or the immediately preceding
+ * equal-duration range for custom periods.
+ */
+export function getComparablePriorPeriod(period: ResolvedBiPeriod): ComparablePriorPeriod {
+  if (period.month) {
+    const [yearText, monthText] = period.month.split('-');
+    const previousMonth = `${Number.parseInt(yearText, 10) - 1}-${monthText}`;
+    const range = getMonthDateRange(previousMonth);
+    return { label: range.month, fromDate: range.startDate, toDate: range.endDate };
+  }
+
+  if (period.financialYear && period.quarter) {
+    const previousFinancialYear = getPreviousFinancialYear(period.financialYear);
+    const range = getFinancialYearQuarterRange(previousFinancialYear, period.quarter);
+    return {
+      label: range.label,
+      fromDate: range.startDate,
+      toDate: range.endDate,
+    };
+  }
+
+  if (period.financialYear && period.monthKeys.length === 12) {
+    const currentBounds = parseFinancialYear(period.financialYear);
+    if (
+      period.fromDate.getTime() === currentBounds.startDate.getTime() &&
+      period.toDate.getTime() === currentBounds.endDate.getTime()
+    ) {
+      const previousFinancialYear = getPreviousFinancialYear(period.financialYear);
+      const previousBounds = parseFinancialYear(previousFinancialYear);
+      return {
+        label: previousFinancialYear,
+        fromDate: previousBounds.startDate,
+        toDate: previousBounds.endDate,
+      };
+    }
+  }
+
+  const previousToDate = new Date(period.fromDate.getTime() - 1);
+  const durationMs = period.toDate.getTime() - period.fromDate.getTime();
+  const previousFromDate = new Date(previousToDate.getTime() - durationMs);
+  return {
+    label: `${previousFromDate.toISOString()}..${previousToDate.toISOString()}`,
+    fromDate: previousFromDate,
+    toDate: previousToDate,
+  };
 }
 
 /**

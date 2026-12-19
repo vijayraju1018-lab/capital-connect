@@ -27,6 +27,12 @@ export type {
 export { BusinessAuditLogModel } from './business-audit-log.model';
 export type { AuditEntityType, BusinessAuditLogDocument } from './business-audit-log.model';
 
+export { FundingRequirementModel } from './funding-requirement.model';
+export type {
+  FundingRequirementDocument,
+  FundingStatusHistoryEntry,
+} from './funding-requirement.model';
+
 export { FinancialAccountModel } from './financial-account.model';
 export type { FinancialAccountDocument } from './financial-account.model';
 
@@ -141,3 +147,6 @@ export type {
   ReminderLeadDaysConfig,
   NotificationPreferenceDocument,
 } from './notification-preference.model';
+
+export { SchedulerLockModel } from './scheduler-lock.model';
+export type { SchedulerLockDocument } from './scheduler-lock.model';

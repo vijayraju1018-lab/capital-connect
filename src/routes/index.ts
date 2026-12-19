@@ -1,7 +1,14 @@
 import { Router } from 'express';
 import { AuthMiddlewareContract } from '../core/types';
 import {
+  AuthEmailAdapter,
+  createAuthRouter,
+  SharedAuthConfig,
+} from '../modules/auth';
+import {
   AiProviderContract,
+  CentralRiskAssessmentAdapter,
+  MasterAiAgentAdapter,
   DocumentStorageProvider,
   NotificationDeliveryProvider,
   createBusinessOwnerRouter,
@@ -17,9 +24,13 @@ export interface ModuleRouteRegistration {
 
 export interface ApiRouterOptions {
   auth?: AuthMiddlewareContract;
+  authConfig?: SharedAuthConfig;
+  authEmailAdapter?: AuthEmailAdapter;
   documentStorage?: DocumentStorageProvider;
   aiProvider?: AiProviderContract;
   aiRateLimitMaxPerMinute?: number;
+  riskAssessmentAdapter?: CentralRiskAssessmentAdapter;
+  masterAiAgent?: MasterAiAgentAdapter;
   emailProvider?: NotificationDeliveryProvider;
 }
 
@@ -46,6 +57,15 @@ export function buildModuleRegistrations(
 ): readonly ModuleRouteRegistration[] {
   return [
     {
+      name: 'auth',
+      owner: 'shared',
+      basePath: '/auth',
+      router: createAuthRouter({
+        config: options.authConfig,
+        emailAdapter: options.authEmailAdapter,
+      }),
+    },
+    {
       name: 'health',
       owner: 'shared',
       basePath: '/health',
@@ -60,6 +80,8 @@ export function buildModuleRegistrations(
         storage: options.documentStorage,
         aiProvider: options.aiProvider,
         aiRateLimitMaxPerMinute: options.aiRateLimitMaxPerMinute,
+        riskAssessmentAdapter: options.riskAssessmentAdapter,
+        masterAiAgent: options.masterAiAgent,
         emailProvider: options.emailProvider,
       }),
     },

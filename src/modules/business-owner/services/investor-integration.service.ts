@@ -7,6 +7,7 @@ import {
 } from '../../../core/types';
 import { INVESTOR_DISCLOSABLE_DOCUMENT_TYPES } from '../constants/business.constants';
 import {
+  BusinessAuditLogModel,
   BusinessDocumentRecordModel,
   BusinessModel,
   BusinessUploadedDocument,
@@ -33,6 +34,16 @@ export interface InvestorBusinessProfileDto {
 export interface OwnerInvestorDisclosureDto {
   profileDiscoverable: boolean;
   financialSummaryEnabled: boolean;
+}
+
+export interface InvestorDisclosureHistoryEntryDto {
+  id: string;
+  action: string;
+  entityType: string;
+  entityId: string;
+  previousState?: Record<string, unknown>;
+  newState?: Record<string, unknown>;
+  createdAt: Date;
 }
 
 export interface InvestorDocumentMetadataDto {
@@ -109,6 +120,50 @@ export async function getOwnerInvestorDisclosure(
   }
 
   return getDisclosureSettings(business);
+}
+
+export async function listOwnerInvestorDisclosureHistory(params: {
+  businessId: string;
+  actor: AuthenticatedUser;
+  page: number;
+  limit: number;
+}): Promise<{ items: InvestorDisclosureHistoryEntryDto[]; total: number }> {
+  const { businessId, actor, page, limit } = params;
+  assertBusinessOwner(actor);
+  const business = await BusinessModel.findOne({
+    _id: businessId,
+    ownerId: actor.userId,
+    isActive: true,
+  }).select('_id');
+  if (!business) {
+    throw new NotFoundError('Business not found', 'BUSINESS_NOT_FOUND');
+  }
+  const filter = {
+    businessId: business._id,
+    action: {
+      $in: ['INVESTOR_DISCLOSURE_SETTINGS_UPDATED', 'INVESTOR_DOCUMENT_DISCLOSURE_UPDATED'],
+    },
+  };
+  const [records, total] = await Promise.all([
+    BusinessAuditLogModel.find(filter)
+      .select('action entityType entityId previousState newState createdAt')
+      .sort({ createdAt: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit),
+    BusinessAuditLogModel.countDocuments(filter),
+  ]);
+  return {
+    items: records.map((record) => ({
+      id: record._id.toString(),
+      action: record.action,
+      entityType: record.entityType,
+      entityId: record.entityId,
+      previousState: record.previousState,
+      newState: record.newState,
+      createdAt: record.createdAt,
+    })),
+    total,
+  };
 }
 
 export async function updateOwnerInvestorDisclosure(params: {
@@ -191,9 +246,7 @@ export async function updateInvestorDocumentDisclosure(params: {
 
     if (
       approved &&
-      !INVESTOR_DISCLOSABLE_DOCUMENT_TYPES.includes(
-        doc.documentType as (typeof INVESTOR_DISCLOSABLE_DOCUMENT_TYPES)[number]
-      )
+      !INVESTOR_DISCLOSABLE_DOCUMENT_TYPES.some((type) => type === doc.documentType)
     ) {
       throw new ForbiddenError(
         'This document type is never eligible for investor disclosure',
@@ -302,6 +355,7 @@ export async function listInvestorApprovedDocuments(params: {
     isActive: true,
     verificationStatus: 'approved',
     'investorDisclosure.approved': true,
+    'investorDisclosure.approvedAt': { $type: 'date' },
     documentType: { $in: INVESTOR_DISCLOSABLE_DOCUMENT_TYPES },
   }).sort({ createdAt: -1 });
 
@@ -328,6 +382,7 @@ export async function readInvestorApprovedDocument(params: {
     isActive: true,
     verificationStatus: 'approved',
     'investorDisclosure.approved': true,
+    'investorDisclosure.approvedAt': { $type: 'date' },
     documentType: { $in: INVESTOR_DISCLOSABLE_DOCUMENT_TYPES },
   });
 

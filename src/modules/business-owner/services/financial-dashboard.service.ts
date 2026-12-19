@@ -13,7 +13,12 @@ import {
   getFinancialYearQuarterForDate,
   parseFinancialYear,
 } from '../utils/financial-year.util';
-import { decimal128ToMinorUnits, minorUnitsToDecimalString } from '../utils/money.util';
+import {
+  decimal128ToMinorUnits,
+  minorUnitsToDecimalString,
+  parseSignedMoneyToMinorUnits,
+} from '../utils/money.util';
+import { classifyProfitLossLine } from '../utils/financial-classification.util';
 import { getFinancialPeriodStatus } from './financial-period.service';
 import { runFinancialReconciliation } from './financial-reconciliation.service';
 import {
@@ -52,6 +57,7 @@ export interface FinancialDashboardDto {
     totalLiabilities: string;
     totalEquity: string;
     netWorth: string;
+    workingCapital: string;
     openingCashBalance: string;
     closingCashBalance: string;
     netCashChange: string;
@@ -69,6 +75,7 @@ export interface FinancialDashboardDto {
   };
   dataAvailability: {
     hasTransactions: boolean;
+    financialTotalsComplete: boolean;
     grossProfitAvailable: boolean;
     unavailableFields: string[];
   };
@@ -112,11 +119,9 @@ export async function getFinancialDashboard(
         currency: options.currency,
       }),
       getFinancialPeriodStatus(businessId, targetFy.financialYear),
-      FinancialAccountModel.find({
-        businessId,
-        currency: options.currency,
-        isCashEquivalent: true,
-      }).select('_id'),
+      FinancialAccountModel.find({ businessId, currency: options.currency }).select(
+        '_id accountType isCashEquivalent'
+      ),
       LedgerTransactionModel.find({
         businessId,
         currency: options.currency,
@@ -125,7 +130,12 @@ export async function getFinancialDashboard(
       }).select('transactionDate lines'),
     ]);
 
-  const cashAccountIds = new Set<string>(accounts.map((a) => a._id.toString()));
+  const cashAccountIds = new Set<string>(
+    accounts.filter((account) => account.isCashEquivalent).map((account) => account._id.toString())
+  );
+  const accountMap = new Map(
+    accounts.map((account) => [account._id.toString(), account] as const)
+  );
 
   const monthKeys = getFinancialYearMonths(targetFy.financialYear);
   const monthBuckets = new Map<
@@ -158,11 +168,12 @@ export async function getFinancialDashboard(
     let txCashDelta = 0n;
     for (const line of tx.lines) {
       const amt = decimal128ToMinorUnits(line.amount);
-      if (line.accountType === 'revenue') {
+      const classification = classifyProfitLossLine(line, accountMap);
+      if (classification === 'revenue') {
         const delta = line.side === 'credit' ? amt : -amt;
         if (mBucket) mBucket.rev += delta;
         if (qBucket) qBucket.rev += delta;
-      } else if (line.accountType === 'expense') {
+      } else if (classification === 'expense') {
         const delta = line.side === 'debit' ? amt : -amt;
         if (mBucket) mBucket.exp += delta;
         if (qBucket) qBucket.exp += delta;
@@ -215,6 +226,10 @@ export async function getFinancialDashboard(
       totalLiabilities: balanceSheet.liabilities.totalLiabilities,
       totalEquity: balanceSheet.equity.totalEquity,
       netWorth: balanceSheet.equity.totalEquity,
+      workingCapital: minorUnitsToDecimalString(
+        parseSignedMoneyToMinorUnits(balanceSheet.assets.currentAssets) -
+          parseSignedMoneyToMinorUnits(balanceSheet.liabilities.currentLiabilities)
+      ),
       openingCashBalance: cashFlow.openingCashBalance,
       closingCashBalance: cashFlow.closingCashBalance,
       netCashChange: cashFlow.netChangeInCash,

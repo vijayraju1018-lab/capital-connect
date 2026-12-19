@@ -34,4 +34,8 @@ export interface BusinessFinancialSummaryContract {
   profitAndLoss: ProfitAndLossSummaryContract;
   cashFlow: CashFlowSummaryContract;
   postedTransactionCount: number;
+  dataAvailability: {
+    financialTotalsComplete: boolean;
+    unclassifiedLineCount: number;
+  };
 }

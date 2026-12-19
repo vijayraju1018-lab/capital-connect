@@ -225,13 +225,14 @@ export async function updateBusiness(
       'BUSINESS_UNDER_REVIEW'
     );
   }
-
   const nextStructure = input.ownershipStructure ?? business.ownershipStructure;
   const nextIdentifiers: BusinessIdentifiers = {
     ...(business.identifiers ?? {}),
     ...(input.identifiers ?? {}),
   };
-  validateMergedIdentifiers(nextStructure, nextIdentifiers);
+  if (input.ownershipStructure !== undefined || input.identifiers !== undefined) {
+    validateMergedIdentifiers(nextStructure, nextIdentifiers);
+  }
 
   const nextName = input.businessName ?? business.businessName;
   const nextPin = input.address?.pinCode ?? business.address.pinCode;
@@ -265,6 +266,23 @@ export async function updateBusiness(
   }
   if (input.identifiers) {
     business.identifiers = nextIdentifiers;
+  }
+
+  if (
+    business.verificationStatus === 'submitted' ||
+    business.verificationStatus === 'rejected' ||
+    business.verificationStatus === 'approved'
+  ) {
+    business.verificationStatus = 'draft';
+    business.verification = {
+      ...business.verification,
+      submittedAt: undefined,
+      reviewedAt: undefined,
+      reviewedBy: undefined,
+      rejectionReason: undefined,
+      resubmissionNotes: undefined,
+      requiredActions: [],
+    };
   }
 
   await business.save();

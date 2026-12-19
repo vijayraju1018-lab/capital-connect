@@ -1,6 +1,7 @@
 import { NotificationCategory } from '../constants/phase10-reports-notifications.constants';
 
 export interface EmailDeliveryRequest {
+  idempotencyKey: string;
   to: string;
   subject: string;
   textBody: string;

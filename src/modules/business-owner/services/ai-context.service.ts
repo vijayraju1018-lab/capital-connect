@@ -33,11 +33,20 @@ export interface BusinessAiContextSnapshot {
     hasFinancialData: boolean;
     kpis: Awaited<ReturnType<typeof getExecutiveDashboardOverview>>['kpis'];
     fyComparison: Awaited<ReturnType<typeof getFinancialAnalytics>>['financialYearComparison'];
+    financialPeriodComparison: Awaited<
+      ReturnType<typeof getFinancialAnalytics>
+    >['financialPeriodComparison'];
     outstandingPayments: Awaited<ReturnType<typeof getFinancialAnalytics>>['outstandingPayments'];
     healthIndicators: Awaited<ReturnType<typeof getFinancialAnalytics>>['healthIndicators'];
     revenueBySource: Array<{ source: string; amount: string }>;
     revenueByCategory: Array<{ category: string; amount: string }>;
     expensesByCategory: Array<{ category: string; amount: string }>;
+    revenueCategoryComparisons: Awaited<
+      ReturnType<typeof getRevenueAnalytics>
+    >['summary']['categoryComparisons'];
+    expenseCategoryComparisons: Awaited<
+      ReturnType<typeof getExpenseAnalytics>
+    >['summary']['categoryComparisons'];
     cashFlowActivities: Awaited<ReturnType<typeof getCashFlowAnalytics>>['summary']['activities'];
     cashReconciliation: Awaited<
       ReturnType<typeof getCashFlowAnalytics>
@@ -231,11 +240,20 @@ export async function buildBusinessAiContext(
       'CashFlowAnalytics'
     );
     finAnalytics.healthIndicators.unavailableMetrics.forEach((m) => unavailableMetrics.add(m));
+    revAnalytics.dataAvailability.unavailableMetrics.forEach((m) => unavailableMetrics.add(m));
+    expAnalytics.dataAvailability.unavailableMetrics.forEach((m) => unavailableMetrics.add(m));
+    [
+      ...revAnalytics.summary.categoryComparisons,
+      ...expAnalytics.summary.categoryComparisons,
+    ].forEach((comparison) => {
+      if (comparison.missingReason) unavailableMetrics.add(comparison.missingReason);
+    });
 
     financialsSection = {
       hasFinancialData: dashOverview.dataAvailability.hasFinancialData,
       kpis: dashOverview.kpis,
       fyComparison: finAnalytics.financialYearComparison,
+      financialPeriodComparison: finAnalytics.financialPeriodComparison,
       outstandingPayments: finAnalytics.outstandingPayments,
       healthIndicators: finAnalytics.healthIndicators,
       revenueBySource: revAnalytics.charts.sourceBreakdown.labels.map((label, idx) => ({
@@ -250,6 +268,8 @@ export async function buildBusinessAiContext(
         category: label,
         amount: expAnalytics.charts.categoryBreakdown.values[idx] ?? '0.00',
       })),
+      revenueCategoryComparisons: revAnalytics.summary.categoryComparisons,
+      expenseCategoryComparisons: expAnalytics.summary.categoryComparisons,
       cashFlowActivities: cfAnalytics.summary.activities,
       cashReconciliation: cfAnalytics.summary.reconciliation,
       cashFlowComparison: cfAnalytics.summary.comparison,

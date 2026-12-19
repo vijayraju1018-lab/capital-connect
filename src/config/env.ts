@@ -8,6 +8,8 @@ const DEFAULT_DB_BY_ENV = {
   production: 'lbi_prod',
 } as const;
 
+const DEFAULT_CORS_ORIGINS = ['http://localhost:3000', 'http://localhost:5173'];
+
 const envSchema = z
   .object({
     NODE_ENV: z.enum(['development', 'demo', 'test', 'production']).default('development'),
@@ -20,7 +22,7 @@ const envSchema = z
         message: 'API_PREFIX must start with "/"',
       })
       .default('/api/v1'),
-    CORS_ORIGINS: z.string().default('http://localhost:3000,http://localhost:5173'),
+    CORS_ORIGINS: z.string().optional(),
     LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
     MONGODB_URI: z
       .string()
@@ -35,6 +37,8 @@ const envSchema = z
     MONGODB_DB_NAME: z.string().trim().min(1).optional(),
     MONGODB_MAX_POOL_SIZE: z.coerce.number().int().min(1).max(100).default(10),
     MONGODB_SERVER_SELECTION_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60000).default(10000),
+    MONGODB_CONNECT_MAX_RETRIES: z.coerce.number().int().min(0).max(5).default(3),
+    MONGODB_CONNECT_RETRY_DELAY_MS: z.coerce.number().int().min(100).max(10000).default(1000),
     UPLOAD_DIR: z.string().trim().min(1).default('uploads/business-documents'),
     MAX_DOCUMENT_SIZE_MB: z.coerce.number().int().min(1).max(25).default(5),
     AI_PROVIDER: z.enum(['openai', 'grok', 'none']).default('none'),
@@ -69,38 +73,84 @@ const envSchema = z
         });
       }
 
-      if (data.MONGODB_DB_NAME === 'lbi_test' || data.MONGODB_DB_NAME === 'lbi_demo') {
+      if (data.MONGODB_DB_NAME && data.MONGODB_DB_NAME !== 'lbi_prod') {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ['MONGODB_DB_NAME'],
-          message: 'MONGODB_DB_NAME cannot be "lbi_test" or "lbi_demo" in production',
+          message: 'MONGODB_DB_NAME must be "lbi_prod" in production',
         });
+      }
+
+      const origins = (data.CORS_ORIGINS ?? '')
+        .split(',')
+        .map((origin) => origin.trim())
+        .filter((origin) => origin.length > 0);
+
+      if (origins.length === 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['CORS_ORIGINS'],
+          message: 'CORS_ORIGINS must contain at least one approved HTTPS origin in production',
+        });
+      }
+
+      for (const origin of origins) {
+        let parsedOrigin: URL | undefined;
+        try {
+          parsedOrigin = new URL(origin);
+        } catch {
+          parsedOrigin = undefined;
+        }
+
+        const hostname = parsedOrigin?.hostname.toLowerCase();
+        const isLocalOrigin =
+          hostname === 'localhost' ||
+          hostname === '127.0.0.1' ||
+          hostname === '[::1]' ||
+          hostname?.endsWith('.localhost') === true;
+
+        if (
+          !parsedOrigin ||
+          parsedOrigin.origin !== origin ||
+          parsedOrigin.protocol !== 'https:' ||
+          isLocalOrigin
+        ) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['CORS_ORIGINS'],
+            message: 'Production CORS origins must be exact HTTPS origins and cannot be localhost',
+          });
+        }
       }
     }
   });
 
-const parsed = envSchema.safeParse(process.env);
+export function parseEnvironment(environment: NodeJS.ProcessEnv) {
+  const parsed = envSchema.safeParse(environment);
 
-if (!parsed.success) {
-  const formatted = parsed.error.issues
-    .map((issue) => `${issue.path.join('.') || 'env'}: ${issue.message}`)
-    .join('; ');
-  throw new Error(`Invalid environment configuration: ${formatted}`);
+  if (!parsed.success) {
+    const formatted = parsed.error.issues
+      .map((issue) => `${issue.path.join('.') || 'env'}: ${issue.message}`)
+      .join('; ');
+    throw new Error(`Invalid environment configuration: ${formatted}`);
+  }
+
+  const rawEnv = parsed.data;
+  const resolvedDbName = rawEnv.MONGODB_DB_NAME ?? DEFAULT_DB_BY_ENV[rawEnv.NODE_ENV];
+  const corsOrigins = (rawEnv.CORS_ORIGINS ?? DEFAULT_CORS_ORIGINS.join(','))
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter((origin) => origin.length > 0);
+
+  return Object.freeze({
+    ...rawEnv,
+    MONGODB_DB_NAME: resolvedDbName,
+    corsOrigins: Object.freeze(corsOrigins),
+  });
 }
-
-const rawEnv = parsed.data;
-const resolvedDbName = rawEnv.MONGODB_DB_NAME ?? DEFAULT_DB_BY_ENV[rawEnv.NODE_ENV];
-const corsOrigins = rawEnv.CORS_ORIGINS.split(',')
-  .map((origin) => origin.trim())
-  .filter((origin) => origin.length > 0);
 
 /**
  * Validated, immutable application environment configuration.
  */
-export const env = Object.freeze({
-  ...rawEnv,
-  MONGODB_DB_NAME: resolvedDbName,
-  corsOrigins: Object.freeze(corsOrigins),
-});
-
+export const env = parseEnvironment(process.env);
 export type Env = typeof env;

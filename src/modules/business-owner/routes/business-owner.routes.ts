@@ -164,14 +164,27 @@ import {
   getRevenueAnalyticsHandler,
 } from '../controllers/phase8-analytics.controller';
 import { createPhase9AiControllers } from '../controllers/phase9-ai.controller';
+import { createBusinessRiskAssessmentHandler } from '../controllers/business-risk.controller';
 import { createPhase10Controllers } from '../controllers/phase10-reports-notifications.controller';
 import {
+  cancelFundingRequirementHandler,
+  changeFundingRequirementStatusHandler,
+  createFundingRequirementHandler,
+  getFundingRequirementHandler,
+  listFundingRequirementsHandler,
+  submitFundingRequirementHandler,
+  updateFundingRequirementHandler,
+} from '../controllers/funding-requirement.controller';
+import {
   getInvestorDisclosureHandler,
+  getInvestorDisclosureHistoryHandler,
   updateInvestorDisclosureHandler,
   updateInvestorDocumentDisclosureHandler,
 } from '../controllers/investor-disclosure.controller';
 import { env } from '../../../config';
 import { AiProviderContract } from '../ai/ai-provider.interface';
+import { CentralRiskAssessmentAdapter } from '../ai/central-risk-adapter.interface';
+import { MasterAiAgentAdapter } from '../ai/master-ai-agent.interface';
 import { createConfiguredAiProviderFromEnv } from '../ai/openai-compatible-ai.provider';
 import { createAiRateLimitMiddleware } from '../middlewares/ai-rate-limit.middleware';
 import { createFailClosedAuthContract } from '../middlewares/auth-integration.middleware';
@@ -189,6 +202,8 @@ export interface BusinessOwnerModuleOptions {
   storage?: DocumentStorageProvider;
   aiProvider?: AiProviderContract;
   aiRateLimitMaxPerMinute?: number;
+  riskAssessmentAdapter?: CentralRiskAssessmentAdapter;
+  masterAiAgent?: MasterAiAgentAdapter;
   emailProvider?: NotificationDeliveryProvider;
 }
 
@@ -200,8 +215,11 @@ export function createBusinessOwnerRouter(options: BusinessOwnerModuleOptions = 
   const storage = options.storage ?? new LocalDocumentStorageProvider();
   const aiProvider = options.aiProvider ?? createConfiguredAiProviderFromEnv();
   const emailProvider = options.emailProvider ?? new UnconfiguredEmailDeliveryProvider();
-  const aiControllers = createPhase9AiControllers(aiProvider);
-  const phase10Controllers = createPhase10Controllers({ storage, aiProvider, emailProvider });
+  const aiControllers = createPhase9AiControllers(aiProvider, options.masterAiAgent);
+  const businessRiskAssessmentHandler = createBusinessRiskAssessmentHandler(
+    options.riskAssessmentAdapter
+  );
+  const phase10Controllers = createPhase10Controllers({ storage, emailProvider });
   const aiRateLimiter = createAiRateLimitMiddleware(
     options.aiRateLimitMaxPerMinute ?? env.AI_RATE_LIMIT_MAX_PER_MINUTE
   );
@@ -254,6 +272,12 @@ export function createBusinessOwnerRouter(options: BusinessOwnerModuleOptions = 
     requireBusinessAccess({ primaryOwnerOnly: true }),
     getInvestorDisclosureHandler
   );
+  router.get(
+    '/businesses/:businessId/investor-disclosure/history',
+    ownerOnly,
+    requireBusinessAccess({ primaryOwnerOnly: true }),
+    getInvestorDisclosureHistoryHandler
+  );
   router.patch(
     '/businesses/:businessId/investor-disclosure',
     ownerOnly,
@@ -265,6 +289,48 @@ export function createBusinessOwnerRouter(options: BusinessOwnerModuleOptions = 
     ownerOnly,
     requireBusinessAccess({ primaryOwnerOnly: true }),
     updateInvestorDocumentDisclosureHandler
+  );
+  router.post(
+    '/businesses/:businessId/funding-requirements',
+    ownerOnly,
+    requireBusinessAccess({ primaryOwnerOnly: true }),
+    createFundingRequirementHandler
+  );
+  router.get(
+    '/businesses/:businessId/funding-requirements',
+    ownerOnly,
+    requireBusinessAccess({ primaryOwnerOnly: true }),
+    listFundingRequirementsHandler
+  );
+  router.get(
+    '/businesses/:businessId/funding-requirements/:fundingRequirementId',
+    ownerOnly,
+    requireBusinessAccess({ primaryOwnerOnly: true }),
+    getFundingRequirementHandler
+  );
+  router.patch(
+    '/businesses/:businessId/funding-requirements/:fundingRequirementId',
+    ownerOnly,
+    requireBusinessAccess({ primaryOwnerOnly: true }),
+    updateFundingRequirementHandler
+  );
+  router.post(
+    '/businesses/:businessId/funding-requirements/:fundingRequirementId/submit',
+    ownerOnly,
+    requireBusinessAccess({ primaryOwnerOnly: true }),
+    submitFundingRequirementHandler
+  );
+  router.post(
+    '/businesses/:businessId/funding-requirements/:fundingRequirementId/cancel',
+    ownerOnly,
+    requireBusinessAccess({ primaryOwnerOnly: true }),
+    cancelFundingRequirementHandler
+  );
+  router.patch(
+    '/businesses/:businessId/funding-requirements/:fundingRequirementId/status',
+    adminOnly,
+    requireBusinessAccess({ allowAdmin: true }),
+    changeFundingRequirementStatusHandler
   );
 
   // Document Management
@@ -1169,6 +1235,13 @@ export function createBusinessOwnerRouter(options: BusinessOwnerModuleOptions = 
     requireBusinessAccess({ allowAdmin: true, requiredRepPermission: 'view_financials' }),
     aiRateLimiter,
     aiControllers.runRootCauseAnalysisHandler
+  );
+  router.post(
+    '/businesses/:businessId/ai/financial-risk-assessment',
+    ownerOrAdmin,
+    requireBusinessAccess({ allowAdmin: true, requiredRepPermission: 'view_financials' }),
+    aiRateLimiter,
+    businessRiskAssessmentHandler
   );
 
   // Phase 10: PDF Reports, Notifications, Preferences & Scheduled Reminders

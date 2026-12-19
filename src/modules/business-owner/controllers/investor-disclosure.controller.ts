@@ -1,12 +1,14 @@
 import { Request, Response } from 'express';
 import { BadRequestError, UnauthorizedError } from '../../../core/errors';
-import { asyncHandler, sendSuccess } from '../../../core/utils';
+import { asyncHandler, sendPaginated, sendSuccess } from '../../../core/utils';
 import {
   getOwnerInvestorDisclosure,
+  listOwnerInvestorDisclosureHistory,
   updateInvestorDocumentDisclosure,
   updateOwnerInvestorDisclosure,
 } from '../services/investor-integration.service';
 import {
+  investorDisclosureHistoryQuerySchema,
   updateInvestorDisclosureSchema,
   updateInvestorDocumentDisclosureSchema,
 } from '../validators/investor-integration.validators';
@@ -22,6 +24,28 @@ export const getInvestorDisclosureHandler = asyncHandler(
     sendSuccess(res, {
       message: 'Investor disclosure settings retrieved successfully',
       data,
+    });
+  }
+);
+
+export const getInvestorDisclosureHistoryHandler = asyncHandler(
+  async (req: Request, res: Response) => {
+    if (!req.user) {
+      throw new UnauthorizedError('Authentication required', 'UNAUTHORIZED');
+    }
+    const query = investorDisclosureHistoryQuerySchema.parse(req.query);
+    const { items, total } = await listOwnerInvestorDisclosureHistory({
+      businessId: req.params.businessId,
+      actor: req.user,
+      page: query.page,
+      limit: query.limit,
+    });
+    sendPaginated(res, {
+      message: 'Investor disclosure history retrieved successfully',
+      data: items,
+      page: query.page,
+      limit: query.limit,
+      total,
     });
   }
 );

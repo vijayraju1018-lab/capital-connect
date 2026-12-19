@@ -12,6 +12,7 @@ import {
   resolveReportingPeriod,
 } from '../utils/financial-year.util';
 import { decimal128ToMinorUnits, minorUnitsToDecimalString } from '../utils/money.util';
+import { classifyProfitLossLine } from '../utils/financial-classification.util';
 
 export interface AccountLineSummary {
   accountId: string;
@@ -52,7 +53,9 @@ export interface ProfitAndLossStatementDto {
   };
   dataAvailability: {
     hasTransactions: boolean;
+    financialTotalsComplete: boolean;
     grossProfitAvailable: boolean;
+    unclassifiedLineCount: number;
     unavailableFields: string[];
   };
 }
@@ -89,6 +92,10 @@ export interface BalanceSheetStatementDto {
     difference: string;
     isBalanced: boolean;
   };
+  dataAvailability: {
+    retainedEarningsComplete: boolean;
+    unclassifiedProfitLossLineCount: number;
+  };
 }
 
 export interface CashFlowActivitySummary {
@@ -113,6 +120,7 @@ export interface CashFlowStatementDto {
     operating: CashFlowActivitySummary;
     investing: CashFlowActivitySummary;
     financing: CashFlowActivitySummary;
+    unclassified: CashFlowActivitySummary;
   };
   netChangeInCash: string;
   closingCashBalance: string;
@@ -170,19 +178,25 @@ export async function getProfitAndLossStatement(
   let indirectOperatingExpensesMinor = 0n;
   let nonOperatingExpensesMinor = 0n;
   let taxExpensesMinor = 0n;
+  let unclassifiedLineCount = 0;
 
   for (const tx of transactions) {
     for (const line of tx.lines) {
-      if (line.accountType !== 'revenue' && line.accountType !== 'expense') {
+      const classification = classifyProfitLossLine(line, accountMap);
+      if (classification === null) {
         continue;
       }
 
       const accId = line.accountId.toString();
       const acc = accountMap.get(accId);
-      const subType = acc?.subType ?? 'other';
+      if (classification === 'unclassified' || !acc) {
+        unclassifiedLineCount += 1;
+        continue;
+      }
+      const subType = acc.subType;
       const amountMinor = decimal128ToMinorUnits(line.amount);
 
-      if (line.accountType === 'revenue') {
+      if (classification === 'revenue') {
         const delta = line.side === 'credit' ? amountMinor : -amountMinor;
         accountNetMinor.set(accId, (accountNetMinor.get(accId) ?? 0n) + delta);
 
@@ -217,6 +231,7 @@ export async function getProfitAndLossStatement(
   const operatingProfitMinor =
     operatingRevenueMinor - directExpensesMinor - indirectOperatingExpensesMinor;
   const netProfitMinor = totalRevenueMinor - totalExpensesMinor;
+  const financialTotalsComplete = unclassifiedLineCount === 0;
 
   const revenueAccounts: AccountLineSummary[] = [];
   const expenseAccounts: AccountLineSummary[] = [];
@@ -260,7 +275,7 @@ export async function getProfitAndLossStatement(
     },
     totals: {
       totalRevenue: minorUnitsToDecimalString(totalRevenueMinor),
-      grossProfit: hasCogsAccounts
+      grossProfit: hasCogsAccounts && financialTotalsComplete
         ? minorUnitsToDecimalString(operatingRevenueMinor - directExpensesMinor)
         : null,
       operatingProfit: minorUnitsToDecimalString(operatingProfitMinor),
@@ -273,10 +288,18 @@ export async function getProfitAndLossStatement(
     },
     dataAvailability: {
       hasTransactions: transactions.length > 0,
-      grossProfitAvailable: hasCogsAccounts,
-      unavailableFields: hasCogsAccounts
-        ? []
-        : ['grossProfit (no cost_of_goods_sold accounts configured)'],
+      financialTotalsComplete,
+      grossProfitAvailable: hasCogsAccounts && financialTotalsComplete,
+      unclassifiedLineCount,
+      unavailableFields: [
+        ...(hasCogsAccounts ? [] : ['grossProfit (no cost_of_goods_sold accounts configured)']),
+        ...(hasCogsAccounts && !financialTotalsComplete
+          ? ['grossProfit (unclassified revenue/expense ledger lines)']
+          : []),
+        ...(unclassifiedLineCount > 0
+          ? [`${unclassifiedLineCount} revenue/expense ledger line(s) excluded (missing or mismatched account)`]
+          : []),
+      ],
     },
   };
 }
@@ -322,8 +345,12 @@ export async function getBalanceSheetStatement(
 
   const debitByAccount = new Map<string, bigint>();
   const creditByAccount = new Map<string, bigint>();
+  const accountMap = new Map(
+    accounts.map((account) => [account._id.toString(), account] as const)
+  );
   let cumulativeRevenueMinor = 0n;
   let cumulativeExpenseMinor = 0n;
+  let unclassifiedProfitLossLineCount = 0;
 
   for (const tx of transactions) {
     for (const line of tx.lines) {
@@ -336,9 +363,12 @@ export async function getBalanceSheetStatement(
         creditByAccount.set(accId, (creditByAccount.get(accId) ?? 0n) + amountMinor);
       }
 
-      if (line.accountType === 'revenue') {
+      const classification = classifyProfitLossLine(line, accountMap);
+      if (classification === 'unclassified') {
+        unclassifiedProfitLossLineCount += 1;
+      } else if (classification === 'revenue') {
         cumulativeRevenueMinor += line.side === 'credit' ? amountMinor : -amountMinor;
-      } else if (line.accountType === 'expense') {
+      } else if (classification === 'expense') {
         cumulativeExpenseMinor += line.side === 'debit' ? amountMinor : -amountMinor;
       }
     }
@@ -461,6 +491,10 @@ export async function getBalanceSheetStatement(
       difference: minorUnitsToDecimalString(differenceMinor),
       isBalanced: differenceMinor === 0n,
     },
+    dataAvailability: {
+      retainedEarningsComplete: unclassifiedProfitLossLineCount === 0,
+      unclassifiedProfitLossLineCount,
+    },
   };
 }
 
@@ -523,12 +557,14 @@ export async function getCashFlowStatement(
     operating: { inflows: 0n, outflows: 0n, net: 0n, count: 0 },
     investing: { inflows: 0n, outflows: 0n, net: 0n, count: 0 },
     financing: { inflows: 0n, outflows: 0n, net: 0n, count: 0 },
+    unclassified: { inflows: 0n, outflows: 0n, net: 0n, count: 0 },
   };
 
   for (const tx of periodTxs) {
     let txCashDeltaMinor = 0n;
     let touchesFixedAsset = false;
     let touchesFinancingAccount = false;
+    let hasOperatingCounterparty = false;
 
     for (const line of tx.lines) {
       const accId = line.accountId.toString();
@@ -536,11 +572,23 @@ export async function getCashFlowStatement(
       if (cashAccountIds.has(accId)) {
         txCashDeltaMinor += line.side === 'debit' ? amt : -amt;
       } else {
-        const subType = accountMap.get(accId)?.subType;
+        const account = accountMap.get(accId);
+        const subType = account?.subType;
         if (subType === 'fixed_asset') {
           touchesFixedAsset = true;
         } else if (subType === 'loan' || subType === 'owner_equity') {
           touchesFinancingAccount = true;
+        }
+        if (
+          account &&
+          account.accountType === line.accountType &&
+          (line.accountType === 'revenue' ||
+            line.accountType === 'expense' ||
+            subType === 'accounts_receivable' ||
+            subType === 'accounts_payable' ||
+            subType === 'inventory')
+        ) {
+          hasOperatingCounterparty = true;
         }
       }
     }
@@ -549,7 +597,7 @@ export async function getCashFlowStatement(
       continue;
     }
 
-    let bucket: 'operating' | 'investing' | 'financing' = 'operating';
+    let bucket: 'operating' | 'investing' | 'financing' | 'unclassified';
     if (
       tx.entryType === 'asset_acquisition' ||
       tx.entryType === 'asset_disposal' ||
@@ -566,6 +614,16 @@ export async function getCashFlowStatement(
       touchesFinancingAccount
     ) {
       bucket = 'financing';
+    } else if (
+      ['revenue', 'expense', 'inventory_receipt', 'inventory_issue', 'inventory_adjustment',
+        'supplier_payment', 'work_order_cost', 'maintenance_expense', 'production_cost'].includes(
+        tx.entryType
+      ) ||
+      hasOperatingCounterparty
+    ) {
+      bucket = 'operating';
+    } else {
+      bucket = 'unclassified';
     }
 
     const target = buckets[bucket];
@@ -579,7 +637,10 @@ export async function getCashFlowStatement(
   }
 
   const netChangeMinor =
-    buckets.operating.net + buckets.investing.net + buckets.financing.net;
+    buckets.operating.net +
+    buckets.investing.net +
+    buckets.financing.net +
+    buckets.unclassified.net;
   const computedClosingMinor = openingCashMinor + netChangeMinor;
 
   // Independently aggregate closing cash directly from ledger up to period.toDate
@@ -622,6 +683,7 @@ export async function getCashFlowStatement(
       operating: formatActivity(buckets.operating),
       investing: formatActivity(buckets.investing),
       financing: formatActivity(buckets.financing),
+      unclassified: formatActivity(buckets.unclassified),
     },
     netChangeInCash: minorUnitsToDecimalString(netChangeMinor),
     closingCashBalance: minorUnitsToDecimalString(computedClosingMinor),

@@ -12,6 +12,7 @@ export interface NotificationEmailDeliveryMeta {
   status: EmailDeliveryStatus;
   provider?: string;
   attemptedAt?: Date;
+  attemptCount?: number;
   failureReason?: string;
 }
 
@@ -59,6 +60,7 @@ const notificationSchema = new Schema<NotificationDocument>(
       },
       provider: { type: String, trim: true },
       attemptedAt: { type: Date },
+      attemptCount: { type: Number, min: 0, default: 0 },
       failureReason: { type: String, trim: true, maxlength: 300 },
     },
     createdBy: { type: String, required: true, trim: true },
