@@ -1,0 +1,19 @@
+
+import { Router } from "express";
+
+import {
+  createInvestor,
+  getInvestorProfile
+} from "../controllers/investor.controller";
+
+// Replace with the existing Srinu authentication middleware.
+import { authenticate } from "../../../middleware/auth.middleware";
+
+const router = Router();
+
+router.use(authenticate);
+
+router.post("/profile", createInvestor);
+router.get("/profile", getInvestorProfile);
+
+export default router;

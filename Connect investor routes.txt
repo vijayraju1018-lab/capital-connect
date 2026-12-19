@@ -1,0 +1,3 @@
+import investorRoutes from "./modules/investor/routes/investor.routes";
+
+app.use("/api/v1/investors", investorRoutes);

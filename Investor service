@@ -1,0 +1,44 @@
+
+import Investor from "../models/investor.model";
+
+export class InvestorService {
+
+  async createInvestor(
+    userId: string,
+    data: Record<string, unknown>
+  ) {
+    const existing = await Investor.findOne({ userId });
+
+    if (existing) {
+      throw new Error("Investor profile already exists");
+    }
+
+    return Investor.create({
+      ...data,
+      userId
+    });
+  }
+
+  async getInvestor(userId: string) {
+    return Investor.findOne({
+      userId,
+      isActive: true
+    }).lean();
+  }
+
+  async updateInvestor(
+    userId: string,
+    data: Record<string, unknown>
+  ) {
+    return Investor.findOneAndUpdate(
+      { userId, isActive: true },
+      { $set: data },
+      {
+        new: true,
+        runValidators: true
+      }
+    ).lean();
+  }
+}
+
+export default new InvestorService();
