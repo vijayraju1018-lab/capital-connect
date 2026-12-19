@@ -71,7 +71,7 @@ function getDisclosureSettings(business: {
   };
 }
 
-async function findDiscoverableBusiness(businessId: string) {
+function findDiscoverableBusiness(businessId: string) {
   return BusinessModel.findOne({
     _id: businessId,
     isActive: true,
@@ -147,8 +147,8 @@ export async function updateOwnerInvestorDisclosure(params: {
       action: 'INVESTOR_DISCLOSURE_SETTINGS_UPDATED',
       entityType: 'investor_disclosure',
       entityId: business._id.toString(),
-      previousState,
-      newState,
+      previousState: { ...previousState },
+      newState: { ...newState },
       requestId,
       session,
     });
