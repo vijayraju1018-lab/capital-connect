@@ -1,0 +1,13 @@
+{
+  "name": "@lbi/testing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LBI isolated Playwright end-to-end browser test suite (targets lbi_test only)",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:phase7": "playwright test e2e/phase7-full-stack.spec.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}

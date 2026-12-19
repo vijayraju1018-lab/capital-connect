@@ -1,0 +1,276 @@
+export const ADMIN_ROLES = [
+  'SUPER_ADMIN',
+  'ADMIN',
+  'BUSINESS_VERIFIER',
+  'INVESTOR_VERIFIER',
+  'COMPLIANCE_REVIEWER',
+  'SUPPORT_ADMIN',
+] as const;
+
+export type AdminRole = (typeof ADMIN_ROLES)[number];
+
+export const ROLES = [...ADMIN_ROLES, 'BUSINESS_OWNER', 'INVESTOR', 'CUSTOMER'] as const;
+
+export type Role = (typeof ROLES)[number];
+
+export const SELF_REGISTER_ROLES = ['BUSINESS_OWNER', 'INVESTOR', 'CUSTOMER'] as const;
+export type SelfRegisterRole = (typeof SELF_REGISTER_ROLES)[number];
+
+export function isAdminRole(role: Role): role is AdminRole {
+  return (ADMIN_ROLES as readonly string[]).includes(role);
+}
+
+export const ACCOUNT_STATUSES = [
+  'PENDING_VERIFICATION',
+  'ACTIVE',
+  'SUSPENDED',
+  'LOCKED',
+  'DISABLED',
+  'DELETED',
+] as const;
+
+export type AccountStatus = (typeof ACCOUNT_STATUSES)[number];
+
+export const PERMISSIONS = {
+  // Self & session management
+  AUTH_PROFILE_READ_OWN: 'auth:profile:read:own',
+  AUTH_SESSION_READ_OWN: 'auth:session:read:own',
+  AUTH_SESSION_REVOKE_OWN: 'auth:session:revoke:own',
+  SUPPORT_TICKET_OWN: 'support:ticket:own',
+
+  // Business Owner portal
+  BUSINESS_WORKSPACE_READ_OWN: 'business:workspace:read:own',
+  BUSINESS_WORKSPACE_WRITE_OWN: 'business:workspace:write:own',
+  BUSINESS_DOCUMENT_MANAGE_OWN: 'business:document:manage:own',
+  BUSINESS_INDUSTRIAL_READ_OWN: 'business:industrial:read:own',
+  BUSINESS_INDUSTRIAL_WRITE_OWN: 'business:industrial:write:own',
+  BUSINESS_FINANCE_READ_OWN: 'business:finance:read:own',
+  BUSINESS_FINANCE_WRITE_OWN: 'business:finance:write:own',
+  BUSINESS_ANALYTICS_READ_OWN: 'business:analytics:read:own',
+  BUSINESS_AI_ANALYST_USE_OWN: 'business:ai:use:own',
+  BUSINESS_INVESTOR_RELATIONS_MANAGE_OWN: 'business:investor-relations:manage:own',
+
+  // Investor portal
+  INVESTOR_PROFILE_READ_OWN: 'investor:profile:read:own',
+  INVESTOR_PROFILE_WRITE_OWN: 'investor:profile:write:own',
+  INVESTOR_WATCHLIST_MANAGE_OWN: 'investor:watchlist:manage:own',
+  INVESTOR_INTEREST_MANAGE_OWN: 'investor:interest:manage:own',
+  INVESTOR_VERIFICATION_MANAGE_OWN: 'investor:verification:manage:own',
+  INVESTOR_DISCOVERY_READ: 'investor:discovery:read',
+  INVESTOR_RESEARCH_MANAGE_OWN: 'investor:research:manage:own',
+  INVESTOR_AI_ANALYST_USE_OWN: 'investor:ai:use:own',
+  INVESTOR_PORTFOLIO_READ_OWN: 'investor:portfolio:read:own',
+
+  // Customer portal
+  CUSTOMER_PUBLIC_BROWSE: 'customer:public:browse',
+  CUSTOMER_ENQUIRY_MANAGE_OWN: 'customer:enquiry:manage:own',
+
+  // Agreements & consent
+  AGREEMENT_READ_ACTIVE: 'agreement:read:active',
+  AGREEMENT_ACCEPT_OWN: 'agreement:accept:own',
+  AGREEMENT_MANAGE_ADMIN: 'agreement:manage:admin',
+
+  // Admin governance
+  ADMIN_DASHBOARD_READ: 'admin:dashboard:read',
+  ADMIN_USERS_READ: 'admin:users:read',
+  ADMIN_USERS_SUSPEND: 'admin:users:suspend',
+  ADMIN_USERS_REACTIVATE: 'admin:users:reactivate',
+  ADMIN_USERS_SESSIONS_REVOKE: 'admin:users:sessions:revoke',
+  ADMIN_AUDIT_READ: 'admin:audit:read',
+  ADMIN_BUSINESS_READ: 'admin:business:read',
+  ADMIN_BUSINESS_VERIFY: 'admin:business:verify',
+  ADMIN_BUSINESS_MANAGE: 'admin:business:manage',
+  ADMIN_INVESTOR_READ: 'admin:investor:read',
+  ADMIN_INVESTOR_KYC_REVIEW: 'admin:investor:kyc:review',
+  ADMIN_INVESTOR_COMPLIANCE: 'admin:investor:compliance',
+  ADMIN_OPPORTUNITY_REVIEW: 'admin:opportunity:review',
+  ADMIN_DOCUMENT_REVIEW: 'admin:document:review',
+  ADMIN_COMPLIANCE_MANAGE: 'admin:compliance:manage',
+  ADMIN_SUPPORT_MANAGE: 'admin:support:manage',
+  ADMIN_CONFIG_MANAGE: 'admin:config:manage',
+  ADMIN_ANALYTICS_READ: 'admin:analytics:read',
+  ADMIN_AI_ANALYST_USE: 'admin:ai:use',
+
+  // Super Admin only
+  SUPER_ADMIN_ROLE_ASSIGN: 'super_admin:role:assign',
+  SUPER_ADMIN_PERMISSION_ASSIGN: 'super_admin:permission:assign',
+  SUPER_ADMIN_ADMIN_MANAGE: 'super_admin:admin:manage',
+} as const;
+
+export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
+
+export const ALL_PERMISSIONS: readonly Permission[] = Object.values(PERMISSIONS);
+
+export const SUPER_ADMIN_ONLY_PERMISSIONS: readonly Permission[] = [
+  PERMISSIONS.SUPER_ADMIN_ROLE_ASSIGN,
+  PERMISSIONS.SUPER_ADMIN_PERMISSION_ASSIGN,
+  PERMISSIONS.SUPER_ADMIN_ADMIN_MANAGE,
+];
+
+const SELF_BASE_PERMISSIONS: readonly Permission[] = [
+  PERMISSIONS.AUTH_PROFILE_READ_OWN,
+  PERMISSIONS.AUTH_SESSION_READ_OWN,
+  PERMISSIONS.AUTH_SESSION_REVOKE_OWN,
+  PERMISSIONS.AGREEMENT_READ_ACTIVE,
+  PERMISSIONS.AGREEMENT_ACCEPT_OWN,
+  PERMISSIONS.CUSTOMER_PUBLIC_BROWSE,
+];
+
+export const ROLE_PERMISSIONS: Readonly<Record<Role, readonly Permission[]>> = {
+  CUSTOMER: [
+    ...SELF_BASE_PERMISSIONS,
+    PERMISSIONS.CUSTOMER_ENQUIRY_MANAGE_OWN,
+    PERMISSIONS.SUPPORT_TICKET_OWN,
+  ],
+  BUSINESS_OWNER: [
+    ...SELF_BASE_PERMISSIONS,
+    PERMISSIONS.SUPPORT_TICKET_OWN,
+    PERMISSIONS.BUSINESS_WORKSPACE_READ_OWN,
+    PERMISSIONS.BUSINESS_WORKSPACE_WRITE_OWN,
+    PERMISSIONS.BUSINESS_DOCUMENT_MANAGE_OWN,
+    PERMISSIONS.BUSINESS_INDUSTRIAL_READ_OWN,
+    PERMISSIONS.BUSINESS_INDUSTRIAL_WRITE_OWN,
+    PERMISSIONS.BUSINESS_FINANCE_READ_OWN,
+    PERMISSIONS.BUSINESS_FINANCE_WRITE_OWN,
+    PERMISSIONS.BUSINESS_ANALYTICS_READ_OWN,
+    PERMISSIONS.BUSINESS_AI_ANALYST_USE_OWN,
+    PERMISSIONS.BUSINESS_INVESTOR_RELATIONS_MANAGE_OWN,
+  ],
+  INVESTOR: [
+    ...SELF_BASE_PERMISSIONS,
+    PERMISSIONS.SUPPORT_TICKET_OWN,
+    PERMISSIONS.INVESTOR_PROFILE_READ_OWN,
+    PERMISSIONS.INVESTOR_PROFILE_WRITE_OWN,
+    PERMISSIONS.INVESTOR_WATCHLIST_MANAGE_OWN,
+    PERMISSIONS.INVESTOR_INTEREST_MANAGE_OWN,
+    PERMISSIONS.INVESTOR_VERIFICATION_MANAGE_OWN,
+    PERMISSIONS.INVESTOR_DISCOVERY_READ,
+    PERMISSIONS.INVESTOR_RESEARCH_MANAGE_OWN,
+    PERMISSIONS.INVESTOR_AI_ANALYST_USE_OWN,
+    PERMISSIONS.INVESTOR_PORTFOLIO_READ_OWN,
+  ],
+  BUSINESS_VERIFIER: [
+    ...SELF_BASE_PERMISSIONS,
+    PERMISSIONS.ADMIN_DASHBOARD_READ,
+    PERMISSIONS.ADMIN_BUSINESS_READ,
+    PERMISSIONS.ADMIN_BUSINESS_VERIFY,
+    PERMISSIONS.ADMIN_OPPORTUNITY_REVIEW,
+    PERMISSIONS.ADMIN_DOCUMENT_REVIEW,
+    PERMISSIONS.ADMIN_AUDIT_READ,
+  ],
+  INVESTOR_VERIFIER: [
+    ...SELF_BASE_PERMISSIONS,
+    PERMISSIONS.ADMIN_DASHBOARD_READ,
+    PERMISSIONS.ADMIN_INVESTOR_READ,
+    PERMISSIONS.ADMIN_INVESTOR_KYC_REVIEW,
+    PERMISSIONS.ADMIN_DOCUMENT_REVIEW,
+    PERMISSIONS.ADMIN_AUDIT_READ,
+  ],
+  COMPLIANCE_REVIEWER: [
+    ...SELF_BASE_PERMISSIONS,
+    PERMISSIONS.ADMIN_DASHBOARD_READ,
+    PERMISSIONS.ADMIN_BUSINESS_READ,
+    PERMISSIONS.ADMIN_INVESTOR_READ,
+    PERMISSIONS.ADMIN_INVESTOR_COMPLIANCE,
+    PERMISSIONS.ADMIN_OPPORTUNITY_REVIEW,
+    PERMISSIONS.ADMIN_DOCUMENT_REVIEW,
+    PERMISSIONS.ADMIN_COMPLIANCE_MANAGE,
+    PERMISSIONS.ADMIN_AUDIT_READ,
+    PERMISSIONS.ADMIN_ANALYTICS_READ,
+    PERMISSIONS.ADMIN_AI_ANALYST_USE,
+  ],
+  SUPPORT_ADMIN: [
+    ...SELF_BASE_PERMISSIONS,
+    PERMISSIONS.ADMIN_DASHBOARD_READ,
+    PERMISSIONS.ADMIN_USERS_READ,
+    PERMISSIONS.ADMIN_SUPPORT_MANAGE,
+    PERMISSIONS.ADMIN_AUDIT_READ,
+  ],
+  ADMIN: [
+    ...SELF_BASE_PERMISSIONS,
+    PERMISSIONS.ADMIN_DASHBOARD_READ,
+    PERMISSIONS.ADMIN_USERS_READ,
+    PERMISSIONS.ADMIN_USERS_SUSPEND,
+    PERMISSIONS.ADMIN_USERS_REACTIVATE,
+    PERMISSIONS.ADMIN_USERS_SESSIONS_REVOKE,
+    PERMISSIONS.ADMIN_AUDIT_READ,
+    PERMISSIONS.ADMIN_BUSINESS_READ,
+    PERMISSIONS.ADMIN_BUSINESS_VERIFY,
+    PERMISSIONS.ADMIN_BUSINESS_MANAGE,
+    PERMISSIONS.ADMIN_INVESTOR_READ,
+    PERMISSIONS.ADMIN_INVESTOR_KYC_REVIEW,
+    PERMISSIONS.ADMIN_INVESTOR_COMPLIANCE,
+    PERMISSIONS.ADMIN_OPPORTUNITY_REVIEW,
+    PERMISSIONS.ADMIN_DOCUMENT_REVIEW,
+    PERMISSIONS.ADMIN_COMPLIANCE_MANAGE,
+    PERMISSIONS.ADMIN_SUPPORT_MANAGE,
+    PERMISSIONS.ADMIN_CONFIG_MANAGE,
+    PERMISSIONS.ADMIN_ANALYTICS_READ,
+    PERMISSIONS.ADMIN_AI_ANALYST_USE,
+    PERMISSIONS.AGREEMENT_MANAGE_ADMIN,
+  ],
+  SUPER_ADMIN: [
+    ...SELF_BASE_PERMISSIONS,
+    PERMISSIONS.ADMIN_DASHBOARD_READ,
+    PERMISSIONS.ADMIN_USERS_READ,
+    PERMISSIONS.ADMIN_USERS_SUSPEND,
+    PERMISSIONS.ADMIN_USERS_REACTIVATE,
+    PERMISSIONS.ADMIN_USERS_SESSIONS_REVOKE,
+    PERMISSIONS.ADMIN_AUDIT_READ,
+    PERMISSIONS.ADMIN_BUSINESS_READ,
+    PERMISSIONS.ADMIN_BUSINESS_VERIFY,
+    PERMISSIONS.ADMIN_BUSINESS_MANAGE,
+    PERMISSIONS.ADMIN_INVESTOR_READ,
+    PERMISSIONS.ADMIN_INVESTOR_KYC_REVIEW,
+    PERMISSIONS.ADMIN_INVESTOR_COMPLIANCE,
+    PERMISSIONS.ADMIN_OPPORTUNITY_REVIEW,
+    PERMISSIONS.ADMIN_DOCUMENT_REVIEW,
+    PERMISSIONS.ADMIN_COMPLIANCE_MANAGE,
+    PERMISSIONS.ADMIN_SUPPORT_MANAGE,
+    PERMISSIONS.ADMIN_CONFIG_MANAGE,
+    PERMISSIONS.ADMIN_ANALYTICS_READ,
+    PERMISSIONS.ADMIN_AI_ANALYST_USE,
+    PERMISSIONS.AGREEMENT_MANAGE_ADMIN,
+    PERMISSIONS.SUPER_ADMIN_ROLE_ASSIGN,
+    PERMISSIONS.SUPER_ADMIN_PERMISSION_ASSIGN,
+    PERMISSIONS.SUPER_ADMIN_ADMIN_MANAGE,
+  ],
+};
+
+export function getPermissionsForRole(role: Role): readonly Permission[] {
+  return ROLE_PERMISSIONS[role];
+}
+
+export function getEffectivePermissions(
+  role: Role,
+  customPermissions?: readonly Permission[],
+): readonly Permission[] {
+  if (!customPermissions || customPermissions.length === 0) {
+    return ROLE_PERMISSIONS[role];
+  }
+  const merged = new Set<Permission>(ROLE_PERMISSIONS[role]);
+  for (const p of customPermissions) {
+    if (role !== 'SUPER_ADMIN' && SUPER_ADMIN_ONLY_PERMISSIONS.includes(p)) {
+      continue;
+    }
+    merged.add(p);
+  }
+  return Array.from(merged);
+}
+
+export function hasPermission(
+  role: Role,
+  permission: Permission,
+  customPermissions?: readonly Permission[],
+): boolean {
+  return getEffectivePermissions(role, customPermissions).includes(permission);
+}
+
+export function hasAllPermissions(
+  role: Role,
+  required: readonly Permission[],
+  customPermissions?: readonly Permission[],
+): boolean {
+  const granted = getEffectivePermissions(role, customPermissions);
+  return required.every((perm) => granted.includes(perm));
+}

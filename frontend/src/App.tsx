@@ -1,0 +1,193 @@
+import { useCallback, useEffect, useState } from 'react';
+import { Link, Route, Routes } from 'react-router-dom';
+import { ADMIN_ROLES } from './types/auth';
+import { type BackendHealthPayload, fetchBackendHealth } from './api/healthApi';
+import { Layout } from './app/Layout';
+import { ProtectedRoute } from './app/ProtectedRoute';
+import { AdminPortalPage } from './features/admin-portal/AdminPortalPage';
+import { ForbiddenPage } from './features/auth/ForbiddenPage';
+import { ForgotPasswordPage } from './features/auth/ForgotPasswordPage';
+import { LoginPage } from './features/auth/LoginPage';
+import { RegisterPage } from './features/auth/RegisterPage';
+import { ResetPasswordPage } from './features/auth/ResetPasswordPage';
+import { SessionsPage } from './features/auth/SessionsPage';
+import { UnauthorizedPage } from './features/auth/UnauthorizedPage';
+import { VerifyEmailPage } from './features/auth/VerifyEmailPage';
+import { CustomerPortalPage } from './features/customer-portal/CustomerPortalPage';
+import { InvestorPortalPage } from './features/investor-portal/InvestorPortalPage';
+import { OwnerPortalPage } from './features/owner-portal/OwnerPortalPage';
+import { PublicBusinessWebsitePage } from './features/public-website/PublicBusinessWebsitePage';
+import { PublicDirectoryPage } from './features/public-website/PublicDirectoryPage';
+
+type HealthState =
+  | { kind: 'loading' }
+  | { kind: 'ready'; data: BackendHealthPayload }
+  | { kind: 'error'; message: string };
+
+const PORTAL_CARDS = [
+  {
+    name: 'Business Owner Portal',
+    path: '/owner',
+    summary:
+      'Business onboarding, Indian financial records, industrial operations, BI analytics, AI analyst & public website publishing.',
+  },
+  {
+    name: 'Investor Portal',
+    path: '/investor',
+    summary:
+      'Investor KYC onboarding, verified business discovery, due diligence, watchlists, comparisons, portfolio & AI research.',
+  },
+  {
+    name: 'Admin Portal',
+    path: '/admin',
+    summary:
+      'Role-scoped governance, business & investor verification queues, opportunity review, compliance, support & immutable audits.',
+  },
+  {
+    name: 'Customer Portal',
+    path: '/customer',
+    summary:
+      'Local business discovery, public business websites, saved listings, enquiry & appointment threads, notifications & support.',
+  },
+] as const;
+
+function HomePage() {
+  const [health, setHealth] = useState<HealthState>({ kind: 'loading' });
+
+  const checkHealth = useCallback(async (signal?: AbortSignal) => {
+    setHealth({ kind: 'loading' });
+    try {
+      const data = await fetchBackendHealth(signal);
+      setHealth({ kind: 'ready', data });
+    } catch (err) {
+      if (signal?.aborted) return;
+      const message = err instanceof Error ? err.message : 'Unable to reach backend API';
+      setHealth({ kind: 'error', message });
+    }
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void checkHealth(controller.signal);
+    return () => controller.abort();
+  }, [checkHealth]);
+
+  return (
+    <>
+      <section className="lbi-card" aria-live="polite">
+        <div className="lbi-status-row">
+          <h2>Backend Health Status</h2>
+          <button type="button" className="lbi-btn" onClick={() => void checkHealth()}>
+            Recheck Health
+          </button>
+        </div>
+
+        {health.kind === 'loading' && (
+          <p className="lbi-muted">Checking backend health endpoint (/api/v1/health)...</p>
+        )}
+
+        {health.kind === 'ready' && (
+          <div>
+            <p>
+              <span className="lbi-badge">API Reachable ({health.data.status.toUpperCase()})</span>
+            </p>
+            <p className="lbi-muted">
+              Service: <strong>{health.data.service}</strong> | Phase:{' '}
+              <strong>{health.data.phase}</strong> | Environment:{' '}
+              <strong>{health.data.environment}</strong> | Target DB:{' '}
+              <strong>{health.data.targetDatabase}</strong> | DB State:{' '}
+              <strong>{health.data.databaseConnection}</strong>
+            </p>
+          </div>
+        )}
+
+        {health.kind === 'error' && (
+          <div>
+            <p>
+              <span className="lbi-badge">Backend Unreachable</span>
+            </p>
+            <p className="lbi-muted">
+              {health.message}. Start the backend server on http://localhost:5000 to verify live
+              connectivity.
+            </p>
+          </div>
+        )}
+      </section>
+
+      <section aria-label="LBI Portals" className="lbi-grid">
+        {PORTAL_CARDS.map((portal) => (
+          <article key={portal.name} className="lbi-card">
+            <h3>{portal.name}</h3>
+            <p className="lbi-muted">{portal.summary}</p>
+            <Link to={portal.path} className="lbi-nav-link">
+              Open {portal.name}
+            </Link>
+          </article>
+        ))}
+      </section>
+    </>
+  );
+}
+
+export function App() {
+  return (
+    <Layout>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/directory" element={<PublicDirectoryPage />} />
+        <Route path="/b/:slug" element={<PublicBusinessWebsitePage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/verify-email" element={<VerifyEmailPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route path="/unauthorized" element={<UnauthorizedPage />} />
+        <Route path="/forbidden" element={<ForbiddenPage />} />
+
+        <Route
+          path="/owner"
+          element={
+            <ProtectedRoute allowedRoles={['BUSINESS_OWNER']}>
+              <OwnerPortalPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/investor"
+          element={
+            <ProtectedRoute allowedRoles={['INVESTOR']}>
+              <InvestorPortalPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/customer"
+          element={
+            <ProtectedRoute allowedRoles={['CUSTOMER']}>
+              <CustomerPortalPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute
+              allowedRoles={[...ADMIN_ROLES]}
+              requiredPermissions={['admin:dashboard:read']}
+            >
+              <AdminPortalPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/account/sessions"
+          element={
+            <ProtectedRoute>
+              <SessionsPage />
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
+    </Layout>
+  );
+}

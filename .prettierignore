@@ -1,0 +1,7 @@
+node_modules/
+dist/
+build/
+coverage/
+documentation/original-references/
+*.lock
+package-lock.json
