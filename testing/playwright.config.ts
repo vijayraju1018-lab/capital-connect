@@ -22,12 +22,13 @@ export default defineConfig({
   webServer: [
     {
       command: 'npm.cmd run e2e:server',
-      cwd: '../backend',
+      cwd: '..',
       url: 'http://127.0.0.1:5000/api/v1/health',
       reuseExistingServer: false,
       timeout: 90_000,
       env: {
         ...process.env,
+        MONGOMS_VERSION: process.env.MONGOMS_VERSION ?? '7.0.14',
         LBI_E2E_ADMIN_EMAIL: process.env.LBI_E2E_ADMIN_EMAIL ?? 'e2e-admin@lbi.test',
         LBI_E2E_ADMIN_PASSWORD: process.env.LBI_E2E_ADMIN_PASSWORD ?? 'E2eAdminPass#2026!',
       },

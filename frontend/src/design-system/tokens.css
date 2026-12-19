@@ -1,5 +1,6 @@
 /* LBI Shared Design System Tokens
- * Exact palettes from LBI_Complete_Project_Details.docx (Section 13)
+ * Exact Google Stitch palettes & typography from Suprajah's Stitch Design Boards
+ * (Midnight Crisis + Barely Working) and LBI Master Specification
  */
 
 :root,
@@ -13,6 +14,13 @@
   --lbi-text-primary: #f4f8ff;
   --lbi-text-secondary: #afc3dc;
   --lbi-border: #1d4772;
+  --lbi-success: #16a34a;
+  --lbi-warning: #d97706;
+  --lbi-error: #dc2626;
+  --lbi-font-display: 'Hubot Sans', 'Albert Sans', system-ui, -apple-system, sans-serif;
+  --lbi-font-body: 'Commissioner', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --lbi-font-mono: 'Reddit Mono', 'Spline Sans Mono', ui-monospace, monospace;
+  --lbi-card-shadow: 0 8px 24px rgba(3, 12, 28, 0.35);
 }
 
 [data-theme='barely-working'] {
@@ -24,9 +32,17 @@
   --lbi-accent-primary: #5b7fa8;
   --lbi-accent-electric: #5b7fa8;
   --lbi-accent-soft: #8eaccc;
+  --lbi-light-blue: #dce6f0;
   --lbi-text-primary: #24282d;
   --lbi-text-secondary: #737b85;
-  --lbi-border: #d5d9df;
+  --lbi-border: #c8cdd4;
+  --lbi-success: #2e6f40;
+  --lbi-warning: #8a6116;
+  --lbi-error: #9e2a2b;
+  --lbi-font-display: 'Albert Sans', 'Hubot Sans', system-ui, -apple-system, sans-serif;
+  --lbi-font-body: 'Commissioner', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --lbi-font-mono: 'Spline Sans Mono', 'Reddit Mono', ui-monospace, monospace;
+  --lbi-card-shadow: 0 4px 14px rgba(41, 45, 50, 0.08);
 }
 
 * {
@@ -35,19 +51,29 @@
 
 body {
   margin: 0;
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
+  font-family: var(--lbi-font-body);
   background-color: var(--lbi-bg-primary);
   color: var(--lbi-text-primary);
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--lbi-font-display);
+  letter-spacing: -0.02em;
+}
+
+.lbi-kpi-value,
+.lbi-mono {
+  font-family: var(--lbi-font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .lbi-shell {
-  max-width: 1120px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 1.5rem 1.25rem 3rem;
 }
@@ -58,10 +84,11 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 1.25rem 1.5rem;
+  padding: 1.15rem 1.5rem;
   background-color: var(--lbi-bg-secondary);
   border: 1px solid var(--lbi-border);
   border-radius: 12px;
+  box-shadow: var(--lbi-card-shadow);
 }
 
 .lbi-brand-link {

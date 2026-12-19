@@ -90,9 +90,11 @@
 - Full 24-endpoint Admin Governance suite (Dashboard, RBAC matrix, Users directory/suspend/reactivate/sessions revoke/roles/permissions, Businesses verify/suspend/reactivate/disclosure, Investors directory/KYC/compliance flags, Opportunities governance, Documents review/download audit, Compliance cases, Support queue, Platform BI Analytics, Advisory Admin AI Analyst, Platform Config, Immutable Audit Stream).
 - Agreements & Revocable Consent, Participant-Isolated Support Tickets, Public Business Directory + SEO `/b/:slug` + `/sitemap.xml`, Customer Portal profile/saved businesses/enquiries.
 
-## 6. Frontend Migration Checklist for Suprajah
-- **Already aligned to authoritative root `src/`:** `authApi.ts`, `adminApi.ts`, `healthApi.ts`, `types/auth.ts`, public/customer/support calls in `customerPublicApi.ts`.
-- **Remaining path migrations for Suprajah:**
-  1. `frontend/src/api/investorApi.ts`: change base path `/api/v1/investors/*` -> `/api/v1/investor/*` and update opportunity dossier path `/opportunities/:businessId/dossier`.
-  2. `frontend/src/api/ownerApi.ts`: migrate legacy `/api/v1/businesses` & `/api/v1/owner/:id/*` calls to Lasya's `/api/v1/business-owner/businesses/*` endpoints.
-  3. `frontend/src/api/customerPublicApi.ts`: migrate owner website helper paths `/api/v1/owner/businesses/:id/*` -> `/api/v1/business-owner/businesses/:id/*`.
+## 6. Frontend API Alignment Status (Completed)
+- **All 6 Frontend API clients are now connected to authoritative root `src/server.ts` (`/api/v1/*`):**
+  1. `frontend/src/api/healthApi.ts` -> `/api/v1/health`
+  2. `frontend/src/api/authApi.ts` -> `/api/v1/auth/*`
+  3. `frontend/src/api/ownerApi.ts` -> `/api/v1/business-owner/*` (Lasya enterprise modules + Owner Opportunity submission + Investor EOI review/messaging)
+  4. `frontend/src/api/investorApi.ts` -> `/api/v1/investor/*` (Discovery, Dossier, Risk Assessment, Comparisons, Watchlists, AI Research, Reports, Interests, Messaging, Portfolio, Analytics, Notifications)
+  5. `frontend/src/api/adminApi.ts` -> `/api/v1/admin/*` (Full 24-endpoint Admin Governance suite)
+  6. `frontend/src/api/customerPublicApi.ts` -> `/api/v1/public/*`, `/api/v1/customer/*`, `/api/v1/support/*`, and `/api/v1/business-owner/businesses/:id/website*` / `/enquiries*`

@@ -273,10 +273,11 @@ export const CustomerEnquiryModel: Model<CustomerEnquiryDoc> =
   mongoose.model<CustomerEnquiryDoc>('CustomerEnquiry', customerEnquirySchema);
 
 const upsertWebsiteSchema = z.object({
-  slug: z.string().trim().toLowerCase().regex(/^[a-z0-9-]+$/).min(3).max(120),
+  slug: z.string().trim().toLowerCase().regex(/^[a-z0-9-]+$/).min(3).max(120).optional(),
   displayName: z.string().trim().min(2).max(180),
   tagline: z.string().trim().max(220).optional(),
   aboutText: z.string().trim().max(4000).optional(),
+  addressLine: z.string().trim().max(240).optional(),
   services: z.array(z.object({ name: z.string().min(1).max(140), priceHint: z.string().max(80).optional() })).optional(),
   products: z.array(z.object({ name: z.string().min(1).max(140), unit: z.string().max(40).optional() })).optional(),
   phone: z.string().trim().max(24).optional(),
@@ -385,8 +386,10 @@ export function createPublicWebsiteRouter(): Router {
             displayName: site.displayName,
             tagline: site.tagline,
             category: biz.category,
+            categoryName: biz.category,
             isVerified: biz.verificationStatus === 'approved',
             aboutText: site.aboutText,
+            highlights: [],
             services: site.services,
             products: site.products,
             gallery: site.gallery,
@@ -399,11 +402,64 @@ export function createPublicWebsiteRouter(): Router {
               whatsappNumber: site.whatsappNumber,
               email: site.email,
             },
+            openingHours: site.openingHours ?? [],
             seo: {
               title: site.seoTitle ?? `${site.displayName} — ${site.city} | LBI`,
+              description: site.seoDescription ?? site.tagline ?? `${site.displayName} on LBI`,
+              ogImageUrl: null,
               canonicalPath: `/b/${site.slug}`,
             },
             schemaOrg: { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: site.displayName },
+          },
+        },
+      });
+    }),
+  );
+
+  router.post(
+    '/businesses/:slug/enquiries',
+    asyncHandler(async (req, res) => {
+      const slug = String(req.params.slug ?? '').trim().toLowerCase();
+      const body = z
+        .object({
+          customerName: z.string().trim().min(2).max(120),
+          customerEmail: z.string().trim().email().max(180),
+          customerPhone: z.string().trim().max(24).optional(),
+          enquiryType: z.enum(['GENERAL_ENQUIRY', 'APPOINTMENT_REQUEST', 'QUOTE_REQUEST']).default('GENERAL_ENQUIRY'),
+          preferredDate: z.string().trim().max(40).optional(),
+          subject: z.string().trim().min(3).max(180),
+          message: z.string().trim().min(5).max(2500),
+        })
+        .parse(req.body);
+
+      const site = await BusinessWebsiteModel.findOne({ slug, status: 'PUBLISHED' }).lean();
+      if (!site) throw new NotFoundError('Public business website not found', 'WEBSITE_NOT_FOUND');
+      const biz = await BusinessModel.findOne({ _id: site.businessId, isActive: true }).lean();
+      if (!biz) throw new NotFoundError('Business not found', 'BUSINESS_NOT_FOUND');
+
+      const enquiryCode = `ENQ-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
+      const enquiry = await CustomerEnquiryModel.create({
+        enquiryCode,
+        businessId: biz._id,
+        ownerId: biz.ownerId,
+        websiteSlug: site.slug,
+        customerName: body.customerName,
+        customerEmail: body.customerEmail,
+        enquiryType: body.enquiryType,
+        subject: body.subject,
+        message: body.message,
+        status: 'NEW',
+        messages: [{ senderRole: 'GUEST', body: body.message, createdAt: new Date() }],
+      });
+
+      sendSuccess(res, {
+        statusCode: 201,
+        message: 'Public enquiry submitted',
+        data: {
+          enquiry: {
+            id: enquiry._id.toString(),
+            enquiryCode: enquiry.enquiryCode,
+            status: enquiry.status,
           },
         },
       });
@@ -451,7 +507,143 @@ export function createCustomerPortalRouter(authConfig?: SharedAuthConfig): Route
       if (!activity) {
         activity = await CustomerActivityModel.create({ customerUserId: req.auth!.userId });
       }
-      sendSuccess(res, { message: 'Customer profile fetched', data: { activity } });
+      const savedSites =
+        activity.savedBusinessIds.length > 0
+          ? await BusinessWebsiteModel.find({
+              businessId: { $in: activity.savedBusinessIds },
+              status: 'PUBLISHED',
+            }).lean()
+          : [];
+      sendSuccess(res, {
+        message: 'Customer profile fetched',
+        data: {
+          activity,
+          profile: {
+            phone: activity.phone ?? '',
+            preferredState: activity.preferredState ?? 'Andhra Pradesh',
+            preferredDistrict: activity.preferredDistrict ?? '',
+            preferredCity: activity.preferredCity ?? '',
+          },
+          savedBusinesses: savedSites.map((s) => ({
+            businessId: s.businessId.toString(),
+            slug: s.slug,
+            displayName: s.displayName,
+            tagline: s.tagline,
+            city: s.city,
+            district: s.district,
+            state: s.state,
+          })),
+          recentSearches: activity.recentSearches ?? [],
+          notifications: activity.notifications ?? [],
+        },
+      });
+    }),
+  );
+
+  router.patch(
+    '/profile',
+    requirePermissions(PERMISSIONS.CUSTOMER_ENQUIRY_MANAGE_OWN),
+    asyncHandler(async (req, res) => {
+      const body = z
+        .object({
+          phone: z.string().trim().max(24).optional(),
+          preferredState: z.string().trim().max(80).optional(),
+          preferredDistrict: z.string().trim().max(80).optional(),
+          preferredCity: z.string().trim().max(80).optional(),
+        })
+        .parse(req.body);
+      const activity = await CustomerActivityModel.findOneAndUpdate(
+        { customerUserId: req.auth!.userId },
+        { $set: body },
+        { upsert: true, returnDocument: 'after' },
+      );
+      sendSuccess(res, { message: 'Customer profile updated', data: { activity } });
+    }),
+  );
+
+  router.post(
+    '/saved-businesses/:businessId',
+    requirePermissions(PERMISSIONS.CUSTOMER_ENQUIRY_MANAGE_OWN),
+    asyncHandler(async (req, res) => {
+      const activity = await CustomerActivityModel.findOneAndUpdate(
+        { customerUserId: req.auth!.userId },
+        { $addToSet: { savedBusinessIds: req.params.businessId } },
+        { upsert: true, returnDocument: 'after' },
+      );
+      sendSuccess(res, { message: 'Business saved', data: { savedCount: activity.savedBusinessIds.length } });
+    }),
+  );
+
+  router.delete(
+    '/saved-businesses/:businessId',
+    requirePermissions(PERMISSIONS.CUSTOMER_ENQUIRY_MANAGE_OWN),
+    asyncHandler(async (req, res) => {
+      const activity = await CustomerActivityModel.findOneAndUpdate(
+        { customerUserId: req.auth!.userId },
+        { $pull: { savedBusinessIds: req.params.businessId } },
+        { returnDocument: 'after' },
+      );
+      sendSuccess(res, {
+        message: 'Business removed from saved list',
+        data: { savedCount: activity?.savedBusinessIds.length ?? 0 },
+      });
+    }),
+  );
+
+  router.post(
+    '/recent-searches',
+    requirePermissions(PERMISSIONS.CUSTOMER_ENQUIRY_MANAGE_OWN),
+    asyncHandler(async (req, res) => {
+      const body = z
+        .object({
+          query: z.string().trim().min(1).max(160),
+          category: z.string().trim().max(80).optional(),
+          city: z.string().trim().max(80).optional(),
+          district: z.string().trim().max(80).optional(),
+        })
+        .parse(req.body);
+      await CustomerActivityModel.updateOne(
+        { customerUserId: req.auth!.userId },
+        {
+          $push: {
+            recentSearches: {
+              $each: [{ ...body, searchedAt: new Date() }],
+              $position: 0,
+              $slice: 20,
+            },
+          },
+        },
+        { upsert: true },
+      );
+      sendSuccess(res, { message: 'Search recorded', data: { recorded: true } });
+    }),
+  );
+
+  router.get(
+    '/enquiries',
+    requirePermissions(PERMISSIONS.CUSTOMER_ENQUIRY_MANAGE_OWN),
+    asyncHandler(async (req, res) => {
+      const enquiries = await CustomerEnquiryModel.find({ customerUserId: req.auth!.userId })
+        .sort({ updatedAt: -1 })
+        .limit(50)
+        .lean();
+      sendSuccess(res, { message: 'Customer enquiries fetched', data: { enquiries } });
+    }),
+  );
+
+  router.post(
+    '/enquiries/:enquiryId/reply',
+    requirePermissions(PERMISSIONS.CUSTOMER_ENQUIRY_MANAGE_OWN),
+    asyncHandler(async (req, res) => {
+      const { body } = z.object({ body: z.string().trim().min(1).max(2000) }).parse(req.body);
+      const enquiry = await CustomerEnquiryModel.findById(req.params.enquiryId);
+      if (!enquiry) throw new NotFoundError('Enquiry not found', 'ENQUIRY_NOT_FOUND');
+      if (enquiry.customerUserId?.toString() !== req.auth!.userId) {
+        throw new ForbiddenError('Not authorized to reply to this enquiry', 'FORBIDDEN_ENQUIRY_ACCESS');
+      }
+      enquiry.messages.push({ senderRole: 'CUSTOMER', body, createdAt: new Date() });
+      await enquiry.save();
+      sendSuccess(res, { message: 'Reply recorded', data: { enquiry } });
     }),
   );
 
@@ -506,6 +698,32 @@ export function createOwnerWebsiteSubRouter(authConfig?: SharedAuthConfig): Rout
   const authenticate = createAuthenticateMiddleware(authConfig);
   router.use(authenticate);
 
+  router.get(
+    '/businesses/:businessId/website',
+    requirePermissions(PERMISSIONS.BUSINESS_WORKSPACE_READ_OWN),
+    asyncHandler(async (req, res) => {
+      const biz = await BusinessModel.findOne({
+        _id: req.params.businessId,
+        ownerId: req.auth!.userId,
+        isActive: true,
+      }).lean();
+      if (!biz) throw new ForbiddenError('Cross-business access denied', 'CROSS_BUSINESS_ACCESS_DENIED');
+
+      const website = await BusinessWebsiteModel.findOne({ businessId: biz._id }).lean();
+      const defaultSlug =
+        biz.slug ??
+        biz.businessName
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '')
+          .slice(0, 60);
+      sendSuccess(res, {
+        message: 'Owner website configuration fetched',
+        data: { website, defaultSlug, publicPath: `/b/${website?.slug ?? defaultSlug}` },
+      });
+    }),
+  );
+
   router.put(
     '/businesses/:businessId/website',
     requirePermissions(PERMISSIONS.BUSINESS_WORKSPACE_WRITE_OWN),
@@ -518,8 +736,17 @@ export function createOwnerWebsiteSubRouter(authConfig?: SharedAuthConfig): Rout
       });
       if (!biz) throw new ForbiddenError('Cross-business access denied', 'CROSS_BUSINESS_ACCESS_DENIED');
 
+      const resolvedSlug =
+        body.slug ??
+        biz.slug ??
+        body.displayName
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '')
+          .slice(0, 60);
+
       const taken = await BusinessWebsiteModel.findOne({
-        slug: body.slug,
+        slug: resolvedSlug,
         businessId: { $ne: biz._id },
       }).lean();
       if (taken) throw new ConflictError('Slug already taken', 'WEBSITE_SLUG_TAKEN');
@@ -529,10 +756,11 @@ export function createOwnerWebsiteSubRouter(authConfig?: SharedAuthConfig): Rout
         {
           $set: {
             ownerId: biz.ownerId,
-            slug: body.slug,
+            slug: resolvedSlug,
             displayName: body.displayName,
             tagline: body.tagline,
             aboutText: body.aboutText,
+            addressLine: body.addressLine ?? biz.address.line1,
             ...(body.services ? { services: body.services } : {}),
             ...(body.products ? { products: body.products } : {}),
             city: biz.address.city,
@@ -546,10 +774,13 @@ export function createOwnerWebsiteSubRouter(authConfig?: SharedAuthConfig): Rout
         { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true },
       );
 
-      biz.slug = body.slug;
+      biz.slug = resolvedSlug;
       await biz.save();
 
-      sendSuccess(res, { message: 'Public website draft saved', data: { website } });
+      sendSuccess(res, {
+        message: 'Public website draft saved',
+        data: { website, publicPath: `/b/${website.slug}` },
+      });
     }),
   );
 
@@ -580,6 +811,92 @@ export function createOwnerWebsiteSubRouter(authConfig?: SharedAuthConfig): Rout
         message: 'Public website published',
         data: { website, publicPath: `/b/${website.slug}` },
       });
+    }),
+  );
+
+  router.post(
+    '/businesses/:businessId/website/unpublish',
+    requirePermissions(PERMISSIONS.BUSINESS_WORKSPACE_WRITE_OWN),
+    asyncHandler(async (req, res) => {
+      const biz = await BusinessModel.findOne({
+        _id: req.params.businessId,
+        ownerId: req.auth!.userId,
+        isActive: true,
+      });
+      if (!biz) throw new ForbiddenError('Cross-business access denied', 'CROSS_BUSINESS_ACCESS_DENIED');
+
+      const website = await BusinessWebsiteModel.findOne({ businessId: biz._id });
+      if (!website) throw new NotFoundError('Website not found', 'WEBSITE_NOT_FOUND');
+      website.status = 'UNPUBLISHED';
+      await website.save();
+
+      sendSuccess(res, { message: 'Public website unpublished', data: { website } });
+    }),
+  );
+
+  router.get(
+    '/businesses/:businessId/website/analytics',
+    requirePermissions(PERMISSIONS.BUSINESS_WORKSPACE_READ_OWN),
+    asyncHandler(async (req, res) => {
+      const biz = await BusinessModel.findOne({
+        _id: req.params.businessId,
+        ownerId: req.auth!.userId,
+        isActive: true,
+      }).lean();
+      if (!biz) throw new ForbiddenError('Cross-business access denied', 'CROSS_BUSINESS_ACCESS_DENIED');
+
+      const since30 = new Date(Date.now() - 30 * 86400 * 1000);
+      const [totalVisits, last30Visits, bySection, enqByStatus] = await Promise.all([
+        WebsiteVisitEventModel.countDocuments({ businessId: biz._id }),
+        WebsiteVisitEventModel.countDocuments({ businessId: biz._id, visitedAt: { $gte: since30 } }),
+        WebsiteVisitEventModel.aggregate<{ _id: string; count: number }>([
+          { $match: { businessId: biz._id } },
+          { $group: { _id: '$pageSection', count: { $sum: 1 } } },
+        ]),
+        CustomerEnquiryModel.aggregate<{ _id: string; count: number }>([
+          { $match: { businessId: biz._id } },
+          { $group: { _id: '$status', count: { $sum: 1 } } },
+        ]),
+      ]);
+      const stMap = new Map(enqByStatus.map((e) => [e._id, e.count]));
+      const totalEnq = enqByStatus.reduce((acc, e) => acc + e.count, 0);
+
+      sendSuccess(res, {
+        message: 'Website analytics computed',
+        data: {
+          visits: {
+            total: totalVisits,
+            last30Days: last30Visits,
+            bySection: bySection.map((s) => ({ section: s._id, count: s.count })),
+          },
+          enquiries: {
+            total: totalEnq,
+            newCount: stMap.get('NEW') ?? 0,
+            respondedCount: stMap.get('RESPONDED') ?? 0,
+            scheduledCount: stMap.get('SCHEDULED') ?? 0,
+            closedCount: stMap.get('CLOSED') ?? 0,
+          },
+        },
+      });
+    }),
+  );
+
+  router.get(
+    '/businesses/:businessId/enquiries',
+    requirePermissions(PERMISSIONS.BUSINESS_WORKSPACE_READ_OWN),
+    asyncHandler(async (req, res) => {
+      const biz = await BusinessModel.findOne({
+        _id: req.params.businessId,
+        ownerId: req.auth!.userId,
+        isActive: true,
+      }).lean();
+      if (!biz) throw new ForbiddenError('Cross-business access denied', 'CROSS_BUSINESS_ACCESS_DENIED');
+
+      const enquiries = await CustomerEnquiryModel.find({ businessId: biz._id })
+        .sort({ updatedAt: -1 })
+        .limit(50)
+        .lean();
+      sendSuccess(res, { message: 'Business enquiries fetched', data: { enquiries } });
     }),
   );
 

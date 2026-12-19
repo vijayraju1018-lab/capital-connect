@@ -35,7 +35,7 @@ export async function fetchBackendHealth(signal?: AbortSignal): Promise<BackendH
           environment?: string;
           uptimeSeconds?: number;
           timestamp?: string;
-          database?: { dbName?: string; state?: string };
+          database?: { dbName?: string; status?: string; state?: string };
         };
         requestId?: string;
       };
@@ -44,10 +44,10 @@ export async function fetchBackendHealth(signal?: AbortSignal): Promise<BackendH
     return {
       status: raw.data.status ?? 'ok',
       service: raw.data.service ?? 'lbi-backend',
-      phase: raw.data.phase ?? 'Consolidated Post-Merge Backend',
+      phase: raw.data.phase ?? 'Consolidated Unified Backend',
       environment: raw.data.environment ?? 'development',
       targetDatabase: raw.data.database?.dbName ?? 'lbi_dev',
-      databaseConnection: raw.data.database?.state ?? 'unknown',
+      databaseConnection: raw.data.database?.status ?? raw.data.database?.state ?? 'unknown',
       uptimeSeconds: raw.data.uptimeSeconds ?? 0,
       timestamp: raw.data.timestamp ?? new Date().toISOString(),
       requestId: raw.requestId,

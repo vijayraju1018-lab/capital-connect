@@ -71,12 +71,17 @@ export class ApiRequestError extends Error {
   public readonly details?: Array<{ path: string; message: string }>;
 
   constructor(statusCode: number, body: Partial<ApiErrorBody>) {
-    const resolvedMessage =
+    const resolvedDetails = body.error?.details ?? body.details;
+    const baseMessage =
       body.error?.message ?? body.message ?? `Request failed with HTTP ${statusCode}`;
-    super(resolvedMessage);
+    const detailSuffix =
+      Array.isArray(resolvedDetails) && resolvedDetails.length > 0 && resolvedDetails[0]?.message
+        ? `: ${resolvedDetails[0].message}`
+        : '';
+    super(`${baseMessage}${detailSuffix}`);
     this.name = 'ApiRequestError';
     this.statusCode = statusCode;
     this.code = body.error?.code ?? body.code ?? 'REQUEST_FAILED';
-    this.details = body.error?.details ?? body.details;
+    this.details = resolvedDetails;
   }
 }

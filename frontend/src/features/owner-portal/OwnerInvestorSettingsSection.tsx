@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { formatInrFromPaise, ownerApi, type InvestorInterestItem } from '../../api/ownerApi';
+import {
+  formatInrFromPaise,
+  ownerApi,
+  type BusinessOpportunityItem,
+  type InvestorInterestItem,
+} from '../../api/ownerApi';
 import { ApiRequestError } from '../../types/auth';
 
 interface Props {
@@ -9,6 +14,11 @@ interface Props {
 
 export function OwnerInvestorSettingsSection({ token, businessId }: Props) {
   const [interests, setInterests] = useState<InvestorInterestItem[]>([]);
+  const [opportunities, setOpportunities] = useState<BusinessOpportunityItem[]>([]);
+  const [oppTitle, setOppTitle] = useState('');
+  const [oppSummary, setOppSummary] = useState('');
+  const [oppPurpose, setOppPurpose] = useState('');
+  const [oppTargetRupees, setOppTargetRupees] = useState('500000');
   const [replyText, setReplyText] = useState<Record<string, string>>({});
   const [tagline, setTagline] = useState('');
   const [subSector, setSubSector] = useState('FABRICATION');
@@ -17,8 +27,12 @@ export function OwnerInvestorSettingsSection({ token, businessId }: Props) {
 
   const load = useCallback(async () => {
     try {
-      const res = await ownerApi.listInvestorInterests(token, businessId);
-      setInterests(res.interests);
+      const [intRes, oppRes] = await Promise.all([
+        ownerApi.listInvestorInterests(token, businessId),
+        ownerApi.listOpportunities(token, businessId).catch(() => ({ opportunities: [] })),
+      ]);
+      setInterests(intRes.interests);
+      setOpportunities(oppRes.opportunities);
     } catch (err) {
       setError(err instanceof ApiRequestError ? err.message : 'Unable to load investor enquiries.');
     }
@@ -27,6 +41,59 @@ export function OwnerInvestorSettingsSection({ token, businessId }: Props) {
   useEffect(() => {
     void load();
   }, [load]);
+
+  const handleSubmitOpportunity = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!oppTitle.trim() || !oppSummary.trim() || !oppPurpose.trim()) return;
+    setError(null);
+    setStatusMsg(null);
+    try {
+      await ownerApi.submitOpportunity(token, businessId, {
+        title: oppTitle.trim(),
+        summary: oppSummary.trim(),
+        fundingPurpose: oppPurpose.trim(),
+        targetAmountPaise: Math.max(0, Math.round(Number(oppTargetRupees || 0) * 100)),
+        businessStage: 'GROWTH',
+      });
+      setOppTitle('');
+      setOppSummary('');
+      setOppPurpose('');
+      setStatusMsg('Investment opportunity submitted for administrative approval.');
+      await load();
+    } catch (err) {
+      setError(err instanceof ApiRequestError ? err.message : 'Unable to submit opportunity.');
+    }
+  };
+
+  const handleEnableDisclosure = async () => {
+    setError(null);
+    setStatusMsg(null);
+    try {
+      await ownerApi.updateInvestorDisclosure(token, businessId, {
+        profileDiscoverable: true,
+        financialSummaryEnabled: true,
+      });
+      setStatusMsg('Investor profile & financial summary disclosure enabled.');
+    } catch (err) {
+      setError(err instanceof ApiRequestError ? err.message : 'Unable to update disclosure.');
+    }
+  };
+
+  const handleDecision = async (interestId: string, decision: 'ACCEPTED' | 'DECLINED') => {
+    setError(null);
+    try {
+      const note =
+        (replyText[interestId] ?? '').trim() ||
+        (decision === 'ACCEPTED'
+          ? 'Accepted for due-diligence discussion.'
+          : 'Declined at this stage.');
+      await ownerApi.respondToInterest(token, businessId, interestId, decision, note);
+      setStatusMsg(`Investor interest marked ${decision}.`);
+      await load();
+    } catch (err) {
+      setError(err instanceof ApiRequestError ? err.message : 'Unable to update interest status.');
+    }
+  };
 
   const handleReply = async (interestId: string) => {
     const body = (replyText[interestId] ?? '').trim();
@@ -70,6 +137,77 @@ export function OwnerInvestorSettingsSection({ token, businessId }: Props) {
       )}
 
       <section className="lbi-card">
+        <div className="lbi-status-row">
+          <h3>Investment Opportunities & Investor Disclosures</h3>
+          <button
+            type="button"
+            className="lbi-btn lbi-btn-secondary"
+            onClick={() => void handleEnableDisclosure()}
+          >
+            Enable Investor Financial Disclosure
+          </button>
+        </div>
+        <p className="lbi-muted">
+          Submit informational investment opportunities for administrative review. No real-money
+          securities execution or custody is enabled.
+        </p>
+        <form onSubmit={handleSubmitOpportunity} className="lbi-form">
+          <label className="lbi-field">
+            <span>Opportunity Title</span>
+            <input
+              required
+              value={oppTitle}
+              onChange={(e) => setOppTitle(e.target.value)}
+              placeholder="e.g. CNC Hydraulic Machining Expansion"
+            />
+          </label>
+          <label className="lbi-field">
+            <span>Summary</span>
+            <input
+              required
+              value={oppSummary}
+              onChange={(e) => setOppSummary(e.target.value)}
+              placeholder="Expansion plan and verified industrial demand"
+            />
+          </label>
+          <div className="lbi-grid">
+            <label className="lbi-field">
+              <span>Funding Purpose</span>
+              <input
+                required
+                value={oppPurpose}
+                onChange={(e) => setOppPurpose(e.target.value)}
+                placeholder="Machinery acquisition / working capital"
+              />
+            </label>
+            <label className="lbi-field">
+              <span>Indicative Target (INR)</span>
+              <input
+                type="number"
+                min="0"
+                required
+                value={oppTargetRupees}
+                onChange={(e) => setOppTargetRupees(e.target.value)}
+              />
+            </label>
+          </div>
+          <button type="submit" className="lbi-btn">
+            Submit Opportunity for Admin Approval
+          </button>
+        </form>
+        {opportunities.length > 0 && (
+          <ul style={{ marginTop: '1rem' }}>
+            {opportunities.map((o) => (
+              <li key={o._id}>
+                <strong>{o.title}</strong> — {formatInrFromPaise(o.targetAmountPaise)}{' '}
+                <span className="lbi-badge">{o.publicationStatus}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="lbi-card">
         <h3>Investor Enquiries & Expressions of Interest</h3>
         <p className="lbi-muted">
           Communication and due-diligence coordination only. No securities issuance or money
@@ -106,6 +244,20 @@ export function OwnerInvestorSettingsSection({ token, businessId }: Props) {
                     onClick={() => void handleReply(item.id)}
                   >
                     Send Reply
+                  </button>
+                  <button
+                    type="button"
+                    className="lbi-btn lbi-btn-secondary"
+                    onClick={() => void handleDecision(item.id, 'ACCEPTED')}
+                  >
+                    Accept
+                  </button>
+                  <button
+                    type="button"
+                    className="lbi-btn lbi-btn-secondary"
+                    onClick={() => void handleDecision(item.id, 'DECLINED')}
+                  >
+                    Decline
                   </button>
                 </div>
               </article>

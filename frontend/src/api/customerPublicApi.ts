@@ -210,11 +210,47 @@ export interface OwnerWebsiteAnalytics {
 }
 
 export const customerPublicApi = {
-  searchDirectory: (query = '') =>
-    apiFetch<{
-      businesses: DirectoryBusinessCard[];
-      pagination: { total: number; page: number; totalPages: number };
-    }>(`/api/v1/public/directory${query ? `?${query}` : ''}`),
+  searchDirectory: async (query = '') => {
+    const res = await fetch(`${API_BASE}/api/v1/public/directory${query ? `?${query}` : ''}`, {
+      credentials: 'include',
+    });
+    const json = (await res.json().catch(() => ({}))) as {
+      data?:
+        | DirectoryBusinessCard[]
+        | {
+            businesses: DirectoryBusinessCard[];
+            pagination: { total: number; page: number; totalPages: number };
+          };
+      meta?: { pagination?: { total: number; page: number; totalPages: number } };
+    } & Partial<ApiErrorBody>;
+    if (!res.ok) throw new ApiRequestError(res.status, json);
+
+    if (Array.isArray(json.data)) {
+      const normalized = json.data.map((b) => ({
+        ...b,
+        categoryName:
+          b.categoryName ??
+          ((b as unknown as { category?: string }).category ?? 'Local Business'),
+        serviceCount: b.serviceCount ?? b.servicesPreview?.length ?? 0,
+        productCount: b.productCount ?? 0,
+      }));
+      return {
+        businesses: normalized,
+        pagination: json.meta?.pagination ?? {
+          total: normalized.length,
+          page: 1,
+          totalPages: 1,
+        },
+      };
+    }
+
+    return (
+      json.data ?? {
+        businesses: [],
+        pagination: { total: 0, page: 1, totalPages: 1 },
+      }
+    );
+  },
 
   getPublicWebsite: (slug: string, section = 'HOME') =>
     apiFetch<{ website: PublicBusinessWebsite }>(
@@ -308,43 +344,43 @@ export const customerPublicApi = {
       body: JSON.stringify(payload),
     }),
 
-  // Owner Website Builder
+  // Owner Website Builder (Authoritative Root Backend /api/v1/business-owner)
   getOwnerWebsite: (token: string, businessId: string) =>
     apiFetch<{ website: OwnerWebsiteConfig | null; defaultSlug: string; publicPath: string }>(
-      `/api/v1/owner/businesses/${businessId}/website`,
+      `/api/v1/business-owner/businesses/${businessId}/website`,
       token,
     ),
 
   saveOwnerWebsite: (token: string, businessId: string, payload: Record<string, unknown>) =>
     apiFetch<{ website: OwnerWebsiteConfig; publicPath: string }>(
-      `/api/v1/owner/businesses/${businessId}/website`,
+      `/api/v1/business-owner/businesses/${businessId}/website`,
       token,
       { method: 'PUT', body: JSON.stringify(payload) },
     ),
 
   publishOwnerWebsite: (token: string, businessId: string) =>
     apiFetch<{ website: OwnerWebsiteConfig; publicPath: string }>(
-      `/api/v1/owner/businesses/${businessId}/website/publish`,
+      `/api/v1/business-owner/businesses/${businessId}/website/publish`,
       token,
       { method: 'POST' },
     ),
 
   unpublishOwnerWebsite: (token: string, businessId: string) =>
     apiFetch<{ website: OwnerWebsiteConfig }>(
-      `/api/v1/owner/businesses/${businessId}/website/unpublish`,
+      `/api/v1/business-owner/businesses/${businessId}/website/unpublish`,
       token,
       { method: 'POST' },
     ),
 
   getOwnerWebsiteAnalytics: (token: string, businessId: string) =>
     apiFetch<OwnerWebsiteAnalytics>(
-      `/api/v1/owner/businesses/${businessId}/website/analytics`,
+      `/api/v1/business-owner/businesses/${businessId}/website/analytics`,
       token,
     ),
 
   listOwnerEnquiries: (token: string, businessId: string) =>
     apiFetch<{ enquiries: CustomerEnquiryItem[] }>(
-      `/api/v1/owner/businesses/${businessId}/enquiries`,
+      `/api/v1/business-owner/businesses/${businessId}/enquiries`,
       token,
     ),
 
@@ -356,7 +392,7 @@ export const customerPublicApi = {
     status: string,
   ) =>
     apiFetch<{ enquiry: CustomerEnquiryItem }>(
-      `/api/v1/owner/businesses/${businessId}/enquiries/${enquiryId}/respond`,
+      `/api/v1/business-owner/businesses/${businessId}/enquiries/${enquiryId}/respond`,
       token,
       { method: 'POST', body: JSON.stringify({ body, status }) },
     ),

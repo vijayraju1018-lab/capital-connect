@@ -24,6 +24,21 @@ interface AuthContextValue extends AuthState {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+// Deduplicates concurrent initial refresh calls (e.g. React 19 StrictMode double-effect)
+// so single-use refresh token rotation never races with itself on page reload.
+let inFlightInitialRefresh: Promise<AuthSessionPayload> | null = null;
+
+function getSharedInitialRefresh(): Promise<AuthSessionPayload> {
+  if (!inFlightInitialRefresh) {
+    inFlightInitialRefresh = authApi.refresh().finally(() => {
+      setTimeout(() => {
+        inFlightInitialRefresh = null;
+      }, 250);
+    });
+  }
+  return inFlightInitialRefresh;
+}
+
 export interface AuthProviderProps {
   children: ReactNode;
   initialState?: Partial<AuthState>;
@@ -88,16 +103,17 @@ export function AuthProvider({
     if (skipInitialRefresh || initialState?.status) {
       return;
     }
-    const controller = new AbortController();
-    authApi
-      .refresh(controller.signal)
-      .then((payload) => applySession(payload))
+    let active = true;
+    getSharedInitialRefresh()
+      .then((payload) => {
+        if (active) applySession(payload);
+      })
       .catch(() => {
-        if (!controller.signal.aborted) {
-          clearAuth('unauthenticated');
-        }
+        if (active) clearAuth('unauthenticated');
       });
-    return () => controller.abort();
+    return () => {
+      active = false;
+    };
   }, [applySession, clearAuth, initialState?.status, skipInitialRefresh]);
 
   const login = useCallback(

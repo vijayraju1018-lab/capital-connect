@@ -32,6 +32,9 @@ out/
 .vite/
 *.tsbuildinfo
 
+# Runtime PID & log directory created by start-lbi.bat
+.lbi-runtime/
+
 # Test & coverage artifacts
 coverage/
 .coverage

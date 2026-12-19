@@ -46,7 +46,7 @@ describe('Phase 3 Business Owner Portal UI', () => {
     const user = userEvent.setup();
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
       const u = String(input);
-      if (u.includes('/api/v1/businesses')) {
+      if (u.includes('/api/v1/business-owner/businesses?')) {
         return okJson({
           businesses: [
             {
@@ -64,7 +64,7 @@ describe('Phase 3 Business Owner Portal UI', () => {
           ],
         });
       }
-      if (u.includes('/analytics/financial-summary')) {
+      if (u.includes('/financials/dashboard')) {
         return okJson({
           period: 'FY2026-27',
           currency: 'INR',
@@ -104,7 +104,7 @@ describe('Phase 3 Business Owner Portal UI', () => {
           production: { total: 0, byStatus: {}, plannedQuantity: 0, completedQuantity: 0 },
         });
       }
-      if (u.includes('/ai/analysis')) {
+      if (u.includes('/ai/insights')) {
         return okJson({
           deterministic: {
             facts: {

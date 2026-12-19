@@ -45,7 +45,7 @@ describe('Phase 4 Investor Portal UI', () => {
     const user = userEvent.setup();
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
       const u = String(input);
-      if (u.includes('/investors/portfolio')) {
+      if (u.includes('/investor/portfolio')) {
         return ok({
           summary: {
             totalInterests: 1,
@@ -60,7 +60,7 @@ describe('Phase 4 Investor Portal UI', () => {
           legalNotice: 'Non-binding indicative expressions only.',
         });
       }
-      if (u.includes('/investors/onboarding-status')) {
+      if (u.includes('/investor/onboarding-status')) {
         return ok({
           steps: {
             profileCompleted: true,
@@ -73,9 +73,9 @@ describe('Phase 4 Investor Portal UI', () => {
           verificationNotice: 'Manual review only.',
         });
       }
-      if (u.includes('/investors/watchlist')) return ok({ watchlist: [] });
-      if (u.includes('/investors/comparisons')) return ok({ comparisons: [] });
-      if (u.includes('/investors/opportunities/biz-99/ai-research')) {
+      if (u.includes('/investor/watchlist')) return ok({ watchlist: [] });
+      if (u.includes('/investor/comparisons')) return ok({ comparisons: [] });
+      if (u.includes('/investor/opportunities/biz-99/ai-research')) {
         return ok({
           businessId: 'biz-99',
           legalName: 'Vizag Turbine Works',
@@ -86,7 +86,7 @@ describe('Phase 4 Investor Portal UI', () => {
           disclaimer: 'Not investment advice.',
         });
       }
-      if (u.includes('/investors/opportunities/biz-99')) {
+      if (u.includes('/investor/opportunities/biz-99/dossier')) {
         return ok({
           business: {
             id: 'biz-99',
@@ -125,7 +125,7 @@ describe('Phase 4 Investor Portal UI', () => {
           myDueDiligenceNotes: [],
         });
       }
-      if (u.includes('/investors/opportunities')) {
+      if (u.includes('/investor/opportunities')) {
         return ok({
           opportunities: [
             {
