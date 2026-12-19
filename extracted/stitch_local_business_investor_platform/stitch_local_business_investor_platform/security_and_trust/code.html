@@ -1,0 +1,580 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security and Trust — LBI — Local Business Investor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER (Shared Shell) -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-low dark:bg-dark-surface border-b border-light-surface-container dark:border-dark-outline/20 transition-colors duration-state-change ease-state-change">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-1">Local Business Investor</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-3.5">
+          <a href="../lbi-landing/LbiLandingPage.html#home" data-design-text-token="body-sm" class="font-label text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Home</a>
+          <a href="../about-lbi/AboutLbi.html" data-design-text-token="body-sm" class="font-label text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">About</a>
+          <a href="../how-it-works/HowItWorks.html" data-design-text-token="body-sm" class="font-label text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">How It Works</a>
+          <a href="../business-solutions/BusinessOwnerSolutions.html" data-design-text-token="body-sm" class="font-label text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Business Solutions</a>
+          <a href="../investor-solutions/InvestorSolutions.html" data-design-text-token="body-sm" class="font-label text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Investor Solutions</a>
+          <a href="../lbi-landing/LbiLandingPage.html#explore-businesses" data-design-text-token="body-sm" class="font-label text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Explore Businesses</a>
+          <a href="#security-contact" data-design-text-token="body-sm" class="font-label text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Contact</a>
+        </nav>
+
+        <!-- Header Actions + Theme Switcher -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="theme-switcher" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-label="Switch visual theme" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+            <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
+            <span id="theme-label" data-design-text-token="label-sm" class="hidden sm:inline whitespace-nowrap">Midnight Crisis</span>
+          </button>
+
+          <a href="#login" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center px-3.5 py-2 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-body-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary whitespace-nowrap">
+            <span data-design-text-token="body-sm">Login</span>
+          </a>
+
+          <a href="../lbi-landing/LbiLandingPage.html#get-started" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-3.5 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-body-sm transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary whitespace-nowrap">
+            <span data-design-text-token="body-sm">Get Started</span>
+          </a>
+
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile/Tablet Drawer -->
+      <div id="mobile-menu" hidden class="xl:hidden border-t border-light-surface-container dark:border-dark-outline/20 bg-light-surface-container-low dark:bg-dark-surface-container-low px-4 py-4">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-3">
+          <a href="../lbi-landing/LbiLandingPage.html#home" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">Home</a>
+          <a href="../about-lbi/AboutLbi.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">About</a>
+          <a href="../how-it-works/HowItWorks.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">How It Works</a>
+          <a href="../business-solutions/BusinessOwnerSolutions.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">Business Solutions</a>
+          <a href="../investor-solutions/InvestorSolutions.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">Investor Solutions</a>
+          <a href="../lbi-landing/LbiLandingPage.html#explore-businesses" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">Explore Businesses</a>
+          <a href="#security-contact" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">Contact</a>
+          <div class="flex items-center gap-3 pt-3 border-t border-light-surface-container dark:border-dark-outline/20">
+            <a href="#login" class="flex-1 text-center px-4 py-2.5 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">Login</a>
+            <a href="../lbi-landing/LbiLandingPage.html#get-started" class="flex-1 text-center px-4 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Get Started</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- HERO + SECURITY ARCHITECTURE ILLUSTRATION -->
+      <section class="py-12 md:py-20 border-b border-light-surface-container dark:border-dark-outline/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <div class="flex items-center gap-2">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-outline/30 text-light-on-surface dark:text-dark-tertiary">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">shield_lock</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Security &amp; Trust</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">Your Business Information. Your Privacy. Our Priority.</h1>
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">LBI is designed around role-based access, verified identities, and owner-controlled financial disclosures so local businesses and investors interact with clear boundaries and accountability.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#identity-access" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+                <span data-design-text-token="label-lg">Review Security Controls</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#security-contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+                <span data-design-text-token="label-lg">Security Contact</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Security Architecture Illustration -->
+          <div class="lg:col-span-6">
+            <figure class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/30 overflow-hidden shadow-sm">
+              <img src="images/image_1.png" alt="Layered security architecture diagram illustrating authentication gates, role-based access control, encrypted document vaults, and consent-managed disclosures" class="w-full h-64 sm:h-80 object-cover">
+              <figcaption class="px-5 py-3.5 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline/20 dark:border-dark-outline/20 flex items-center justify-between gap-3">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">LBI Layered Access &amp; Consent Architecture</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-tertiary whitespace-nowrap">Conceptual Overview</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- GROUP 1: IDENTITY & ACCESS GOVERNANCE (Sections 1-4) -->
+      <section id="identity-access" class="py-16 md:py-20 bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-surface-container dark:border-dark-outline/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+          <div class="max-w-2xl flex flex-col gap-3">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-secondary">Identity &amp; Access Controls</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Verified Accounts and Strict Portal Boundaries
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <!-- 1. Account Authentication -->
+            <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline/30 dark:border-dark-outline/30 p-7 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">passkey</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Account Authentication</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                User credentials are protected with modern hashing and rate-limited sign-in checks to prevent unauthorized account access across all portals.
+              </p>
+            </article>
+
+            <!-- 2. Email and Mobile Verification -->
+            <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline/30 dark:border-dark-outline/30 p-7 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mark_email_read</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Email and Mobile Verification</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Every account confirms both email and mobile ownership during onboarding so security alerts and approval prompts reach the rightful user.
+              </p>
+            </article>
+
+            <!-- 3. Multi-Factor Authentication -->
+            <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline/30 dark:border-dark-outline/30 p-7 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">phonelink_lock</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Multi-Factor Authentication</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Sensitive actions such as changing disclosure permissions, exporting reports, or updating bank records require a second verification factor.
+              </p>
+            </article>
+
+            <!-- 4. Role-Based Access Control -->
+            <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline/30 dark:border-dark-outline/30 p-7 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Role-Based Access Control</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Business Owners, Investors, Customers, and Administrators operate within isolated permission scopes so each role accesses only authorized views.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- GROUP 2: VERIFICATION, VAULTS & DISCLOSURES (Sections 5-8) -->
+      <section id="verification-disclosures" class="py-16 md:py-20 border-b border-light-surface-container dark:border-dark-outline/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+          <div class="max-w-2xl flex flex-col gap-3">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-secondary">Verification &amp; Document Vaults</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Structured Entity Checks and Controlled Disclosures
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <!-- 5. Business Verification -->
+            <article class="h-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-surface-container dark:border-dark-outline/20 p-7 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">domain_verification</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Business Verification</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Registered enterprises undergo administrative review of incorporation records, GST filings, and operating addresses before receiving a verified badge.
+              </p>
+            </article>
+
+            <!-- 6. Document Management -->
+            <article class="h-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-surface-container dark:border-dark-outline/20 p-7 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_managed</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Document Management</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Financial statements, tax records, and compliance certificates are stored in segmented, access-logged vaults with version history tracking.
+              </p>
+            </article>
+
+            <!-- 7. Permission-Based Financial Disclosures -->
+            <article class="h-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-surface-container dark:border-dark-outline/20 p-7 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock_person</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Permission-Based Financial Disclosures</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Private financial metrics remain hidden from public view. Business owners explicitly approve or revoke which verified investors can inspect detailed statements.
+              </p>
+            </article>
+
+            <!-- 8. Investor Verification -->
+            <article class="h-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-surface-container dark:border-dark-outline/20 p-7 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Investor Verification</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Prospective investors complete identity verification before they are permitted to request access to private business financial disclosures.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- GROUP 3: MONITORING, PRIVACY & CONSENT (Sections 9-12) -->
+      <section id="privacy-consent" class="py-16 md:py-20 bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-surface-container dark:border-dark-outline/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+          <div class="max-w-2xl flex flex-col gap-3">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-secondary">Monitoring, Privacy &amp; Consent</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Continuous Session Visibility and User Consent
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <!-- 9. Session and Device Security -->
+            <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline/30 dark:border-dark-outline/30 p-7 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">devices</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Session and Device Security</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Active sessions use automatic idle timeouts and device sign-in notifications, allowing users to review and terminate unfamiliar sessions at any time.
+              </p>
+            </article>
+
+            <!-- 10. Audit Logs -->
+            <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline/30 dark:border-dark-outline/30 p-7 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Audit Logs</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Key actions—including document views, disclosure approvals, verification decisions, and role updates—are recorded in tamper-evident activity logs.
+              </p>
+            </article>
+
+            <!-- 11. Data Privacy -->
+            <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline/30 dark:border-dark-outline/30 p-7 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">privacy_tip</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Data Privacy</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Personal contact details and private business ledgers are collected only for platform operations and are never sold to third-party data brokers.
+              </p>
+            </article>
+
+            <!-- 12. Consent Management -->
+            <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline/30 dark:border-dark-outline/30 p-7 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Consent Management</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Users manage communication preferences, disclosure grants, and data-sharing permissions from one central dashboard with clear opt-in controls.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRUST & TRANSPARENCY SECTION -->
+      <section id="trust-transparency" class="py-16 md:py-20 border-b border-light-surface-container dark:border-dark-outline/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/30 p-6 sm:p-8 md:p-10 flex flex-col gap-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-tertiary shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-secondary">Our Commitment</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Trust and Transparency</h2>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                LBI is built on honest communication about what our platform verifies and what remains the responsibility of participating users. Administrative verification confirms submitted business registration and identity documents at the time of review, rather than serving as a financial audit or endorsement of future performance.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                We publish only the security controls and privacy practices actively implemented in our architecture, without claiming unverified third-party certifications or regulatory approvals. When platform policies or data-handling practices change, we notify users clearly and record consent updates.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GOVERNANCE LINKS & SECURITY CONTACT -->
+      <section id="security-contact" class="py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div class="lg:col-span-7 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/30 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-secondary">Policies &amp; Governance</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Privacy Policy and Platform Terms</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Review how LBI collects, stores, and protects account information, and understand the terms governing business listings, investor research, and user responsibilities.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <a id="privacy-policy" href="#privacy" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span data-design-text-token="label-lg">Privacy Policy</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a id="terms-conditions" href="#terms" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span data-design-text-token="label-lg">Terms and Conditions</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/30 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-secondary">Report a Concern</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Security Contact</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                If you notice suspicious account activity, unauthorized disclosure requests, or a potential vulnerability, contact our security team directly.
+              </p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <a href="mailto:security@localbusinessinvestor.in" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+                <span data-design-text-token="label-lg">Contact Security Team</span>
+              </a>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-tertiary text-center pt-1">security@localbusinessinvestor.in</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER (Shared Shell) -->
+    <footer id="contact" class="bg-light-surface dark:bg-dark-surface border-t border-light-surface-container dark:border-dark-outline/20 py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-4 flex flex-col gap-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                  <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+                </svg>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">LBI — Local Business Investor</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-xs">
+              One Platform. Every Local Business. More Opportunities. Focused on empowering enterprises across Andhra Pradesh, India.
+            </p>
+          </div>
+
+          <div class="md:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8">
+            <div class="flex flex-col gap-2.5">
+              <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Platform</h4>
+              <a href="../about-lbi/AboutLbi.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">About LBI</a>
+              <a href="../business-solutions/BusinessOwnerSolutions.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Solutions</a>
+              <a href="../lbi-landing/LbiLandingPage.html#explore-businesses" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Business Categories</a>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Governance</h4>
+              <a href="#top" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface hover:text-light-secondary dark:hover:text-dark-tertiary">Security</a>
+              <a href="#privacy-policy" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Privacy Policy</a>
+              <a href="#terms-conditions" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Terms and Conditions</a>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Connect</h4>
+              <a href="#security-contact" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Security Contact</a>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Visakhapatnam &amp; Vijayawada, AP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-light-surface-container dark:border-dark-outline/20 flex flex-wrap items-center justify-between gap-4">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">© 2026 LBI — Local Business Investor. All rights reserved.</span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Andhra Pradesh Regional Launch</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-switcher');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          root.classList.add('dark');
+          if (themeIcon) themeIcon.textContent = 'dark_mode';
+          if (themeLabel) themeLabel.textContent = 'Midnight Crisis';
+        } else {
+          root.classList.remove('dark');
+          if (themeIcon) themeIcon.textContent = 'light_mode';
+          if (themeLabel) themeLabel.textContent = 'Barely Working';
+        }
+        try {
+          localStorage.setItem('lbi-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      }
+
+      try {
+        const saved = localStorage.getItem('lbi-theme');
+        if (saved === 'light') applyTheme(false);
+        else applyTheme(true);
+      } catch (e) {
+        applyTheme(true);
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          applyTheme(!root.classList.contains('dark'));
+        });
+      }
+
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

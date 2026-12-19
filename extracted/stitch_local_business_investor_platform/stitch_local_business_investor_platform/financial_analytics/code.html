@@ -1,0 +1,1265 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Analytics — LBI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .skeleton-pulse {
+      animation: pulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE/TABLET SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/75 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Exact Business Owner Portal Shell) -->
+    <aside id="app-sidebar" aria-label="Business Owner Portal Navigation" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 lg:static lg:z-auto shrink-0 min-h-[1024px] bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-surface-container dark:border-dark-outline/25 flex flex-col transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Sidebar Header: LBI Logo -->
+      <div class="h-20 px-5 flex items-center justify-between border-b border-light-surface-container dark:border-dark-outline/25 shrink-0">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-1">Business Portal</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Sidebar Nav Links -->
+      <nav id="sidebar-nav" aria-label="Sidebar Menu" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="../business-profile-management/BusinessProfileManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+          <span>Business Profile</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Accounting</span>
+        </div>
+        <a href="../revenue-management/RevenueManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+          <span>Revenue</span>
+        </a>
+        <a href="../expense-management/ExpenseManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+          <span>Expenses</span>
+        </a>
+        <a href="../asset-management/AssetManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+          <span>Assets</span>
+        </a>
+        <a href="../liabilities-management/LiabilitiesManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_score</span>
+          <span>Liabilities</span>
+        </a>
+        <a href="../financial-ledger/FinancialLedger.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+          <span>Financial Ledger</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Analytics &amp; AI</span>
+        </div>
+        <a href="#analytics-top" aria-current="page" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded bg-light-primary/10 dark:bg-dark-surface-container border border-light-primary/30 dark:border-dark-secondary/40 text-light-primary dark:text-dark-tertiary font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+          <span>Analytics</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#pnl" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+          <span>Profit &amp; Loss</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#cashflow" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+          <span>Cash Flow</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#ai-analyst" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Financial Analyst</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#rca" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">troubleshoot</span>
+          <span>Root Cause Analysis</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#whatif" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span>What-if Scenarios</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#forecasting" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timeline</span>
+          <span>Forecasting</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Governance</span>
+        </div>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#reports" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">summarize</span>
+          <span>Reports</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#documents" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+          <span>Document Centre</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#disclosures" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">policy</span>
+          <span>Investor Disclosures</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#operations" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">engineering</span>
+          <span>Operations</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#settings" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-low dark:bg-dark-surface border-b border-light-surface-container dark:border-dark-outline/25">
+        <div class="px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline/30 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+
+            <!-- Search -->
+            <div class="relative hidden md:block w-56 xl:w-64">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="top-search" type="search" placeholder="Search metrics, categories..." class="w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:border-light-primary dark:focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-light-secondary/30 dark:focus:ring-dark-secondary/30">
+            </div>
+
+            <!-- Business Selector -->
+            <select id="business-selector" aria-label="Select business entity" class="max-w-[170px] sm:max-w-[220px] rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">
+              <option value="coastal">Coastal Agro Processing</option>
+              <option value="vizag">Vizag Cold Chain Logistics</option>
+            </select>
+
+            <!-- Date Range Selector -->
+            <select id="top-date-selector" aria-label="Select reporting period" class="hidden sm:block rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              <option value="fy" selected>FY 2026–27</option>
+              <option value="q3">Q3 2026</option>
+              <option value="yearly">Calendar 2026</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <!-- Theme Indicator -->
+            <div role="status" aria-label="Active theme: Midnight Crisis" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" aria-hidden="true">dark_mode</span>
+              <span>Midnight Crisis</span>
+            </div>
+
+            <!-- Notifications -->
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-primary dark:bg-dark-secondary"></span>
+              </button>
+              <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-72 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-outline/40 p-3 shadow-lg z-50 flex flex-col gap-2">
+                <span class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface">Notifications</span>
+                <div class="rounded bg-light-surface dark:bg-dark-surface p-2.5 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Q3 FY 2026–27 financial statements reconciled.
+                </div>
+                <div class="rounded bg-light-surface dark:bg-dark-surface p-2.5 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Raw material spend rose 8.4% in Nov–Dec.
+                </div>
+              </div>
+            </div>
+
+            <!-- Help -->
+            <a href="../contact-lbi/ContactLbi.html" aria-label="Help" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+            </a>
+
+            <!-- User Profile Dropdown -->
+            <div class="relative">
+              <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface">
+                <span class="w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm flex items-center justify-center">SR</span>
+                <span class="hidden sm:inline font-label text-label-sm">Srinivas Rao</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-outline/40 p-2 shadow-lg z-50 flex flex-col gap-1">
+                <a href="../business-profile-management/BusinessProfileManagement.html" class="px-3 py-2 rounded text-body-sm font-body text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface">Business Profile</a>
+                <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#settings" class="px-3 py-2 rounded text-body-sm font-body text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface">Account Settings</a>
+                <a href="../login-selection/LoginSelection.html" class="px-3 py-2 rounded text-body-sm font-body text-error hover:bg-light-surface dark:hover:bg-dark-surface">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN ANALYTICS CONTENT -->
+      <main id="analytics-top" class="flex-1 p-4 sm:p-6 flex flex-col gap-6">
+
+        <!-- PAGE HEADER + CONTROLS -->
+        <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+              Financial Analytics
+            </h1>
+            <p class="font-body text-body-md text-balance text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Understand your business performance through financial data.
+            </p>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/40 font-mono text-label-sm text-light-on-surface dark:text-dark-tertiary">
+                Backend-Verified Metrics • INR (₹)
+              </span>
+              <span id="active-period-badge" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                FY 2026–27 (Apr–Dec 2026) • Monthly
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- View State Switcher -->
+            <div class="flex flex-wrap items-center gap-1.5 mr-1" role="group" aria-label="Analytics view state">
+              <button type="button" data-analytics-state="populated" class="analytics-state-btn px-2.5 py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Populated</button>
+              <button type="button" data-analytics-state="loading" class="analytics-state-btn px-2.5 py-1.5 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Loading</button>
+              <button type="button" data-analytics-state="empty" class="analytics-state-btn px-2.5 py-1.5 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Empty</button>
+              <button type="button" data-analytics-state="error" class="analytics-state-btn px-2.5 py-1.5 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">API Error</button>
+            </div>
+
+            <!-- Date-range selector -->
+            <select id="analytics-date-range" aria-label="Select analytics date range" class="rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface-container-low dark:bg-dark-surface-container-low px-3 py-2 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+              <option value="fy26">FY 2026–27 (Apr–Dec)</option>
+              <option value="q3_26">Q3 2026 (Oct–Dec)</option>
+              <option value="h1_26">H1 FY26–27 (Apr–Sep)</option>
+            </select>
+
+            <!-- Monthly / Quarterly / Yearly selector -->
+            <div class="inline-flex rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface-container-low dark:bg-dark-surface-container-low p-0.5" role="group" aria-label="Granularity selector">
+              <button type="button" data-cadence="monthly" class="cadence-btn px-3 py-1.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm">Monthly</button>
+              <button type="button" data-cadence="quarterly" class="cadence-btn px-3 py-1.5 rounded text-dark-on-surface-variant font-label text-label-sm hover:text-dark-on-surface">Quarterly</button>
+              <button type="button" data-cadence="yearly" class="cadence-btn px-3 py-1.5 rounded text-dark-on-surface-variant font-label text-label-sm hover:text-dark-on-surface">Yearly</button>
+            </div>
+
+            <!-- Compare Period Button -->
+            <button id="compare-period-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-dark-secondary/60 bg-dark-surface-container text-dark-tertiary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+              <span>Compare Period</span>
+            </button>
+
+            <!-- Export Report Button -->
+            <button id="export-report-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Export Report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CONNECTED MODULES BAR -->
+        <nav aria-label="Connected Financial Modules" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/35 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+          <span class="font-label text-label-sm text-dark-on-surface-variant">Connected Analytics &amp; Reports:</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#pnl" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-dark-surface border border-dark-outline/35 text-dark-tertiary hover:border-dark-secondary font-label text-label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">bar_chart</span>
+              <span>Profit &amp; Loss</span>
+            </a>
+            <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#cashflow" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-dark-surface border border-dark-outline/35 text-dark-tertiary hover:border-dark-secondary font-label text-label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">water_drop</span>
+              <span>Cash-flow Analytics</span>
+            </a>
+            <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#ai-analyst" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-dark-surface border border-dark-outline/35 text-dark-tertiary hover:border-dark-secondary font-label text-label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">auto_awesome</span>
+              <span>AI Financial Analyst</span>
+            </a>
+            <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#reports" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-dark-surface border border-dark-outline/35 text-dark-tertiary hover:border-dark-secondary font-label text-label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">summarize</span>
+              <span>Business Reports</span>
+            </a>
+          </div>
+        </nav>
+
+        <!-- FEEDBACK TOAST -->
+        <div id="analytics-toast" hidden role="status" aria-live="polite" class="rounded-lg bg-dark-surface-container border border-dark-secondary/60 px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-dark-tertiary" aria-hidden="true">check_circle</span>
+            <span id="analytics-toast-text" class="font-body text-body-sm text-dark-on-surface"></span>
+          </div>
+          <button id="analytics-toast-close" type="button" aria-label="Dismiss message" class="text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- LOADING SKELETON STATE -->
+        <section id="state-loading" hidden aria-label="Loading analytics data" class="flex flex-col gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+            <div class="h-28 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-4 skeleton-pulse"></div>
+            <div class="h-28 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-4 skeleton-pulse"></div>
+            <div class="h-28 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-4 skeleton-pulse"></div>
+            <div class="h-28 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-4 skeleton-pulse"></div>
+            <div class="h-28 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-4 skeleton-pulse"></div>
+            <div class="h-28 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-4 skeleton-pulse"></div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="h-72 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-5 skeleton-pulse"></div>
+            <div class="h-72 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-5 skeleton-pulse"></div>
+            <div class="h-72 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-5 skeleton-pulse"></div>
+            <div class="h-72 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-5 skeleton-pulse"></div>
+          </div>
+        </section>
+
+        <!-- EMPTY STATE -->
+        <section id="state-empty" hidden aria-label="Empty financial analytics" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-10 text-center flex flex-col items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-dark-surface-container border border-dark-outline/30 flex items-center justify-center text-dark-tertiary">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">monitoring</span>
+          </div>
+          <div class="max-w-md flex flex-col gap-1.5">
+            <h2 class="font-headline text-title-lg text-dark-on-surface">Insufficient Historical Data for Analytics</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              No verified financial transactions are available for this reporting period yet. Record entries in the Financial Ledger to unlock charts and comparisons.
+            </p>
+          </div>
+          <a href="../financial-ledger/FinancialLedger.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span>Open Financial Ledger</span>
+          </a>
+        </section>
+
+        <!-- API ERROR STATE -->
+        <section id="state-error" hidden aria-label="Analytics load error" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-error/50 p-10 text-center flex flex-col items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-error text-on-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">cloud_off</span>
+          </div>
+          <div class="max-w-md flex flex-col gap-1.5">
+            <h2 class="font-headline text-title-lg text-dark-on-surface">Unable to Load Financial Analytics</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              The analytics engine could not retrieve verified metrics from the backend. Please retry to reload charts and period comparisons.
+            </p>
+          </div>
+          <button id="retry-analytics-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span>Retry</span>
+          </button>
+        </section>
+
+        <!-- POPULATED ANALYTICS CONTENT -->
+        <div id="state-populated" class="flex flex-col gap-6">
+
+          <!-- 6 SUMMARY CARDS -->
+          <section aria-label="Financial Summary Indicators" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">Total Revenue</span>
+                <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">payments</span>
+              </div>
+              <span id="kpi-revenue" class="font-mono text-title-md text-dark-on-surface">₹48,20,000</span>
+              <div class="flex flex-col gap-1">
+                <span id="kpi-revenue-period" class="font-label text-label-sm text-dark-on-surface-variant">Apr–Dec 2026</span>
+                <span id="kpi-revenue-comp" class="inline-flex w-fit px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">+11.4% vs prior</span>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">Total Expenses</span>
+                <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">receipt_long</span>
+              </div>
+              <span id="kpi-expenses" class="font-mono text-title-md text-dark-on-surface">₹31,40,000</span>
+              <div class="flex flex-col gap-1">
+                <span id="kpi-expenses-period" class="font-label text-label-sm text-dark-on-surface-variant">Apr–Dec 2026</span>
+                <span id="kpi-expenses-comp" class="inline-flex w-fit px-2 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">+4.2% vs prior</span>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">Gross Profit</span>
+                <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">trending_up</span>
+              </div>
+              <span id="kpi-gross-profit" class="font-mono text-title-md text-dark-on-surface">₹21,90,000</span>
+              <div class="flex flex-col gap-1">
+                <span id="kpi-gross-period" class="font-label text-label-sm text-dark-on-surface-variant">Apr–Dec 2026</span>
+                <span id="kpi-gross-comp" class="inline-flex w-fit px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">+14.1% vs prior</span>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">Net Profit</span>
+                <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">account_balance_wallet</span>
+              </div>
+              <span id="kpi-net-profit" class="font-mono text-title-md text-dark-tertiary">₹16,80,000</span>
+              <div class="flex flex-col gap-1">
+                <span id="kpi-net-period" class="font-label text-label-sm text-dark-on-surface-variant">Apr–Dec 2026</span>
+                <span id="kpi-net-comp" class="inline-flex w-fit px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">+18.6% vs prior</span>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">Cash Flow</span>
+                <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">water_drop</span>
+              </div>
+              <span id="kpi-cashflow" class="font-mono text-title-md text-dark-on-surface">₹14,25,000</span>
+              <div class="flex flex-col gap-1">
+                <span id="kpi-cashflow-period" class="font-label text-label-sm text-dark-on-surface-variant">Apr–Dec 2026</span>
+                <span id="kpi-cashflow-comp" class="inline-flex w-fit px-2 py-0.5 rounded-full bg-dark-surface-container border border-dark-secondary/40 text-dark-tertiary font-label text-label-sm">+9.8% vs prior</span>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">Profit Margin</span>
+                <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">percent</span>
+              </div>
+              <span id="kpi-margin" class="font-mono text-title-md text-dark-tertiary">34.9%</span>
+              <div class="flex flex-col gap-1">
+                <span id="kpi-margin-period" class="font-label text-label-sm text-dark-on-surface-variant">Apr–Dec 2026</span>
+                <span id="kpi-margin-comp" class="inline-flex w-fit px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">+2.1 pts vs prior</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- SEGMENT DRILLDOWN BANNER (Reveals underlying category data when chart segment clicked) -->
+          <section id="category-drilldown" hidden aria-live="polite" class="rounded-lg bg-dark-surface-container border border-dark-secondary/50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-[20px] text-dark-tertiary mt-0.5" aria-hidden="true">insights</span>
+              <div>
+                <h2 id="drilldown-title" class="font-headline text-title-md text-dark-on-surface">Category Drilldown</h2>
+                <p id="drilldown-detail" class="font-body text-body-sm text-dark-on-surface-variant mt-0.5"></p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a id="drilldown-link" href="../financial-ledger/FinancialLedger.html" class="px-3 py-1.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm">View in Ledger</a>
+              <button id="drilldown-close" type="button" aria-label="Close category drilldown" class="p-1.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- MAIN ANALYTICS CHART GRID (8 CHARTS) -->
+          <section aria-label="Financial Analytics Charts" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            <!-- 1. Revenue vs Expenses – Line Chart -->
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-4 relative">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Revenue vs Expenses</h2>
+                  <p class="chart-range-label font-body text-body-sm text-dark-on-surface-variant">Apr–Dec 2026 • INR (₹ Lakhs)</p>
+                </div>
+                <div class="flex items-center gap-3 font-label text-label-sm">
+                  <span class="inline-flex items-center gap-1.5 text-dark-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-dark-tertiary"></span>Revenue</span>
+                  <span class="inline-flex items-center gap-1.5 text-dark-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-dark-primary"></span>Expenses</span>
+                </div>
+              </div>
+              <div class="relative">
+                <svg id="chart-rev-exp" viewBox="0 0 520 210" role="img" aria-label="Revenue versus Expenses line chart in INR Lakhs" class="w-full h-52 overflow-visible"></svg>
+                <div id="tooltip-rev-exp" hidden class="pointer-events-none absolute top-2 right-2 rounded bg-dark-surface border border-dark-secondary/50 px-2.5 py-1.5 font-mono text-label-sm text-dark-on-surface shadow"></div>
+              </div>
+            </article>
+
+            <!-- 2. Profit Trend – Area Chart -->
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-4 relative">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Profit Trend</h2>
+                  <p class="chart-range-label font-body text-body-sm text-dark-on-surface-variant">Net Profit Trajectory • Apr–Dec 2026 (INR ₹ Lakhs)</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-dark-tertiary">
+                  <span class="w-2.5 h-2.5 rounded-full bg-dark-secondary"></span>Net Profit (₹)
+                </span>
+              </div>
+              <div class="relative">
+                <svg id="chart-profit-trend" viewBox="0 0 520 210" role="img" aria-label="Net Profit area chart in INR Lakhs" class="w-full h-52 overflow-visible"></svg>
+                <div id="tooltip-profit-trend" hidden class="pointer-events-none absolute top-2 right-2 rounded bg-dark-surface border border-dark-secondary/50 px-2.5 py-1.5 font-mono text-label-sm text-dark-on-surface shadow"></div>
+              </div>
+            </article>
+
+            <!-- 3. Expense Composition – Donut Chart -->
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-4">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Expense Composition</h2>
+                  <p class="chart-range-label font-body text-body-sm text-dark-on-surface-variant">Total ₹31,40,000 • Click a segment to inspect</p>
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row items-center gap-6">
+                <svg viewBox="0 0 160 160" role="img" aria-label="Expense Composition donut chart" class="w-36 h-36 shrink-0">
+                  <circle cx="80" cy="80" r="56" fill="none" stroke="#0D2A50" stroke-width="22"></circle>
+                  <!-- Raw Materials 42% -->
+                  <circle cx="80" cy="80" r="56" fill="none" stroke="#65DFFF" stroke-width="22" stroke-dasharray="147.7 351.8" stroke-dashoffset="0" transform="rotate(-90 80 80)" class="cursor-pointer segment-btn" tabindex="0" data-cat="Raw Materials" data-amt="₹13,18,800 (42%)" data-note="Paddy, spices &amp; packaging procurement across Andhra Pradesh suppliers." data-href="../expense-management/ExpenseManagement.html"></circle>
+                  <!-- Salaries 28% -->
+                  <circle cx="80" cy="80" r="56" fill="none" stroke="#19C8F2" stroke-width="22" stroke-dasharray="98.5 351.8" stroke-dashoffset="-147.7" transform="rotate(-90 80 80)" class="cursor-pointer segment-btn" tabindex="0" data-cat="Employee Salaries" data-amt="₹8,79,200 (28%)" data-note="Plant operators, quality inspectors, and warehouse logistics payroll." data-href="../expense-management/ExpenseManagement.html"></circle>
+                  <!-- Utilities & Fuel 18% -->
+                  <circle cx="80" cy="80" r="56" fill="none" stroke="#0877D1" stroke-width="22" stroke-dasharray="63.3 351.8" stroke-dashoffset="-246.2" transform="rotate(-90 80 80)" class="cursor-pointer segment-btn" tabindex="0" data-cat="Utilities &amp; Fuel" data-amt="₹5,65,200 (18%)" data-note="APEPDCL industrial power tariff and cold-chain diesel generators." data-href="../expense-management/ExpenseManagement.html"></circle>
+                  <!-- Admin & Interest 12% -->
+                  <circle cx="80" cy="80" r="56" fill="none" stroke="#AFC3DC" stroke-width="22" stroke-dasharray="42.2 351.8" stroke-dashoffset="-309.5" transform="rotate(-90 80 80)" class="cursor-pointer segment-btn" tabindex="0" data-cat="Admin &amp; Financing Interest" data-amt="₹3,76,800 (12%)" data-note="Term loan interest expense &amp; administrative compliance costs." data-href="../expense-management/ExpenseManagement.html"></circle>
+                  <text x="80" y="76" text-anchor="middle" fill="#F4F8FF" font-size="14" font-family="Reddit Mono, monospace">₹31.4L</text>
+                  <text x="80" y="94" text-anchor="middle" fill="#AFC3DC" font-size="10" font-family="Commissioner, sans-serif">Expenses</text>
+                </svg>
+                <div class="flex-1 w-full flex flex-col gap-2">
+                  <button type="button" class="segment-btn flex items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container text-left" data-cat="Raw Materials" data-amt="₹13,18,800 (42%)" data-note="Paddy, spices &amp; packaging procurement across Andhra Pradesh suppliers." data-href="../expense-management/ExpenseManagement.html">
+                    <span class="inline-flex items-center gap-2 font-body text-body-sm text-dark-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-dark-tertiary"></span>Raw Materials</span>
+                    <span class="font-mono text-body-sm text-dark-tertiary">42%</span>
+                  </button>
+                  <button type="button" class="segment-btn flex items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container text-left" data-cat="Employee Salaries" data-amt="₹8,79,200 (28%)" data-note="Plant operators, quality inspectors, and warehouse logistics payroll." data-href="../expense-management/ExpenseManagement.html">
+                    <span class="inline-flex items-center gap-2 font-body text-body-sm text-dark-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-dark-secondary"></span>Employee Salaries</span>
+                    <span class="font-mono text-body-sm text-dark-on-surface">28%</span>
+                  </button>
+                  <button type="button" class="segment-btn flex items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container text-left" data-cat="Utilities &amp; Fuel" data-amt="₹5,65,200 (18%)" data-note="APEPDCL industrial power tariff and cold-chain diesel generators." data-href="../expense-management/ExpenseManagement.html">
+                    <span class="inline-flex items-center gap-2 font-body text-body-sm text-dark-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-dark-primary"></span>Utilities &amp; Fuel</span>
+                    <span class="font-mono text-body-sm text-dark-on-surface">18%</span>
+                  </button>
+                  <button type="button" class="segment-btn flex items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container text-left" data-cat="Admin &amp; Financing Interest" data-amt="₹3,76,800 (12%)" data-note="Term loan interest expense &amp; administrative compliance costs." data-href="../expense-management/ExpenseManagement.html">
+                    <span class="inline-flex items-center gap-2 font-body text-body-sm text-dark-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-dark-on-surface-variant"></span>Admin &amp; Interest</span>
+                    <span class="font-mono text-body-sm text-dark-on-surface">12%</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. Asset Distribution – Donut Chart -->
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-4">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Asset Distribution</h2>
+                <p class="chart-range-label font-body text-body-sm text-dark-on-surface-variant">Book Value ₹82,50,000 • Click a segment to inspect</p>
+              </div>
+              <div class="flex flex-col sm:flex-row items-center gap-6">
+                <svg viewBox="0 0 160 160" role="img" aria-label="Asset Distribution donut chart" class="w-36 h-36 shrink-0">
+                  <circle cx="80" cy="80" r="56" fill="none" stroke="#0D2A50" stroke-width="22"></circle>
+                  <!-- Land & Buildings 48% -->
+                  <circle cx="80" cy="80" r="56" fill="none" stroke="#0877D1" stroke-width="22" stroke-dasharray="168.9 351.8" stroke-dashoffset="0" transform="rotate(-90 80 80)" class="cursor-pointer segment-btn" tabindex="0" data-cat="Land &amp; Processing Buildings" data-amt="₹39,60,000 (48%)" data-note="Kakinada agro-processing facility land and cold storage bay." data-href="../asset-management/AssetManagement.html"></circle>
+                  <!-- Machinery 32% -->
+                  <circle cx="80" cy="80" r="56" fill="none" stroke="#19C8F2" stroke-width="22" stroke-dasharray="112.6 351.8" stroke-dashoffset="-168.9" transform="rotate(-90 80 80)" class="cursor-pointer segment-btn" tabindex="0" data-cat="Machinery &amp; Sortex Equipment" data-amt="₹26,40,000 (32%)" data-note="Automated Sortex cleaner, milling line, and chiller compressors." data-href="../asset-management/AssetManagement.html"></circle>
+                  <!-- Vehicles & Inventory 20% -->
+                  <circle cx="80" cy="80" r="56" fill="none" stroke="#65DFFF" stroke-width="22" stroke-dasharray="70.3 351.8" stroke-dashoffset="-281.5" transform="rotate(-90 80 80)" class="cursor-pointer segment-btn" tabindex="0" data-cat="Vehicles &amp; Inventory" data-amt="₹16,50,000 (20%)" data-note="Insulated delivery trucks and graded paddy stock." data-href="../asset-management/AssetManagement.html"></circle>
+                  <text x="80" y="76" text-anchor="middle" fill="#F4F8FF" font-size="14" font-family="Reddit Mono, monospace">₹82.5L</text>
+                  <text x="80" y="94" text-anchor="middle" fill="#AFC3DC" font-size="10" font-family="Commissioner, sans-serif">Book Value</text>
+                </svg>
+                <div class="flex-1 w-full flex flex-col gap-2">
+                  <button type="button" class="segment-btn flex items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container text-left" data-cat="Land &amp; Processing Buildings" data-amt="₹39,60,000 (48%)" data-note="Kakinada agro-processing facility land and cold storage bay." data-href="../asset-management/AssetManagement.html">
+                    <span class="inline-flex items-center gap-2 font-body text-body-sm text-dark-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-dark-primary"></span>Land &amp; Buildings</span>
+                    <span class="font-mono text-body-sm text-dark-on-surface">48%</span>
+                  </button>
+                  <button type="button" class="segment-btn flex items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container text-left" data-cat="Machinery &amp; Sortex Equipment" data-amt="₹26,40,000 (32%)" data-note="Automated Sortex cleaner, milling line, and chiller compressors." data-href="../asset-management/AssetManagement.html">
+                    <span class="inline-flex items-center gap-2 font-body text-body-sm text-dark-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-dark-secondary"></span>Machinery &amp; Equipment</span>
+                    <span class="font-mono text-body-sm text-dark-on-surface">32%</span>
+                  </button>
+                  <button type="button" class="segment-btn flex items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-dark-surface hover:bg-dark-surface-container text-left" data-cat="Vehicles &amp; Inventory" data-amt="₹16,50,000 (20%)" data-note="Insulated delivery trucks and graded paddy stock." data-href="../asset-management/AssetManagement.html">
+                    <span class="inline-flex items-center gap-2 font-body text-body-sm text-dark-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-dark-tertiary"></span>Vehicles &amp; Inventory</span>
+                    <span class="font-mono text-body-sm text-dark-tertiary">20%</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5. Liability Distribution – Bar Chart -->
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-4">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Liability Distribution</h2>
+                <p class="chart-range-label font-body text-body-sm text-dark-on-surface-variant">Outstanding ₹34,60,000 • Click a bar to inspect</p>
+              </div>
+              <div class="flex flex-col gap-3">
+                <button type="button" class="segment-btn text-left flex flex-col gap-1 group" data-cat="Business Loans (SBI &amp; SIDBI)" data-amt="₹19,00,000 (55%)" data-note="Term Loan &amp; Working Capital facility; 36.5% principal repaid." data-href="../liabilities-management/LiabilitiesManagement.html">
+                  <div class="flex justify-between font-body text-body-sm">
+                    <span class="text-dark-on-surface group-hover:text-dark-tertiary">Business Loans</span>
+                    <span class="font-mono text-dark-tertiary">₹19,00,000</span>
+                  </div>
+                  <div class="h-3 rounded bg-dark-surface-container overflow-hidden"><div class="h-full bg-dark-primary rounded" style="width: 55%"></div></div>
+                </button>
+                <button type="button" class="segment-btn text-left flex flex-col gap-1 group" data-cat="Equipment Financing (HDFC)" data-amt="₹9,10,000 (26%)" data-note="Secured against automated Sortex milling line; 10.2% p.a." data-href="../liabilities-management/LiabilitiesManagement.html">
+                  <div class="flex justify-between font-body text-body-sm">
+                    <span class="text-dark-on-surface group-hover:text-dark-tertiary">Equipment Financing</span>
+                    <span class="font-mono text-dark-on-surface">₹9,10,000</span>
+                  </div>
+                  <div class="h-3 rounded bg-dark-surface-container overflow-hidden"><div class="h-full bg-dark-secondary rounded" style="width: 26%"></div></div>
+                </button>
+                <button type="button" class="segment-btn text-left flex flex-col gap-1 group" data-cat="Supplier Payments" data-amt="₹4,15,000 (12%)" data-note="Packaging &amp; raw paddy supplier payables (1 overdue invoice ₹28,000)." data-href="../liabilities-management/LiabilitiesManagement.html">
+                  <div class="flex justify-between font-body text-body-sm">
+                    <span class="text-dark-on-surface group-hover:text-dark-tertiary">Supplier Payments</span>
+                    <span class="font-mono text-dark-on-surface">₹4,15,000</span>
+                  </div>
+                  <div class="h-3 rounded bg-dark-surface-container overflow-hidden"><div class="h-full bg-dark-tertiary rounded" style="width: 12%"></div></div>
+                </button>
+                <button type="button" class="segment-btn text-left flex flex-col gap-1 group" data-cat="Outstanding Bills &amp; Other" data-amt="₹2,35,000 (7%)" data-note="APEPDCL power dues and municipal trade tax." data-href="../liabilities-management/LiabilitiesManagement.html">
+                  <div class="flex justify-between font-body text-body-sm">
+                    <span class="text-dark-on-surface group-hover:text-dark-tertiary">Bills &amp; Other Obligations</span>
+                    <span class="font-mono text-dark-on-surface">₹2,35,000</span>
+                  </div>
+                  <div class="h-3 rounded bg-dark-surface-container overflow-hidden"><div class="h-full bg-dark-on-surface-variant rounded" style="width: 7%"></div></div>
+                </button>
+              </div>
+            </article>
+
+            <!-- 6. Monthly Performance – Grouped Bar Chart -->
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-4 relative">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Monthly Performance</h2>
+                  <p class="chart-range-label font-body text-body-sm text-dark-on-surface-variant">Revenue, Expenses &amp; Net Profit • INR (₹ Lakhs)</p>
+                </div>
+                <div class="flex items-center gap-2.5 font-label text-label-sm">
+                  <span class="inline-flex items-center gap-1 text-dark-on-surface"><span class="w-2.5 h-2.5 rounded bg-dark-tertiary"></span>Rev</span>
+                  <span class="inline-flex items-center gap-1 text-dark-on-surface-variant"><span class="w-2.5 h-2.5 rounded bg-dark-primary"></span>Exp</span>
+                  <span class="inline-flex items-center gap-1 text-dark-on-surface"><span class="w-2.5 h-2.5 rounded bg-dark-secondary"></span>Net</span>
+                </div>
+              </div>
+              <div class="relative">
+                <svg id="chart-monthly-perf" viewBox="0 0 520 210" role="img" aria-label="Monthly Performance grouped bar chart" class="w-full h-52 overflow-visible"></svg>
+                <div id="tooltip-monthly-perf" hidden class="pointer-events-none absolute top-2 right-2 rounded bg-dark-surface border border-dark-secondary/50 px-2.5 py-1.5 font-mono text-label-sm text-dark-on-surface shadow"></div>
+              </div>
+            </article>
+
+            <!-- 7. Budget vs Actual – Comparison Chart -->
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-4">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Budget vs Actual</h2>
+                  <p class="chart-range-label font-body text-body-sm text-dark-on-surface-variant">Apr–Dec 2026 • INR (₹)</p>
+                </div>
+                <div class="flex items-center gap-3 font-label text-label-sm">
+                  <span class="inline-flex items-center gap-1.5 text-dark-on-surface-variant"><span class="w-2.5 h-2.5 rounded bg-dark-outline/60"></span>Budget</span>
+                  <span class="inline-flex items-center gap-1.5 text-dark-tertiary"><span class="w-2.5 h-2.5 rounded bg-dark-secondary"></span>Actual</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-3.5">
+                <div>
+                  <div class="flex justify-between font-body text-body-sm mb-1">
+                    <span class="text-dark-on-surface">Operating Revenue</span>
+                    <span class="font-mono text-dark-tertiary">₹48.2L / ₹45.0L Budget</span>
+                  </div>
+                  <div class="h-2.5 rounded bg-dark-surface-container overflow-hidden mb-1"><div class="h-full bg-dark-outline/60 rounded" style="width: 85%"></div></div>
+                  <div class="h-2.5 rounded bg-dark-surface-container overflow-hidden"><div class="h-full bg-dark-tertiary rounded" style="width: 91%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-body text-body-sm mb-1">
+                    <span class="text-dark-on-surface">Raw Materials</span>
+                    <span class="font-mono text-dark-on-surface">₹13.2L / ₹12.5L Budget</span>
+                  </div>
+                  <div class="h-2.5 rounded bg-dark-surface-container overflow-hidden mb-1"><div class="h-full bg-dark-outline/60 rounded" style="width: 68%"></div></div>
+                  <div class="h-2.5 rounded bg-dark-surface-container overflow-hidden"><div class="h-full bg-dark-primary rounded" style="width: 72%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-body text-body-sm mb-1">
+                    <span class="text-dark-on-surface">Payroll &amp; Operations</span>
+                    <span class="font-mono text-dark-on-surface">₹14.4L / ₹15.0L Budget</span>
+                  </div>
+                  <div class="h-2.5 rounded bg-dark-surface-container overflow-hidden mb-1"><div class="h-full bg-dark-outline/60 rounded" style="width: 78%"></div></div>
+                  <div class="h-2.5 rounded bg-dark-surface-container overflow-hidden"><div class="h-full bg-dark-secondary rounded" style="width: 74%"></div></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 8. Year-on-Year Comparison – Grouped Chart (or Insufficient Historical Data) -->
+            <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-4 relative">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Year-on-Year Comparison</h2>
+                  <p id="yoy-subtitle" class="font-body text-body-sm text-dark-on-surface-variant">FY 2025–26 vs FY 2026–27 (Q1–Q3) • INR (₹ Lakhs)</p>
+                </div>
+                <div id="yoy-legend" class="flex items-center gap-3 font-label text-label-sm">
+                  <span class="inline-flex items-center gap-1.5 text-dark-on-surface-variant"><span class="w-2.5 h-2.5 rounded bg-dark-primary"></span>FY 25–26</span>
+                  <span class="inline-flex items-center gap-1.5 text-dark-tertiary"><span class="w-2.5 h-2.5 rounded bg-dark-tertiary"></span>FY 26–27</span>
+                </div>
+              </div>
+              <div id="yoy-chart-wrap" class="relative">
+                <svg id="chart-yoy" viewBox="0 0 520 190" role="img" aria-label="Year on Year Comparison grouped bar chart" class="w-full h-48 overflow-visible"></svg>
+                <div id="tooltip-yoy" hidden class="pointer-events-none absolute top-2 right-2 rounded bg-dark-surface border border-dark-secondary/50 px-2.5 py-1.5 font-mono text-label-sm text-dark-on-surface shadow"></div>
+              </div>
+              <div id="yoy-insufficient" hidden class="rounded bg-dark-surface border border-dark-outline/25 p-6 text-center flex flex-col items-center justify-center gap-2 h-48">
+                <span class="material-symbols-outlined text-[24px] text-dark-tertiary" aria-hidden="true">history_toggle_off</span>
+                <p class="font-body text-body-sm text-dark-on-surface">Insufficient historical data.</p>
+                <p class="font-body text-label-sm text-dark-on-surface-variant">Full-year prior-period records are not yet available for Yearly comparison.</p>
+              </div>
+            </article>
+
+          </section>
+
+          <!-- FINANCIAL PERFORMANCE BREAKDOWN TABLE + INSIGHTS PANEL -->
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+            <!-- Financial Performance Breakdown Table -->
+            <section aria-label="Financial Performance Breakdown" class="xl:col-span-2 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Financial Performance Breakdown</h2>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant">Period-by-period verified accounting summary in INR (₹)</p>
+                </div>
+              </div>
+              <div class="overflow-x-auto rounded border border-dark-outline/25">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-dark-surface-container border-b border-dark-outline/30">
+                      <th class="px-3 py-3 font-label text-label-sm uppercase text-dark-on-surface-variant whitespace-nowrap">Period</th>
+                      <th class="px-3 py-3 font-label text-label-sm uppercase text-dark-on-surface-variant text-right whitespace-nowrap">Revenue</th>
+                      <th class="px-3 py-3 font-label text-label-sm uppercase text-dark-on-surface-variant text-right whitespace-nowrap">Expenses</th>
+                      <th class="px-3 py-3 font-label text-label-sm uppercase text-dark-on-surface-variant text-right whitespace-nowrap">Gross Profit</th>
+                      <th class="px-3 py-3 font-label text-label-sm uppercase text-dark-on-surface-variant text-right whitespace-nowrap">Net Profit</th>
+                      <th class="px-3 py-3 font-label text-label-sm uppercase text-dark-on-surface-variant text-right whitespace-nowrap">Cash Flow</th>
+                      <th class="px-3 py-3 font-label text-label-sm uppercase text-dark-on-surface-variant text-right whitespace-nowrap">Profit Margin</th>
+                    </tr>
+                  </thead>
+                  <tbody id="breakdown-tbody" class="divide-y divide-dark-outline/20">
+                    <!-- Populated by script -->
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Backend-Supported Insights Panel -->
+            <aside aria-label="Financial Insights" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/25 dark:border-dark-outline/30 p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Financial Insights</h2>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant">Click an insight to inspect its source module</p>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-dark-tertiary" aria-hidden="true">auto_awesome</span>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                <a href="../revenue-management/RevenueManagement.html" class="rounded-lg bg-dark-surface border border-dark-outline/30 hover:border-dark-secondary p-3.5 flex flex-col gap-1 transition-colors">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">Revenue +11.4%</span>
+                    <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">arrow_forward</span>
+                  </div>
+                  <p class="font-body text-body-sm text-dark-on-surface mt-1">Product Sales grew from ₹14.8L (Q2) to ₹17.4L (Q3), led by bulk paddy contracts.</p>
+                </a>
+
+                <a href="../expense-management/ExpenseManagement.html" class="rounded-lg bg-dark-surface border border-dark-outline/30 hover:border-dark-secondary p-3.5 flex flex-col gap-1 transition-colors">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex px-2 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">Raw Materials +8.4%</span>
+                    <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">arrow_forward</span>
+                  </div>
+                  <p class="font-body text-body-sm text-dark-on-surface mt-1">Raw Material procurement rose ₹1.02L in Nov–Dec; review vendor pricing in Expenses.</p>
+                </a>
+
+                <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#cashflow" class="rounded-lg bg-dark-surface border border-dark-outline/30 hover:border-dark-secondary p-3.5 flex flex-col gap-1 transition-colors">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex px-2 py-0.5 rounded-full bg-dark-surface-container border border-dark-secondary/40 text-dark-tertiary font-label text-label-sm">Cash Flow +9.8%</span>
+                    <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">arrow_forward</span>
+                  </div>
+                  <p class="font-body text-body-sm text-dark-on-surface mt-1">Operating cash flow reached ₹14.25L after separating ₹4.2L Sortex asset capitalization.</p>
+                </a>
+
+                <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#ai-analyst" class="rounded-lg bg-dark-surface-container border border-dark-secondary/40 hover:border-dark-secondary p-3.5 flex items-center justify-between gap-2 transition-colors">
+                  <div>
+                    <span class="font-headline text-label-lg text-dark-tertiary block">Ask AI Financial Analyst</span>
+                    <span class="font-body text-body-sm text-dark-on-surface-variant">Run margin sensitivity or root-cause queries</span>
+                  </div>
+                  <span class="material-symbols-outlined text-[18px] text-dark-tertiary" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </aside>
+
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Sidebar mobile drawer
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('sidebar-open-btn');
+      const closeBtn = document.getElementById('sidebar-close-btn');
+      if (openBtn) openBtn.addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.hidden = false; });
+      if (closeBtn) closeBtn.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+      if (backdrop) backdrop.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+
+      // Top dropdowns
+      const notifBtn = document.getElementById('notif-btn');
+      const notifDropdown = document.getElementById('notif-dropdown');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      if (notifBtn) notifBtn.addEventListener('click', () => { notifDropdown.hidden = !notifDropdown.hidden; profileDropdown.hidden = true; });
+      if (profileBtn) profileBtn.addEventListener('click', () => { profileDropdown.hidden = !profileDropdown.hidden; notifDropdown.hidden = true; });
+
+      // Toast
+      const toastEl = document.getElementById('analytics-toast');
+      const toastText = document.getElementById('analytics-toast-text');
+      document.getElementById('analytics-toast-close').addEventListener('click', () => { toastEl.hidden = true; });
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toastEl.hidden = false;
+      }
+
+      // State Switcher
+      const stateContainers = {
+        populated: document.getElementById('state-populated'),
+        loading: document.getElementById('state-loading'),
+        empty: document.getElementById('state-empty'),
+        error: document.getElementById('state-error')
+      };
+      const stateBtns = document.querySelectorAll('.analytics-state-btn');
+      function setAnalyticsState(target) {
+        Object.keys(stateContainers).forEach(k => { stateContainers[k].hidden = k !== target; });
+        stateBtns.forEach(btn => {
+          const active = btn.getAttribute('data-analytics-state') === target;
+          btn.className = active
+            ? 'analytics-state-btn px-2.5 py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm'
+            : 'analytics-state-btn px-2.5 py-1.5 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+        });
+      }
+      stateBtns.forEach(btn => btn.addEventListener('click', () => setAnalyticsState(btn.getAttribute('data-analytics-state'))));
+      document.getElementById('retry-analytics-btn').addEventListener('click', () => setAnalyticsState('populated'));
+
+      // Dataset keyed by Date Range & Cadence (backend-verified values)
+      const datasets = {
+        fy26: {
+          label: 'FY 2026–27 (Apr–Dec 2026)',
+          rev: '₹48,20,000', exp: '₹31,40,000', gross: '₹21,90,000', net: '₹16,80,000', cf: '₹14,25,000', margin: '34.9%',
+          comp: { rev: '+11.4% vs prior', exp: '+4.2% vs prior', gross: '+14.1% vs prior', net: '+18.6% vs prior', cf: '+9.8% vs prior', margin: '+2.1 pts vs prior' },
+          monthly: [
+            { p: 'Jul 2026', r: 5.1, e: 3.4, n: 1.7, g: 2.3, cf: 1.5, m: '33.3%' },
+            { p: 'Aug 2026', r: 5.4, e: 3.5, n: 1.9, g: 2.5, cf: 1.6, m: '35.2%' },
+            { p: 'Sep 2026', r: 5.8, e: 3.6, n: 2.2, g: 2.8, cf: 1.9, m: '37.9%' },
+            { p: 'Oct 2026', r: 6.1, e: 3.8, n: 2.3, g: 3.0, cf: 2.0, m: '37.7%' },
+            { p: 'Nov 2026', r: 6.4, e: 4.1, n: 2.3, g: 3.1, cf: 2.1, m: '35.9%' },
+            { p: 'Dec 2026', r: 6.9, e: 4.2, n: 2.7, g: 3.5, cf: 2.4, m: '39.1%' }
+          ],
+          quarterly: [
+            { p: 'Q1 (Apr–Jun)', r: 12.5, e: 8.8, n: 3.7, g: 5.1, cf: 3.1, m: '29.6%' },
+            { p: 'Q2 (Jul–Sep)', r: 16.3, e: 10.5, n: 5.8, g: 7.6, cf: 5.0, m: '35.6%' },
+            { p: 'Q3 (Oct–Dec)', r: 19.4, e: 12.1, n: 7.3, g: 9.2, cf: 6.15, m: '37.6%' }
+          ],
+          yearly: [
+            { p: 'FY 2026–27 (YTD)', r: 48.2, e: 31.4, n: 16.8, g: 21.9, cf: 14.25, m: '34.9%' }
+          ]
+        },
+        q3_26: {
+          label: 'Q3 2026 (Oct–Dec)',
+          rev: '₹19,40,000', exp: '₹12,10,000', gross: '₹9,20,000', net: '₹7,30,000', cf: '₹6,15,000', margin: '37.6%',
+          comp: { rev: '+19.0% vs Q2', exp: '+15.2% vs Q2', gross: '+21.1% vs Q2', net: '+25.9% vs Q2', cf: '+23.0% vs Q2', margin: '+2.0 pts vs Q2' },
+          monthly: [
+            { p: 'Oct 2026', r: 6.1, e: 3.8, n: 2.3, g: 3.0, cf: 2.0, m: '37.7%' },
+            { p: 'Nov 2026', r: 6.4, e: 4.1, n: 2.3, g: 3.1, cf: 2.1, m: '35.9%' },
+            { p: 'Dec 2026', r: 6.9, e: 4.2, n: 2.7, g: 3.5, cf: 2.4, m: '39.1%' }
+          ],
+          quarterly: [
+            { p: 'Q3 (Oct–Dec)', r: 19.4, e: 12.1, n: 7.3, g: 9.2, cf: 6.15, m: '37.6%' }
+          ],
+          yearly: [
+            { p: 'Q3 FY26–27', r: 19.4, e: 12.1, n: 7.3, g: 9.2, cf: 6.15, m: '37.6%' }
+          ]
+        },
+        h1_26: {
+          label: 'H1 FY26–27 (Apr–Sep)',
+          rev: '₹28,80,000', exp: '₹19,30,000', gross: '₹12,70,000', net: '₹9,50,000', cf: '₹8,10,000', margin: '33.0%',
+          comp: null, // Demonstrates Insufficient historical data when backend has no prior H1
+          monthly: [
+            { p: 'Apr 2026', r: 4.0, e: 2.9, n: 1.1, g: 1.6, cf: 0.9, m: '27.5%' },
+            { p: 'May 2026', r: 4.2, e: 2.9, n: 1.3, g: 1.7, cf: 1.1, m: '31.0%' },
+            { p: 'Jun 2026', r: 4.3, e: 3.0, n: 1.3, g: 1.8, cf: 1.1, m: '30.2%' },
+            { p: 'Jul 2026', r: 5.1, e: 3.4, n: 1.7, g: 2.3, cf: 1.5, m: '33.3%' },
+            { p: 'Aug 2026', r: 5.4, e: 3.5, n: 1.9, g: 2.5, cf: 1.6, m: '35.2%' },
+            { p: 'Sep 2026', r: 5.8, e: 3.6, n: 2.2, g: 2.8, cf: 1.9, m: '37.9%' }
+          ],
+          quarterly: [
+            { p: 'Q1 (Apr–Jun)', r: 12.5, e: 8.8, n: 3.7, g: 5.1, cf: 3.1, m: '29.6%' },
+            { p: 'Q2 (Jul–Sep)', r: 16.3, e: 10.5, n: 5.8, g: 7.6, cf: 5.0, m: '35.6%' }
+          ],
+          yearly: [
+            { p: 'H1 FY26–27', r: 28.8, e: 19.3, n: 9.5, g: 12.7, cf: 8.1, m: '33.0%' }
+          ]
+        }
+      };
+
+      let currentRange = 'fy26';
+      let currentCadence = 'monthly';
+      let compareEnabled = true;
+
+      const dateRangeSel = document.getElementById('analytics-date-range');
+      const cadenceBtns = document.querySelectorAll('.cadence-btn');
+      const compareBtn = document.getElementById('compare-period-btn');
+
+      // Segment drilldown
+      const drilldownEl = document.getElementById('category-drilldown');
+      const drilldownTitle = document.getElementById('drilldown-title');
+      const drilldownDetail = document.getElementById('drilldown-detail');
+      const drilldownLink = document.getElementById('drilldown-link');
+      document.getElementById('drilldown-close').addEventListener('click', () => { drilldownEl.hidden = true; });
+
+      document.querySelectorAll('.segment-btn').forEach(el => {
+        function activateSegment() {
+          drilldownTitle.textContent = el.getAttribute('data-cat') + ' — ' + el.getAttribute('data-amt');
+          drilldownDetail.textContent = el.getAttribute('data-note');
+          drilldownLink.setAttribute('href', el.getAttribute('data-href'));
+          drilldownEl.hidden = false;
+        }
+        el.addEventListener('click', activateSegment);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activateSegment(); }
+        });
+      });
+
+      function renderChartsAndKPIs() {
+        const ds = datasets[currentRange];
+        const series = ds[currentCadence];
+
+        document.getElementById('active-period-badge').textContent = ds.label + ' • ' + currentCadence.charAt(0).toUpperCase() + currentCadence.slice(1);
+        document.querySelectorAll('.chart-range-label').forEach(el => {
+          if (el.textContent.includes('•')) {
+            const parts = el.textContent.split('•');
+            if (parts.length >= 2) el.textContent = ds.label + ' • ' + parts.slice(1).join('•').trim();
+          }
+        });
+
+        // KPIs
+        document.getElementById('kpi-revenue').textContent = ds.rev;
+        document.getElementById('kpi-expenses').textContent = ds.exp;
+        document.getElementById('kpi-gross-profit').textContent = ds.gross;
+        document.getElementById('kpi-net-profit').textContent = ds.net;
+        document.getElementById('kpi-cashflow').textContent = ds.cf;
+        document.getElementById('kpi-margin').textContent = ds.margin;
+
+        ['kpi-revenue-period', 'kpi-expenses-period', 'kpi-gross-period', 'kpi-net-period', 'kpi-cashflow-period', 'kpi-margin-period'].forEach(id => {
+          document.getElementById(id).textContent = ds.label;
+        });
+
+        const compMap = {
+          'kpi-revenue-comp': ds.comp ? ds.comp.rev : null,
+          'kpi-expenses-comp': ds.comp ? ds.comp.exp : null,
+          'kpi-gross-comp': ds.comp ? ds.comp.gross : null,
+          'kpi-net-comp': ds.comp ? ds.comp.net : null,
+          'kpi-cashflow-comp': ds.comp ? ds.comp.cf : null,
+          'kpi-margin-comp': ds.comp ? ds.comp.margin : null
+        };
+        Object.keys(compMap).forEach(id => {
+          const el = document.getElementById(id);
+          if (!compareEnabled) {
+            el.hidden = true;
+            return;
+          }
+          el.hidden = false;
+          if (!compMap[id] || currentCadence === 'yearly') {
+            el.textContent = 'Insufficient historical data.';
+            el.className = 'inline-flex w-fit px-2 py-0.5 rounded bg-dark-surface-container border border-dark-outline/30 text-dark-on-surface-variant font-label text-label-sm';
+          } else {
+            el.textContent = compMap[id];
+            el.className = id === 'kpi-expenses-comp'
+              ? 'inline-flex w-fit px-2 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm'
+              : 'inline-flex w-fit px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm';
+          }
+        });
+
+        // 1. Revenue vs Expenses Line Chart
+        const svgRev = document.getElementById('chart-rev-exp');
+        const tipRev = document.getElementById('tooltip-rev-exp');
+        const maxVal = Math.max(...series.map(d => Math.max(d.r, d.e))) * 1.15;
+        const padL = 46, padR = 20, padT = 16, padB = 30, w = 520 - padL - padR, h = 210 - padT - padB;
+        let revSvg = '';
+        for (let i = 0; i <= 3; i++) {
+          const y = padT + (h / 3) * i;
+          const v = (maxVal * (1 - i / 3)).toFixed(1);
+          revSvg += `<line x1="${padL}" y1="${y}" x2="${520 - padR}" y2="${y}" stroke="#1D4772" stroke-dasharray="3 3"/>`;
+          revSvg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#AFC3DC" font-size="10" font-family="Reddit Mono, monospace">₹${v}L</text>`;
+        }
+        const revPts = [], expPts = [];
+        series.forEach((d, idx) => {
+          const x = series.length === 1 ? padL + w / 2 : padL + (w / (series.length - 1)) * idx;
+          const yr = padT + h - (d.r / maxVal) * h;
+          const ye = padT + h - (d.e / maxVal) * h;
+          revPts.push(`${x},${yr}`);
+          expPts.push(`${x},${ye}`);
+          revSvg += `<text x="${x}" y="${210 - 8}" text-anchor="middle" fill="#AFC3DC" font-size="10" font-family="Commissioner, sans-serif">${d.p.split(' ')[0]}</text>`;
+        });
+        if (series.length > 1) {
+          revSvg += `<polyline fill="none" stroke="#65DFFF" stroke-width="2.5" points="${revPts.join(' ')}"/>`;
+          revSvg += `<polyline fill="none" stroke="#0877D1" stroke-width="2.5" points="${expPts.join(' ')}"/>`;
+        }
+        series.forEach((d, idx) => {
+          const x = series.length === 1 ? padL + w / 2 : padL + (w / (series.length - 1)) * idx;
+          const yr = padT + h - (d.r / maxVal) * h;
+          const ye = padT + h - (d.e / maxVal) * h;
+          revSvg += `<circle cx="${x}" cy="${yr}" r="4.5" fill="#65DFFF" stroke="#061B3A" stroke-width="1.5" class="cursor-pointer rev-pt" data-info="${d.p}: Rev ₹${d.r}L | Exp ₹${d.e}L"/>`;
+          revSvg += `<circle cx="${x}" cy="${ye}" r="4.5" fill="#0877D1" stroke="#061B3A" stroke-width="1.5" class="cursor-pointer rev-pt" data-info="${d.p}: Rev ₹${d.r}L | Exp ₹${d.e}L"/>`;
+        });
+        svgRev.innerHTML = revSvg;
+        svgRev.querySelectorAll('.rev-pt').forEach(pt => {
+          pt.addEventListener('mouseenter', () => { tipRev.textContent = pt.getAttribute('data-info'); tipRev.hidden = false; });
+          pt.addEventListener('mouseleave', () => { tipRev.hidden = true; });
+        });
+
+        // 2. Profit Trend Area Chart
+        const svgProf = document.getElementById('chart-profit-trend');
+        const tipProf = document.getElementById('tooltip-profit-trend');
+        const maxP = Math.max(...series.map(d => d.n)) * 1.2;
+        let profSvg = '';
+        for (let i = 0; i <= 3; i++) {
+          const y = padT + (h / 3) * i;
+          const v = (maxP * (1 - i / 3)).toFixed(1);
+          profSvg += `<line x1="${padL}" y1="${y}" x2="${520 - padR}" y2="${y}" stroke="#1D4772" stroke-dasharray="3 3"/>`;
+          profSvg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#AFC3DC" font-size="10" font-family="Reddit Mono, monospace">₹${v}L</text>`;
+        }
+        const pPts = [];
+        series.forEach((d, idx) => {
+          const x = series.length === 1 ? padL + w / 2 : padL + (w / (series.length - 1)) * idx;
+          const yp = padT + h - (d.n / maxP) * h;
+          pPts.push({ x, y: yp, d });
+          profSvg += `<text x="${x}" y="${210 - 8}" text-anchor="middle" fill="#AFC3DC" font-size="10" font-family="Commissioner, sans-serif">${d.p.split(' ')[0]}</text>`;
+        });
+        if (series.length > 1) {
+          const areaPts = `${pPts[0].x},${padT + h} ` + pPts.map(p => `${p.x},${p.y}`).join(' ') + ` ${pPts[pPts.length - 1].x},${padT + h}`;
+          profSvg += `<polygon fill="#19C8F2" fill-opacity="0.18" points="${areaPts}"/>`;
+          profSvg += `<polyline fill="none" stroke="#19C8F2" stroke-width="2.5" points="${pPts.map(p => `${p.x},${p.y}`).join(' ')}"/>`;
+        }
+        pPts.forEach(p => {
+          profSvg += `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#19C8F2" stroke="#061B3A" stroke-width="1.5" class="cursor-pointer prof-pt" data-info="${p.d.p}: Net Profit ₹${p.d.n}L (${p.d.m})"/>`;
+        });
+        svgProf.innerHTML = profSvg;
+        svgProf.querySelectorAll('.prof-pt').forEach(pt => {
+          pt.addEventListener('mouseenter', () => { tipProf.textContent = pt.getAttribute('data-info'); tipProf.hidden = false; });
+          pt.addEventListener('mouseleave', () => { tipProf.hidden = true; });
+        });
+
+        // 6. Monthly Performance Grouped Bar Chart
+        const svgBar = document.getElementById('chart-monthly-perf');
+        const tipBar = document.getElementById('tooltip-monthly-perf');
+        let barSvg = '';
+        for (let i = 0; i <= 3; i++) {
+          const y = padT + (h / 3) * i;
+          const v = (maxVal * (1 - i / 3)).toFixed(1);
+          barSvg += `<line x1="${padL}" y1="${y}" x2="${520 - padR}" y2="${y}" stroke="#1D4772" stroke-dasharray="3 3"/>`;
+          barSvg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#AFC3DC" font-size="10" font-family="Reddit Mono, monospace">₹${v}L</text>`;
+        }
+        const groupW = w / series.length;
+        const bw = Math.min(14, groupW / 4.2);
+        series.forEach((d, idx) => {
+          const cx = padL + groupW * idx + groupW / 2;
+          const hr = (d.r / maxVal) * h;
+          const he = (d.e / maxVal) * h;
+          const hn = (d.n / maxVal) * h;
+          barSvg += `<rect x="${cx - bw * 1.6}" y="${padT + h - hr}" width="${bw}" height="${hr}" rx="2" fill="#65DFFF" class="cursor-pointer bar-pt" data-info="${d.p}: Rev ₹${d.r}L | Exp ₹${d.e}L | Net ₹${d.n}L"/>`;
+          barSvg += `<rect x="${cx - bw * 0.5}" y="${padT + h - he}" width="${bw}" height="${he}" rx="2" fill="#0877D1" class="cursor-pointer bar-pt" data-info="${d.p}: Rev ₹${d.r}L | Exp ₹${d.e}L | Net ₹${d.n}L"/>`;
+          barSvg += `<rect x="${cx + bw * 0.6}" y="${padT + h - hn}" width="${bw}" height="${hn}" rx="2" fill="#19C8F2" class="cursor-pointer bar-pt" data-info="${d.p}: Rev ₹${d.r}L | Exp ₹${d.e}L | Net ₹${d.n}L"/>`;
+          barSvg += `<text x="${cx}" y="${210 - 8}" text-anchor="middle" fill="#AFC3DC" font-size="10" font-family="Commissioner, sans-serif">${d.p.split(' ')[0]}</text>`;
+        });
+        svgBar.innerHTML = barSvg;
+        svgBar.querySelectorAll('.bar-pt').forEach(pt => {
+          pt.addEventListener('mouseenter', () => { tipBar.textContent = pt.getAttribute('data-info'); tipBar.hidden = false; });
+          pt.addEventListener('mouseleave', () => { tipBar.hidden = true; });
+        });
+
+        // 8. Year-on-Year Comparison
+        const yoyWrap = document.getElementById('yoy-chart-wrap');
+        const yoyInsuff = document.getElementById('yoy-insufficient');
+        const yoyLegend = document.getElementById('yoy-legend');
+        if (currentCadence === 'yearly' || !ds.comp) {
+          yoyWrap.hidden = true;
+          yoyLegend.hidden = true;
+          yoyInsuff.hidden = false;
+        } else {
+          yoyWrap.hidden = false;
+          yoyLegend.hidden = false;
+          yoyInsuff.hidden = true;
+          const svgYoy = document.getElementById('chart-yoy');
+          const tipYoy = document.getElementById('tooltip-yoy');
+          const yoyData = [
+            { q: 'Q1', prev: 11.2, curr: 12.5 },
+            { q: 'Q2', prev: 14.6, curr: 16.3 },
+            { q: 'Q3', prev: 16.3, curr: 19.4 }
+          ];
+          const maxY = 22, hY = 190 - padT - padB;
+          let ySvg = '';
+          for (let i = 0; i <= 2; i++) {
+            const y = padT + (hY / 2) * i;
+            const v = (maxY * (1 - i / 2)).toFixed(0);
+            ySvg += `<line x1="${padL}" y1="${y}" x2="${520 - padR}" y2="${y}" stroke="#1D4772" stroke-dasharray="3 3"/>`;
+            ySvg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#AFC3DC" font-size="10" font-family="Reddit Mono, monospace">₹${v}L</text>`;
+          }
+          const gw = w / yoyData.length;
+          yoyData.forEach((d, idx) => {
+            const cx = padL + gw * idx + gw / 2;
+            const h1 = (d.prev / maxY) * hY;
+            const h2 = (d.curr / maxY) * hY;
+            ySvg += `<rect x="${cx - 22}" y="${padT + hY - h1}" width="18" height="${h1}" rx="2" fill="#0877D1" class="cursor-pointer yoy-pt" data-info="${d.q}: FY25-26 ₹${d.prev}L vs FY26-27 ₹${d.curr}L"/>`;
+            ySvg += `<rect x="${cx + 2}" y="${padT + hY - h2}" width="18" height="${h2}" rx="2" fill="#65DFFF" class="cursor-pointer yoy-pt" data-info="${d.q}: FY25-26 ₹${d.prev}L vs FY26-27 ₹${d.curr}L"/>`;
+            ySvg += `<text x="${cx}" y="${190 - 8}" text-anchor="middle" fill="#AFC3DC" font-size="10" font-family="Commissioner, sans-serif">${d.q}</text>`;
+          });
+          svgYoy.innerHTML = ySvg;
+          svgYoy.querySelectorAll('.yoy-pt').forEach(pt => {
+            pt.addEventListener('mouseenter', () => { tipYoy.textContent = pt.getAttribute('data-info'); tipYoy.hidden = false; });
+            pt.addEventListener('mouseleave', () => { tipYoy.hidden = true; });
+          });
+        }
+
+        // Breakdown Table
+        const tbody = document.getElementById('breakdown-tbody');
+        tbody.innerHTML = series.map(d => `
+          <tr class="hover:bg-dark-surface-container/40">
+            <td class="px-3 py-2.5 font-body text-body-sm text-dark-on-surface whitespace-nowrap">${d.p}</td>
+            <td class="px-3 py-2.5 font-mono text-body-sm text-dark-tertiary text-right whitespace-nowrap">₹${(d.r * 100000).toLocaleString('en-IN')}</td>
+            <td class="px-3 py-2.5 font-mono text-body-sm text-dark-on-surface text-right whitespace-nowrap">₹${(d.e * 100000).toLocaleString('en-IN')}</td>
+            <td class="px-3 py-2.5 font-mono text-body-sm text-dark-on-surface text-right whitespace-nowrap">₹${(d.g * 100000).toLocaleString('en-IN')}</td>
+            <td class="px-3 py-2.5 font-mono text-body-sm text-dark-tertiary text-right whitespace-nowrap">₹${(d.n * 100000).toLocaleString('en-IN')}</td>
+            <td class="px-3 py-2.5 font-mono text-body-sm text-dark-on-surface text-right whitespace-nowrap">₹${(d.cf * 100000).toLocaleString('en-IN')}</td>
+            <td class="px-3 py-2.5 font-mono text-body-sm text-dark-on-surface text-right whitespace-nowrap">${d.m}</td>
+          </tr>
+        `).join('');
+      }
+
+      dateRangeSel.addEventListener('change', () => {
+        currentRange = dateRangeSel.value;
+        renderChartsAndKPIs();
+      });
+
+      cadenceBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCadence = btn.getAttribute('data-cadence');
+          cadenceBtns.forEach(b => {
+            const active = b.getAttribute('data-cadence') === currentCadence;
+            b.className = active
+              ? 'cadence-btn px-3 py-1.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm'
+              : 'cadence-btn px-3 py-1.5 rounded text-dark-on-surface-variant font-label text-label-sm hover:text-dark-on-surface';
+          });
+          renderChartsAndKPIs();
+        });
+      });
+
+      compareBtn.addEventListener('click', () => {
+        compareEnabled = !compareEnabled;
+        compareBtn.setAttribute('aria-pressed', String(compareEnabled));
+        compareBtn.className = compareEnabled
+          ? 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-dark-secondary/60 bg-dark-surface-container text-dark-tertiary font-label text-label-lg'
+          : 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-dark-outline/40 bg-dark-surface-container-low text-dark-on-surface-variant font-label text-label-lg';
+        renderChartsAndKPIs();
+      });
+
+      document.getElementById('export-report-btn').addEventListener('click', () => {
+        const ds = datasets[currentRange];
+        showToast('Exported Financial Analytics report for ' + ds.label + ' (' + currentCadence + (compareEnabled ? ', with period comparison' : '') + ').');
+      });
+
+      renderChartsAndKPIs();
+    })();
+  </script>
+
+
+</body></html>

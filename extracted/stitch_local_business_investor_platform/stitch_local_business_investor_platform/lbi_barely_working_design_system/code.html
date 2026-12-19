@@ -1,0 +1,662 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LBI — Barely Working Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- CHARCOAL SIDEBAR (#343A40) -->
+    <aside id="portal-sidebar" class="hidden lg:flex lg:w-64 lg:flex-col lg:shrink-0 min-h-[1024px] bg-light-primary dark:bg-dark-surface-container-low border-r border-light-on-surface-variant/30 dark:border-dark-outline/20 text-light-on-primary dark:text-dark-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Brand Header -->
+      <div class="h-16 px-5 flex items-center gap-3 border-b border-light-on-primary/10 dark:border-dark-outline/20">
+        <div class="w-8 h-8 rounded bg-light-secondary dark:bg-dark-primary flex items-center justify-center text-light-on-secondary dark:text-dark-on-primary shrink-0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+            <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary dark:text-dark-on-surface leading-none">LBI Portal</span>
+          <span id="sidebar-portal-subtitle" data-design-text-token="label-sm" class="font-label text-label-sm text-light-surface-container/80 dark:text-dark-on-surface-variant leading-none mt-1">Business Owner</span>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav aria-label="Portal Sidebar Navigation" class="flex-1 px-3 py-5 flex flex-col gap-1.5">
+        <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm uppercase text-light-surface-container/70 dark:text-dark-on-surface-variant">Workspace</span>
+
+        <a href="#stats-section" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-secondary/30 dark:bg-dark-primary/25 border-l-2 border-light-secondary dark:border-dark-secondary text-light-on-primary dark:text-dark-on-surface font-label text-label-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+          <span id="nav-item-1" data-design-text-token="label-lg">Overview</span>
+        </a>
+
+        <a href="#charts-section" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 dark:text-dark-on-surface-variant hover:bg-light-on-primary/10 dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+          <span id="nav-item-2" data-design-text-token="label-lg">Financial Analytics</span>
+        </a>
+
+        <a href="#table-section" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 dark:text-dark-on-surface-variant hover:bg-light-on-primary/10 dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18"></path><path d="M3 14h18"></path><path d="M10 3v18"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>
+          <span id="nav-item-3" data-design-text-token="label-lg">Ledgers &amp; Tables</span>
+        </a>
+
+        <a href="#controls-section" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 dark:text-dark-on-surface-variant hover:bg-light-on-primary/10 dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+          <span id="nav-item-4" data-design-text-token="label-lg">Forms &amp; Controls</span>
+        </a>
+
+        <a href="#states-section" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 dark:text-dark-on-surface-variant hover:bg-light-on-primary/10 dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+          <span id="nav-item-5" data-design-text-token="label-lg">System States</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="p-4 border-t border-light-on-primary/10 dark:border-dark-outline/20 flex flex-col gap-2">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-surface-container/80 dark:text-dark-on-surface-variant">Barely Working v1.0</span>
+        <a href="../lbi-landing/LbiLandingPage.html#home" data-design-text-token="body-sm" class="font-body text-body-sm text-light-tertiary dark:text-dark-tertiary hover:underline">Return to Public Site</a>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE COLUMN -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- CLEAN LIGHT TOP NAVIGATION -->
+      <header class="sticky top-0 z-30 h-16 bg-light-surface-container-low dark:bg-dark-surface border-b border-light-outline/30 dark:border-dark-outline/20 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <!-- Left: Mobile Menu + LBI Branding + Breadcrumbs -->
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="mobile-sidebar-btn" type="button" aria-label="Toggle sidebar menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+
+          <a href="../lbi-landing/LbiLandingPage.html#home" class="lg:hidden flex items-center gap-2 shrink-0">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">LBI</span>
+          </a>
+
+          <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-2 text-body-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">LBI</span>
+            <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">/</span>
+            <span id="breadcrumb-portal" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Business Owner Portal</span>
+            <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">/</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Barely Working Design System</span>
+          </nav>
+        </div>
+
+        <!-- Right: Theme Switcher, Notifications, Profile -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button id="theme-switcher" type="button" aria-label="Switch visual theme" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+            <span id="theme-label" data-design-text-token="label-sm" class="hidden sm:inline whitespace-nowrap">Barely Working</span>
+          </button>
+
+          <a href="#notifications-panel" aria-label="View notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary"></span>
+          </a>
+
+          <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-light-outline/30 dark:border-dark-outline/20">
+            <div class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center font-label text-label-sm">RS</div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-none">R. Sharma</span>
+              <span id="profile-role-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-0.5">Verified Owner</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-drawer" hidden class="lg:hidden bg-light-primary dark:bg-dark-surface-container-low text-light-on-primary dark:text-dark-on-surface px-4 py-3 border-b border-light-outline/30">
+        <nav aria-label="Mobile Portal Navigation" class="flex flex-wrap gap-3">
+          <a href="#stats-section" class="font-label text-label-sm py-1">Overview</a>
+          <a href="#charts-section" class="font-label text-label-sm py-1">Analytics</a>
+          <a href="#table-section" class="font-label text-label-sm py-1">Ledgers</a>
+          <a href="#controls-section" class="font-label text-label-sm py-1">Controls</a>
+          <a href="#states-section" class="font-label text-label-sm py-1">States</a>
+        </nav>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-8 max-w-7xl w-full mx-auto">
+
+        <!-- SYSTEM HEADER & FOUR PORTAL SWITCHER -->
+        <section class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/25 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-secondary">Barely Working Design System</span>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Unified Component Library for All Four LBI Portals</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Light-grey architectural canvas (#E7E9ED / #F5F6F8), white data surfaces (#FFFFFF), charcoal navigation (#343A40), and muted blue accents (#5B7FA8).</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 bg-light-surface dark:bg-dark-surface p-1 rounded border border-light-outline/30 dark:border-dark-outline/25 shrink-0">
+            <button type="button" data-portal="owner" class="portal-btn px-3 py-1.5 rounded bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary font-label text-label-sm">Business Owner</button>
+            <button type="button" data-portal="investor" class="portal-btn px-3 py-1.5 rounded text-light-on-surface dark:text-dark-on-surface-variant font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container">Investor</button>
+            <button type="button" data-portal="customer" class="portal-btn px-3 py-1.5 rounded text-light-on-surface dark:text-dark-on-surface-variant font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container">Customer</button>
+            <button type="button" data-portal="admin" class="portal-btn px-3 py-1.5 rounded text-light-on-surface dark:text-dark-on-surface-variant font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container">Administrator</button>
+          </div>
+        </section>
+
+        <!-- 1. STATISTICS CARDS -->
+        <section id="stats-section" class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Statistics Cards</h2>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Illustrative Metrics</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <article class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/25 p-5 shadow-sm flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Quarterly Revenue</span>
+                <span class="px-2 py-0.5 rounded bg-success text-on-success font-label text-label-sm tabular-nums">+14.2%</span>
+              </div>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹42.80L</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">vs. ₹37.48L prior quarter</span>
+            </article>
+
+            <article class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/25 p-5 shadow-sm flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Operating Expenses</span>
+                <span class="px-2 py-0.5 rounded bg-error text-on-error font-label text-label-sm tabular-nums">+3.8%</span>
+              </div>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹28.15L</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Logistics &amp; inventory costs</span>
+            </article>
+
+            <article class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/25 p-5 shadow-sm flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Net Cash Reserve</span>
+                <span class="px-2 py-0.5 rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-tertiary font-label text-label-sm">Neutral</span>
+              </div>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹14.65L</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">6.4 months operating runway</span>
+            </article>
+
+            <article class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/25 p-5 shadow-sm flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Verified Disclosures</span>
+                <span class="px-2 py-0.5 rounded bg-light-secondary/20 dark:bg-dark-secondary/20 text-light-on-surface dark:text-dark-tertiary font-label text-label-sm">Active</span>
+              </div>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">12 / 12</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Q4 compliance filings current</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- 2. SEARCH BARS, DROPDOWNS & DATE FILTERS -->
+        <section class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/25 p-4 sm:p-5 shadow-sm flex flex-col gap-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Search, Dropdown &amp; Date Filters</span>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-5 relative">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input type="search" aria-label="Search businesses or ledger entries" placeholder="Search by business name, district, or GSTIN..." class="w-full pl-9 pr-3 py-2 rounded border border-light-outline/40 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-light-secondary dark:focus:ring-dark-secondary">
+            </div>
+            <div class="md:col-span-3">
+              <select aria-label="Filter by sector" class="w-full px-3 py-2 rounded border border-light-outline/40 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-light-secondary dark:focus:ring-dark-secondary">
+                <option>All Sectors</option>
+                <option>Agri-Logistics</option>
+                <option>Food Processing</option>
+                <option>Precision Manufacturing</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <input type="date" aria-label="Filter start date" value="2026-10-01" class="w-full px-3 py-2 rounded border border-light-outline/40 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-mono text-body-sm focus:outline-none focus:ring-2 focus:ring-light-secondary dark:focus:ring-dark-secondary">
+            </div>
+            <div class="md:col-span-2">
+              <button type="button" class="w-full px-4 py-2 rounded bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90 transition-opacity">Apply Filters</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. CHARTS & NOTIFICATIONS -->
+        <section id="charts-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Chart Card (Muted Blue, Soft Blue, Charcoal, Grey) -->
+          <div class="lg:col-span-7 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/25 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Cash Flow &amp; Margin Trend</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Muted blue (#5B7FA8) &amp; charcoal (#343A40) institutional palette</p>
+              </div>
+              <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-light-secondary dark:bg-dark-secondary"></span>
+                  Inflow
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+                  Outflow
+                </span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-6 gap-3 items-end h-44 pt-4 border-b border-light-outline/30 dark:border-dark-outline/20 pb-2">
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full flex items-end justify-center gap-1 h-32">
+                  <div class="w-3.5 sm:w-4 rounded-t bg-light-secondary dark:bg-dark-secondary h-[58%]"></div>
+                  <div class="w-3.5 sm:w-4 rounded-t bg-light-primary dark:bg-dark-primary h-[42%]"></div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Jul</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full flex items-end justify-center gap-1 h-32">
+                  <div class="w-3.5 sm:w-4 rounded-t bg-light-secondary dark:bg-dark-secondary h-[64%]"></div>
+                  <div class="w-3.5 sm:w-4 rounded-t bg-light-primary dark:bg-dark-primary h-[46%]"></div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Aug</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full flex items-end justify-center gap-1 h-32">
+                  <div class="w-3.5 sm:w-4 rounded-t bg-light-secondary dark:bg-dark-secondary h-[72%]"></div>
+                  <div class="w-3.5 sm:w-4 rounded-t bg-light-primary dark:bg-dark-primary h-[49%]"></div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sep</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full flex items-end justify-center gap-1 h-32">
+                  <div class="w-3.5 sm:w-4 rounded-t bg-light-secondary dark:bg-dark-secondary h-[69%]"></div>
+                  <div class="w-3.5 sm:w-4 rounded-t bg-light-primary dark:bg-dark-primary h-[52%]"></div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Oct</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full flex items-end justify-center gap-1 h-32">
+                  <div class="w-3.5 sm:w-4 rounded-t bg-light-secondary dark:bg-dark-secondary h-[84%]"></div>
+                  <div class="w-3.5 sm:w-4 rounded-t bg-light-primary dark:bg-dark-primary h-[55%]"></div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nov</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full flex items-end justify-center gap-1 h-32">
+                  <div class="w-3.5 sm:w-4 rounded-t bg-light-secondary dark:bg-dark-secondary h-[92%]"></div>
+                  <div class="w-3.5 sm:w-4 rounded-t bg-light-primary dark:bg-dark-primary h-[57%]"></div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dec</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notifications Panel -->
+          <div id="notifications-panel" class="lg:col-span-5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/25 p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Notifications</h2>
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface dark:text-dark-tertiary">3 Unread</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div class="p-3.5 rounded bg-light-surface dark:bg-dark-surface border border-light-outline/25 dark:border-dark-outline/20 flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary shrink-0"></span>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Investor Disclosure Request</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Verified investor requested Q4 P&amp;L summary access.</span>
+                </div>
+              </div>
+              <div class="p-3.5 rounded bg-light-surface dark:bg-dark-surface border border-light-outline/25 dark:border-dark-outline/20 flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-success shrink-0"></span>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">GST Filing Verified</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Admin compliance review completed for Q3-Q4.</span>
+                </div>
+              </div>
+              <div class="p-3.5 rounded bg-light-surface dark:bg-dark-surface border border-light-outline/25 dark:border-dark-outline/20 flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-warning shrink-0"></span>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Session Policy Reminder</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Confirm MFA recovery mobile number in settings.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. FINANCIAL TABLE & PAGINATION -->
+        <section id="table-section" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/25 shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-light-outline/25 dark:border-dark-outline/20 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance">Financial Table &amp; Status Badges</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tabular numerals, crisp row hairlines, and semantic verification badges</p>
+            </div>
+            <button type="button" id="open-modal-btn" class="px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90">Open Disclosure Modal</button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface dark:bg-dark-surface-container border-b border-light-outline/25 dark:border-dark-outline/20">
+                  <th scope="col" class="py-3 px-5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Enterprise</th>
+                  <th scope="col" class="py-3 px-5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">District</th>
+                  <th scope="col" class="py-3 px-5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Revenue</th>
+                  <th scope="col" class="py-3 px-5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Net Change</th>
+                  <th scope="col" class="py-3 px-5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline/20 dark:divide-dark-outline/20">
+                <tr>
+                  <td class="py-3.5 px-5 font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Godavari Cold Chain Pvt Ltd</td>
+                  <td class="py-3.5 px-5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Visakhapatnam</td>
+                  <td class="py-3.5 px-5 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹2,40,00,000</td>
+                  <td class="py-3.5 px-5 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">+12.4%</td>
+                  <td class="py-3.5 px-5"><span class="inline-block px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm whitespace-nowrap">Verified</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-5 font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Amaravati Agro Processing</td>
+                  <td class="py-3.5 px-5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Guntur</td>
+                  <td class="py-3.5 px-5 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹4,15,00,000</td>
+                  <td class="py-3.5 px-5 font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0.0%</td>
+                  <td class="py-3.5 px-5"><span class="inline-block px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm whitespace-nowrap">Pending Review</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-5 font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Krishna Coastal Freight</td>
+                  <td class="py-3.5 px-5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Vijayawada</td>
+                  <td class="py-3.5 px-5 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹1,62,50,000</td>
+                  <td class="py-3.5 px-5 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">-2.1%</td>
+                  <td class="py-3.5 px-5"><span class="inline-block px-2.5 py-0.5 rounded-full bg-error text-on-error font-label text-label-sm whitespace-nowrap">Action Required</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="px-5 py-3.5 bg-light-surface dark:bg-dark-surface border-t border-light-outline/25 dark:border-dark-outline/20 flex flex-wrap items-center justify-between gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Showing 1–3 of 24 records</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" class="px-3 py-1 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Prev</button>
+              <button type="button" class="px-3 py-1 rounded bg-light-secondary dark:bg-dark-primary font-label text-label-sm text-light-on-secondary dark:text-dark-on-primary">1</button>
+              <button type="button" class="px-3 py-1 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">2</button>
+              <button type="button" class="px-3 py-1 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">3</button>
+              <button type="button" class="px-3 py-1 rounded border border-light-outline/30 dark:border-dark-outline/30 bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. BUTTONS & INPUT FIELDS -->
+        <section id="controls-section" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Buttons -->
+          <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/25 p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Buttons &amp; Actions</h2>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" class="px-4 py-2 rounded bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">Primary Blue</button>
+              <button type="button" class="px-4 py-2 rounded bg-light-primary dark:bg-dark-secondary text-light-on-primary dark:text-dark-on-secondary font-label text-label-lg hover:opacity-90">Charcoal Action</button>
+              <button type="button" class="px-4 py-2 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container">Secondary</button>
+              <button type="button" disabled class="px-4 py-2 rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg opacity-60 cursor-not-allowed">Disabled</button>
+            </div>
+          </div>
+
+          <!-- Input Fields -->
+          <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/25 p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Input Fields</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="sample-gstin" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">GSTIN Number</label>
+                <input id="sample-gstin" type="text" value="37AABCU9603R1ZM" class="px-3 py-2 rounded border border-light-outline/40 dark:border-dark-outline/30 bg-light-surface dark:bg-dark-surface font-mono text-body-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-secondary">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="sample-error-input" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Validation Error State</label>
+                <input id="sample-error-input" type="text" value="INVALID-REF" class="px-3 py-2 rounded border border-error bg-light-surface dark:bg-dark-surface font-mono text-body-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-error">
+                <span class="font-body text-body-sm text-error dark:text-dark-on-surface">Enter a valid 15-character reference.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. LOADING SKELETONS, EMPTY STATES & ERROR STATES -->
+        <section id="states-section" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Loading Skeleton -->
+          <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/25 p-5 shadow-sm flex flex-col gap-4">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Loading Skeleton</span>
+            <div class="flex flex-col gap-3">
+              <div class="h-4 w-2/3 rounded bg-light-surface-container dark:bg-dark-surface-container"></div>
+              <div class="h-8 w-1/2 rounded bg-light-surface-container dark:bg-dark-surface-container"></div>
+              <div class="h-3 w-full rounded bg-light-surface-container dark:bg-dark-surface-container"></div>
+              <div class="h-3 w-5/6 rounded bg-light-surface-container dark:bg-dark-surface-container"></div>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/25 p-5 shadow-sm flex flex-col items-center text-center justify-center gap-2.5">
+            <div class="w-10 h-10 rounded bg-light-surface dark:bg-dark-surface flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">No Watchlist Items Yet</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Save verified businesses to monitor quarterly disclosures here.</p>
+          </div>
+
+          <!-- Error State -->
+          <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-error/40 p-5 shadow-sm flex flex-col items-center text-center justify-center gap-2.5">
+            <div class="w-10 h-10 rounded bg-error flex items-center justify-center text-on-error">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">error_outline</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Unable to Load Report</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Connection timed out. Retry fetching the financial packet.</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- MODAL COMPONENT -->
+    <div id="disclosure-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-light-on-surface/50 dark:bg-dark-surface/70">
+      <div class="max-w-md w-full rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/40 dark:border-dark-outline/40 p-6 shadow-md flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h3 id="modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Approve Financial Disclosure</h3>
+          <button type="button" id="close-modal-btn" aria-label="Close modal" class="text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Grant time-limited read access to your Q4 P&amp;L and cash flow summary for the verified investor request.
+        </p>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="cancel-modal-btn" class="px-4 py-2 rounded border border-light-outline/40 dark:border-dark-outline/40 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Cancel</button>
+          <button type="button" id="confirm-modal-btn" class="px-4 py-2 rounded bg-light-secondary dark:bg-dark-primary font-label text-label-sm text-light-on-secondary dark:text-dark-on-primary">Grant Access</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-switcher');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          root.classList.add('dark');
+          if (themeIcon) themeIcon.textContent = 'dark_mode';
+          if (themeLabel) themeLabel.textContent = 'Midnight Crisis';
+        } else {
+          root.classList.remove('dark');
+          if (themeIcon) themeIcon.textContent = 'light_mode';
+          if (themeLabel) themeLabel.textContent = 'Barely Working';
+        }
+      }
+
+      // Barely Working is active by default for this design system view
+      applyTheme(false);
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          applyTheme(!root.classList.contains('dark'));
+        });
+      }
+
+      // Mobile sidebar toggle
+      const mobileBtn = document.getElementById('mobile-sidebar-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileDrawer.hasAttribute('hidden');
+          if (isHidden) {
+            mobileDrawer.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileDrawer.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Portal Switcher
+      const portalMap = {
+        owner: { subtitle: 'Business Owner', breadcrumb: 'Business Owner Portal', role: 'Verified Owner', nav1: 'Overview', nav2: 'Financial Analytics', nav3: 'Ledgers & Tables' },
+        investor: { subtitle: 'Investor', breadcrumb: 'Investor Portal', role: 'Verified Investor', nav1: 'Discovery', nav2: 'Research Terminal', nav3: 'Watchlists' },
+        customer: { subtitle: 'Customer', breadcrumb: 'Customer Portal', role: 'Local Member', nav1: 'Explore', nav2: 'Categories', nav3: 'Saved Places' },
+        admin: { subtitle: 'Administrator', breadcrumb: 'Admin Portal', role: 'System Admin', nav1: 'Monitor', nav2: 'Verifications', nav3: 'Audit Logs' }
+      };
+
+      const portalBtns = document.querySelectorAll('.portal-btn');
+      portalBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-portal') || 'owner';
+          const data = portalMap[key];
+          portalBtns.forEach(function (b) {
+            b.classList.remove('bg-light-secondary', 'dark:bg-dark-primary', 'text-light-on-secondary', 'dark:text-dark-on-primary');
+            b.classList.add('text-light-on-surface', 'dark:text-dark-on-surface-variant');
+          });
+          btn.classList.add('bg-light-secondary', 'dark:bg-dark-primary', 'text-light-on-secondary', 'dark:text-dark-on-primary');
+          btn.classList.remove('text-light-on-surface', 'dark:text-dark-on-surface-variant');
+
+          document.getElementById('sidebar-portal-subtitle').textContent = data.subtitle;
+          document.getElementById('breadcrumb-portal').textContent = data.breadcrumb;
+          document.getElementById('profile-role-label').textContent = data.role;
+          document.getElementById('nav-item-1').textContent = data.nav1;
+          document.getElementById('nav-item-2').textContent = data.nav2;
+          document.getElementById('nav-item-3').textContent = data.nav3;
+        });
+      });
+
+      // Modal Controls
+      const modal = document.getElementById('disclosure-modal');
+      const openBtn = document.getElementById('open-modal-btn');
+      const closeBtn = document.getElementById('close-modal-btn');
+      const cancelBtn = document.getElementById('cancel-modal-btn');
+      const confirmBtn = document.getElementById('confirm-modal-btn');
+
+      function closeModal() {
+        if (modal) modal.setAttribute('hidden', '');
+      }
+      if (openBtn && modal) {
+        openBtn.addEventListener('click', function () { modal.removeAttribute('hidden'); });
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+      if (confirmBtn) confirmBtn.addEventListener('click', closeModal);
+    })();
+  </script>
+
+
+</body></html>

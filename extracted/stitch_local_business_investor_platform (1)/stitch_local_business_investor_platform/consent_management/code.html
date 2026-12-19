@@ -1,0 +1,617 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consent Management — LBI – Local Business Investor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    section[id] { scroll-margin-top: 5.5rem; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/80 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT NAVIGATION SIDEBAR -->
+    <aside id="settings-sidebar" aria-label="Account Settings Navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-surface-container-low border-r border-dark-outline/25 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-200" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <!-- BRAND LOGO -->
+        <div class="flex items-center justify-between">
+          <a href="../lbi-landing/LbiLandingPage.html" class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded-lg p-1">
+            <div class="w-9 h-9 rounded-lg bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+              <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant leading-none mt-1">Account &amp; Privacy</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden p-1.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- SETTINGS NAV ITEMS -->
+        <nav class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant px-3 pb-1">Account Settings</span>
+
+          <a href="../customer-account-settings/CustomerAccountSettings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Profile &amp; Identity</span>
+          </a>
+
+          <a href="../lbi-mfa-setup/MfaSetup.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_lock</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Multi-Factor Auth</span>
+          </a>
+
+          <a href="../lbi-active-sessions/ActiveSessions.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">devices</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Active Sessions</span>
+          </a>
+
+          <a href="../lbi-security-alerts/SecurityAlerts.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications_active</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Security Alerts</span>
+          </a>
+
+          <a href="../lbi-user-agreements/UserAgreements.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contract</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">User Agreements</span>
+          </a>
+
+          <a href="#consent-management" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-dark-primary text-dark-on-primary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Consent Management</span>
+          </a>
+
+          <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant px-3 pt-3 pb-1">Legal Documents</span>
+
+          <a href="../lbi-privacy-policy/PrivacyPolicy.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Privacy Policy</span>
+          </a>
+
+          <a href="../lbi-terms-and-conditions/TermsAndConditions.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">gavel</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Terms &amp; Conditions</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- SIDEBAR FOOTER -->
+      <div class="p-5 border-t border-dark-outline/20 flex flex-col gap-2">
+        <a href="../lbi-login/LbiLogin.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Login</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP BAR -->
+      <header class="sticky top-0 z-30 h-16 bg-dark-surface/95 backdrop-blur border-b border-dark-outline/20 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden p-2 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface truncate">Consent Management</span>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a href="#consent-history" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface font-label font-medium text-label-sm hover:border-dark-secondary hover:text-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">history</span>
+            <span data-design-text-token="label-sm">View Consent History</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- MAIN BODY -->
+      <main id="consent-management" class="flex-1 px-4 sm:px-6 lg:px-8 py-8 max-w-6xl w-full mx-auto flex flex-col gap-7">
+
+        <!-- PAGE HEADING & TOP ACTIONS -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">
+              Consent Management
+            </h1>
+            <p data-design-text-token="body-md" class="mt-2 text-body-md text-dark-on-surface-variant">
+              Manage your privacy preferences and communication choices.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            <a href="../lbi-privacy-policy/PrivacyPolicy.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container text-dark-on-surface font-label text-label-lg hover:border-dark-secondary hover:text-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-lg">Review Privacy Policy</span>
+            </a>
+
+            <a href="#consent-history" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container text-dark-on-surface font-label text-label-lg hover:border-dark-secondary hover:text-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+              <span data-design-text-token="label-lg">View Consent History</span>
+            </a>
+
+            <button id="save-preferences-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+              <span data-design-text-token="label-lg">Save Preferences</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BACKEND CONFIRMATION / DISTINCTION NOTICE -->
+        <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-4 sm:p-5 flex items-start gap-3" role="note" aria-label="Consent Controls Information">
+          <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant leading-relaxed">
+            <strong class="text-dark-on-surface font-medium">Required vs. Optional Processing:</strong> Essential platform operations do not depend on optional marketing, analytics, or third-party sharing consent. Optional consents are never preselected and are recorded only after backend confirmation.
+          </p>
+        </div>
+
+        <!-- SAVE STATUS BANNER (HIDDEN UNTIL SAVE CLICKED) -->
+        <div id="save-status-banner" hidden role="status" class="rounded-xl bg-dark-surface-container border border-dark-outline/40 p-4 flex items-start justify-between gap-3">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">sync</span>
+            <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant">
+              <strong class="text-dark-on-surface font-medium">Pending Backend Confirmation:</strong> Your updated consent selections have been prepared for submission. Consent status and history entries update only after the backend confirms persistence.
+            </p>
+          </div>
+          <button id="dismiss-save-banner" type="button" aria-label="Dismiss status notice" class="text-dark-on-surface-variant hover:text-dark-on-surface rounded p-1 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- SECTION 1: REQUIRED PROCESSING -->
+        <section aria-labelledby="required-heading" class="flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="required-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">
+              Required Platform Processing
+            </h2>
+            <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary">Always Active</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <!-- 1. Essential Platform Operations -->
+            <article class="rounded-xl bg-dark-surface-container border border-dark-outline/25 p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">security</span>
+                    </div>
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Essential Platform Operations</h3>
+                  </div>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline/30 text-dark-secondary shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Required</span>
+                  </span>
+                </div>
+
+                <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant leading-relaxed">
+                  Strictly necessary for authentication, session security, fraud prevention, and core portal navigation. Cannot be disabled.
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-dark-outline/15 flex items-center justify-between gap-3">
+                <a href="../lbi-privacy-policy/PrivacyPolicy.html#section-8" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                  Learn More
+                </a>
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Active</span>
+                  <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">lock</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Privacy and Data Processing Consent -->
+            <article class="rounded-xl bg-dark-surface-container border border-dark-outline/25 p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">policy</span>
+                    </div>
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Privacy and Data Processing Consent</h3>
+                  </div>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline/30 text-dark-secondary shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Required</span>
+                  </span>
+                </div>
+
+                <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant leading-relaxed">
+                  Covers core account, verification, and requested portal data processing governed by the LBI Privacy Policy and User Agreements.
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-dark-outline/15 flex items-center justify-between gap-3">
+                <a href="../lbi-privacy-policy/PrivacyPolicy.html#section-6" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                  Learn More
+                </a>
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Active</span>
+                  <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">lock</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- SECTION 2: OPTIONAL PREFERENCES -->
+        <section aria-labelledby="optional-heading" class="flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="optional-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">
+              Optional Communication &amp; Privacy Choices
+            </h2>
+            <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface-variant">Not Preselected</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <!-- 3. Email Notifications -->
+            <article class="rounded-xl bg-dark-surface-container border border-dark-outline/25 p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+                    </div>
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Email Notifications</h3>
+                  </div>
+                  <span data-status-label="email" class="inline-flex items-center px-2.5 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline/20 text-dark-on-surface-variant shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Not Enabled</span>
+                  </span>
+                </div>
+
+                <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant leading-relaxed">
+                  Optional email updates for non-security account digests, watchlist summaries, and platform feature announcements.
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-dark-outline/15 flex items-center justify-between gap-3">
+                <a href="../lbi-privacy-policy/PrivacyPolicy.html#section-11" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                  Learn More
+                </a>
+                <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" data-consent-toggle="email" class="w-4 h-4 rounded border-dark-outline/40 bg-dark-surface-container-low text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface">Allow</span>
+                </label>
+              </div>
+            </article>
+
+            <!-- 4. SMS Notifications -->
+            <article class="rounded-xl bg-dark-surface-container border border-dark-outline/25 p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sms</span>
+                    </div>
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">SMS Notifications</h3>
+                  </div>
+                  <span data-status-label="sms" class="inline-flex items-center px-2.5 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline/20 text-dark-on-surface-variant shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Not Enabled</span>
+                  </span>
+                </div>
+
+                <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant leading-relaxed">
+                  Optional SMS alerts for non-essential activity reminders. Security OTPs remain governed by account security settings.
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-dark-outline/15 flex items-center justify-between gap-3">
+                <a href="../lbi-privacy-policy/PrivacyPolicy.html#section-11" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                  Learn More
+                </a>
+                <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" data-consent-toggle="sms" class="w-4 h-4 rounded border-dark-outline/40 bg-dark-surface-container-low text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface">Allow</span>
+                </label>
+              </div>
+            </article>
+
+            <!-- 5. Marketing Communications -->
+            <article class="rounded-xl bg-dark-surface-container border border-dark-outline/25 p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+                    </div>
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Marketing Communications</h3>
+                  </div>
+                  <span data-status-label="marketing" class="inline-flex items-center px-2.5 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline/20 text-dark-on-surface-variant shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Not Enabled</span>
+                  </span>
+                </div>
+
+                <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant leading-relaxed">
+                  Optional promotional updates, regional business spotlights, and LBI ecosystem events. Never required for platform use.
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-dark-outline/15 flex items-center justify-between gap-3">
+                <a href="../lbi-privacy-policy/PrivacyPolicy.html#section-11" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                  Learn More
+                </a>
+                <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" data-consent-toggle="marketing" class="w-4 h-4 rounded border-dark-outline/40 bg-dark-surface-container-low text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface">Allow</span>
+                </label>
+              </div>
+            </article>
+
+            <!-- 6. Analytics and Optional Cookies -->
+            <article class="rounded-xl bg-dark-surface-container border border-dark-outline/25 p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cookie</span>
+                    </div>
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Analytics and Optional Cookies</h3>
+                  </div>
+                  <span data-status-label="analytics" class="inline-flex items-center px-2.5 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline/20 text-dark-on-surface-variant shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Not Enabled</span>
+                  </span>
+                </div>
+
+                <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant leading-relaxed">
+                  Optional usage analytics and interface preference cookies used to measure aggregate performance and improve navigation.
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-dark-outline/15 flex items-center justify-between gap-3">
+                <a href="../lbi-privacy-policy/PrivacyPolicy.html#section-8" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                  Learn More
+                </a>
+                <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" data-consent-toggle="analytics" class="w-4 h-4 rounded border-dark-outline/40 bg-dark-surface-container-low text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface">Allow</span>
+                </label>
+              </div>
+            </article>
+
+            <!-- 7. Third-Party Data Sharing -->
+            <article class="rounded-xl bg-dark-surface-container border border-dark-outline/25 p-6 flex flex-col justify-between gap-4 md:col-span-2">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+                    </div>
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Third-Party Data Sharing</h3>
+                  </div>
+                  <span data-status-label="third-party" class="inline-flex items-center px-2.5 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline/20 text-dark-on-surface-variant shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm">Not Enabled</span>
+                  </span>
+                </div>
+
+                <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant leading-relaxed max-w-3xl">
+                  Where applicable, permits optional sharing with verified ecosystem partners beyond core infrastructure and legal compliance providers. Disabled by default.
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-dark-outline/15 flex items-center justify-between gap-3">
+                <a href="../lbi-privacy-policy/PrivacyPolicy.html#section-7" data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary hover:underline focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+                  Learn More
+                </a>
+                <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" data-consent-toggle="third-party" class="w-4 h-4 rounded border-dark-outline/40 bg-dark-surface-container-low text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                  <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-on-surface">Allow</span>
+                </label>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- SECTION 3: CONSENT HISTORY -->
+        <section id="consent-history" aria-labelledby="history-heading" class="rounded-xl bg-dark-surface-container border border-dark-outline/25 overflow-hidden">
+          <div class="p-6 border-b border-dark-outline/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 id="history-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">
+                Consent History
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant mt-1">
+                Audit log of backend-confirmed consent changes for your account.
+              </p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label font-medium text-label-sm text-dark-secondary">Backend Synced</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-dark-surface-container-low border-b border-dark-outline/20">
+                  <th scope="col" data-design-text-token="label-sm" class="px-6 py-3.5 font-label font-medium text-label-sm text-dark-on-surface-variant whitespace-nowrap">Consent Category</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-6 py-3.5 font-label font-medium text-label-sm text-dark-on-surface-variant whitespace-nowrap">Previous Status</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-6 py-3.5 font-label font-medium text-label-sm text-dark-on-surface-variant whitespace-nowrap">Updated Status</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-6 py-3.5 font-label font-medium text-label-sm text-dark-on-surface-variant whitespace-nowrap">Date and Time</th>
+                  <th scope="col" data-design-text-token="label-sm" class="px-6 py-3.5 font-label font-medium text-label-sm text-dark-on-surface-variant whitespace-nowrap">Source of Change</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="px-6 py-8 text-center">
+            <div class="flex flex-col items-center gap-2 max-w-md mx-auto">
+              <span class="material-symbols-outlined text-[24px] text-dark-secondary" aria-hidden="true">history_toggle_off</span>
+              <p data-design-text-token="body-sm" class="font-body font-normal text-body-sm text-dark-on-surface-variant">
+                No consent changes have been recorded in this session. Historical entries appear here once retrieved from or confirmed by the backend consent service.
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('settings-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function toggleSidebar(open) {
+        if (!sidebar || !backdrop) return;
+        if (open) {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.removeAttribute('hidden');
+        } else {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.setAttribute('hidden', '');
+        }
+      }
+
+      if (openBtn) openBtn.addEventListener('click', () => toggleSidebar(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggleSidebar(false));
+      if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
+
+      document.querySelectorAll('[data-consent-toggle]').forEach((checkbox) => {
+        checkbox.addEventListener('change', () => {
+          const key = checkbox.getAttribute('data-consent-toggle');
+          const badge = document.querySelector('[data-status-label="' + key + '"] span');
+          if (badge) {
+            badge.textContent = checkbox.checked ? 'Selected (Unsaved)' : 'Not Enabled';
+          }
+        });
+      });
+
+      const saveBtn = document.getElementById('save-preferences-btn');
+      const saveBanner = document.getElementById('save-status-banner');
+      const dismissSaveBanner = document.getElementById('dismiss-save-banner');
+
+      if (saveBtn && saveBanner) {
+        saveBtn.addEventListener('click', () => {
+          saveBanner.removeAttribute('hidden');
+          saveBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+      if (dismissSaveBanner && saveBanner) {
+        dismissSaveBanner.addEventListener('click', () => {
+          saveBanner.setAttribute('hidden', '');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,920 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Investor Analyst — LBI Investor Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE/TABLET SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/75 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (LBI Investor Portal Shell) -->
+    <aside id="app-sidebar" aria-label="Investor Portal Navigation" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 lg:static lg:z-auto shrink-0 min-h-[1024px] bg-dark-surface-container-low border-r border-dark-outline/25 flex flex-col transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-5 flex items-center justify-between border-b border-dark-outline/25 shrink-0">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Investor Portal</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" aria-label="Sidebar Menu" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../investor-dashboard/InvestorDashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../business-discovery/BusinessDiscovery.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+          <span>Discover Businesses</span>
+        </a>
+        <a href="../investor-watchlists/InvestorWatchlists.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+          <span>Watchlist</span>
+        </a>
+        <a href="../investor-investment-application/InvestmentApplication.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+          <span>Investment Applications</span>
+        </a>
+        <a href="../investor-portfolio/InvestorPortfolio.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pie_chart</span>
+          <span>Portfolio</span>
+        </a>
+        <a href="../investor-transaction-history/TransactionHistory.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+          <span>Transaction History</span>
+        </a>
+        <a href="../investor-paper-ticket/PaperInvestmentTicket.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+          <span>Paper Ticket (Virtual)</span>
+        </a>
+        <a href="../investor-financial-research/InvestorFinancialResearch.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+          <span>Financial Research</span>
+        </a>
+        <a href="../investor-ai-analyst/AiInvestorAnalyst.html" aria-current="page" class="flex items-center gap-2.5 px-3 py-2 rounded bg-dark-surface-container border border-dark-secondary/40 text-dark-tertiary font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Investor Analyst</span>
+        </a>
+        <a href="../investor-profile/InvestorProfile.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline/25">
+        <div class="px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface shrink-0 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+
+            <a href="../lbi-landing/LbiLandingPage.html#home" class="lg:hidden flex items-center gap-2 shrink-0">
+              <div class="w-8 h-8 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                  <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+                </svg>
+              </div>
+              <span class="font-headline text-title-md text-dark-on-surface">LBI</span>
+            </a>
+
+            <div class="relative hidden md:block w-72 lg:w-80">
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="topbar-search" type="search" placeholder="Search businesses, disclosures, or research..." class="w-full rounded border border-dark-outline/35 bg-dark-surface-container-low pl-9 pr-3 py-2 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-dark-secondary"></span>
+              </button>
+              <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-72 rounded-lg bg-dark-surface-container border border-dark-outline/40 p-3 shadow-lg z-50 flex flex-col gap-2">
+                <span class="font-headline text-label-lg text-dark-on-surface">Disclosure Alerts</span>
+                <div class="rounded bg-dark-surface p-2.5 text-body-sm font-body text-dark-on-surface-variant">
+                  Coastal Agro Processing Pvt Ltd uploaded Q3 FY26 Cash Flow Statement.
+                </div>
+              </div>
+            </div>
+
+            <a href="../contact-lbi/ContactLbi.html" aria-label="Help" class="inline-flex items-center justify-center w-9 h-9 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+            </a>
+
+            <div class="relative">
+              <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="w-6 h-6 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm flex items-center justify-center">VR</span>
+                <span class="hidden sm:inline font-label text-label-sm">Venkata Ramana</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-lg bg-dark-surface-container border border-dark-outline/40 p-2 shadow-lg z-50 flex flex-col gap-1">
+                <a href="../investor-profile/InvestorProfile.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">Investor Profile</a>
+                <a href="../kyc-verification-status/KycVerificationStatus.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">KYC Verification</a>
+                <a href="../login-selection/LoginSelection.html" class="px-3 py-2 rounded text-body-sm font-body text-dark-on-surface hover:bg-dark-surface">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN BODY -->
+      <main class="flex-1 px-4 sm:px-6 py-6 max-w-[1440px] w-full mx-auto flex flex-col gap-5">
+
+        <!-- PAGE HEADER -->
+        <section aria-label="AI Investor Analyst Header" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="font-headline text-headline-lg-mobile sm:text-headline-md text-dark-on-surface">AI Investor Analyst</h1>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-dark-surface border border-dark-secondary/40 font-label text-label-sm text-dark-tertiary whitespace-nowrap">
+                <span class="w-2 h-2 rounded-full bg-dark-secondary animate-pulse" aria-hidden="true"></span>
+                <span>AI Terminal Active · Authorized Disclosures</span>
+              </span>
+              <span class="px-2.5 py-0.5 rounded bg-dark-surface border border-dark-outline/40 font-mono text-label-sm text-dark-on-surface-variant whitespace-nowrap">DEMO DATA</span>
+            </div>
+            <p class="text-body-sm text-dark-on-surface-variant text-balance">
+              Research businesses using disclosed financial and operational information. Outputs cite verified backend records and flag missing data without investment advice.
+            </p>
+          </div>
+
+          <!-- WORKSPACE ACTION TOOLBAR -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="btn-save-research" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-dark-outline/35 bg-dark-surface text-dark-on-surface hover:border-dark-secondary/60 font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">bookmark_add</span>
+              <span>Save Research</span>
+            </button>
+            <button id="btn-copy-summary" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-dark-outline/35 bg-dark-surface text-dark-on-surface hover:border-dark-secondary/60 font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">content_copy</span>
+              <span>Copy Summary</span>
+            </button>
+            <button id="btn-export-report" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-dark-primary text-dark-on-primary hover:opacity-95 font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">ios_share</span>
+              <span>Export Research Report</span>
+            </button>
+            <button id="btn-clear-chat" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-dark-outline/35 bg-dark-surface text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-outline/60 font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_sweep</span>
+              <span>Clear Conversation</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3-PANEL AI RESEARCH TERMINAL -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <!-- LEFT PANEL: RESEARCH HISTORY -->
+          <aside aria-label="Research History" class="lg:col-span-3 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-4 flex flex-col gap-5">
+            <button id="btn-new-research" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-dark-secondary text-dark-on-secondary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-tertiary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_comment</span>
+              <span>New Research</span>
+            </button>
+
+            <!-- PREVIOUS RESEARCH SESSIONS -->
+            <section aria-label="Previous Research Sessions" class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-label-lg text-dark-on-surface">Previous Sessions</h2>
+                <span class="font-mono text-label-sm text-dark-on-surface-variant">3</span>
+              </div>
+              <div id="session-list" class="flex flex-col gap-2">
+                <button type="button" data-biz="coastal" class="session-item text-left rounded-lg p-3 bg-dark-surface-container border border-dark-secondary/45 flex flex-col gap-1 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-body-sm text-dark-tertiary truncate">Coastal Agro · Q3 Cash Flow</span>
+                    <span class="font-mono text-label-sm text-dark-on-surface-variant shrink-0">Today</span>
+                  </div>
+                  <span class="text-label-sm text-dark-on-surface-variant truncate">Revenue vs expense &amp; working capital</span>
+                </button>
+                <button type="button" data-biz="vizag" class="session-item text-left rounded-lg p-3 bg-dark-surface border border-dark-outline/25 hover:border-dark-secondary/40 flex flex-col gap-1 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-body-sm text-dark-on-surface truncate">Vizag Cold Chain · Margin Audit</span>
+                    <span class="font-mono text-label-sm text-dark-on-surface-variant shrink-0">Dec 16</span>
+                  </div>
+                  <span class="text-label-sm text-dark-on-surface-variant truncate">Power tariff impact on EBITDA</span>
+                </button>
+                <button type="button" data-biz="kakinada" class="session-item text-left rounded-lg p-3 bg-dark-surface border border-dark-outline/25 hover:border-dark-secondary/40 flex flex-col gap-1 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-body-sm text-dark-on-surface truncate">Kakinada Solar · Data Gaps</span>
+                    <span class="font-mono text-label-sm text-dark-on-surface-variant shrink-0">Dec 12</span>
+                  </div>
+                  <span class="text-label-sm text-dark-on-surface-variant truncate">Missing FY25 equipment schedules</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- SAVED ANALYSES -->
+            <section aria-label="Saved Analyses" class="flex flex-col gap-2 pt-3 border-t border-dark-outline/20">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-label-lg text-dark-on-surface">Saved Analyses</h2>
+                <span id="saved-count" class="font-mono text-label-sm text-dark-tertiary">2</span>
+              </div>
+              <div id="saved-list" class="flex flex-col gap-2">
+                <button type="button" data-biz="coastal" class="text-left rounded-lg p-2.5 bg-dark-surface border border-dark-outline/25 hover:border-dark-secondary/40 flex items-start gap-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span class="material-symbols-outlined text-[16px] text-dark-secondary mt-0.5 shrink-0" aria-hidden="true">bookmark</span>
+                  <div class="min-w-0 flex flex-col">
+                    <span class="font-label text-body-sm text-dark-on-surface truncate">Coastal Agro FY26 Summary</span>
+                    <span class="font-mono text-label-sm text-dark-on-surface-variant">Saved Dec 17, 2026</span>
+                  </div>
+                </button>
+                <button type="button" data-biz="godavari" class="text-left rounded-lg p-2.5 bg-dark-surface border border-dark-outline/25 hover:border-dark-secondary/40 flex items-start gap-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span class="material-symbols-outlined text-[16px] text-dark-secondary mt-0.5 shrink-0" aria-hidden="true">bookmark</span>
+                  <div class="min-w-0 flex flex-col">
+                    <span class="font-label text-body-sm text-dark-on-surface truncate">Godavari Aqua Risk Review</span>
+                    <span class="font-mono text-label-sm text-dark-on-surface-variant">Saved Dec 14, 2026</span>
+                  </div>
+                </button>
+              </div>
+            </section>
+
+            <!-- RECENTLY VIEWED BUSINESSES -->
+            <section aria-label="Recently Viewed Businesses" class="flex flex-col gap-2 pt-3 border-t border-dark-outline/20">
+              <h2 class="font-headline text-label-lg text-dark-on-surface">Recently Viewed</h2>
+              <div class="flex flex-col gap-1.5">
+                <button type="button" data-biz="coastal" class="recent-biz-btn flex items-center justify-between px-2.5 py-2 rounded bg-dark-surface hover:bg-dark-surface-container text-left focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span class="font-body text-body-sm text-dark-on-surface truncate">Coastal Agro Processing</span>
+                  <span class="font-mono text-label-sm text-dark-tertiary shrink-0">Kakinada</span>
+                </button>
+                <button type="button" data-biz="vizag" class="recent-biz-btn flex items-center justify-between px-2.5 py-2 rounded bg-dark-surface hover:bg-dark-surface-container text-left focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span class="font-body text-body-sm text-dark-on-surface truncate">Vizag Cold Chain Logistics</span>
+                  <span class="font-mono text-label-sm text-dark-on-surface-variant shrink-0">Vizag</span>
+                </button>
+                <button type="button" data-biz="kakinada" class="recent-biz-btn flex items-center justify-between px-2.5 py-2 rounded bg-dark-surface hover:bg-dark-surface-container text-left focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span class="font-body text-body-sm text-dark-on-surface truncate">Kakinada Solar Microgrids</span>
+                  <span class="font-mono text-label-sm text-dark-on-surface-variant shrink-0">Kakinada</span>
+                </button>
+                <button type="button" data-biz="godavari" class="recent-biz-btn flex items-center justify-between px-2.5 py-2 rounded bg-dark-surface hover:bg-dark-surface-container text-left focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span class="font-body text-body-sm text-dark-on-surface truncate">Godavari Aqua Feed</span>
+                  <span class="font-mono text-label-sm text-dark-on-surface-variant shrink-0">Rajahmundry</span>
+                </button>
+              </div>
+            </section>
+          </aside>
+
+          <!-- CENTER PANEL: AI RESEARCH WORKSPACE -->
+          <section aria-label="AI Research Workspace" class="lg:col-span-6 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 flex flex-col">
+
+            <!-- WORKSPACE TOP BAR: BUSINESS SELECTOR & SOURCE DATA -->
+            <div class="p-4 border-b border-dark-outline/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <label for="biz-select" class="font-label text-label-sm text-dark-on-surface-variant">Target Business for AI Research</label>
+                <select id="biz-select" class="w-full rounded-lg border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value="coastal" selected>Coastal Agro Processing Pvt Ltd — Agro-Processing (Kakinada, AP)</option>
+                  <option value="vizag">Vizag Cold Chain Logistics — Cold Storage &amp; Freight (Visakhapatnam, AP)</option>
+                  <option value="kakinada">Kakinada Solar Microgrids — Clean Energy (Kakinada, AP)</option>
+                  <option value="godavari">Godavari Aqua Feed &amp; Hatcheries — Aquaculture (Rajahmundry, AP)</option>
+                </select>
+              </div>
+              <button id="btn-view-source" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-dark-secondary/45 bg-dark-surface text-dark-tertiary hover:bg-dark-surface-container font-label text-label-sm shrink-0 sm:self-end focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">fact_check</span>
+                <span>View Source Data</span>
+              </button>
+            </div>
+
+            <!-- CONVERSATIONAL AI INTERFACE -->
+            <div id="chat-stream" class="p-4 sm:p-5 flex flex-col gap-5 max-h-[760px] overflow-y-auto">
+
+              <!-- USER QUESTION -->
+              <div class="flex justify-end">
+                <div class="max-w-[88%] rounded-xl rounded-tr-sm bg-dark-primary text-dark-on-primary px-4 py-3 flex flex-col gap-1">
+                  <span class="font-label text-label-sm">Venkata Ramana · Investor Query</span>
+                  <p class="text-body-sm font-body">Summarize this business&#39;s financial performance, cash flow changes, and any missing financial disclosures.</p>
+                </div>
+              </div>
+
+              <!-- AI STRUCTURED RESPONSE -->
+              <article aria-label="AI Financial Research Response" class="rounded-xl bg-dark-surface border border-dark-secondary/35 p-4 sm:p-5 flex flex-col gap-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-dark-outline/20">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded bg-dark-surface-container border border-dark-secondary/40 flex items-center justify-center text-dark-secondary shrink-0">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+                    </span>
+                    <div class="flex flex-col">
+                      <span class="font-headline text-label-lg text-dark-on-surface">LBI AI Investor Analyst</span>
+                      <span class="font-mono text-label-sm text-dark-on-surface-variant">Grounded in 4 Authorized Disclosures · Coastal Agro Processing Pvt Ltd</span>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-dark-surface-container font-mono text-label-sm text-dark-tertiary">FY25–26 (Apr–Dec)</span>
+                </div>
+
+                <!-- 1. EXECUTIVE SUMMARY -->
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-headline text-label-lg text-dark-tertiary flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">summarize</span>
+                    <span>Executive Summary</span>
+                  </h3>
+                  <p class="text-body-sm text-dark-on-surface leading-relaxed">
+                    Coastal Agro Processing Pvt Ltd reported <span class="font-mono text-dark-tertiary">₹4.82 Cr</span> in disclosed revenue for FY25–26 (9M ended Dec 2026), representing a <span class="font-mono text-dark-tertiary">+14.2% YoY</span> increase over the prior comparable period <span class="font-mono text-label-sm text-dark-on-surface-variant">[Source: Q3 FY26 P&amp;L]</span>. Operating cash flow remains positive at <span class="font-mono text-dark-tertiary">₹41.60 L</span>, though working capital receivables expanded during the Q3 paddy procurement cycle <span class="font-mono text-label-sm text-dark-on-surface-variant">[Source: Q3 Cash Flow Statement]</span>.
+                  </p>
+                </div>
+
+                <!-- 2. FINANCIAL OBSERVATIONS -->
+                <div class="flex flex-col gap-1.5">
+                  <h3 class="font-headline text-label-lg text-dark-tertiary flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">analytics</span>
+                    <span>Financial Observations</span>
+                  </h3>
+                  <ul class="list-disc pl-5 flex flex-col gap-1 text-body-sm text-dark-on-surface-variant">
+                    <li>Total Disclosed Assets stand at <span class="font-mono text-dark-on-surface">₹3.45 Cr</span> against Total Liabilities of <span class="font-mono text-dark-on-surface">₹1.62 Cr</span> (Debt-to-Equity: <span class="font-mono text-dark-on-surface">0.89x</span>) <span class="font-mono text-label-sm">[Source: Balance Sheet Snapshot Dec 2026]</span>.</li>
+                    <li>Active term loan balance is <span class="font-mono text-dark-on-surface">₹92.00 L</span> with scheduled quarterly servicing recorded through Nov 2026 <span class="font-mono text-label-sm">[Source: Debt &amp; Liabilities Register]</span>.</li>
+                    <li>Requested funding of <span class="font-mono text-dark-on-surface">₹75.00 L</span> is earmarked for automated rice-bran oil extraction machinery and cold-silo capacity <span class="font-mono text-label-sm">[Source: Funding Requirement Disclosure]</span>.</li>
+                  </ul>
+                </div>
+
+                <!-- 3. REVENUE ANALYSIS & 4. PROFITABILITY ANALYSIS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-3 flex flex-col gap-1 min-w-0">
+                    <h3 class="font-headline text-body-sm font-semibold text-dark-tertiary">Revenue Analysis</h3>
+                    <p class="text-body-sm text-dark-on-surface-variant">
+                      9M FY26 revenue reached <span class="font-mono text-dark-on-surface">₹4.82 Cr</span> vs <span class="font-mono text-dark-on-surface">₹4.22 Cr</span> in 9M FY25, led by wholesale grain milling (68% share) and packaged parboiled exports (32% share) <span class="font-mono text-label-sm">[Source: Revenue Ledger]</span>.
+                    </p>
+                  </div>
+                  <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-3 flex flex-col gap-1 min-w-0">
+                    <h3 class="font-headline text-body-sm font-semibold text-dark-tertiary">Profitability Analysis</h3>
+                    <p class="text-body-sm text-dark-on-surface-variant">
+                      Gross profit margin held at <span class="font-mono text-dark-on-surface">24.8%</span>; Net Profit for 9M FY26 is <span class="font-mono text-dark-on-surface">₹46.80 L</span> (<span class="font-mono text-dark-on-surface">9.7%</span> net margin) after <span class="font-mono text-dark-on-surface">₹11.40 L</span> interest expense <span class="font-mono text-label-sm">[Source: P&amp;L Statement]</span>.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 5. CASH FLOW OBSERVATIONS -->
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-headline text-label-lg text-dark-tertiary flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">water_drop</span>
+                    <span>Cash Flow Observations</span>
+                  </h3>
+                  <p class="text-body-sm text-dark-on-surface-variant">
+                    Operating cash flow declined from <span class="font-mono text-dark-on-surface">₹24.10 L</span> in Q2 to <span class="font-mono text-dark-on-surface">₹17.50 L</span> in Q3 due to <span class="font-mono text-dark-on-surface">₹18.40 L</span> seasonal inventory build-up ahead of harvest dispatch <span class="font-mono text-label-sm">[Source: Q3 Cash Flow Statement]</span>.
+                  </p>
+                </div>
+
+                <!-- 6. RISK INDICATORS -->
+                <div class="flex flex-col gap-1.5">
+                  <h3 class="font-headline text-label-lg text-dark-tertiary flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">warning</span>
+                    <span>Risk Indicators</span>
+                  </h3>
+                  <ul class="list-disc pl-5 flex flex-col gap-1 text-body-sm text-dark-on-surface-variant">
+                    <li><span class="text-dark-on-surface font-medium">Buyer Concentration:</span> Top 3 wholesale distributors represent 54% of disclosed Q3 receivables <span class="font-mono text-label-sm">[Source: Receivables Aging Note]</span>.</li>
+                    <li><span class="text-dark-on-surface font-medium">Commodity Input Sensitivity:</span> Raw paddy cost rose 6.4% QoQ in Oct–Nov 2026 <span class="font-mono text-label-sm">[Source: Expense Breakdown]</span>.</li>
+                  </ul>
+                </div>
+
+                <!-- 7. MISSING INFORMATION -->
+                <div class="rounded-lg bg-dark-surface-container border border-dark-outline/30 p-3 flex flex-col gap-1">
+                  <h3 class="font-headline text-label-lg text-dark-on-surface flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">info</span>
+                    <span>Missing Information</span>
+                  </h3>
+                  <p class="text-body-sm text-dark-on-surface-variant">
+                    1) Audited FY23–24 fixed asset depreciation schedule: <span class="font-mono text-dark-on-surface">Not Disclosed</span>. 2) Off-balance-sheet supplier credit guarantees: <span class="font-mono text-dark-on-surface">Not Disclosed</span>.
+                  </p>
+                </div>
+
+                <!-- 8. SOURCES AND ASSUMPTIONS -->
+                <div class="pt-2 border-t border-dark-outline/20 flex flex-col gap-1">
+                  <h3 class="font-headline text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Sources and Assumptions</h3>
+                  <p class="text-label-sm text-dark-on-surface-variant leading-relaxed">
+                    Derived exclusively from LBI-verified disclosures (Q3 FY26 P&amp;L, Cash Flow Statement, Balance Sheet Snapshot, and Funding Requirement Dossier). Figures are unaudited interim management disclosures unless marked Audited. This analysis is informational only, makes no return guarantees, and does not constitute an investment recommendation.
+                  </p>
+                </div>
+              </article>
+
+            </div>
+
+            <!-- SUGGESTED RESEARCH QUESTIONS + INPUT AREA -->
+            <div class="p-4 border-t border-dark-outline/25 bg-dark-surface-container-low rounded-b-xl flex flex-col gap-3">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Suggested Research Questions</span>
+                <div id="suggested-questions" class="flex flex-wrap gap-1.5">
+                  <button type="button" class="suggested-q px-2.5 py-1.5 rounded-lg bg-dark-surface border border-dark-outline/35 hover:border-dark-secondary text-dark-on-surface font-label text-label-sm text-left focus:outline-none focus:ring-2 focus:ring-dark-secondary">Summarize this business&#39;s financial performance.</button>
+                  <button type="button" class="suggested-q px-2.5 py-1.5 rounded-lg bg-dark-surface border border-dark-outline/35 hover:border-dark-secondary text-dark-on-surface font-label text-label-sm text-left focus:outline-none focus:ring-2 focus:ring-dark-secondary">Explain the revenue trend.</button>
+                  <button type="button" class="suggested-q px-2.5 py-1.5 rounded-lg bg-dark-surface border border-dark-outline/35 hover:border-dark-secondary text-dark-on-surface font-label text-label-sm text-left focus:outline-none focus:ring-2 focus:ring-dark-secondary">Compare revenue and expenses.</button>
+                  <button type="button" class="suggested-q px-2.5 py-1.5 rounded-lg bg-dark-surface border border-dark-outline/35 hover:border-dark-secondary text-dark-on-surface font-label text-label-sm text-left focus:outline-none focus:ring-2 focus:ring-dark-secondary">Identify financial data gaps.</button>
+                  <button type="button" class="suggested-q px-2.5 py-1.5 rounded-lg bg-dark-surface border border-dark-outline/35 hover:border-dark-secondary text-dark-on-surface font-label text-label-sm text-left focus:outline-none focus:ring-2 focus:ring-dark-secondary">Explain the business&#39;s funding requirement.</button>
+                  <button type="button" class="suggested-q px-2.5 py-1.5 rounded-lg bg-dark-surface border border-dark-outline/35 hover:border-dark-secondary text-dark-on-surface font-label text-label-sm text-left focus:outline-none focus:ring-2 focus:ring-dark-secondary">Summarize available risk indicators.</button>
+                  <button type="button" class="suggested-q px-2.5 py-1.5 rounded-lg bg-dark-surface border border-dark-outline/35 hover:border-dark-secondary text-dark-on-surface font-label text-label-sm text-left focus:outline-none focus:ring-2 focus:ring-dark-secondary">Explain changes in cash flow.</button>
+                </div>
+              </div>
+
+              <form id="ai-query-form" class="flex flex-col sm:flex-row gap-2">
+                <label for="ai-question-input" class="sr-only">Ask a financial research question</label>
+                <textarea id="ai-question-input" rows="2" placeholder="Ask about disclosed revenue, expenses, cash flow, liabilities, or missing disclosures..." class="flex-1 rounded-lg border border-dark-outline/35 bg-dark-surface px-3 py-2 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30 resize-none"></textarea>
+                <button id="btn-send-query" type="submit" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-dark-secondary shrink-0 sm:self-end">
+                  <span>Send</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                </button>
+              </form>
+            </div>
+          </section>
+
+          <!-- RIGHT PANEL: RESEARCH CONTEXT -->
+          <aside aria-label="Research Context" class="lg:col-span-3 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 p-4 flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-dark-outline/20 pb-3">
+              <h2 class="font-headline text-title-md text-dark-on-surface">Research Context</h2>
+              <span class="px-2 py-0.5 rounded bg-success text-on-success font-label text-label-sm">Verified</span>
+            </div>
+
+            <!-- SELECTED BUSINESS -->
+            <div class="flex items-start gap-3">
+              <div id="ctx-monogram" class="w-10 h-10 rounded-lg bg-dark-primary text-dark-on-primary font-headline text-label-lg flex items-center justify-center shrink-0">CA</div>
+              <div class="min-w-0 flex flex-col">
+                <span id="ctx-biz-name" class="font-headline text-body-md text-dark-on-surface">Coastal Agro Processing Pvt Ltd</span>
+                <span id="ctx-industry" class="font-label text-label-sm text-dark-tertiary">Agro-Processing &amp; Milling</span>
+              </div>
+            </div>
+
+            <dl class="grid grid-cols-1 gap-2.5 rounded-lg bg-dark-surface border border-dark-outline/25 p-3 text-body-sm">
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-dark-on-surface-variant">Location</dt>
+                <dd id="ctx-location" class="font-label text-dark-on-surface text-right">Kakinada, AP</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-dark-on-surface-variant">Reporting Period</dt>
+                <dd id="ctx-period" class="font-mono text-dark-on-surface text-right">FY25–26 (Apr–Dec)</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-dark-on-surface-variant">Last Updated</dt>
+                <dd id="ctx-updated" class="font-mono text-dark-on-surface text-right">15 Dec 2026</dd>
+              </div>
+              <div class="flex flex-col gap-1.5 pt-2 border-t border-dark-outline/20">
+                <div class="flex flex-wrap items-center justify-between gap-1.5 min-w-0">
+                  <dt class="text-dark-on-surface-variant">Data Availability</dt>
+                  <dd id="ctx-availability" class="font-mono text-label-sm text-dark-tertiary min-w-0">4 / 5 Disclosures</dd>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-dark-surface-container overflow-hidden">
+                  <div id="ctx-avail-bar" class="h-full bg-dark-secondary rounded-full" style="width: 80%"></div>
+                </div>
+              </div>
+            </dl>
+
+            <!-- AUTHORIZED DOCUMENTS USED -->
+            <section aria-label="Authorized Documents Used" class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-label-lg text-dark-on-surface">Authorized Documents</h3>
+                <span class="font-mono text-label-sm text-dark-on-surface-variant">Read-Only</span>
+              </div>
+              <ul id="ctx-docs-list" class="flex flex-col gap-2 text-body-sm">
+                <li class="rounded-lg bg-dark-surface border border-dark-outline/25 p-2.5 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-[16px] text-dark-secondary shrink-0" aria-hidden="true">description</span>
+                    <span class="text-dark-on-surface truncate">Q3 FY26 P&amp;L Statement</span>
+                  </div>
+                  <span class="font-mono text-label-sm text-dark-tertiary shrink-0">Verified</span>
+                </li>
+                <li class="rounded-lg bg-dark-surface border border-dark-outline/25 p-2.5 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-[16px] text-dark-secondary shrink-0" aria-hidden="true">description</span>
+                    <span class="text-dark-on-surface truncate">Q3 Cash Flow Statement</span>
+                  </div>
+                  <span class="font-mono text-label-sm text-dark-tertiary shrink-0">Verified</span>
+                </li>
+                <li class="rounded-lg bg-dark-surface border border-dark-outline/25 p-2.5 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-[16px] text-dark-secondary shrink-0" aria-hidden="true">description</span>
+                    <span class="text-dark-on-surface truncate">Balance Sheet Snapshot</span>
+                  </div>
+                  <span class="font-mono text-label-sm text-dark-tertiary shrink-0">Verified</span>
+                </li>
+                <li class="rounded-lg bg-dark-surface border border-dark-outline/25 p-2.5 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-[16px] text-dark-secondary shrink-0" aria-hidden="true">description</span>
+                    <span class="text-dark-on-surface truncate">Funding Dossier (₹75L)</span>
+                  </div>
+                  <span class="font-mono text-label-sm text-dark-tertiary shrink-0">Active</span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- AI COMPLIANCE & LIMITATIONS -->
+            <div class="rounded-lg bg-dark-surface border border-dark-outline/30 p-3 flex flex-col gap-1.5">
+              <div class="flex items-center gap-1.5 font-headline text-label-sm text-dark-tertiary">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+                <span>AI Research Guardrails</span>
+              </div>
+              <p class="text-label-sm text-dark-on-surface-variant leading-relaxed">
+                Responses use authorized backend disclosures only. Missing metrics are marked <span class="font-mono text-dark-on-surface">Not Disclosed</span>. No speculative forecasts or investment advice.
+              </p>
+            </div>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- SOURCE DATA MODAL -->
+  <div id="source-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="source-modal-title" class="w-full max-w-2xl rounded-xl bg-dark-surface-container-low border border-dark-outline/40 p-5 sm:p-6 flex flex-col gap-4 shadow-2xl">
+      <div class="flex items-center justify-between gap-3 border-b border-dark-outline/25 pb-3">
+        <div class="flex flex-col">
+          <h2 id="source-modal-title" class="font-headline text-title-lg text-dark-on-surface">Authorized Source Data</h2>
+          <span id="source-modal-sub" class="font-label text-label-sm text-dark-tertiary">Coastal Agro Processing Pvt Ltd · FY25–26 (Apr–Dec)</span>
+        </div>
+        <button id="source-modal-close" type="button" aria-label="Close source data" class="p-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="source-modal-body" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-body-sm">
+        <div class="rounded-lg bg-dark-surface border border-dark-outline/25 p-3 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-dark-on-surface-variant">9M FY26 Disclosed Revenue</span>
+          <span class="font-mono text-title-md text-dark-tertiary">₹4.82 Cr</span>
+          <span class="font-mono text-label-sm text-dark-on-surface-variant">Q3 FY26 P&amp;L Statement</span>
+        </div>
+        <div class="rounded-lg bg-dark-surface border border-dark-outline/25 p-3 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-dark-on-surface-variant">9M FY26 Net Profit</span>
+          <span class="font-mono text-title-md text-dark-on-surface">₹46.80 L</span>
+          <span class="font-mono text-label-sm text-dark-on-surface-variant">Q3 FY26 P&amp;L Statement</span>
+        </div>
+        <div class="rounded-lg bg-dark-surface border border-dark-outline/25 p-3 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-dark-on-surface-variant">Operating Cash Flow (9M)</span>
+          <span class="font-mono text-title-md text-dark-on-surface">₹41.60 L</span>
+          <span class="font-mono text-label-sm text-dark-on-surface-variant">Q3 Cash Flow Statement</span>
+        </div>
+        <div class="rounded-lg bg-dark-surface border border-dark-outline/25 p-3 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-dark-on-surface-variant">FY23–24 Fixed Asset Audit</span>
+          <span class="font-mono text-title-md text-dark-on-surface-variant">Not Disclosed</span>
+          <span class="font-mono text-label-sm text-dark-on-surface-variant">Marked as Data Gap</span>
+        </div>
+      </div>
+      <div class="flex justify-end pt-2 border-t border-dark-outline/20">
+        <button id="source-modal-done" type="button" class="px-4 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg focus:outline-none focus:ring-2 focus:ring-dark-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" hidden class="fixed bottom-5 right-5 z-50 rounded-lg bg-dark-surface-container border border-dark-secondary/50 px-4 py-3 shadow-xl flex items-center gap-2.5">
+    <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" class="font-label text-body-sm text-dark-on-surface">Action completed.</span>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('sidebar-open-btn');
+      const closeBtn = document.getElementById('sidebar-close-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      // Header dropdowns
+      const notifBtn = document.getElementById('notif-btn');
+      const notifDropdown = document.getElementById('notif-dropdown');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+
+      if (notifBtn) {
+        notifBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          notifDropdown.hidden = !notifDropdown.hidden;
+          profileDropdown.hidden = true;
+        });
+      }
+      if (profileBtn) {
+        profileBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          profileDropdown.hidden = !profileDropdown.hidden;
+          notifDropdown.hidden = true;
+        });
+      }
+      document.addEventListener('click', function () {
+        if (notifDropdown) notifDropdown.hidden = true;
+        if (profileDropdown) profileDropdown.hidden = true;
+      });
+
+      // Toast helper
+      const toast = document.getElementById('toast-banner');
+      const toastMsg = document.getElementById('toast-msg');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.hidden = true;
+        }, 2800);
+      }
+
+      // Business context dataset
+      const BIZ_DATA = {
+        coastal: {
+          monogram: 'CA',
+          name: 'Coastal Agro Processing Pvt Ltd',
+          industry: 'Agro-Processing & Milling',
+          location: 'Kakinada, AP',
+          period: 'FY25–26 (Apr–Dec)',
+          updated: '15 Dec 2026',
+          availability: '4 / 5 Disclosures',
+          availPct: '80%',
+          rev: '₹4.82 Cr',
+          profit: '₹46.80 L',
+          ocf: '₹41.60 L',
+          gap: 'FY23–24 Fixed Asset Audit: Not Disclosed',
+          funding: '₹75.00 L for rice-bran oil extraction machinery & cold-silo expansion'
+        },
+        vizag: {
+          monogram: 'VC',
+          name: 'Vizag Cold Chain Logistics',
+          industry: 'Cold Storage & Freight',
+          location: 'Visakhapatnam, AP',
+          period: 'FY25–26 (Apr–Dec)',
+          updated: '14 Dec 2026',
+          availability: '5 / 5 Disclosures',
+          availPct: '100%',
+          rev: '₹6.15 Cr',
+          profit: '₹58.20 L',
+          ocf: '₹64.10 L',
+          gap: 'All core financial statements disclosed through Q3 FY26',
+          funding: '₹1.20 Cr for solar-backed reefers and ammonia chiller upgrade'
+        },
+        kakinada: {
+          monogram: 'KS',
+          name: 'Kakinada Solar Microgrids',
+          industry: 'Clean Energy & Microgrids',
+          location: 'Kakinada, AP',
+          period: 'FY25–26 (Apr–Sep)',
+          updated: '08 Dec 2026',
+          availability: '3 / 5 Disclosures',
+          availPct: '60%',
+          rev: '₹2.34 Cr',
+          profit: '₹19.40 L',
+          ocf: '₹14.20 L',
+          gap: 'Q3 FY26 Cash Flow & Equipment Depreciation Schedule: Not Disclosed',
+          funding: '₹90.00 L for 450 kW rural agri-feeder microgrid deployment'
+        },
+        godavari: {
+          monogram: 'GA',
+          name: 'Godavari Aqua Feed & Hatcheries',
+          industry: 'Aquaculture & Feed',
+          location: 'Rajahmundry, AP',
+          period: 'FY25–26 (Apr–Dec)',
+          updated: '12 Dec 2026',
+          availability: '4 / 5 Disclosures',
+          availPct: '80%',
+          rev: '₹5.40 Cr',
+          profit: '₹51.10 L',
+          ocf: '₹38.90 L',
+          gap: 'Export letter-of-credit covenant annexure: Not Disclosed',
+          funding: '₹60.00 L for extruded floating-feed pellet line'
+        }
+      };
+
+      const bizSelect = document.getElementById('biz-select');
+      function updateContext(key) {
+        const b = BIZ_DATA[key] || BIZ_DATA.coastal;
+        document.getElementById('ctx-monogram').textContent = b.monogram;
+        document.getElementById('ctx-biz-name').textContent = b.name;
+        document.getElementById('ctx-industry').textContent = b.industry;
+        document.getElementById('ctx-location').textContent = b.location;
+        document.getElementById('ctx-period').textContent = b.period;
+        document.getElementById('ctx-updated').textContent = b.updated;
+        document.getElementById('ctx-availability').textContent = b.availability;
+        document.getElementById('ctx-avail-bar').style.width = b.availPct;
+        document.getElementById('source-modal-sub').textContent = b.name + ' · ' + b.period;
+      }
+
+      if (bizSelect) {
+        bizSelect.addEventListener('change', function () {
+          updateContext(bizSelect.value);
+          showToast('Switched AI research context to ' + BIZ_DATA[bizSelect.value].name);
+        });
+      }
+
+      document.querySelectorAll('.session-item, .recent-biz-btn, #saved-list button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-biz');
+          if (key && BIZ_DATA[key]) {
+            bizSelect.value = key;
+            updateContext(key);
+            showToast('Loaded research context for ' + BIZ_DATA[key].name);
+          }
+        });
+      });
+
+      // Chat submission
+      const chatStream = document.getElementById('chat-stream');
+      const queryForm = document.getElementById('ai-query-form');
+      const queryInput = document.getElementById('ai-question-input');
+
+      function appendExchange(questionText) {
+        const b = BIZ_DATA[bizSelect.value] || BIZ_DATA.coastal;
+        const userDiv = document.createElement('div');
+        userDiv.className = 'flex justify-end';
+        userDiv.innerHTML =
+          '<div class="max-w-[88%] rounded-xl rounded-tr-sm bg-dark-primary text-dark-on-primary px-4 py-3 flex flex-col gap-1">' +
+          '<span class="font-label text-label-sm">Venkata Ramana · Investor Query</span>' +
+          '<p class="text-body-sm font-body"></p>' +
+          '</div>';
+        userDiv.querySelector('p').textContent = questionText;
+        chatStream.appendChild(userDiv);
+
+        const aiArticle = document.createElement('article');
+        aiArticle.className = 'rounded-xl bg-dark-surface border border-dark-secondary/35 p-4 sm:p-5 flex flex-col gap-3';
+        aiArticle.innerHTML =
+          '<div class="flex items-center justify-between gap-2 pb-2 border-b border-dark-outline/20">' +
+          '  <span class="font-headline text-label-lg text-dark-on-surface">LBI AI Investor Analyst</span>' +
+          '  <span class="font-mono text-label-sm text-dark-tertiary">' + b.period + '</span>' +
+          '</div>' +
+          '<p class="text-body-sm text-dark-on-surface leading-relaxed">' +
+          '  <strong>Executive Summary:</strong> Based on authorized disclosures for <strong>' + b.name + '</strong>, recorded revenue is <span class="font-mono text-dark-tertiary">' + b.rev + '</span> with net profit of <span class="font-mono text-dark-tertiary">' + b.profit + '</span> and operating cash flow of <span class="font-mono text-dark-tertiary">' + b.ocf + '</span> [Source: Verified Financial Statements].' +
+          '</p>' +
+          '<p class="text-body-sm text-dark-on-surface-variant">' +
+          '  <strong>Funding &amp; Gaps:</strong> Disclosed funding requirement is ' + b.funding + '. Missing information noted: <span class="font-mono text-dark-on-surface">' + b.gap + '</span>.' +
+          '</p>' +
+          '<p class="text-label-sm text-dark-on-surface-variant border-t border-dark-outline/20 pt-2">' +
+          '  Sources and Assumptions: Grounded strictly in LBI backend disclosures. No return guarantees or investment recommendations.' +
+          '</p>';
+        chatStream.appendChild(aiArticle);
+        chatStream.scrollTop = chatStream.scrollHeight;
+      }
+
+      if (queryForm) {
+        queryForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const text = queryInput.value.trim();
+          if (!text) return;
+          appendExchange(text);
+          queryInput.value = '';
+        });
+      }
+
+      document.querySelectorAll('.suggested-q').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          appendExchange(btn.textContent.trim());
+        });
+      });
+
+      // Header actions
+      document.getElementById('btn-save-research').addEventListener('click', function () {
+        showToast('Research session saved to Saved Analyses.');
+      });
+      document.getElementById('btn-copy-summary').addEventListener('click', function () {
+        showToast('Executive summary copied to clipboard.');
+      });
+      document.getElementById('btn-export-report').addEventListener('click', function () {
+        showToast('Use Canvas Export (Cmd/Ctrl+Shift+E) or View Code for full report export.');
+      });
+      document.getElementById('btn-clear-chat').addEventListener('click', function () {
+        chatStream.innerHTML =
+          '<div class="rounded-xl bg-dark-surface border border-dark-outline/25 p-5 text-center flex flex-col items-center gap-2">' +
+          '  <span class="material-symbols-outlined text-[24px] text-dark-secondary" aria-hidden="true">auto_awesome</span>' +
+          '  <p class="font-body text-body-sm text-dark-on-surface-variant">Conversation cleared. Select a suggested research question or ask about disclosed financials below.</p>' +
+          '</div>';
+        showToast('Conversation cleared.');
+      });
+      document.getElementById('btn-new-research').addEventListener('click', function () {
+        document.getElementById('btn-clear-chat').click();
+      });
+
+      // Source Data modal
+      const sourceModal = document.getElementById('source-modal');
+      function openModal() { sourceModal.hidden = false; }
+      function closeModal() { sourceModal.hidden = true; }
+      document.getElementById('btn-view-source').addEventListener('click', openModal);
+      document.getElementById('source-modal-close').addEventListener('click', closeModal);
+      document.getElementById('source-modal-done').addEventListener('click', closeModal);
+      sourceModal.addEventListener('click', function (e) {
+        if (e.target === sourceModal) closeModal();
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,730 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Platform Overview — LBI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ADMIN SIDEBAR (Desktop) -->
+    <aside aria-label="Admin navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-dark-surface-container-low border-r border-dark-outline/25">
+      <div class="h-20 px-5 flex items-center gap-3 border-b border-dark-outline/25">
+        <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+            <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI Admin</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary leading-none mt-1">Operations Console</span>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-3 space-y-1">
+        <a href="#overview-top" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#verification-queue" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">store</span>
+          <span>Business Review</span>
+        </a>
+        <a href="#investor-overview" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">account_balance_wallet</span>
+          <span>Investor Review</span>
+        </a>
+        <a href="#verification-queue" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">fact_check</span>
+          <span>Document Verification</span>
+        </a>
+        <a href="#user-analytics" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">group</span>
+          <span>User Management</span>
+        </a>
+        <a href="#security-overview" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">admin_panel_settings</span>
+          <span>Roles and Permissions</span>
+        </a>
+        <a href="#complaints-overview" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">support_agent</span>
+          <span>Complaints and Support</span>
+        </a>
+        <a href="#security-overview" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">shield</span>
+          <span>Security Monitoring</span>
+        </a>
+        <a href="#recent-activity" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">history</span>
+          <span>Audit Logs</span>
+        </a>
+        <a href="#user-analytics" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">monitoring</span>
+          <span>Platform Analytics</span>
+        </a>
+        <a href="#overview-top" data-design-text-token="label-lg" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="p-3 border-t border-dark-outline/25">
+        <button type="button" class="admin-logout-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-40 h-20 bg-dark-surface border-b border-dark-outline/25 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+        <!-- Mobile Logo & Menu -->
+        <div class="flex items-center gap-2.5 lg:hidden min-w-0">
+          <button id="mobile-sidebar-btn" type="button" aria-label="Toggle admin sidebar" aria-expanded="false" class="w-10 h-10 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface truncate">LBI Admin</span>
+        </div>
+
+        <!-- Global Search -->
+        <div class="hidden sm:flex flex-1 max-w-md items-center gap-2 px-3.5 py-2 rounded-lg bg-dark-surface-container-low border border-dark-outline/30">
+          <span class="material-symbols-outlined text-[19px] text-dark-secondary shrink-0" aria-hidden="true">search</span>
+          <label for="global-admin-search" class="sr-only">Global admin search</label>
+          <input id="global-admin-search" type="search" placeholder="Search users, businesses, KYC IDs, or logs..." class="w-full bg-transparent border-0 p-0 text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-sm focus:ring-0">
+        </div>
+
+        <!-- Right Controls: Bell, Help, Avatar -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div class="relative">
+            <button id="admin-bell-btn" type="button" aria-label="Admin notifications" aria-expanded="false" class="relative w-10 h-10 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-dark-secondary"></span>
+            </button>
+            <div id="admin-bell-dropdown" hidden class="absolute right-0 mt-2 w-72 rounded-xl bg-dark-surface-container border border-dark-outline/35 shadow-2xl p-4 space-y-3 z-50">
+              <div class="flex items-center justify-between">
+                <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Admin Alerts</p>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-warning text-on-warning font-label text-label-sm">DEMO DATA</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">3 high-priority complaints and 38 verification items require attention.</p>
+            </div>
+          </div>
+
+          <button id="admin-help-btn" type="button" aria-label="Admin operations help" class="w-10 h-10 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help_outline</span>
+          </button>
+
+          <div class="flex items-center gap-2.5 pl-1">
+            <div class="w-9 h-9 rounded-full bg-dark-primary border border-dark-secondary/60 text-dark-on-primary flex items-center justify-center font-headline text-label-sm">AR</div>
+            <div class="hidden md:block">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface leading-none">Ananya Rao</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Platform Admin</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MOBILE SIDEBAR DRAWER -->
+      <div id="mobile-sidebar" hidden class="lg:hidden border-b border-dark-outline/25 bg-dark-surface-container-low px-4 py-4 space-y-1.5">
+        <a href="#overview-top" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg">Dashboard</a>
+        <a href="#verification-queue" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Business &amp; Document Review</a>
+        <a href="#investor-overview" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Investor Review</a>
+        <a href="#complaints-overview" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Complaints &amp; Support</a>
+        <a href="#security-overview" data-design-text-token="label-lg" class="block px-3 py-2 rounded-lg text-dark-on-surface-variant font-label text-label-lg">Security Monitoring</a>
+        <button type="button" class="admin-logout-btn w-full text-left px-3 py-2 rounded-lg text-dark-tertiary font-label text-label-lg">Logout</button>
+      </div>
+
+      <main id="overview-top" class="flex-1 p-4 sm:p-6 lg:p-8 space-y-8 max-w-7xl w-full mx-auto">
+
+        <!-- PAGE HEADER & DATA FRESHNESS BANNER -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Platform Overview</h1>
+              <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">DEMO DATA</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty mt-1">
+              Monitor users, businesses, verification activities, and platform operations.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="px-3.5 py-2 rounded-lg bg-dark-surface-container-low border border-dark-outline/30 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-success"></span>
+              <span id="data-freshness-text" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Synced: 18 Dec 2026, 11:47 AM IST</span>
+            </div>
+            <button id="refresh-telemetry-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-lg">Refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUMMARY CARDS (6 KPIs) -->
+        <section aria-label="Platform key metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total Registered Users</span>
+              <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">group</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-on-surface">14,820</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-tertiary">+142 today (Demo)</p>
+          </div>
+
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Registered Businesses</span>
+              <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">storefront</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-on-surface">1,248</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-tertiary">1,104 verified (Demo)</p>
+          </div>
+
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total Investors</span>
+              <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">trending_up</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-on-surface">2,640</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-tertiary">2,180 KYC verified</p>
+          </div>
+
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Pending Verifications</span>
+              <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">pending_actions</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-on-surface">38</p>
+            <span data-design-text-token="label-sm" class="inline-flex px-2 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">Action Needed</span>
+          </div>
+
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Active Users (24h)</span>
+              <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">bolt</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-on-surface">3,912</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-tertiary">Across 3 portals</p>
+          </div>
+
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Open Complaints</span>
+              <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">report_problem</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-mono text-headline-md text-dark-on-surface">14</p>
+            <span data-design-text-token="label-sm" class="inline-flex px-2 py-0.5 rounded-full bg-error text-on-error font-label text-label-sm">3 High Priority</span>
+          </div>
+        </section>
+
+        <!-- USER REGISTRATION ANALYTICS & BUSINESS/INVESTOR OVERVIEW -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+          <!-- User Registration Analytics -->
+          <section id="user-analytics" class="lg:col-span-7 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">User Registration Analytics</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Daily &amp; monthly sign-ups and portal distribution (Demo Data)</p>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="text-right">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Daily</p>
+                  <p data-design-text-token="title-md" class="font-mono text-title-md text-dark-secondary">142</p>
+                </div>
+                <div class="text-right">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Monthly</p>
+                  <p data-design-text-token="title-md" class="font-mono text-title-md text-dark-on-surface">2,185</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- User Growth Line Chart (Inline SVG) -->
+            <div class="rounded-lg bg-dark-surface-container border border-dark-outline/25 p-4">
+              <svg viewBox="0 0 600 180" class="w-full h-44" role="img" aria-label="User growth line chart from July to December 2026">
+                <defs>
+                  <linearGradient id="growthFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#19C8F2" stop-opacity="0.32"></stop>
+                    <stop offset="100%" stop-color="#19C8F2" stop-opacity="0.02"></stop>
+                  </linearGradient>
+                </defs>
+                <line x1="40" y1="30" x2="575" y2="30" stroke="#1D4772" stroke-dasharray="4 4"></line>
+                <line x1="40" y1="80" x2="575" y2="80" stroke="#1D4772" stroke-dasharray="4 4"></line>
+                <line x1="40" y1="130" x2="575" y2="130" stroke="#1D4772" stroke-dasharray="4 4"></line>
+                <polygon points="55,126 155,112 255,96 355,78 455,54 555,34 555,145 55,145" fill="url(#growthFill)"></polygon>
+                <polyline points="55,126 155,112 255,96 355,78 455,54 555,34" fill="none" stroke="#19C8F2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <circle cx="55" cy="126" r="4" fill="#0877D1" stroke="#F4F8FF" stroke-width="2"></circle>
+                <circle cx="155" cy="112" r="4" fill="#0877D1" stroke="#F4F8FF" stroke-width="2"></circle>
+                <circle cx="255" cy="96" r="4" fill="#0877D1" stroke="#F4F8FF" stroke-width="2"></circle>
+                <circle cx="355" cy="78" r="4" fill="#0877D1" stroke="#F4F8FF" stroke-width="2"></circle>
+                <circle cx="455" cy="54" r="4" fill="#0877D1" stroke="#F4F8FF" stroke-width="2"></circle>
+                <circle cx="555" cy="34" r="5" fill="#19C8F2" stroke="#F4F8FF" stroke-width="2"></circle>
+                <text x="55" y="166" text-anchor="middle" fill="#AFC3DC" font-size="11" font-family="Commissioner, sans-serif">Jul</text>
+                <text x="155" y="166" text-anchor="middle" fill="#AFC3DC" font-size="11" font-family="Commissioner, sans-serif">Aug</text>
+                <text x="255" y="166" text-anchor="middle" fill="#AFC3DC" font-size="11" font-family="Commissioner, sans-serif">Sep</text>
+                <text x="355" y="166" text-anchor="middle" fill="#AFC3DC" font-size="11" font-family="Commissioner, sans-serif">Oct</text>
+                <text x="455" y="166" text-anchor="middle" fill="#AFC3DC" font-size="11" font-family="Commissioner, sans-serif">Nov</text>
+                <text x="555" y="166" text-anchor="middle" fill="#F4F8FF" font-size="11" font-family="Commissioner, sans-serif" font-weight="600">Dec</text>
+              </svg>
+            </div>
+
+            <!-- User Distribution by Portal -->
+            <div class="space-y-3">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">User Distribution by Portal</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="p-3 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Customer Portal</p>
+                  <p data-design-text-token="title-md" class="font-mono text-title-md text-dark-on-surface mt-1">10,932 (73.8%)</p>
+                </div>
+                <div class="p-3 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Investor Portal</p>
+                  <p data-design-text-token="title-md" class="font-mono text-title-md text-dark-secondary mt-1">2,640 (17.8%)</p>
+                </div>
+                <div class="p-3 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Business Owners</p>
+                  <p data-design-text-token="title-md" class="font-mono text-title-md text-dark-tertiary mt-1">1,248 (8.4%)</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Business & Investor Overview -->
+          <div class="lg:col-span-5 space-y-6">
+            <!-- Business Overview -->
+            <section class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Business Overview</h2>
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">1,104 Verified</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Pending Approvals</p>
+                  <p data-design-text-token="title-md" class="font-mono text-title-md text-dark-secondary mt-0.5">19</p>
+                </div>
+                <div class="p-3 rounded-lg bg-dark-surface-container border border-dark-outline/20 min-w-0">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Top Location</p>
+                  <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface mt-0.5 truncate">Visakhapatnam</p>
+                </div>
+              </div>
+              <div class="space-y-2 pt-1">
+                <div class="flex justify-between text-body-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-dark-on-surface-variant">Restaurants &amp; Food</span>
+                  <span data-design-text-token="body-sm" class="font-mono text-dark-on-surface">312</span>
+                </div>
+                <div class="flex justify-between text-body-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-dark-on-surface-variant">Supermarkets &amp; Retail</span>
+                  <span data-design-text-token="body-sm" class="font-mono text-dark-on-surface">284</span>
+                </div>
+                <div class="flex justify-between text-body-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-dark-on-surface-variant">Electronics, Healthcare &amp; Services</span>
+                  <span data-design-text-token="body-sm" class="font-mono text-dark-on-surface">652</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Investor Overview -->
+            <section id="investor-overview" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Investor Overview</h2>
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">12 Pending KYC</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Verified Investors</p>
+                  <p data-design-text-token="title-md" class="font-mono text-title-md text-dark-on-surface mt-0.5">2,180 / 2,640</p>
+                </div>
+                <div class="p-3 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Active Applications</p>
+                  <p data-design-text-token="title-md" class="font-mono text-title-md text-dark-secondary mt-0.5">64</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- VERIFICATION QUEUE -->
+        <section id="verification-queue" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Verification Queue</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Business registrations, investor KYC submissions, and pending document checks (Demo Data)</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-secondary">38 total in queue</span>
+          </div>
+
+          <div class="overflow-x-auto rounded-lg border border-dark-outline/25">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-dark-surface-container border-b border-dark-outline/25">
+                <tr>
+                  <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant">Entity / Applicant</th>
+                  <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant">Queue Type</th>
+                  <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant">Submitted</th>
+                  <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant">Status</th>
+                  <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="queue-tbody" class="divide-y divide-dark-outline/20 bg-dark-surface">
+                <tr class="searchable-row">
+                  <td data-design-text-token="body-sm" class="px-4 py-3.5 font-headline text-body-sm text-dark-on-surface">Godavari Agro Mills Pvt Ltd</td>
+                  <td data-design-text-token="body-sm" class="px-4 py-3.5 font-body text-body-sm text-dark-on-surface-variant">Business Registration</td>
+                  <td data-design-text-token="body-sm" class="px-4 py-3.5 font-mono text-body-sm text-dark-on-surface-variant">18 Dec, 10:05 AM</td>
+                  <td class="px-4 py-3.5"><span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">Awaiting Review</span></td>
+                  <td class="px-4 py-3.5 text-right">
+                    <button type="button" data-review-entity="Godavari Agro Mills Pvt Ltd" data-review-type="Business Registration" class="review-action-btn px-3.5 py-1.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-sm hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">Review</button>
+                  </td>
+                </tr>
+                <tr class="searchable-row">
+                  <td data-design-text-token="body-sm" class="px-4 py-3.5 font-headline text-body-sm text-dark-on-surface">Raghavendra Rao</td>
+                  <td data-design-text-token="body-sm" class="px-4 py-3.5 font-body text-body-sm text-dark-on-surface-variant">Investor KYC Submission</td>
+                  <td data-design-text-token="body-sm" class="px-4 py-3.5 font-mono text-body-sm text-dark-on-surface-variant">18 Dec, 09:40 AM</td>
+                  <td class="px-4 py-3.5"><span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">KYC Tier 2</span></td>
+                  <td class="px-4 py-3.5 text-right">
+                    <button type="button" data-review-entity="Raghavendra Rao" data-review-type="Investor KYC Submission" class="review-action-btn px-3.5 py-1.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-sm hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">Review</button>
+                  </td>
+                </tr>
+                <tr class="searchable-row">
+                  <td data-design-text-token="body-sm" class="px-4 py-3.5 font-headline text-body-sm text-dark-on-surface">Kakinada Fresh Mart</td>
+                  <td data-design-text-token="body-sm" class="px-4 py-3.5 font-body text-body-sm text-dark-on-surface-variant">Document Verification (FSSAI)</td>
+                  <td data-design-text-token="body-sm" class="px-4 py-3.5 font-mono text-body-sm text-dark-on-surface-variant">17 Dec, 05:18 PM</td>
+                  <td class="px-4 py-3.5"><span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">Pending Docs</span></td>
+                  <td class="px-4 py-3.5 text-right">
+                    <button type="button" data-review-entity="Kakinada Fresh Mart" data-review-type="Document Verification" class="review-action-btn px-3.5 py-1.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-sm hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">Review</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- RECENT ACTIVITY, COMPLAINTS, AND SECURITY OVERVIEW -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+          <!-- Recent Platform Activity -->
+          <section id="recent-activity" class="lg:col-span-5 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-4">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Recent Platform Activity</h2>
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-lg bg-dark-surface-container border border-dark-outline/20 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">Verification Decision</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">11:32 AM</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Tirupati Care Diagnostics business profile verified by Compliance Team.</p>
+              </div>
+              <div class="p-3.5 rounded-lg bg-dark-surface-container border border-dark-outline/20 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">Business Profile Update</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">10:50 AM</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Godavari Coastal Kitchen updated public catering hours.</p>
+              </div>
+              <div class="p-3.5 rounded-lg bg-dark-surface-container border border-dark-outline/20 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">New User Registration</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">10:15 AM</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">18 new customer accounts registered from Vijayawada &amp; Visakhapatnam.</p>
+              </div>
+              <div class="p-3.5 rounded-lg bg-dark-surface-container border border-dark-outline/20 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">Account Status Change</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">09:20 AM</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Investor account #INV-2094 upgraded to Verified status.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Complaints Overview -->
+          <section id="complaints-overview" class="lg:col-span-3 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-4">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Complaints Overview</h2>
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-lg bg-dark-surface-container border border-dark-outline/20 flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">New Complaints</span>
+                <span data-design-text-token="title-md" class="font-mono text-title-md text-dark-on-surface">5</span>
+              </div>
+              <div class="p-3.5 rounded-lg bg-dark-surface-container border border-dark-outline/20 flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">In-Progress</span>
+                <span data-design-text-token="title-md" class="font-mono text-title-md text-dark-secondary">6</span>
+              </div>
+              <div class="p-3.5 rounded-lg bg-dark-surface-container border border-dark-outline/20 flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Resolved (30d)</span>
+                <span data-design-text-token="title-md" class="font-mono text-title-md text-dark-on-surface">128</span>
+              </div>
+              <div class="p-3.5 rounded-lg bg-dark-surface-container border border-error/50 flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">High-Priority Cases</span>
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-error text-on-error font-mono text-label-sm">3</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Security Overview -->
+          <section id="security-overview" class="lg:col-span-4 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Security Overview</h2>
+              <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm whitespace-nowrap shrink-0">4 Admin Sessions</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Security Alerts</p>
+                <p data-design-text-token="title-md" class="font-mono text-title-md text-dark-on-surface mt-0.5">2</p>
+              </div>
+              <div class="p-3 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Suspicious Logins</p>
+                <p data-design-text-token="title-md" class="font-mono text-title-md text-dark-secondary mt-0.5">1</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Recent Security Events (Demo Data)</p>
+              <div class="p-3 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="body-sm" class="font-headline text-body-sm text-dark-on-surface">Rate-limit triggered</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">11:18 AM</span>
+                </div>
+                <p data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant mt-0.5">Repeated login attempts blocked on IP 103.xx.xx.42.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="body-sm" class="font-headline text-body-sm text-dark-on-surface">Admin 2FA Verified</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">09:05 AM</span>
+                </div>
+                <p data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant mt-0.5">Compliance officer session authenticated from Hyderabad.</p>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- REVIEW ACTION MODAL -->
+  <div id="review-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-dark-surface/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="rm-title">
+    <div class="w-full max-w-md rounded-xl bg-dark-surface-container border border-dark-outline/40 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="rm-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Review Submission</h3>
+        <button id="rm-close" type="button" aria-label="Close review modal" class="w-8 h-8 rounded-full bg-dark-surface-container-low text-dark-on-surface flex items-center justify-center hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-3.5 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 space-y-1">
+        <p id="rm-entity" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface"></p>
+        <p id="rm-type" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary"></p>
+      </div>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+        Verify submitted documents and compliance checklist before recording an approval decision.
+      </p>
+      <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+        <button id="rm-flag" type="button" class="px-4 py-2 rounded-lg border border-dark-outline/35 text-dark-on-surface font-label text-label-lg hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Request Info</button>
+        <button id="rm-approve" type="button" class="px-5 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">Approve</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-lg bg-dark-surface-container border border-dark-secondary/60 text-dark-on-surface shadow-xl">
+    <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" data-design-text-token="body-sm" class="font-label text-body-sm"></span>
+  </div>
+
+  <script>
+    (function () {
+      var mobileBtn = document.getElementById('mobile-sidebar-btn');
+      var mobileSidebar = document.getElementById('mobile-sidebar');
+      var bellBtn = document.getElementById('admin-bell-btn');
+      var bellDropdown = document.getElementById('admin-bell-dropdown');
+
+      mobileBtn.addEventListener('click', function () {
+        var expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+        mobileBtn.setAttribute('aria-expanded', String(!expanded));
+        if (expanded) mobileSidebar.setAttribute('hidden', '');
+        else mobileSidebar.removeAttribute('hidden');
+      });
+
+      bellBtn.addEventListener('click', function () {
+        var expanded = bellBtn.getAttribute('aria-expanded') === 'true';
+        bellBtn.setAttribute('aria-expanded', String(!expanded));
+        if (expanded) bellDropdown.setAttribute('hidden', '');
+        else bellDropdown.removeAttribute('hidden');
+      });
+
+      var toast = document.getElementById('toast');
+      var toastMsg = document.getElementById('toast-msg');
+      var toastTimer = null;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.removeAttribute('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.setAttribute('hidden', ''); }, 3000);
+      }
+
+      document.getElementById('refresh-telemetry-btn').addEventListener('click', function () {
+        var now = new Date();
+        var timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        document.getElementById('data-freshness-text').textContent = 'Synced: 18 Dec 2026, ' + timeStr + ' IST';
+        showToast('Platform telemetry refreshed (Demo Data).');
+      });
+
+      document.getElementById('admin-help-btn').addEventListener('click', function () {
+        showToast('Admin SOP: Verify documents before approving queue items.');
+      });
+
+      document.querySelectorAll('.admin-logout-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast('Admin session lock initiated.');
+        });
+      });
+
+      // Global search filter on verification queue
+      document.getElementById('global-admin-search').addEventListener('input', function () {
+        var q = this.value.trim().toLowerCase();
+        document.querySelectorAll('.searchable-row').forEach(function (row) {
+          var text = row.textContent.toLowerCase();
+          if (!q || text.indexOf(q) !== -1) row.removeAttribute('hidden');
+          else row.setAttribute('hidden', '');
+        });
+      });
+
+      // Review modal
+      var reviewModal = document.getElementById('review-modal');
+      var rmEntity = document.getElementById('rm-entity');
+      var rmType = document.getElementById('rm-type');
+      document.querySelectorAll('.review-action-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          rmEntity.textContent = btn.getAttribute('data-review-entity');
+          rmType.textContent = btn.getAttribute('data-review-type');
+          reviewModal.removeAttribute('hidden');
+        });
+      });
+      document.getElementById('rm-close').addEventListener('click', function () { reviewModal.setAttribute('hidden', ''); });
+      document.getElementById('rm-flag').addEventListener('click', function () {
+        reviewModal.setAttribute('hidden', '');
+        showToast('Additional information requested for ' + rmEntity.textContent + '.');
+      });
+      document.getElementById('rm-approve').addEventListener('click', function () {
+        reviewModal.setAttribute('hidden', '');
+        showToast(rmEntity.textContent + ' approved in verification queue.');
+      });
+    })();
+  </script>
+
+
+</body></html>

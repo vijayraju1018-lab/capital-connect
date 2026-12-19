@@ -1,0 +1,1014 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Account &amp; Settings — LBI — Local Business Investor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- PAGE HEADER (Customer Shell) -->
+    <header class="sticky top-0 z-40 bg-dark-surface border-b border-dark-outline/25">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <!-- LBI Logo -->
+        <a href="../customer-home/CustomerHome.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Local Business Investor</span>
+          </div>
+        </a>
+
+        <!-- Navigation Menu -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6">
+          <a href="../customer-home/CustomerHome.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Home</a>
+          <a href="../customer-business-discovery/CustomerBusinessDiscovery.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Explore Businesses</a>
+          <a href="../business-category-listing/BusinessCategoryListing.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Categories</a>
+          <button type="button" data-jump-section="notifications" data-design-text-token="body-sm" class="inline-flex items-center gap-1.5 font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded px-1.5 py-1">
+            <span>Notifications</span>
+            <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-dark-primary text-dark-on-primary font-mono text-label-sm leading-none">2</span>
+          </button>
+        </nav>
+
+        <!-- Customer Profile & Mobile Toggle -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Customer profile menu" aria-expanded="false" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="w-7 h-7 rounded-full bg-dark-primary text-dark-on-primary flex items-center justify-center font-headline text-label-sm">SK</span>
+              <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-dark-on-surface whitespace-nowrap">Sai Kiran</span>
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-56 rounded-lg bg-dark-surface-container border border-dark-outline/35 shadow-lg py-2 z-50">
+              <div class="px-4 py-2 border-b border-dark-outline/20">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Sai Kiran</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Visakhapatnam, AP</p>
+              </div>
+              <a href="../customer-home/CustomerHome.html" data-design-text-token="body-sm" class="block px-4 py-2 font-body text-body-sm text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Customer Home</a>
+              <a href="../customer-business-discovery/CustomerBusinessDiscovery.html" data-design-text-token="body-sm" class="block px-4 py-2 font-body text-body-sm text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Explore Businesses</a>
+              <button type="button" class="sign-out-trigger w-full text-left px-4 py-2 font-body text-body-sm text-dark-tertiary hover:bg-dark-surface-container-low focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span data-design-text-token="body-sm">Sign Out</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface transition-colors duration-state-change hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" hidden class="lg:hidden border-t border-dark-outline/20 bg-dark-surface-container-low px-4 py-4">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-3">
+          <a href="../customer-home/CustomerHome.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Home</a>
+          <a href="../customer-business-discovery/CustomerBusinessDiscovery.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Explore Businesses</a>
+          <a href="../business-category-listing/BusinessCategoryListing.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Categories</a>
+          <button type="button" data-jump-section="notifications" data-design-text-token="body-md" class="text-left font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Notifications (2)</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- PROFILE HEADER -->
+        <section aria-label="Customer account summary" class="rounded-xl bg-dark-surface-container border border-dark-outline/35 p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div class="flex items-center gap-4">
+              <div id="header-avatar" class="w-16 h-16 rounded-full bg-dark-primary border-2 border-dark-secondary/60 flex items-center justify-center text-dark-on-primary shrink-0">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md">SK</span>
+              </div>
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h1 id="header-customer-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Sai Kiran</h1>
+                  <span data-component-id="badge-verified" data-component-type="badge" data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                    Active Account
+                  </span>
+                </div>
+                <p id="header-customer-email" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">sai.kiran@example.in</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <button id="edit-profile-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                <span data-design-text-token="label-lg">Edit Profile</span>
+              </button>
+              <button type="button" class="sign-out-trigger inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface font-label text-label-lg hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">logout</span>
+                <span data-design-text-token="label-lg">Sign Out</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS LAYOUT: SIDEBAR + CONTENT -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- SETTINGS NAVIGATION -->
+          <aside aria-label="Account settings navigation" class="lg:col-span-3">
+            <nav class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-2 flex lg:flex-col gap-1.5 overflow-x-auto">
+              <button type="button" data-section="profile" class="settings-nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg text-left whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">person</span>
+                <span data-design-text-token="label-lg">Personal Profile</span>
+              </button>
+              <button type="button" data-section="preferences" class="settings-nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg text-left whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">tune</span>
+                <span data-design-text-token="label-lg">Account Preferences</span>
+              </button>
+              <button type="button" data-section="saved" class="settings-nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg text-left whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">bookmark</span>
+                <span data-design-text-token="label-lg">Saved Businesses</span>
+              </button>
+              <button type="button" data-section="enquiries" class="settings-nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg text-left whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">chat_bubble</span>
+                <span data-design-text-token="label-lg">Enquiry History</span>
+              </button>
+              <button type="button" data-section="notifications" class="settings-nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg text-left whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">notifications</span>
+                <span data-design-text-token="label-lg">Notifications</span>
+              </button>
+              <button type="button" data-section="security" class="settings-nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg text-left whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">security</span>
+                <span data-design-text-token="label-lg">Security</span>
+              </button>
+              <button type="button" data-section="privacy" class="settings-nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg text-left whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">privacy_tip</span>
+                <span data-design-text-token="label-lg">Privacy</span>
+              </button>
+              <button type="button" data-section="support" class="settings-nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg text-left whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">help</span>
+                <span data-design-text-token="label-lg">Help and Support</span>
+              </button>
+            </nav>
+          </aside>
+
+          <!-- SETTINGS CONTENT PANELS -->
+          <div class="lg:col-span-9 space-y-6">
+
+            <!-- 1. PERSONAL PROFILE -->
+            <section id="section-profile" class="settings-panel rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-6">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Personal Profile</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-1">Manage your personal details and contact information.</p>
+              </div>
+
+              <!-- Profile Photo -->
+              <div class="flex flex-wrap items-center gap-4 p-4 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                <div class="w-14 h-14 rounded-full bg-dark-primary text-dark-on-primary flex items-center justify-center font-headline text-title-lg shrink-0">SK</div>
+                <div class="flex-1 min-w-[200px]">
+                  <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Profile Photo</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">PNG or JPG up to 2 MB. Shown on your customer profile.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-dark-outline/35 bg-dark-surface text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-low focus-within:ring-2 focus-within:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">upload</span>
+                    <span data-design-text-token="label-sm">Upload Photo</span>
+                    <input id="photo-upload-input" type="file" accept="image/*" class="sr-only">
+                  </label>
+                </div>
+              </div>
+
+              <form id="personal-profile-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="input-fullname" data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface mb-1.5">Full Name</label>
+                    <input id="input-fullname" type="text" value="Sai Kiran" required class="w-full rounded-lg bg-dark-surface border border-dark-outline/35 text-dark-on-surface font-body text-body-md px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  </div>
+                  <div>
+                    <label for="input-email" data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface mb-1.5">Email Address</label>
+                    <input id="input-email" type="email" value="sai.kiran@example.in" required class="w-full rounded-lg bg-dark-surface border border-dark-outline/35 text-dark-on-surface font-body text-body-md px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  </div>
+                  <div>
+                    <label for="input-mobile" data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface mb-1.5">Mobile Number</label>
+                    <input id="input-mobile" type="tel" value="+91 98480 12345" required class="w-full rounded-lg bg-dark-surface border border-dark-outline/35 text-dark-on-surface font-mono text-body-md px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  </div>
+                  <div>
+                    <label for="input-location" data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface mb-1.5">Location</label>
+                    <input id="input-location" type="text" value="Visakhapatnam, Andhra Pradesh" required class="w-full rounded-lg bg-dark-surface border border-dark-outline/35 text-dark-on-surface font-body text-body-md px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-dark-outline/20 flex flex-wrap items-center justify-end gap-3">
+                  <button type="button" id="cancel-profile-btn" class="px-4 py-2.5 rounded-lg border border-dark-outline/35 bg-dark-surface-container text-dark-on-surface font-label text-label-lg hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Cancel</button>
+                  <button type="submit" class="px-5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">Save Changes</button>
+                </div>
+              </form>
+            </section>
+
+            <!-- 2. ACCOUNT PREFERENCES -->
+            <section id="section-preferences" hidden class="settings-panel rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-6">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Account Preferences</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-1">Customize your regional discovery defaults and language.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="pref-lang" data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface mb-1.5">Preferred Language</label>
+                  <select id="pref-lang" class="w-full rounded-lg bg-dark-surface border border-dark-outline/35 text-dark-on-surface font-body text-body-md px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <option value="English" selected>English</option>
+                    <option value="Telugu">Telugu (తెలుగు)</option>
+                    <option value="Hindi">Hindi (हिन्दी)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="pref-location" data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface mb-1.5">Preferred Location</label>
+                  <select id="pref-location" class="w-full rounded-lg bg-dark-surface border border-dark-outline/35 text-dark-on-surface font-body text-body-md px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <option value="Visakhapatnam" selected>Visakhapatnam, Andhra Pradesh</option>
+                    <option value="Vijayawada">Vijayawada, Andhra Pradesh</option>
+                    <option value="Kakinada">Kakinada, Andhra Pradesh</option>
+                    <option value="Guntur">Guntur, Andhra Pradesh</option>
+                    <option value="Tirupati">Tirupati, Andhra Pradesh</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Preferred Business Categories</p>
+                <div class="flex flex-wrap gap-2.5" id="pref-categories">
+                  <button type="button" aria-pressed="true" class="cat-chip px-3.5 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">Restaurants and Food</button>
+                  <button type="button" aria-pressed="true" class="cat-chip px-3.5 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">Supermarkets and Retail</button>
+                  <button type="button" aria-pressed="false" class="cat-chip px-3.5 py-2 rounded-lg bg-dark-surface border border-dark-outline/35 text-dark-on-surface-variant font-label text-label-sm hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Mobile and Electronics</button>
+                  <button type="button" aria-pressed="false" class="cat-chip px-3.5 py-2 rounded-lg bg-dark-surface border border-dark-outline/35 text-dark-on-surface-variant font-label text-label-sm hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Healthcare</button>
+                  <button type="button" aria-pressed="true" class="cat-chip px-3.5 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">Repair Services</button>
+                  <button type="button" aria-pressed="false" class="cat-chip px-3.5 py-2 rounded-lg bg-dark-surface border border-dark-outline/35 text-dark-on-surface-variant font-label text-label-sm hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Education</button>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-dark-outline/20 flex justify-end gap-3">
+                <button type="button" class="save-section-btn px-5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">Save Changes</button>
+              </div>
+            </section>
+
+            <!-- 3. SAVED BUSINESSES -->
+            <section id="section-saved" hidden class="settings-panel rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Saved Businesses</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-1">Businesses you bookmarked for quick access.</p>
+                </div>
+                <a href="../customer-business-discovery/CustomerBusinessDiscovery.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-tertiary hover:text-dark-secondary">Explore More</a>
+              </div>
+
+              <div id="saved-businesses-list" class="space-y-3">
+                <!-- Populated by JS -->
+              </div>
+            </section>
+
+            <!-- 4. ENQUIRY HISTORY -->
+            <section id="section-enquiries" hidden class="settings-panel rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-5">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Enquiry History</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-1">Track enquiries you have sent to local businesses.</p>
+              </div>
+
+              <div class="overflow-x-auto rounded-lg border border-dark-outline/25">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-dark-surface-container border-b border-dark-outline/25">
+                    <tr>
+                      <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant">Business Name</th>
+                      <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant">Enquiry Subject</th>
+                      <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant">Submission Date</th>
+                      <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant">Status</th>
+                      <th data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-dark-on-surface-variant text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-dark-outline/20 bg-dark-surface">
+                    <tr>
+                      <td data-design-text-token="body-sm" class="px-4 py-3.5 font-headline text-body-sm text-dark-on-surface">Godavari Coastal Kitchen</td>
+                      <td data-design-text-token="body-sm" class="px-4 py-3.5 font-body text-body-sm text-dark-on-surface-variant">Family dinner reservation for 8 guests</td>
+                      <td data-design-text-token="body-sm" class="px-4 py-3.5 font-mono text-body-sm text-dark-on-surface-variant">14 Dec 2026</td>
+                      <td class="px-4 py-3.5"><span data-design-text-token="label-sm" class="inline-flex px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">Responded</span></td>
+                      <td class="px-4 py-3.5 text-right">
+                        <button type="button" data-enq-id="ENQ-4819" class="view-enq-btn font-label text-label-sm text-dark-tertiary hover:text-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded px-2 py-1">View Details</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td data-design-text-token="body-sm" class="px-4 py-3.5 font-headline text-body-sm text-dark-on-surface">Krishna Valley Electronics</td>
+                      <td data-design-text-token="body-sm" class="px-4 py-3.5 font-body text-body-sm text-dark-on-surface-variant">Inverter &amp; battery installation quote</td>
+                      <td data-design-text-token="body-sm" class="px-4 py-3.5 font-mono text-body-sm text-dark-on-surface-variant">09 Dec 2026</td>
+                      <td class="px-4 py-3.5"><span data-design-text-token="label-sm" class="inline-flex px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">Pending</span></td>
+                      <td class="px-4 py-3.5 text-right">
+                        <button type="button" data-enq-id="ENQ-4792" class="view-enq-btn font-label text-label-sm text-dark-tertiary hover:text-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded px-2 py-1">View Details</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 5. NOTIFICATIONS -->
+            <section id="section-notifications" hidden class="settings-panel rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-5">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Notifications</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-1">Choose which updates you want to receive from LBI.</p>
+              </div>
+
+              <div class="space-y-3">
+                <label class="flex items-center justify-between gap-4 p-4 rounded-lg bg-dark-surface-container border border-dark-outline/25 cursor-pointer">
+                  <div>
+                    <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Email Notification Preferences</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Receive weekly summaries and regional business highlights by email.</p>
+                  </div>
+                  <input type="checkbox" checked class="h-5 w-5 rounded bg-dark-surface border-dark-outline/50 text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                </label>
+
+                <label class="flex items-center justify-between gap-4 p-4 rounded-lg bg-dark-surface-container border border-dark-outline/25 cursor-pointer">
+                  <div>
+                    <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Account Notifications</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Alerts about profile changes, sign-ins, and security updates.</p>
+                  </div>
+                  <input type="checkbox" checked class="h-5 w-5 rounded bg-dark-surface border-dark-outline/50 text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                </label>
+
+                <label class="flex items-center justify-between gap-4 p-4 rounded-lg bg-dark-surface-container border border-dark-outline/25 cursor-pointer">
+                  <div>
+                    <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Business Enquiry Updates</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Instant updates when a local business replies to your enquiry.</p>
+                  </div>
+                  <input type="checkbox" checked class="h-5 w-5 rounded bg-dark-surface border-dark-outline/50 text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                </label>
+              </div>
+
+              <div class="pt-3 border-t border-dark-outline/20 flex justify-end">
+                <button type="button" class="save-section-btn px-5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">Save Changes</button>
+              </div>
+            </section>
+
+            <!-- 6. SECURITY -->
+            <section id="section-security" hidden class="settings-panel rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-6">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Security</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-1">Protect your account with strong credentials and session controls.</p>
+              </div>
+
+              <!-- Password & 2FA -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-lg bg-dark-surface-container border border-dark-outline/25 flex flex-col justify-between gap-4">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Password</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-1">Last updated 42 days ago. Passwords are encrypted and never displayed.</p>
+                  </div>
+                  <div>
+                    <button id="open-pw-modal-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-sm hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">key</span>
+                      <span data-design-text-token="label-sm">Change Password</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-lg bg-dark-surface-container border border-dark-outline/25 flex flex-col justify-between gap-4">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Two-Factor Authentication</h3>
+                      <span id="tfa-badge" data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">Enabled</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-1">SMS verification code sent to your registered mobile number on new sign-ins.</p>
+                  </div>
+                  <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                    <input id="tfa-toggle" type="checkbox" checked class="h-4 w-4 rounded bg-dark-surface border-dark-outline/50 text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Require 2FA on new devices</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Active Sessions -->
+              <div class="space-y-3">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Active Sessions</h3>
+                <div class="p-4 rounded-lg bg-dark-surface-container border border-dark-outline/25 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[22px] text-dark-secondary" aria-hidden="true">laptop_mac</span>
+                    <div>
+                      <p data-design-text-token="body-sm" class="font-headline text-body-sm text-dark-on-surface">Chrome on Desktop • Visakhapatnam, AP</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Current session • Active now</p>
+                    </div>
+                  </div>
+                  <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">This Device</span>
+                </div>
+
+                <div id="mobile-session-row" class="p-4 rounded-lg bg-dark-surface-container border border-dark-outline/25 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[22px] text-dark-on-surface-variant" aria-hidden="true">smartphone</span>
+                    <div>
+                      <p data-design-text-token="body-sm" class="font-headline text-body-sm text-dark-on-surface">Android App • Visakhapatnam, AP</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Last active 2 hours ago</p>
+                    </div>
+                  </div>
+                  <button id="revoke-session-btn" type="button" class="px-3 py-1.5 rounded-lg border border-dark-outline/35 bg-dark-surface text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-low focus:outline-none focus:ring-2 focus:ring-dark-secondary">Revoke</button>
+                </div>
+              </div>
+
+              <!-- Login History -->
+              <div class="space-y-3">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Login History</h3>
+                <div class="overflow-x-auto rounded-lg border border-dark-outline/25">
+                  <table class="w-full text-left border-collapse">
+                    <thead class="bg-dark-surface-container border-b border-dark-outline/25">
+                      <tr>
+                        <th data-design-text-token="label-sm" class="px-4 py-2.5 font-label text-label-sm text-dark-on-surface-variant">Date &amp; Time</th>
+                        <th data-design-text-token="label-sm" class="px-4 py-2.5 font-label text-label-sm text-dark-on-surface-variant">Device</th>
+                        <th data-design-text-token="label-sm" class="px-4 py-2.5 font-label text-label-sm text-dark-on-surface-variant">Location</th>
+                        <th data-design-text-token="label-sm" class="px-4 py-2.5 font-label text-label-sm text-dark-on-surface-variant">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-dark-outline/20 bg-dark-surface">
+                      <tr>
+                        <td data-design-text-token="body-sm" class="px-4 py-3 font-mono text-body-sm text-dark-on-surface">18 Dec 2026, 10:12 AM</td>
+                        <td data-design-text-token="body-sm" class="px-4 py-3 font-body text-body-sm text-dark-on-surface-variant">Chrome Desktop</td>
+                        <td data-design-text-token="body-sm" class="px-4 py-3 font-body text-body-sm text-dark-on-surface-variant">Visakhapatnam, AP</td>
+                        <td class="px-4 py-3"><span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">Verified</span></td>
+                      </tr>
+                      <tr>
+                        <td data-design-text-token="body-sm" class="px-4 py-3 font-mono text-body-sm text-dark-on-surface">15 Dec 2026, 07:45 PM</td>
+                        <td data-design-text-token="body-sm" class="px-4 py-3 font-body text-body-sm text-dark-on-surface-variant">Android App</td>
+                        <td data-design-text-token="body-sm" class="px-4 py-3 font-body text-body-sm text-dark-on-surface-variant">Visakhapatnam, AP</td>
+                        <td class="px-4 py-3"><span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">Verified</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- 7. PRIVACY -->
+            <section id="section-privacy" hidden class="settings-panel rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-6">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Privacy</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-1">Control how your information is handled and request your account data.</p>
+              </div>
+
+              <div class="space-y-3">
+                <label class="flex items-center justify-between gap-4 p-4 rounded-lg bg-dark-surface-container border border-dark-outline/25 cursor-pointer">
+                  <div>
+                    <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Personalized Local Recommendations</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Use your preferred district and saved categories to surface relevant businesses.</p>
+                  </div>
+                  <input type="checkbox" checked class="h-5 w-5 rounded bg-dark-surface border-dark-outline/50 text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                </label>
+
+                <label class="flex items-center justify-between gap-4 p-4 rounded-lg bg-dark-surface-container border border-dark-outline/25 cursor-pointer">
+                  <div>
+                    <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Enquiry Consent Default</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Always ask for explicit consent before sharing contact details with any business.</p>
+                  </div>
+                  <input type="checkbox" checked class="h-5 w-5 rounded bg-dark-surface border-dark-outline/50 text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div class="p-4 rounded-lg bg-dark-surface-container border border-dark-outline/25 space-y-3">
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Download Personal Data</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">Request a copy of your profile details, saved businesses, and enquiry history.</p>
+                  <button id="download-data-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-dark-outline/35 bg-dark-surface text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-low focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">download</span>
+                    <span data-design-text-token="label-sm">Request Data Export</span>
+                  </button>
+                </div>
+
+                <div class="p-4 rounded-lg bg-dark-surface-container border border-error/50 space-y-3">
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Account Deletion Request</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">Permanently close your customer account and remove saved preferences.</p>
+                  <button id="delete-account-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-error text-on-error font-label text-label-sm hover:bg-error/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_forever</span>
+                    <span data-design-text-token="label-sm">Request Account Deletion</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 8. HELP AND SUPPORT -->
+            <section id="section-support" hidden class="settings-panel rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-6">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Help and Support</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-1">Find quick answers or reach out to the LBI support team.</p>
+              </div>
+
+              <div class="space-y-3">
+                <details class="rounded-lg bg-dark-surface-container border border-dark-outline/25 p-4" open>
+                  <summary data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface cursor-pointer">How does LBI protect my contact details when I enquire?</summary>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty mt-2">
+                    Your name, email, and mobile number are only shared with the specific business you select after you check the consent box and submit your enquiry.
+                  </p>
+                </details>
+                <details class="rounded-lg bg-dark-surface-container border border-dark-outline/25 p-4">
+                  <summary data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface cursor-pointer">How can I update my preferred district in Andhra Pradesh?</summary>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty mt-2">
+                    Open Account Preferences in the left menu, choose your preferred district, and click Save Changes.
+                  </p>
+                </details>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href="../contact-lbi/ContactLbi.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+                  <span data-design-text-token="label-lg">Contact Support</span>
+                </a>
+                <a href="../contact-lbi/ContactLbi.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-dark-outline/35 bg-dark-surface-container text-dark-on-surface font-label text-label-lg hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">bug_report</span>
+                  <span data-design-text-token="label-lg">Report a Problem</span>
+                </a>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-dark-outline/25 bg-dark-surface-container-low py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">© 2026 LBI — Local Business Investor. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">Andhra Pradesh Regional Launch</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CONFIRMATION MODAL (Used for Sign Out, Remove Saved, Revoke Session, Data Export, Account Deletion) -->
+  <div id="confirm-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-dark-surface/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="w-full max-w-md rounded-xl bg-dark-surface-container border border-dark-outline/40 shadow-2xl p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="cm-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface"></h3>
+        <button id="cm-close" type="button" aria-label="Close confirmation dialog" class="w-8 h-8 rounded-full bg-dark-surface-container-low text-dark-on-surface flex items-center justify-center hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="cm-body" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty"></p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button id="cm-cancel" type="button" class="px-4 py-2 rounded-lg border border-dark-outline/35 text-dark-on-surface font-label text-label-lg hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Cancel</button>
+        <button id="cm-confirm" type="button" class="px-5 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHANGE PASSWORD MODAL -->
+  <div id="password-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-dark-surface/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="pw-title">
+    <div class="w-full max-w-md rounded-xl bg-dark-surface-container border border-dark-outline/40 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="pw-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Change Password</h3>
+        <button id="pw-close" type="button" aria-label="Close password modal" class="w-8 h-8 rounded-full bg-dark-surface-container-low text-dark-on-surface flex items-center justify-center hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="pw-form" class="space-y-3.5">
+        <div>
+          <label for="pw-current" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Current Password</label>
+          <input id="pw-current" type="password" required class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+        </div>
+        <div>
+          <label for="pw-new" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">New Password</label>
+          <input id="pw-new" type="password" required minlength="8" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+        </div>
+        <div>
+          <label for="pw-confirm" data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant mb-1">Confirm New Password</label>
+          <input id="pw-confirm" type="password" required minlength="8" class="w-full rounded-lg bg-dark-surface border border-dark-outline/30 text-dark-on-surface px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+        </div>
+        <p id="pw-error" hidden data-design-text-token="label-sm" class="inline-block px-2.5 py-0.5 rounded bg-error text-on-error font-label text-label-sm"></p>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button id="pw-cancel" type="button" class="px-4 py-2 rounded-lg border border-dark-outline/35 text-dark-on-surface font-label text-label-lg hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-lg bg-dark-surface-container border border-dark-secondary/60 text-dark-on-surface shadow-xl">
+    <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" data-design-text-token="body-sm" class="font-label text-body-sm"></span>
+  </div>
+
+  <script data-stitch-original-script="e7f7eb9cf81dd3b5===../../images/biz_godavari_spice.jpg|||fd71452b5c808eb4===../../images/biz_kakinada_mart.jpg|||83704a72931f3f34===../../images/biz_vijayawada_electro.jpg">
+    (function () {
+      // Header dropdowns
+      var profileBtn = document.getElementById('profile-menu-btn');
+      var profileDropdown = document.getElementById('profile-dropdown');
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+
+      profileBtn.addEventListener('click', function () {
+        var expanded = profileBtn.getAttribute('aria-expanded') === 'true';
+        profileBtn.setAttribute('aria-expanded', String(!expanded));
+        if (expanded) profileDropdown.setAttribute('hidden', '');
+        else profileDropdown.removeAttribute('hidden');
+      });
+
+      mobileBtn.addEventListener('click', function () {
+        var expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+        mobileBtn.setAttribute('aria-expanded', String(!expanded));
+        if (expanded) mobileMenu.setAttribute('hidden', '');
+        else mobileMenu.removeAttribute('hidden');
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!profileBtn.contains(e.target) && !profileDropdown.contains(e.target)) {
+          profileBtn.setAttribute('aria-expanded', 'false');
+          profileDropdown.setAttribute('hidden', '');
+        }
+      });
+
+      // Toast
+      var toast = document.getElementById('toast');
+      var toastMsg = document.getElementById('toast-msg');
+      var toastTimer = null;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.removeAttribute('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.setAttribute('hidden', ''); }, 3200);
+      }
+
+      // Section navigation
+      var navBtns = document.querySelectorAll('.settings-nav-btn');
+      var panels = {
+        profile: document.getElementById('section-profile'),
+        preferences: document.getElementById('section-preferences'),
+        saved: document.getElementById('section-saved'),
+        enquiries: document.getElementById('section-enquiries'),
+        notifications: document.getElementById('section-notifications'),
+        security: document.getElementById('section-security'),
+        privacy: document.getElementById('section-privacy'),
+        support: document.getElementById('section-support')
+      };
+
+      function showSection(key) {
+        navBtns.forEach(function (b) {
+          var active = b.getAttribute('data-section') === key;
+          if (active) {
+            b.className = 'settings-nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg text-left whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+          } else {
+            b.className = 'settings-nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container font-label text-label-lg text-left whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+          }
+        });
+        Object.keys(panels).forEach(function (k) {
+          if (k === key) panels[k].removeAttribute('hidden');
+          else panels[k].setAttribute('hidden', '');
+        });
+      }
+
+      navBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          showSection(b.getAttribute('data-section'));
+        });
+      });
+
+      document.querySelectorAll('[data-jump-section]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showSection(btn.getAttribute('data-jump-section'));
+          mobileMenu.setAttribute('hidden', '');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.getElementById('edit-profile-btn').addEventListener('click', function () {
+        showSection('profile');
+        document.getElementById('input-fullname').focus();
+      });
+
+      // Confirmation Modal helper
+      var confirmModal = document.getElementById('confirm-modal');
+      var cmTitle = document.getElementById('cm-title');
+      var cmBody = document.getElementById('cm-body');
+      var cmConfirm = document.getElementById('cm-confirm');
+      var pendingAction = null;
+
+      function openConfirm(title, body, confirmLabel, isDestructive, onConfirm) {
+        cmTitle.textContent = title;
+        cmBody.textContent = body;
+        cmConfirm.textContent = confirmLabel;
+        cmConfirm.className = isDestructive
+          ? 'px-5 py-2 rounded-lg bg-error text-on-error font-label text-label-lg hover:bg-error/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary'
+          : 'px-5 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+        pendingAction = onConfirm;
+        confirmModal.removeAttribute('hidden');
+      }
+
+      function closeConfirm() {
+        confirmModal.setAttribute('hidden', '');
+        pendingAction = null;
+      }
+
+      document.getElementById('cm-close').addEventListener('click', closeConfirm);
+      document.getElementById('cm-cancel').addEventListener('click', closeConfirm);
+      cmConfirm.addEventListener('click', function () {
+        if (pendingAction) pendingAction();
+        closeConfirm();
+      });
+
+      // Personal profile form
+      document.getElementById('personal-profile-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('header-customer-name').textContent = document.getElementById('input-fullname').value.trim() || 'Sai Kiran';
+        document.getElementById('header-customer-email').textContent = document.getElementById('input-email').value.trim() || 'sai.kiran@example.in';
+        showToast('Personal profile changes saved.');
+      });
+
+      document.getElementById('cancel-profile-btn').addEventListener('click', function () {
+        document.getElementById('input-fullname').value = 'Sai Kiran';
+        document.getElementById('input-email').value = 'sai.kiran@example.in';
+        document.getElementById('input-mobile').value = '+91 98480 12345';
+        document.getElementById('input-location').value = 'Visakhapatnam, Andhra Pradesh';
+        showToast('Unsaved profile edits discarded.');
+      });
+
+      document.getElementById('photo-upload-input').addEventListener('change', function () {
+        if (this.files && this.files[0]) {
+          showToast('Profile photo updated.');
+        }
+      });
+
+      // Category chips
+      document.querySelectorAll('.cat-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var pressed = chip.getAttribute('aria-pressed') === 'true';
+          chip.setAttribute('aria-pressed', String(!pressed));
+          chip.className = !pressed
+            ? 'cat-chip px-3.5 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary'
+            : 'cat-chip px-3.5 py-2 rounded-lg bg-dark-surface border border-dark-outline/35 text-dark-on-surface-variant font-label text-label-sm hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+        });
+      });
+
+      document.querySelectorAll('.save-section-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast('Preferences saved.');
+        });
+      });
+
+      // Saved Businesses
+      var savedBusinesses = [
+        { id: 'godavari', name: 'Godavari Coastal Kitchen', category: 'Restaurants and Food', location: 'Kakinada, AP', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA2r1hehl_yAZiHBb8b1yZtccHkHGwoEiWgdC5WsH8LikMPYTdjqPjes4Y-A7u4Qru7SrXYblABOlFIJGC2Q_0GNjeT_IxK6-LzSMn_RqI1C106nidiba0FyXukgtzYnXAd08NLK-vGSK_DNh_5-0uTcykEqUjo9nfWEsH8LJDluVFoQP1OwADhLRCrPzbqkTLz-VNddOk35qedRGwtN4fI7HJOmG0EmXksbF4Bdkrw8xfnfNrJ_QSg25H3qs4' },
+        { id: 'kakinada', name: 'Kakinada Fresh Mart', category: 'Supermarkets and Retail', location: 'Kakinada, AP', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCAuYmkULhLgVIt8YhOEZHJabvQ4hremhaUOQvjdhRNRYen5bho811YRqpXOF2Rq5Ve_AMc9NN07yjO1NgV-ApND59aZJ3zTFPlvz0WwSSGA0titRgVhmDFehuBu1XLN7C25GHF1GId1zY8SxiTFfG3epvM03j7dGg9x8hh2B4lhngAII4fcXqHc1UFgQiEFKXRPNAdbzMCt-JTFDQ1jAL36z6B_NI3VLQ9eim05JqY1Ocj5FFnv8BZoo4i' },
+        { id: 'krishna', name: 'Krishna Valley Electronics', category: 'Mobile and Electronics', location: 'Vijayawada, AP', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA7auGZDdeRbe-kt55lMVJ2QYgCvmiKcYCSE70RnR-c7TfifdpV2eM0eNPdfsjNV9vcQ4FlLPSQSITP1ZF1YYCJLb1CkNk6gAafSIGa5LhGnttP3YYKPPrb8mCWJKAAUEdlfmjS-KkjSOy3QAXvK9ZTLtq6LNy3ftD1wPK4uh3JrJJ_jqP_7woYbgAEVwwlcqSouTpgPnc5MOa2tIAdWtxw689VEaEtJquJ5BUtC9t0CZ_vrXEJ-nIaMQn1glLFAYA' }
+      ];
+
+      var savedListEl = document.getElementById('saved-businesses-list');
+      function renderSaved() {
+        savedListEl.innerHTML = '';
+        if (savedBusinesses.length === 0) {
+          savedListEl.innerHTML = '<p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant p-4 rounded-lg bg-dark-surface-container border border-dark-outline/20">No saved businesses yet.</p>';
+          return;
+        }
+        savedBusinesses.forEach(function (b) {
+          var row = document.createElement('div');
+          row.className = 'p-4 rounded-lg bg-dark-surface-container border border-dark-outline/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+          row.innerHTML =
+            '<div class="flex items-center gap-3.5">' +
+              '<img src="' + b.img + '" alt="' + b.name + '" class="w-14 h-14 rounded-lg object-cover shrink-0" />' +
+              '<div>' +
+                '<h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">' + b.name + '</h3>' +
+                '<p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">' + b.category + ' &bull; ' + b.location + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center gap-2.5 shrink-0">' +
+              '<a href="../public-business-profile/PublicBusinessProfile.html" class="px-3.5 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-sm hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">View Business Profile</a>' +
+              '<button type="button" data-remove-id="' + b.id + '" class="remove-saved-btn px-3.5 py-2 rounded-lg border border-dark-outline/35 bg-dark-surface text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-low focus:outline-none focus:ring-2 focus:ring-dark-secondary">Remove</button>' +
+            '</div>';
+          savedListEl.appendChild(row);
+        });
+      }
+      renderSaved();
+
+      savedListEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('.remove-saved-btn');
+        if (!btn) return;
+        var id = btn.getAttribute('data-remove-id');
+        var biz = savedBusinesses.find(function (x) { return x.id === id; });
+        if (!biz) return;
+        openConfirm(
+          'Remove Saved Business',
+          'Remove ' + biz.name + ' from your saved businesses list?',
+          'Remove',
+          true,
+          function () {
+            savedBusinesses = savedBusinesses.filter(function (x) { return x.id !== id; });
+            renderSaved();
+            showToast(biz.name + ' removed from saved list.');
+          }
+        );
+      });
+
+      // Enquiry details
+      document.querySelectorAll('.view-enq-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-enq-id');
+          showToast('Opened enquiry ' + id + ' summary.');
+        });
+      });
+
+      // Password modal
+      var pwModal = document.getElementById('password-modal');
+      var pwError = document.getElementById('pw-error');
+      document.getElementById('open-pw-modal-btn').addEventListener('click', function () {
+        pwError.setAttribute('hidden', '');
+        pwModal.removeAttribute('hidden');
+      });
+      document.getElementById('pw-close').addEventListener('click', function () { pwModal.setAttribute('hidden', ''); });
+      document.getElementById('pw-cancel').addEventListener('click', function () { pwModal.setAttribute('hidden', ''); });
+      document.getElementById('pw-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var n1 = document.getElementById('pw-new').value;
+        var n2 = document.getElementById('pw-confirm').value;
+        if (n1 !== n2) {
+          pwError.textContent = 'New passwords do not match.';
+          pwError.removeAttribute('hidden');
+          return;
+        }
+        pwModal.setAttribute('hidden', '');
+        document.getElementById('pw-form').reset();
+        showToast('Password updated securely.');
+      });
+
+      // 2FA toggle
+      document.getElementById('tfa-toggle').addEventListener('change', function () {
+        var badge = document.getElementById('tfa-badge');
+        if (this.checked) {
+          badge.textContent = 'Enabled';
+          badge.className = 'px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm';
+          showToast('Two-factor authentication enabled.');
+        } else {
+          badge.textContent = 'Disabled';
+          badge.className = 'px-2 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm';
+          showToast('Two-factor authentication disabled.');
+        }
+      });
+
+      // Revoke session
+      document.getElementById('revoke-session-btn').addEventListener('click', function () {
+        openConfirm(
+          'Revoke Active Session',
+          'Sign out the Android App session in Visakhapatnam? You will need to sign in again on that device.',
+          'Revoke Session',
+          true,
+          function () {
+            document.getElementById('mobile-session-row').setAttribute('hidden', '');
+            showToast('Mobile app session revoked.');
+          }
+        );
+      });
+
+      // Data export & Account deletion
+      document.getElementById('download-data-btn').addEventListener('click', function () {
+        openConfirm(
+          'Request Personal Data Export',
+          'We will prepare a secure archive of your profile, saved businesses, and enquiry history and notify you at sai.kiran@example.in.',
+          'Request Export',
+          false,
+          function () {
+            showToast('Personal data export request submitted.');
+          }
+        );
+      });
+
+      document.getElementById('delete-account-btn').addEventListener('click', function () {
+        openConfirm(
+          'Request Account Deletion',
+          'This will schedule permanent deletion of your LBI customer account, saved businesses, and enquiry history. This action cannot be undone.',
+          'Submit Deletion Request',
+          true,
+          function () {
+            showToast('Account deletion request submitted. Confirmation sent by email.');
+          }
+        );
+      });
+
+      // Sign out
+      document.querySelectorAll('.sign-out-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openConfirm(
+            'Sign Out of LBI',
+            'Are you sure you want to sign out of your customer account?',
+            'Sign Out',
+            false,
+            function () {
+              showToast('You have been signed out of your customer account.');
+            }
+          );
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

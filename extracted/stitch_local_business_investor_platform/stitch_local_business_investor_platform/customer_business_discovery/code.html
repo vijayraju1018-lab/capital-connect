@@ -1,0 +1,1099 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Local Businesses — LBI — Local Business Investor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER (Customer Shell) -->
+    <header class="sticky top-0 z-40 bg-dark-surface border-b border-dark-outline/25">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <!-- LBI Logo -->
+        <a href="../customer-home/CustomerHome.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Local Business Investor</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6">
+          <a href="../customer-home/CustomerHome.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Home</a>
+          <a href="#explore" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-tertiary border-b-2 border-dark-secondary pb-1 transition-colors duration-state-change whitespace-nowrap">Explore</a>
+          <a href="../customer-home/CustomerHome.html#categories" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Categories</a>
+          <a href="../about-lbi/AboutLbi.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">About</a>
+          <a href="../contact-lbi/ContactLbi.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Contact</a>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <!-- Search Icon Trigger -->
+          <button id="header-search-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Focus business search" class="inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface transition-colors duration-state-change hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+
+          <!-- Customer Profile -->
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Customer profile menu" aria-expanded="false" class="inline-flex items-center gap-1.5 px-2 py-1.5 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="w-7 h-7 rounded-full bg-dark-primary text-dark-on-primary flex items-center justify-center font-headline text-label-sm">SK</span>
+              <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-dark-on-surface whitespace-nowrap">Sai Kiran</span>
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-52 rounded-lg bg-dark-surface-container border border-dark-outline/35 shadow-lg py-2 z-50">
+              <div class="px-4 py-2 border-b border-dark-outline/20">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Sai Kiran</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Visakhapatnam, AP</p>
+              </div>
+              <a href="../customer-home/CustomerHome.html" data-design-text-token="body-sm" class="block px-4 py-2 font-body text-body-sm text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Customer Home</a>
+              <a href="../login-selection/LoginSelection.html" data-design-text-token="body-sm" class="block px-4 py-2 font-body text-body-sm text-dark-tertiary hover:bg-dark-surface-container-low">Switch Account</a>
+            </div>
+          </div>
+
+          <!-- Mobile Menu Toggle -->
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface transition-colors duration-state-change hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" hidden class="lg:hidden border-t border-dark-outline/20 bg-dark-surface-container-low px-4 py-4">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-3">
+          <a href="../customer-home/CustomerHome.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Home</a>
+          <a href="#explore" data-design-text-token="body-md" class="font-label text-body-md text-dark-tertiary">Explore</a>
+          <a href="../customer-home/CustomerHome.html#categories" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Categories</a>
+          <a href="../about-lbi/AboutLbi.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">About</a>
+          <a href="../contact-lbi/ContactLbi.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="explore" class="flex-1">
+
+      <!-- PAGE TITLE & SEARCH AREA -->
+      <section class="border-b border-dark-outline/20 bg-dark-surface-container-low/50 py-8 sm:py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-dark-on-surface">Explore Local Businesses</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant mt-1 text-pretty">
+                Search verified local businesses across Andhra Pradesh by business name, category, or city.
+              </p>
+            </div>
+            <button id="mobile-filter-toggle" type="button" class="lg:hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-dark-outline/35 bg-dark-surface-container text-dark-on-surface font-label text-label-lg self-start focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg">Filters</span>
+            </button>
+          </div>
+
+          <!-- 3-Input Search Area -->
+          <form id="discovery-search-form" class="p-3 rounded-lg bg-dark-surface border border-dark-outline/35 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
+            <div class="lg:col-span-4 flex items-center gap-2.5 px-3 py-2 rounded bg-dark-surface-container-low border border-dark-outline/20">
+              <span class="material-symbols-outlined text-[18px] text-dark-secondary shrink-0" aria-hidden="true">storefront</span>
+              <label for="search-name" class="sr-only">Search business name</label>
+              <input id="search-name" type="text" placeholder="Search business name..." class="w-full bg-transparent border-0 p-0 text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+            </div>
+
+            <div class="lg:col-span-3 flex items-center gap-2.5 px-3 py-2 rounded bg-dark-surface-container-low border border-dark-outline/20">
+              <span class="material-symbols-outlined text-[18px] text-dark-secondary shrink-0" aria-hidden="true">category</span>
+              <label for="search-category" class="sr-only">Search category</label>
+              <input id="search-category" type="text" placeholder="Search category..." class="w-full bg-transparent border-0 p-0 text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+            </div>
+
+            <div class="lg:col-span-3 flex items-center gap-2.5 px-3 py-2 rounded bg-dark-surface-container-low border border-dark-outline/20">
+              <span class="material-symbols-outlined text-[18px] text-dark-secondary shrink-0" aria-hidden="true">location_on</span>
+              <label for="search-location" class="sr-only">Search location</label>
+              <input id="search-location" type="text" placeholder="City or district (e.g., Vijayawada)..." class="w-full bg-transparent border-0 p-0 text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded">
+            </div>
+
+            <div class="lg:col-span-2">
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+                <span data-design-text-token="label-lg">Search</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- MAIN DISCOVERY LAYOUT: FILTER SIDEBAR + RESULTS -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- FILTER SIDEBAR -->
+          <aside id="filter-sidebar" class="hidden lg:block lg:col-span-3 rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-5">
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-dark-outline/20">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Filters</h2>
+              <button id="sidebar-clear-btn" type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary hover:text-dark-tertiary focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded px-1.5 py-0.5">
+                Clear all
+              </button>
+            </div>
+
+            <div class="mt-5 flex flex-col gap-5">
+              <!-- Business Category (10 categories) -->
+              <div>
+                <label for="filter-category" data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface mb-2">Business Category</label>
+                <select id="filter-category" class="w-full rounded bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <option value>All Categories</option>
+                  <option value="Restaurants and Food">Restaurants and Food</option>
+                  <option value="Retail and Supermarkets">Retail and Supermarkets</option>
+                  <option value="Clothing and Fashion">Clothing and Fashion</option>
+                  <option value="Mobile and Electronics">Mobile and Electronics</option>
+                  <option value="Beauty and Salons">Beauty and Salons</option>
+                  <option value="Education">Education</option>
+                  <option value="Repair and Maintenance">Repair and Maintenance</option>
+                  <option value="Healthcare">Healthcare</option>
+                  <option value="Construction and Manufacturing">Construction and Manufacturing</option>
+                  <option value="Professional Services">Professional Services</option>
+                </select>
+              </div>
+
+              <!-- State -->
+              <div>
+                <label for="filter-state" data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface mb-2">State</label>
+                <select id="filter-state" class="w-full rounded bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <option value>All States</option>
+                  <option value="Andhra Pradesh">Andhra Pradesh</option>
+                </select>
+              </div>
+
+              <!-- District -->
+              <div>
+                <label for="filter-district" data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface mb-2">District</label>
+                <select id="filter-district" class="w-full rounded bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <option value>All Districts</option>
+                  <option value="Visakhapatnam">Visakhapatnam</option>
+                  <option value="NTR">NTR (Vijayawada)</option>
+                  <option value="Guntur">Guntur</option>
+                  <option value="Kakinada">Kakinada</option>
+                  <option value="Tirupati">Tirupati</option>
+                  <option value="East Godavari">East Godavari</option>
+                  <option value="Nellore">Nellore</option>
+                </select>
+              </div>
+
+              <!-- City -->
+              <div>
+                <label for="filter-city" data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface mb-2">City</label>
+                <select id="filter-city" class="w-full rounded bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <option value>All Cities</option>
+                  <option value="Visakhapatnam">Visakhapatnam</option>
+                  <option value="Vijayawada">Vijayawada</option>
+                  <option value="Guntur">Guntur</option>
+                  <option value="Kakinada">Kakinada</option>
+                  <option value="Tirupati">Tirupati</option>
+                  <option value="Rajahmundry">Rajahmundry</option>
+                  <option value="Nellore">Nellore</option>
+                </select>
+              </div>
+
+              <!-- Business Type -->
+              <div>
+                <label for="filter-type" data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface mb-2">Business Type</label>
+                <select id="filter-type" class="w-full rounded bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <option value>All Types</option>
+                  <option value="Retail Storefront">Retail Storefront</option>
+                  <option value="Restaurant &amp; Kitchen">Restaurant &amp; Kitchen</option>
+                  <option value="Service Center">Service Center</option>
+                  <option value="Clinic &amp; Diagnostics">Clinic &amp; Diagnostics</option>
+                  <option value="Manufacturing &amp; Trade">Manufacturing &amp; Trade</option>
+                  <option value="Advisory &amp; Training">Advisory &amp; Training</option>
+                </select>
+              </div>
+
+              <!-- Verified Businesses -->
+              <div class="pt-3 border-t border-dark-outline/20">
+                <label class="flex items-center justify-between gap-3 cursor-pointer">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Verified Businesses</span>
+                  <input id="filter-verified" type="checkbox" class="h-4 w-4 rounded border-dark-outline/40 bg-dark-surface text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                </label>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant mt-1">
+                  Show only businesses with completed KYC verification.
+                </p>
+              </div>
+
+              <!-- Available Services -->
+              <div class="pt-3 border-t border-dark-outline/20">
+                <span data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface mb-2.5">Available Services</span>
+                <div class="flex flex-col gap-2">
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="checkbox" value="Home Delivery" class="service-checkbox h-4 w-4 rounded border-dark-outline/40 bg-dark-surface text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Home Delivery</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="checkbox" value="Walk-in Service" class="service-checkbox h-4 w-4 rounded border-dark-outline/40 bg-dark-surface text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Walk-in Service</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="checkbox" value="Appointment Booking" class="service-checkbox h-4 w-4 rounded border-dark-outline/40 bg-dark-surface text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Appointment Booking</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="checkbox" value="On-site Support" class="service-checkbox h-4 w-4 rounded border-dark-outline/40 bg-dark-surface text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">On-site Support</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="checkbox" value="Bulk Orders" class="service-checkbox h-4 w-4 rounded border-dark-outline/40 bg-dark-surface text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Bulk Orders</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- RESULTS AREA -->
+          <div class="lg:col-span-9 flex flex-col gap-5">
+
+            <!-- Toolbar: Results Count, Sort, Grid/List View, Skeleton Preview -->
+            <div class="p-4 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span id="results-count" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface tabular-nums">Showing 1–6 of 8 businesses</span>
+                <button id="preview-skeleton-btn" type="button" data-design-text-token="label-sm" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded border border-dark-outline/30 bg-dark-surface text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">hourglass_top</span>
+                  <span>Preview Loading</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center gap-2">
+                  <label for="sort-select" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Sort by:</label>
+                  <select id="sort-select" class="rounded bg-dark-surface border border-dark-outline/30 text-dark-on-surface font-body text-body-sm px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <option value="recent">Recently Added</option>
+                    <option value="alpha">Alphabetical (A–Z)</option>
+                  </select>
+                </div>
+
+                <!-- Grid / List View Switcher -->
+                <div role="group" aria-label="View mode" class="inline-flex rounded border border-dark-outline/30 bg-dark-surface p-0.5">
+                  <button id="view-grid-btn" type="button" aria-label="Grid view" aria-pressed="true" class="inline-flex items-center justify-center w-8 h-8 rounded bg-dark-primary text-dark-on-primary focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+                  </button>
+                  <button id="view-list-btn" type="button" aria-label="List view" aria-pressed="false" class="inline-flex items-center justify-center w-8 h-8 rounded text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_list</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Filter Chips -->
+            <div id="active-chips-bar" hidden class="flex flex-wrap items-center gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Active filters:</span>
+              <div id="active-chips-list" class="flex flex-wrap items-center gap-2"></div>
+              <button id="chips-clear-btn" type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary hover:text-dark-tertiary underline ml-1 focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded px-1">
+                Clear filters
+              </button>
+            </div>
+
+            <!-- Loading Skeleton State (Hidden unless triggered) -->
+            <div id="loading-skeleton" hidden class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+              <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline/20 overflow-hidden animate-pulse">
+                <div class="aspect-video bg-dark-surface-container"></div>
+                <div class="p-5 flex flex-col gap-3">
+                  <div class="h-5 w-3/4 rounded bg-dark-surface-container"></div>
+                  <div class="h-4 w-1/2 rounded bg-dark-surface-container"></div>
+                  <div class="h-12 w-full rounded bg-dark-surface-container"></div>
+                  <div class="h-9 w-full rounded bg-dark-surface-container mt-2"></div>
+                </div>
+              </div>
+              <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline/20 overflow-hidden animate-pulse">
+                <div class="aspect-video bg-dark-surface-container"></div>
+                <div class="p-5 flex flex-col gap-3">
+                  <div class="h-5 w-2/3 rounded bg-dark-surface-container"></div>
+                  <div class="h-4 w-1/2 rounded bg-dark-surface-container"></div>
+                  <div class="h-12 w-full rounded bg-dark-surface-container"></div>
+                  <div class="h-9 w-full rounded bg-dark-surface-container mt-2"></div>
+                </div>
+              </div>
+              <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline/20 overflow-hidden animate-pulse">
+                <div class="aspect-video bg-dark-surface-container"></div>
+                <div class="p-5 flex flex-col gap-3">
+                  <div class="h-5 w-4/5 rounded bg-dark-surface-container"></div>
+                  <div class="h-4 w-1/2 rounded bg-dark-surface-container"></div>
+                  <div class="h-12 w-full rounded bg-dark-surface-container"></div>
+                  <div class="h-9 w-full rounded bg-dark-surface-container mt-2"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Business Results Grid/List -->
+            <div id="business-results-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
+              <!-- Populated and managed cleanly by inline script with backend-aligned business records -->
+            </div>
+
+            <!-- No Results State -->
+            <div id="no-results-state" hidden class="p-10 rounded-lg bg-dark-surface-container-low border border-dark-outline/25 text-center flex flex-col items-center gap-3">
+              <span class="w-12 h-12 rounded-full bg-dark-surface-container flex items-center justify-center text-dark-secondary">
+                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">search_off</span>
+              </span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">No businesses match your filters</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-md text-pretty">
+                Try broadening your search terms, selecting another district, or clearing active filters.
+              </p>
+              <button id="empty-reset-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-2 inline-flex items-center justify-center px-5 py-2.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span data-design-text-token="label-lg">Clear All Filters</span>
+              </button>
+            </div>
+
+            <!-- Pagination -->
+            <nav id="pagination-bar" aria-label="Results pagination" class="pt-4 border-t border-dark-outline/20 flex flex-wrap items-center justify-between gap-4">
+              <span id="page-indicator" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">Page 1 of 2</span>
+              <div class="flex items-center gap-2">
+                <button id="prev-page-btn" type="button" class="inline-flex items-center gap-1 px-3.5 py-2 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface font-label text-label-lg disabled:opacity-40 disabled:cursor-not-allowed hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+                  <span data-design-text-token="label-lg">Previous</span>
+                </button>
+                <div id="page-numbers" class="flex items-center gap-1.5"></div>
+                <button id="next-page-btn" type="button" class="inline-flex items-center gap-1 px-3.5 py-2 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface font-label text-label-lg disabled:opacity-40 disabled:cursor-not-allowed hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span data-design-text-token="label-lg">Next</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+            </nav>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- CONTACT BUSINESS MODAL (Shown only for businesses with publicly available contact details) -->
+    <div id="contact-modal" hidden role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/80">
+      <div class="w-full max-w-md rounded-lg bg-dark-surface-container border border-dark-outline/40 p-6 shadow-xl flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-3 pb-3 border-b border-dark-outline/20">
+          <div>
+            <h3 id="contact-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Contact Business</h3>
+            <p id="contact-modal-subtitle" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary mt-0.5"></p>
+          </div>
+          <button id="close-contact-modal" type="button" aria-label="Close contact dialog" class="inline-flex items-center justify-center w-8 h-8 rounded border border-dark-outline/30 text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-3">
+          <div class="p-3 rounded bg-dark-surface border border-dark-outline/25 flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">call</span>
+            <div>
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant">Public Phone</span>
+              <span id="contact-modal-phone" data-design-text-token="body-md" class="font-mono text-body-md text-dark-on-surface tabular-nums"></span>
+            </div>
+          </div>
+          <div class="p-3 rounded bg-dark-surface border border-dark-outline/25 flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">mail</span>
+            <div>
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant">Public Email</span>
+              <span id="contact-modal-email" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface"></span>
+            </div>
+          </div>
+          <div class="p-3 rounded bg-dark-surface border border-dark-outline/25 flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">location_on</span>
+            <div>
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-dark-on-surface-variant">Storefront Address</span>
+              <span id="contact-modal-address" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface"></span>
+            </div>
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end">
+          <button id="contact-modal-done" type="button" class="px-5 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span data-design-text-token="label-lg">Done</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-dark-outline/20 bg-dark-surface-container-low">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col md:flex-row justify-between gap-8 pb-10">
+          <div class="max-w-sm flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                  <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+                </svg>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">LBI — Local Business Investor</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+              One Platform. Every Local Business. More Opportunities.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+            <div class="flex flex-col gap-2.5">
+              <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Platform</h4>
+              <a href="../customer-home/CustomerHome.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Home</a>
+              <a href="#explore" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Explore Businesses</a>
+              <a href="../customer-home/CustomerHome.html#categories" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Categories</a>
+              <a href="../about-lbi/AboutLbi.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">About</a>
+            </div>
+            <div class="flex flex-col gap-2.5">
+              <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Solutions</h4>
+              <a href="../business-solutions/BusinessOwnerSolutions.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Business Solutions</a>
+              <a href="../investor-solutions/InvestorSolutions.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Investor Solutions</a>
+              <a href="../security-trust/SecurityAndTrust.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Security &amp; Trust</a>
+            </div>
+            <div class="flex flex-col gap-2.5">
+              <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Connect</h4>
+              <a href="../contact-lbi/ContactLbi.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Contact</a>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Visakhapatnam &amp; Vijayawada, AP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-dark-outline/20 flex flex-wrap items-center justify-between gap-4">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">© 2026 LBI — Local Business Investor. All rights reserved.</span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Andhra Pradesh Regional Launch</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="e7f7eb9cf81dd3b5===../../images/biz_godavari_spice.jpg|||fd71452b5c808eb4===../../images/biz_kakinada_mart.jpg|||83704a72931f3f34===../../images/biz_vijayawada_electro.jpg|||9e8f793b0238f524===../../images/biz_guntur_wellness.jpg|||2224150887d4ec9e===../../images/biz_tirupati_care.jpg|||55d408b17d163f2a===../../images/about_lbi_ecosystem.jpg|||5c9bdae7fe9b197b===../../images/about_india_expansion.jpg|||fd71452b5c808eb4===../../images/biz_kakinada_mart.jpg">
+    (function () {
+      const businesses = [
+        {
+          id: 'godavari-kitchen',
+          name: 'Godavari Coastal Kitchen',
+          logo: 'GK',
+          cover: 'https://lh3.googleusercontent.com/aida/ALJJyrA2r1hehl_yAZiHBb8b1yZtccHkHGwoEiWgdC5WsH8LikMPYTdjqPjes4Y-A7u4Qru7SrXYblABOlFIJGC2Q_0GNjeT_IxK6-LzSMn_RqI1C106nidiba0FyXukgtzYnXAd08NLK-vGSK_DNh_5-0uTcykEqUjo9nfWEsH8LJDluVFoQP1OwADhLRCrPzbqkTLz-VNddOk35qedRGwtN4fI7HJOmG0EmXksbF4Bdkrw8xfnfNrJ_QSg25H3qs4',
+          category: 'Restaurants and Food',
+          state: 'Andhra Pradesh',
+          district: 'Visakhapatnam',
+          city: 'Visakhapatnam',
+          location: 'MVP Colony, Visakhapatnam',
+          type: 'Restaurant & Kitchen',
+          verified: true,
+          addedOrder: 8,
+          services: ['Home Delivery', 'Walk-in Service'],
+          description: 'Authentic coastal Andhra dining and takeaway kitchen sourcing daily catch and spices from East Godavari.',
+          contact: { phone: '+91 891 274 8810', email: 'hello@godavarikitchen.in', address: 'Plot 14, Sector 4, MVP Colony, Visakhapatnam' }
+        },
+        {
+          id: 'kakinada-mart',
+          name: 'Kakinada Fresh Mart',
+          logo: 'KF',
+          cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCAuYmkULhLgVIt8YhOEZHJabvQ4hremhaUOQvjdhRNRYen5bho811YRqpXOF2Rq5Ve_AMc9NN07yjO1NgV-ApND59aZJ3zTFPlvz0WwSSGA0titRgVhmDFehuBu1XLN7C25GHF1GId1zY8SxiTFfG3epvM03j7dGg9x8hh2B4lhngAII4fcXqHc1UFgQiEFKXRPNAdbzMCt-JTFDQ1jAL36z6B_NI3VLQ9eim05JqY1Ocj5FFnv8BZoo4i',
+          category: 'Retail and Supermarkets',
+          state: 'Andhra Pradesh',
+          district: 'Kakinada',
+          city: 'Kakinada',
+          location: 'Sarpavaram Junction, Kakinada',
+          type: 'Retail Storefront',
+          verified: true,
+          addedOrder: 7,
+          services: ['Home Delivery', 'Walk-in Service', 'Bulk Orders'],
+          description: 'Neighborhood supermarket offering farm-direct produce, regional grains, and cold-chain dairy.',
+          contact: { phone: '+91 884 236 4421', email: 'care@kakinadafreshmart.in', address: 'Main Road, Sarpavaram Junction, Kakinada' }
+        },
+        {
+          id: 'krishna-electronics',
+          name: 'Krishna Valley Electronics',
+          logo: 'KV',
+          cover: 'https://lh3.googleusercontent.com/aida/ALJJyrA7auGZDdeRbe-kt55lMVJ2QYgCvmiKcYCSE70RnR-c7TfifdpV2eM0eNPdfsjNV9vcQ4FlLPSQSITP1ZF1YYCJLb1CkNk6gAafSIGa5LhGnttP3YYKPPrb8mCWJKAAUEdlfmjS-KkjSOy3QAXvK9ZTLtq6LNy3ftD1wPK4uh3JrJJ_jqP_7woYbgAEVwwlcqSouTpgPnc5MOa2tIAdWtxw689VEaEtJquJ5BUtC9t0CZ_vrXEJ-nIaMQn1glLFAYA',
+          category: 'Mobile and Electronics',
+          state: 'Andhra Pradesh',
+          district: 'NTR',
+          city: 'Vijayawada',
+          location: 'Benz Circle, Vijayawada',
+          type: 'Retail Storefront',
+          verified: true,
+          addedOrder: 6,
+          services: ['Walk-in Service', 'On-site Support'],
+          description: 'Authorized retail showroom for home appliances, solar inverters, and certified on-site warranty service.',
+          contact: { phone: '+91 866 248 9102', email: 'support@krishnavalleyelectro.in', address: 'MG Road, Benz Circle, Vijayawada' }
+        },
+        {
+          id: 'amaravati-wellness',
+          name: 'Amaravati Wellness & Salon',
+          logo: 'AW',
+          cover: 'https://lh3.googleusercontent.com/aida/ALJJyrB-FV6MqrzIlj9Nj_JBs75uotXI9aMd6JmlDmli-68D2ipxCaAQoAb6JOQC4pOwPL9AXGMP4vwpWBX5RZUfs7U2oD8x-lYZ42doRRpTScToaX1ezzbUrYvpOsDXfwygGDAGbQtEgwVXuhsyZibjJRLqyjpzAgy0O88zUK6ywS_qRR1rrNGlZQ8RPdJBgh1x0NG53yJGwWVSrWjAyz920aJwu6h60UgPwd9SOxRlmMz__eq1gYHiA_F3rgOfuDTc',
+          category: 'Beauty and Salons',
+          state: 'Andhra Pradesh',
+          district: 'Guntur',
+          city: 'Guntur',
+          location: 'Brodipet, Guntur',
+          type: 'Service Center',
+          verified: true,
+          addedOrder: 5,
+          services: ['Walk-in Service', 'Appointment Booking'],
+          description: 'Full-service hair, skin, and botanical grooming studio with transparent appointment booking.',
+          contact: { phone: '+91 863 225 7704', email: 'desk@amaravatiwellness.in', address: '4th Lane, Brodipet, Guntur' }
+        },
+        {
+          id: 'tirupati-diagnostics',
+          name: 'Tirupati Care Diagnostics',
+          logo: 'TC',
+          cover: 'https://lh3.googleusercontent.com/aida/ALJJyrAJj2f0hMA9iGAYvKSGiWBi1p6vedrTGON4cwMo9qwNlUqsguLhGzEQw7ZGwGaXWkSuzYXpppgoRQSeAwTEZ8z_3AO1g-dXOl11qFQQf9Uc9udL1DrUWqx99px7kEABb2V2GmAKn_Cp6XL3VSrjcewr_ul6WV5XhU7ZBKDFhJdsJf5RDyxjBRJp_HcKM9-q48fw1qmKzK-blp0Tmyy9y7JJwVscN80eEU3b7i3ZkXFvQ9wha_WCim9GjSXAjw',
+          category: 'Healthcare',
+          state: 'Andhra Pradesh',
+          district: 'Tirupati',
+          city: 'Tirupati',
+          location: 'AIR Bypass Road, Tirupati',
+          type: 'Clinic & Diagnostics',
+          verified: true,
+          addedOrder: 4,
+          services: ['Walk-in Service', 'Appointment Booking', 'Home Delivery'],
+          description: 'Pathology lab, preventive health checkups, and neighborhood pharmacy with digital report delivery.',
+          contact: { phone: '+91 877 224 5590', email: 'reports@tirupaticare.in', address: 'AIR Bypass Road, Tirupati' }
+        },
+        {
+          id: 'rajahmundry-looms',
+          name: 'Rajahmundry Craft Looms',
+          logo: 'RC',
+          cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCsDrGdFXDUW1xVk6pfvGt2SMxVmhjJCp6YzgZbyXE3wNZZ1bo6rwdTDPqwDh8jZTyU9mTHiBV0LvVsZPgqaHuBt7EOO_q7d6sefRwD6hG3KvYdfUEp1AaVsJT_lds38kNJ2jpP77YYzP1eVhgehzbOFo3kSc4tbT2NsiFJjTOdT7xkhb4L3XM9KHEUSydM2jWQb6g0WPHJScl47zjlLM4MUafeas-NBWlQ7ciWRXYJh3qgTjbMkhxQjOhlHxnE',
+          category: 'Clothing and Fashion',
+          state: 'Andhra Pradesh',
+          district: 'East Godavari',
+          city: 'Rajahmundry',
+          location: 'Danavaipeta, Rajahmundry',
+          type: 'Retail Storefront',
+          verified: false,
+          addedOrder: 3,
+          services: ['Walk-in Service', 'Bulk Orders'],
+          description: 'Regional cotton and Uppada silk apparel store partnering directly with East Godavari weaver cooperatives.',
+          contact: null
+        },
+        {
+          id: 'waltair-repair',
+          name: 'Waltair Tech Repair Hub',
+          logo: 'WT',
+          cover: 'https://lh3.googleusercontent.com/aida/ALJJyrBXn3WDOOTQOh0blcfcrQg2SPEHVALXfE9LeLS4qoKLWACPGrltseqq9ms3D_7KpMIukts15F791L1IxgBqShFpSTCtqxEG_VDwBcuLQWsFaGA6i9gAs1ghGp3b3Q5-3cEG3G3Rio19dUWEnUGXYLmSKULOxw9SrZ-5bgmJksd0RoCGHu4eTW3kJ8NV15UHpANl7RNxPZuNrMQDEvAs2I7xdrTpqHniAXXWXBzWnwbPyv1AtysDBFyz8L7O0ze10A',
+          category: 'Repair and Maintenance',
+          state: 'Andhra Pradesh',
+          district: 'Visakhapatnam',
+          city: 'Visakhapatnam',
+          location: 'Siripuram, Visakhapatnam',
+          type: 'Service Center',
+          verified: true,
+          addedOrder: 2,
+          services: ['Walk-in Service', 'On-site Support'],
+          description: 'Certified laptop, inverter, and home appliance diagnostics with transparent spare-parts pricing.',
+          contact: { phone: '+91 891 255 3190', email: 'service@waltairtech.in', address: 'CBM Compound, Siripuram, Visakhapatnam' }
+        },
+        {
+          id: 'coastal-agro-build',
+          name: 'Coastal Agro & Build Supply',
+          logo: 'CA',
+          cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCAuYmkULhLgVIt8YhOEZHJabvQ4hremhaUOQvjdhRNRYen5bho811YRqpXOF2Rq5Ve_AMc9NN07yjO1NgV-ApND59aZJ3zTFPlvz0WwSSGA0titRgVhmDFehuBu1XLN7C25GHF1GId1zY8SxiTFfG3epvM03j7dGg9x8hh2B4lhngAII4fcXqHc1UFgQiEFKXRPNAdbzMCt-JTFDQ1jAL36z6B_NI3VLQ9eim05JqY1Ocj5FFnv8BZoo4i',
+          category: 'Construction and Manufacturing',
+          state: 'Andhra Pradesh',
+          district: 'Nellore',
+          city: 'Nellore',
+          location: 'Magunta Layout, Nellore',
+          type: 'Manufacturing & Trade',
+          verified: false,
+          addedOrder: 1,
+          services: ['Bulk Orders', 'On-site Support'],
+          description: 'Regional building materials, solar mounting hardware, and agricultural storage fabrication.',
+          contact: { phone: '+91 861 233 9800', email: 'sales@coastalagrobuild.in', address: 'Industrial Estate, Magunta Layout, Nellore' }
+        }
+      ];
+
+      let viewMode = 'grid';
+      let currentPage = 1;
+      const pageSize = 6;
+
+      const resultsContainer = document.getElementById('business-results-container');
+      const resultsCount = document.getElementById('results-count');
+      const noResultsState = document.getElementById('no-results-state');
+      const paginationBar = document.getElementById('pagination-bar');
+      const pageIndicator = document.getElementById('page-indicator');
+      const pageNumbers = document.getElementById('page-numbers');
+      const prevPageBtn = document.getElementById('prev-page-btn');
+      const nextPageBtn = document.getElementById('next-page-btn');
+      const activeChipsBar = document.getElementById('active-chips-bar');
+      const activeChipsList = document.getElementById('active-chips-list');
+      const loadingSkeleton = document.getElementById('loading-skeleton');
+
+      const searchName = document.getElementById('search-name');
+      const searchCategory = document.getElementById('search-category');
+      const searchLocation = document.getElementById('search-location');
+      const filterCategory = document.getElementById('filter-category');
+      const filterState = document.getElementById('filter-state');
+      const filterDistrict = document.getElementById('filter-district');
+      const filterCity = document.getElementById('filter-city');
+      const filterType = document.getElementById('filter-type');
+      const filterVerified = document.getElementById('filter-verified');
+      const serviceCheckboxes = Array.from(document.querySelectorAll('.service-checkbox'));
+      const sortSelect = document.getElementById('sort-select');
+
+      // Mobile menu
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Mobile filter toggle
+      const mobileFilterToggle = document.getElementById('mobile-filter-toggle');
+      const filterSidebar = document.getElementById('filter-sidebar');
+      if (mobileFilterToggle && filterSidebar) {
+        mobileFilterToggle.addEventListener('click', function () {
+          filterSidebar.classList.toggle('hidden');
+        });
+      }
+
+      // Profile dropdown
+      const profileMenuBtn = document.getElementById('profile-menu-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      if (profileMenuBtn && profileDropdown) {
+        profileMenuBtn.addEventListener('click', function () {
+          const isHidden = profileDropdown.hasAttribute('hidden');
+          if (isHidden) {
+            profileDropdown.removeAttribute('hidden');
+            profileMenuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            profileDropdown.setAttribute('hidden', '');
+            profileMenuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Header search trigger
+      const headerSearchBtn = document.getElementById('header-search-btn');
+      if (headerSearchBtn && searchName) {
+        headerSearchBtn.addEventListener('click', function () {
+          searchName.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(function () { searchName.focus(); }, 200);
+        });
+      }
+
+      // Contact Modal
+      const contactModal = document.getElementById('contact-modal');
+      const closeContactModal = document.getElementById('close-contact-modal');
+      const contactModalDone = document.getElementById('contact-modal-done');
+      const contactSubtitle = document.getElementById('contact-modal-subtitle');
+      const contactPhone = document.getElementById('contact-modal-phone');
+      const contactEmail = document.getElementById('contact-modal-email');
+      const contactAddress = document.getElementById('contact-modal-address');
+
+      function openContact(biz) {
+        if (!biz.contact || !contactModal) return;
+        contactSubtitle.textContent = biz.name + ' · ' + biz.category;
+        contactPhone.textContent = biz.contact.phone;
+        contactEmail.textContent = biz.contact.email;
+        contactAddress.textContent = biz.contact.address;
+        contactModal.removeAttribute('hidden');
+      }
+
+      function hideContact() {
+        if (contactModal) contactModal.setAttribute('hidden', '');
+      }
+      if (closeContactModal) closeContactModal.addEventListener('click', hideContact);
+      if (contactModalDone) contactModalDone.addEventListener('click', hideContact);
+
+      function getFilteredBusinesses() {
+        const qName = (searchName.value || '').trim().toLowerCase();
+        const qCat = (searchCategory.value || '').trim().toLowerCase();
+        const qLoc = (searchLocation.value || '').trim().toLowerCase();
+        const fCat = filterCategory.value;
+        const fState = filterState.value;
+        const fDistrict = filterDistrict.value;
+        const fCity = filterCity.value;
+        const fType = filterType.value;
+        const fVerified = filterVerified.checked;
+        const fServices = serviceCheckboxes.filter(c => c.checked).map(c => c.value);
+
+        const filtered = businesses.filter(function (b) {
+          if (qName && !b.name.toLowerCase().includes(qName)) return false;
+          if (qCat && !b.category.toLowerCase().includes(qCat)) return false;
+          if (qLoc && !b.location.toLowerCase().includes(qLoc) && !b.district.toLowerCase().includes(qLoc) && !b.city.toLowerCase().includes(qLoc)) return false;
+          if (fCat && b.category !== fCat) return false;
+          if (fState && b.state !== fState) return false;
+          if (fDistrict && b.district !== fDistrict) return false;
+          if (fCity && b.city !== fCity) return false;
+          if (fType && b.type !== fType) return false;
+          if (fVerified && !b.verified) return false;
+          if (fServices.length > 0 && !fServices.every(s => b.services.includes(s))) return false;
+          return true;
+        });
+
+        if (sortSelect.value === 'alpha') {
+          filtered.sort((a, b) => a.name.localeCompare(b.name));
+        } else {
+          filtered.sort((a, b) => b.addedOrder - a.addedOrder);
+        }
+
+        return filtered;
+      }
+
+      function renderActiveChips() {
+        const chips = [];
+        if (searchName.value.trim()) chips.push({ label: 'Name: ' + searchName.value.trim(), clear: () => { searchName.value = ''; } });
+        if (searchCategory.value.trim()) chips.push({ label: 'Category: ' + searchCategory.value.trim(), clear: () => { searchCategory.value = ''; } });
+        if (searchLocation.value.trim()) chips.push({ label: 'Location: ' + searchLocation.value.trim(), clear: () => { searchLocation.value = ''; } });
+        if (filterCategory.value) chips.push({ label: filterCategory.value, clear: () => { filterCategory.value = ''; } });
+        if (filterState.value) chips.push({ label: filterState.value, clear: () => { filterState.value = ''; } });
+        if (filterDistrict.value) chips.push({ label: 'District: ' + filterDistrict.value, clear: () => { filterDistrict.value = ''; } });
+        if (filterCity.value) chips.push({ label: 'City: ' + filterCity.value, clear: () => { filterCity.value = ''; } });
+        if (filterType.value) chips.push({ label: filterType.value, clear: () => { filterType.value = ''; } });
+        if (filterVerified.checked) chips.push({ label: 'Verified Only', clear: () => { filterVerified.checked = false; } });
+        serviceCheckboxes.forEach(function (cb) {
+          if (cb.checked) chips.push({ label: cb.value, clear: () => { cb.checked = false; } });
+        });
+
+        activeChipsList.innerHTML = '';
+        if (chips.length === 0) {
+          activeChipsBar.setAttribute('hidden', '');
+          return;
+        }
+        activeChipsBar.removeAttribute('hidden');
+        chips.forEach(function (chip) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/35 text-dark-on-surface font-label text-label-sm hover:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+          btn.innerHTML = '<span>' + chip.label + '</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>';
+          btn.addEventListener('click', function () {
+            chip.clear();
+            currentPage = 1;
+            render();
+          });
+          activeChipsList.appendChild(btn);
+        });
+      }
+
+      function render() {
+        renderActiveChips();
+        const filtered = getFilteredBusinesses();
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const startIdx = (currentPage - 1) * pageSize;
+        const pageItems = filtered.slice(startIdx, startIdx + pageSize);
+
+        if (total === 0) {
+          resultsCount.textContent = '0 businesses found';
+          resultsContainer.innerHTML = '';
+          resultsContainer.setAttribute('hidden', '');
+          noResultsState.removeAttribute('hidden');
+          paginationBar.setAttribute('hidden', '');
+          return;
+        }
+
+        noResultsState.setAttribute('hidden', '');
+        resultsContainer.removeAttribute('hidden');
+        paginationBar.removeAttribute('hidden');
+
+        const showingEnd = Math.min(startIdx + pageSize, total);
+        resultsCount.textContent = 'Showing ' + (startIdx + 1) + '–' + showingEnd + ' of ' + total + ' businesses';
+
+        if (viewMode === 'list') {
+          resultsContainer.className = 'flex flex-col gap-4';
+        } else {
+          resultsContainer.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch';
+        }
+
+        resultsContainer.innerHTML = '';
+        pageItems.forEach(function (biz) {
+          const card = document.createElement('article');
+          const verifiedBadge = biz.verified
+            ? '<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-dark-surface-container border border-dark-outline/30 text-dark-tertiary"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span></span>'
+            : '';
+
+          const contactBtn = biz.contact
+            ? '<button type="button" data-contact-id="' + biz.id + '" class="contact-biz-btn inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded border border-dark-outline/35 bg-dark-surface text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap"><span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">call</span><span data-design-text-token="label-lg">Contact</span></button>'
+            : '';
+
+          if (viewMode === 'list') {
+            card.className = 'rounded-lg bg-dark-surface-container-low border border-dark-outline/25 overflow-hidden flex flex-col sm:flex-row';
+            card.innerHTML =
+              '<div class="sm:w-56 shrink-0 bg-dark-surface-container"><img src="' + biz.cover + '" alt="' + biz.name + '" class="w-full h-44 sm:h-full object-cover"></div>' +
+              '<div class="p-5 flex-1 flex flex-col justify-between gap-4">' +
+                '<div class="flex flex-col gap-2">' +
+                  '<div class="flex flex-wrap items-start justify-between gap-2">' +
+                    '<div class="flex items-center gap-3">' +
+                      '<div class="w-9 h-9 rounded bg-dark-primary text-dark-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">' + biz.logo + '</div>' +
+                      '<div>' +
+                        '<h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">' + biz.name + '</h3>' +
+                        '<p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">' + biz.category + ' · ' + biz.location + '</p>' +
+                      '</div>' +
+                    '</div>' +
+                    verifiedBadge +
+                  '</div>' +
+                  '<p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">' + biz.description + '</p>' +
+                '</div>' +
+                '<div class="pt-3 border-t border-dark-outline/20 flex flex-wrap items-center justify-between gap-3">' +
+                  '<span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">' + biz.type + '</span>' +
+                  '<div class="flex items-center gap-2">' +
+                    contactBtn +
+                    '<a href="../investor-business-details/InvestorBusinessDetails.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap"><span data-design-text-token="label-lg">View Profile</span></a>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+          } else {
+            card.className = 'rounded-lg bg-dark-surface-container-low border border-dark-outline/25 overflow-hidden flex flex-col';
+            card.innerHTML =
+              '<div class="relative aspect-video bg-dark-surface-container">' +
+                '<img src="' + biz.cover + '" alt="' + biz.name + '" class="w-full h-full object-cover">' +
+              '</div>' +
+              '<div class="p-5 flex-1 flex flex-col justify-between gap-4">' +
+                '<div class="flex flex-col gap-2.5">' +
+                  '<div class="flex items-start justify-between gap-2">' +
+                    '<div class="flex items-center gap-2.5 min-w-0">' +
+                      '<div class="w-8 h-8 rounded bg-dark-primary text-dark-on-primary flex items-center justify-center font-headline text-label-sm shrink-0">' + biz.logo + '</div>' +
+                      '<h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface truncate">' + biz.name + '</h3>' +
+                    '</div>' +
+                    verifiedBadge +
+                  '</div>' +
+                  '<div class="flex flex-wrap items-center gap-1.5">' +
+                    '<span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">' + biz.category + '</span>' +
+                    '<span class="text-dark-on-surface-variant" aria-hidden="true">·</span>' +
+                    '<span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">' + biz.location + '</span>' +
+                  '</div>' +
+                  '<p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">' + biz.description + '</p>' +
+                '</div>' +
+                '<div class="pt-3 border-t border-dark-outline/20 flex items-center justify-between gap-2">' +
+                  contactBtn +
+                  '<a href="../investor-business-details/InvestorBusinessDetails.html" class="ml-auto inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap"><span data-design-text-token="label-lg">View Profile</span></a>' +
+                '</div>' +
+              '</div>';
+          }
+
+          resultsContainer.appendChild(card);
+        });
+
+        // Attach contact modal handlers
+        document.querySelectorAll('.contact-biz-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-contact-id');
+            const found = businesses.find(b => b.id === id);
+            if (found) openContact(found);
+          });
+        });
+
+        // Pagination UI
+        pageIndicator.textContent = 'Page ' + currentPage + ' of ' + totalPages;
+        prevPageBtn.disabled = currentPage <= 1;
+        nextPageBtn.disabled = currentPage >= totalPages;
+
+        pageNumbers.innerHTML = '';
+        for (let p = 1; p <= totalPages; p++) {
+          const pBtn = document.createElement('button');
+          pBtn.type = 'button';
+          pBtn.textContent = String(p);
+          pBtn.className = p === currentPage
+            ? 'w-9 h-9 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg focus:outline-none focus:ring-2 focus:ring-dark-secondary'
+            : 'w-9 h-9 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+          pBtn.addEventListener('click', function () {
+            currentPage = p;
+            render();
+          });
+          pageNumbers.appendChild(pBtn);
+        }
+      }
+
+      function clearAllFilters() {
+        searchName.value = '';
+        searchCategory.value = '';
+        searchLocation.value = '';
+        filterCategory.value = '';
+        filterState.value = '';
+        filterDistrict.value = '';
+        filterCity.value = '';
+        filterType.value = '';
+        filterVerified.checked = false;
+        serviceCheckboxes.forEach(c => { c.checked = false; });
+        currentPage = 1;
+        render();
+      }
+
+      document.getElementById('discovery-search-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        currentPage = 1;
+        render();
+      });
+
+      [filterCategory, filterState, filterDistrict, filterCity, filterType, filterVerified, sortSelect].forEach(function (el) {
+        el.addEventListener('change', function () {
+          currentPage = 1;
+          render();
+        });
+      });
+
+      serviceCheckboxes.forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          currentPage = 1;
+          render();
+        });
+      });
+
+      document.getElementById('sidebar-clear-btn').addEventListener('click', clearAllFilters);
+      document.getElementById('chips-clear-btn').addEventListener('click', clearAllFilters);
+      document.getElementById('empty-reset-btn').addEventListener('click', clearAllFilters);
+
+      prevPageBtn.addEventListener('click', function () {
+        if (currentPage > 1) { currentPage--; render(); }
+      });
+      nextPageBtn.addEventListener('click', function () {
+        currentPage++; render();
+      });
+
+      // Grid / List View Buttons
+      const viewGridBtn = document.getElementById('view-grid-btn');
+      const viewListBtn = document.getElementById('view-list-btn');
+      viewGridBtn.addEventListener('click', function () {
+        viewMode = 'grid';
+        viewGridBtn.className = 'inline-flex items-center justify-center w-8 h-8 rounded bg-dark-primary text-dark-on-primary focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+        viewListBtn.className = 'inline-flex items-center justify-center w-8 h-8 rounded text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+        viewGridBtn.setAttribute('aria-pressed', 'true');
+        viewListBtn.setAttribute('aria-pressed', 'false');
+        render();
+      });
+      viewListBtn.addEventListener('click', function () {
+        viewMode = 'list';
+        viewListBtn.className = 'inline-flex items-center justify-center w-8 h-8 rounded bg-dark-primary text-dark-on-primary focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+        viewGridBtn.className = 'inline-flex items-center justify-center w-8 h-8 rounded text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+        viewListBtn.setAttribute('aria-pressed', 'true');
+        viewGridBtn.setAttribute('aria-pressed', 'false');
+        render();
+      });
+
+      // Preview Loading Skeleton
+      document.getElementById('preview-skeleton-btn').addEventListener('click', function () {
+        resultsContainer.setAttribute('hidden', '');
+        noResultsState.setAttribute('hidden', '');
+        loadingSkeleton.removeAttribute('hidden');
+        setTimeout(function () {
+          loadingSkeleton.setAttribute('hidden', '');
+          render();
+        }, 700);
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

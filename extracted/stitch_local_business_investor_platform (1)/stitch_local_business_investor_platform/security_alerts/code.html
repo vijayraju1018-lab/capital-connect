@@ -1,0 +1,896 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Alerts — LBI – Local Business Investor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 0.9s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/80 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT NAVIGATION SIDEBAR FOR ACCOUNT SETTINGS -->
+    <aside id="settings-sidebar" aria-label="Account Settings Navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-surface-container-low border-r border-dark-outline/25 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-200" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <!-- BRAND LOGO -->
+        <div class="flex items-center justify-between">
+          <a href="../lbi-landing/LbiLandingPage.html" class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded-lg p-1">
+            <div class="w-9 h-9 rounded-lg bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Account Security</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden p-1.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- SETTINGS NAV ITEMS -->
+        <nav class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant px-3 pb-1">Account Settings</span>
+
+          <a href="../customer-account-settings/CustomerAccountSettings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Profile &amp; Identity</span>
+          </a>
+
+          <a href="../lbi-mfa-setup/MfaSetup.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_lock</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Multi-Factor Auth</span>
+          </a>
+
+          <a href="../lbi-active-sessions/ActiveSessions.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">devices</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Active Sessions</span>
+          </a>
+
+          <a href="../lbi-login-history/LoginHistory.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Login History</span>
+          </a>
+
+          <a href="#security-alerts" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-dark-primary text-dark-on-primary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications_active</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Security Alerts</span>
+          </a>
+
+          <a href="../lbi-reset-password/ResetPassword.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Password &amp; Access</span>
+          </a>
+
+          <a href="../kyc-verification-status/KycVerificationStatus.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Verification Status</span>
+          </a>
+
+          <a href="../security-trust/SecurityAndTrust.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">policy</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Security &amp; Trust</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- SIDEBAR FOOTER -->
+      <div class="p-5 border-t border-dark-outline/20 flex flex-col gap-2">
+        <a href="../lbi-login/LbiLogin.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Login</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- STICKY TOP BAR -->
+      <header class="sticky top-0 z-30 h-16 bg-dark-surface/95 backdrop-blur-sm border-b border-dark-outline/25 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open account settings menu" class="lg:hidden p-2 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2 min-w-0">
+            <span data-design-text-token="body-sm" class="hidden sm:inline font-body text-body-sm text-dark-on-surface-variant">Account Settings</span>
+            <span class="hidden sm:inline text-dark-on-surface-variant">/</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface truncate">Security Alerts</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="../customer-account-settings/CustomerAccountSettings.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Back to Security Settings</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT AREA -->
+      <main id="security-alerts" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- PAGE HEADER WITH NOTIFICATION BELL -->
+        <section aria-label="Security Alerts Header" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="relative w-11 h-11 rounded-xl bg-dark-surface-container border border-dark-outline/30 flex items-center justify-center text-dark-secondary shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+              <span id="bell-unread-dot" class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-dark-secondary border-2 border-dark-surface" aria-hidden="true"></span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
+                Security Alerts
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Stay informed about important account security events.
+              </p>
+            </div>
+          </div>
+
+          <button id="mark-all-read-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-dark-outline/35 bg-dark-surface-container text-dark-on-surface hover:border-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary shrink-0 self-start sm:self-center">
+            <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">done_all</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Mark All as Read</span>
+          </button>
+        </section>
+
+        <!-- SUMMARY CARDS (computed dynamically from actual security events) -->
+        <section aria-label="Security Alerts Summary" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total Alerts</span>
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">notifications_active</span>
+            </div>
+            <p id="summary-total-alerts" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">4</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Recorded security notifications</p>
+          </div>
+
+          <div class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Unread Alerts</span>
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">mark_chat_unread</span>
+            </div>
+            <p id="summary-unread-alerts" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">2</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Awaiting your review</p>
+          </div>
+
+          <div class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Resolved Alerts</span>
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">task_alt</span>
+            </div>
+            <p id="summary-resolved-alerts" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">2</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Reviewed or completed events</p>
+          </div>
+        </section>
+
+        <!-- DYNAMIC STATE BANNERS -->
+
+        <!-- 1. ISSUE REPORTED (only after backend confirmation) -->
+        <div id="banner-issue-reported" hidden role="status" class="p-4 rounded-xl bg-dark-surface-container border border-dark-secondary/50 flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-success text-on-success shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+            </span>
+            <div class="flex flex-col gap-0.5">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Security Issue Reported</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+                Your report has been logged for review by LBI Security. No changes were made to your account without your confirmation.
+              </p>
+            </div>
+          </div>
+          <button id="dismiss-reported-btn" type="button" aria-label="Dismiss notification" class="p-1 rounded text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- 2. FAILED TO LOAD ALERTS -->
+        <div id="banner-load-failed" hidden role="alert" class="p-4 rounded-xl bg-error text-on-error flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <div class="flex flex-col gap-0.5">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg">Failed to Load Security Alerts</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm">
+                We could not retrieve your security event feed right now. Please try again.
+              </p>
+            </div>
+          </div>
+          <button id="retry-load-btn" type="button" class="px-4 py-2 rounded-xl bg-dark-surface text-dark-on-surface hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary shrink-0 self-start sm:self-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Retry</span>
+          </button>
+        </div>
+
+        <!-- FILTERS BAR -->
+        <section aria-label="Filter Security Alerts" class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Severity Filter">
+            <button type="button" data-severity="all" class="severity-filter-btn px-3.5 py-1.5 rounded-xl bg-dark-primary text-dark-on-primary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">All Alerts</span>
+            </button>
+            <button type="button" data-severity="Critical" class="severity-filter-btn px-3.5 py-1.5 rounded-xl border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Critical</span>
+            </button>
+            <button type="button" data-severity="Warning" class="severity-filter-btn px-3.5 py-1.5 rounded-xl border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Warning</span>
+            </button>
+            <button type="button" data-severity="Informational" class="severity-filter-btn px-3.5 py-1.5 rounded-xl border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Informational</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-2">
+              <label for="filter-category" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap">Category</label>
+              <select id="filter-category" class="px-3 py-1.5 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 text-dark-on-surface font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary focus:border-dark-secondary">
+                <option value="all">All Categories</option>
+                <option value="New Device Login">New Device Login</option>
+                <option value="Password Changed">Password Changed</option>
+                <option value="MFA Disabled or Enabled">MFA Disabled or Enabled</option>
+                <option value="Suspicious Login Attempt">Suspicious Login Attempt</option>
+                <option value="Multiple Failed Login Attempts">Multiple Failed Login Attempts</option>
+                <option value="Account Security Update">Account Security Update</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <label for="filter-read-status" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap">Status</label>
+              <select id="filter-read-status" class="px-3 py-1.5 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 text-dark-on-surface font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-dark-secondary focus:border-dark-secondary">
+                <option value="all">Read &amp; Unread</option>
+                <option value="unread">Unread Only</option>
+                <option value="read">Read Only</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- LOADING STATE -->
+        <section id="alerts-loading-state" hidden aria-label="Loading Security Alerts" class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl p-6 flex flex-col gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-4 h-4 rounded-full border-2 border-dark-secondary/30 border-t-dark-secondary animate-spin-slow" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Loading security events...</span>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="h-24 rounded-xl bg-dark-surface-container-low border border-dark-outline/20 animate-pulse"></div>
+            <div class="h-24 rounded-xl bg-dark-surface-container-low border border-dark-outline/20 animate-pulse"></div>
+          </div>
+        </section>
+
+        <!-- ALERT LIST -->
+        <section id="alerts-list-section" aria-label="Security Alerts List" class="flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0" aria-hidden="true">shield</span>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface truncate">Security Event Feed</h2>
+            </div>
+            <span id="alerts-count-label" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap tabular-nums shrink-0">4 alerts</span>
+          </div>
+
+          <div id="alerts-cards-container" class="flex flex-col gap-3">
+            <!-- Rendered dynamically from actual security events -->
+          </div>
+
+          <!-- EMPTY ALERTS STATE -->
+          <div id="alerts-empty-state" hidden class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl p-8 flex flex-col items-center text-center gap-2">
+            <span class="material-symbols-outlined text-[28px] text-dark-secondary" aria-hidden="true">verified_user</span>
+            <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">No Security Alerts</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant max-w-md">
+              There are no recorded security alerts matching your current filters.
+            </p>
+          </div>
+        </section>
+
+        <!-- STATE PREVIEW CONTROLS (for QA of all alert states) -->
+        <section aria-label="Preview Alert States" class="p-4 rounded-2xl bg-dark-surface-container-low border border-dark-outline/20 flex flex-col gap-2.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Preview Alert States:</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-preview-state="available" class="preview-state-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-secondary text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Alerts Available</span>
+            </button>
+            <button type="button" data-preview-state="loading" class="preview-state-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Loading Alerts</span>
+            </button>
+            <button type="button" data-preview-state="empty" class="preview-state-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">No Security Alerts</span>
+            </button>
+            <button type="button" data-preview-state="reported" class="preview-state-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Issue Reported</span>
+            </button>
+            <button type="button" data-preview-state="failed" class="preview-state-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Failed to Load</span>
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- VIEW ALERT DETAILS MODAL -->
+  <div id="alert-details-modal" hidden role="dialog" aria-modal="true" aria-labelledby="alert-details-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/80 backdrop-blur-sm">
+    <div class="max-w-md w-full bg-dark-surface-container border border-dark-outline/35 rounded-2xl p-6 flex flex-col gap-5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[22px] text-dark-secondary" aria-hidden="true">info</span>
+          <h3 id="alert-details-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Security Event Details</h3>
+        </div>
+        <button id="close-details-modal-btn" type="button" aria-label="Close alert details" class="p-1 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <p id="detail-title" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">—</p>
+        <p id="detail-description" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">—</p>
+      </div>
+
+      <dl class="grid grid-cols-1 gap-3 p-4 rounded-xl bg-dark-surface-container-low border border-dark-outline/25">
+        <div class="flex items-center justify-between gap-3">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Category</dt>
+          <dd id="detail-category" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface text-right">—</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Severity</dt>
+          <dd id="detail-severity" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary text-right">—</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Date &amp; Time</dt>
+          <dd id="detail-timestamp" data-design-text-token="body-sm" class="font-mono text-body-sm text-dark-on-surface tabular-nums text-right">—</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Status</dt>
+          <dd id="detail-status" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface text-right">—</dd>
+        </div>
+      </dl>
+
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="details-close-footer-btn" type="button" class="px-4 py-2 rounded-xl border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Close</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORT AN ISSUE MODAL -->
+  <div id="report-issue-modal" hidden role="dialog" aria-modal="true" aria-labelledby="report-issue-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/80 backdrop-blur-sm">
+    <div class="max-w-md w-full bg-dark-surface-container border border-dark-outline/35 rounded-2xl p-6 flex flex-col gap-5">
+      <div class="flex items-start gap-3">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-warning text-on-warning shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flag</span>
+        </span>
+        <div class="flex flex-col gap-1">
+          <h3 id="report-issue-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Report an Issue</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+            Submit this security alert to LBI Security for review if the activity was not initiated by you.
+          </p>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 flex flex-col gap-1">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Selected Alert</span>
+        <span id="report-selected-alert" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">—</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <a href="../lbi-active-sessions/ActiveSessions.html" class="font-label text-label-sm text-dark-secondary hover:text-dark-tertiary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded px-1">
+          <span data-design-text-token="label-sm">Review Active Sessions</span>
+        </a>
+        <div class="flex items-center gap-2.5 ml-auto">
+          <button id="cancel-report-btn" type="button" class="px-4 py-2.5 rounded-xl border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </button>
+          <button id="confirm-report-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-dark-primary text-dark-on-primary hover:bg-dark-primary/90 disabled:opacity-60 disabled:cursor-not-allowed transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span id="report-spinner" hidden class="w-4 h-4 rounded-full border-2 border-dark-on-primary/30 border-t-dark-on-primary animate-spin-slow" aria-hidden="true"></span>
+            <span id="report-btn-label" data-design-text-token="label-lg" class="font-label text-label-lg">Submit Report</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('settings-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openSidebarBtn = document.getElementById('open-sidebar-btn');
+      const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      openSidebarBtn.addEventListener('click', openSidebar);
+      closeSidebarBtn.addEventListener('click', closeSidebar);
+      backdrop.addEventListener('click', closeSidebar);
+
+      // Actual security events supplied by backend (neutral, factual descriptions)
+      const initialSecurityAlerts = [
+        {
+          id: 'ALT-4021',
+          title: 'New Device Sign-In Recorded',
+          description: 'A sign-in from an unrecognized Desktop (Chrome 131) was recorded and requires device verification.',
+          category: 'New Device Login',
+          timestamp: '19 Dec 2026, 04:58 UTC',
+          severity: 'Informational',
+          read: false,
+          resolved: false
+        },
+        {
+          id: 'ALT-4018',
+          title: 'Multiple Failed Login Attempts Blocked',
+          description: 'Several unsuccessful sign-in attempts were rejected on your account. No active session was created.',
+          category: 'Multiple Failed Login Attempts',
+          timestamp: '18 Dec 2026, 22:41 UTC',
+          severity: 'Warning',
+          read: false,
+          resolved: false
+        },
+        {
+          id: 'ALT-4012',
+          title: 'Multi-Factor Authentication Enabled',
+          description: 'Authenticator app verification was enabled for your LBI account.',
+          category: 'MFA Disabled or Enabled',
+          timestamp: '17 Dec 2026, 15:10 UTC',
+          severity: 'Informational',
+          read: true,
+          resolved: true
+        },
+        {
+          id: 'ALT-4005',
+          title: 'Account Password Updated',
+          description: 'Your LBI account password was updated after verification.',
+          category: 'Password Changed',
+          timestamp: '12 Dec 2026, 09:30 UTC',
+          severity: 'Informational',
+          read: true,
+          resolved: true
+        }
+      ];
+
+      let securityAlerts = initialSecurityAlerts.map(function (a) { return Object.assign({}, a); });
+      let activeSeverity = 'all';
+
+      const bellUnreadDot = document.getElementById('bell-unread-dot');
+      const markAllReadBtn = document.getElementById('mark-all-read-btn');
+
+      const summaryTotal = document.getElementById('summary-total-alerts');
+      const summaryUnread = document.getElementById('summary-unread-alerts');
+      const summaryResolved = document.getElementById('summary-resolved-alerts');
+
+      const bannerReported = document.getElementById('banner-issue-reported');
+      const dismissReportedBtn = document.getElementById('dismiss-reported-btn');
+      const bannerLoadFailed = document.getElementById('banner-load-failed');
+      const retryLoadBtn = document.getElementById('retry-load-btn');
+
+      const severityButtons = document.querySelectorAll('.severity-filter-btn');
+      const filterCategory = document.getElementById('filter-category');
+      const filterReadStatus = document.getElementById('filter-read-status');
+
+      const loadingState = document.getElementById('alerts-loading-state');
+      const listSection = document.getElementById('alerts-list-section');
+      const cardsContainer = document.getElementById('alerts-cards-container');
+      const alertsCountLabel = document.getElementById('alerts-count-label');
+      const emptyState = document.getElementById('alerts-empty-state');
+
+      const detailsModal = document.getElementById('alert-details-modal');
+      const closeDetailsModalBtn = document.getElementById('close-details-modal-btn');
+      const detailsCloseFooterBtn = document.getElementById('details-close-footer-btn');
+      const detailTitle = document.getElementById('detail-title');
+      const detailDescription = document.getElementById('detail-description');
+      const detailCategory = document.getElementById('detail-category');
+      const detailSeverity = document.getElementById('detail-severity');
+      const detailTimestamp = document.getElementById('detail-timestamp');
+      const detailStatus = document.getElementById('detail-status');
+
+      const reportModal = document.getElementById('report-issue-modal');
+      const reportSelectedAlert = document.getElementById('report-selected-alert');
+      const cancelReportBtn = document.getElementById('cancel-report-btn');
+      const confirmReportBtn = document.getElementById('confirm-report-btn');
+      const reportSpinner = document.getElementById('report-spinner');
+      const reportBtnLabel = document.getElementById('report-btn-label');
+
+      const previewButtons = document.querySelectorAll('.preview-state-btn');
+
+      function updateSummary(alerts) {
+        if (!alerts) {
+          summaryTotal.textContent = '—';
+          summaryUnread.textContent = '—';
+          summaryResolved.textContent = '—';
+          bellUnreadDot.hidden = true;
+          markAllReadBtn.disabled = true;
+          return;
+        }
+        const unreadCount = alerts.filter(function (a) { return !a.read; }).length;
+        const resolvedCount = alerts.filter(function (a) { return a.resolved; }).length;
+        summaryTotal.textContent = String(alerts.length);
+        summaryUnread.textContent = String(unreadCount);
+        summaryResolved.textContent = String(resolvedCount);
+        bellUnreadDot.hidden = unreadCount === 0;
+        markAllReadBtn.disabled = unreadCount === 0;
+      }
+
+      function getFilteredAlerts() {
+        const category = filterCategory.value;
+        const readFilter = filterReadStatus.value;
+
+        return securityAlerts.filter(function (a) {
+          if (activeSeverity !== 'all' && a.severity !== activeSeverity) return false;
+          if (category !== 'all' && a.category !== category) return false;
+          if (readFilter === 'unread' && a.read) return false;
+          if (readFilter === 'read' && !a.read) return false;
+          return true;
+        });
+      }
+
+      function getSeverityBadgeClass(severity) {
+        if (severity === 'Critical') return 'bg-error text-on-error';
+        if (severity === 'Warning') return 'bg-warning text-on-warning';
+        return 'bg-dark-primary/20 border border-dark-secondary/40 text-dark-secondary';
+      }
+
+      function renderAlerts(alerts) {
+        cardsContainer.innerHTML = '';
+        alertsCountLabel.textContent = alerts.length + (alerts.length === 1 ? ' alert' : ' alerts');
+        emptyState.hidden = alerts.length > 0;
+
+        alerts.forEach(function (alertItem) {
+          const card = document.createElement('article');
+          card.className = 'bg-dark-surface-container border ' + (alertItem.read ? 'border-dark-outline/25' : 'border-dark-secondary/50') + ' rounded-2xl p-5 flex flex-col gap-4';
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex flex-col sm:flex-row sm:items-start justify-between gap-3';
+
+          const leftCol = document.createElement('div');
+          leftCol.className = 'flex flex-col gap-1.5 min-w-0';
+
+          const badgeRow = document.createElement('div');
+          badgeRow.className = 'flex items-center flex-wrap gap-2';
+
+          const sevBadge = document.createElement('span');
+          sevBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full ' + getSeverityBadgeClass(alertItem.severity);
+          const sevText = document.createElement('span');
+          sevText.setAttribute('data-design-text-token', 'label-sm');
+          sevText.className = 'font-label text-label-sm';
+          sevText.textContent = alertItem.severity;
+          sevBadge.appendChild(sevText);
+          badgeRow.appendChild(sevBadge);
+
+          const catBadge = document.createElement('span');
+          catBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-dark-surface-container-low border border-dark-outline/25 text-dark-on-surface-variant';
+          const catText = document.createElement('span');
+          catText.setAttribute('data-design-text-token', 'label-sm');
+          catText.className = 'font-label text-label-sm';
+          catText.textContent = alertItem.category;
+          catBadge.appendChild(catText);
+          badgeRow.appendChild(catBadge);
+
+          const readBadge = document.createElement('span');
+          readBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full ' + (alertItem.read ? 'bg-dark-surface-container-low text-dark-on-surface-variant' : 'bg-dark-secondary text-dark-on-secondary');
+          const readText = document.createElement('span');
+          readText.setAttribute('data-design-text-token', 'label-sm');
+          readText.className = 'font-label text-label-sm';
+          readText.textContent = alertItem.read ? 'Read' : 'Unread';
+          readBadge.appendChild(readText);
+          badgeRow.appendChild(readBadge);
+
+          leftCol.appendChild(badgeRow);
+
+          const title = document.createElement('h3');
+          title.setAttribute('data-design-text-token', 'title-md');
+          title.className = 'font-headline text-title-md text-dark-on-surface text-balance';
+          title.textContent = alertItem.title;
+          leftCol.appendChild(title);
+
+          const desc = document.createElement('p');
+          desc.setAttribute('data-design-text-token', 'body-sm');
+          desc.className = 'font-body text-body-sm text-dark-on-surface-variant text-pretty';
+          desc.textContent = alertItem.description;
+          leftCol.appendChild(desc);
+
+          const timeCol = document.createElement('span');
+          timeCol.setAttribute('data-design-text-token', 'body-sm');
+          timeCol.className = 'font-mono text-body-sm text-dark-on-surface-variant whitespace-nowrap tabular-nums shrink-0';
+          timeCol.textContent = alertItem.timestamp;
+
+          topRow.appendChild(leftCol);
+          topRow.appendChild(timeCol);
+
+          const actionRow = document.createElement('div');
+          actionRow.className = 'pt-3 border-t border-dark-outline/15 flex flex-wrap items-center justify-between gap-2.5';
+
+          const leftActions = document.createElement('div');
+          leftActions.className = 'flex flex-wrap items-center gap-2';
+
+          const detailsBtn = document.createElement('button');
+          detailsBtn.type = 'button';
+          detailsBtn.className = 'px-3.5 py-1.5 rounded-xl border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+          const detailsLabel = document.createElement('span');
+          detailsLabel.setAttribute('data-design-text-token', 'label-sm');
+          detailsLabel.className = 'font-label text-label-sm';
+          detailsLabel.textContent = 'View Details';
+          detailsBtn.appendChild(detailsLabel);
+          detailsBtn.addEventListener('click', function () {
+            openDetailsModal(alertItem);
+          });
+
+          const reportBtn = document.createElement('button');
+          reportBtn.type = 'button';
+          reportBtn.className = 'px-3.5 py-1.5 rounded-xl border border-dark-outline/30 bg-dark-surface-container-low text-dark-secondary hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+          const reportLabel = document.createElement('span');
+          reportLabel.setAttribute('data-design-text-token', 'label-sm');
+          reportLabel.className = 'font-label text-label-sm';
+          reportLabel.textContent = 'Report an Issue';
+          reportBtn.appendChild(reportLabel);
+          reportBtn.addEventListener('click', function () {
+            openReportModal(alertItem);
+          });
+
+          leftActions.appendChild(detailsBtn);
+          leftActions.appendChild(reportBtn);
+
+          actionRow.appendChild(leftActions);
+
+          if (!alertItem.read) {
+            const markReadBtn = document.createElement('button');
+            markReadBtn.type = 'button';
+            markReadBtn.className = 'px-3.5 py-1.5 rounded-xl bg-dark-primary text-dark-on-primary hover:bg-dark-primary/90 transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+            const markReadLabel = document.createElement('span');
+            markReadLabel.setAttribute('data-design-text-token', 'label-sm');
+            markReadLabel.className = 'font-label text-label-sm';
+            markReadLabel.textContent = 'Mark as Read';
+            markReadBtn.appendChild(markReadLabel);
+            markReadBtn.addEventListener('click', function () {
+              alertItem.read = true;
+              updateSummary(securityAlerts);
+              renderAlerts(getFilteredAlerts());
+            });
+            actionRow.appendChild(markReadBtn);
+          }
+
+          card.appendChild(topRow);
+          card.appendChild(actionRow);
+          cardsContainer.appendChild(card);
+        });
+      }
+
+      function openDetailsModal(alertItem) {
+        detailTitle.textContent = alertItem.title;
+        detailDescription.textContent = alertItem.description;
+        detailCategory.textContent = alertItem.category;
+        detailSeverity.textContent = alertItem.severity;
+        detailTimestamp.textContent = alertItem.timestamp;
+        detailStatus.textContent = alertItem.read ? 'Read' : 'Unread';
+        detailsModal.hidden = false;
+      }
+
+      function closeDetailsModal() {
+        detailsModal.hidden = true;
+      }
+
+      function openReportModal(alertItem) {
+        reportSpinner.hidden = true;
+        confirmReportBtn.disabled = false;
+        reportBtnLabel.textContent = 'Submit Report';
+        reportSelectedAlert.textContent = alertItem.id + ' · ' + alertItem.title;
+        reportModal.hidden = false;
+      }
+
+      function closeReportModal() {
+        reportModal.hidden = true;
+      }
+
+      function setPageState(state) {
+        bannerReported.hidden = true;
+        bannerLoadFailed.hidden = true;
+        loadingState.hidden = true;
+        listSection.hidden = false;
+
+        previewButtons.forEach(function (btn) {
+          const isActive = btn.getAttribute('data-preview-state') === state;
+          btn.classList.toggle('border-dark-secondary', isActive);
+          btn.classList.toggle('border-dark-outline/25', !isActive);
+        });
+
+        if (state === 'loading') {
+          loadingState.hidden = false;
+          listSection.hidden = true;
+          updateSummary(null);
+        } else if (state === 'failed') {
+          bannerLoadFailed.hidden = false;
+          listSection.hidden = true;
+          updateSummary(null);
+        } else if (state === 'empty') {
+          updateSummary([]);
+          renderAlerts([]);
+        } else if (state === 'reported') {
+          updateSummary(securityAlerts);
+          renderAlerts(getFilteredAlerts());
+          bannerReported.hidden = false;
+        } else {
+          updateSummary(securityAlerts);
+          renderAlerts(getFilteredAlerts());
+        }
+      }
+
+      severityButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeSeverity = btn.getAttribute('data-severity');
+          severityButtons.forEach(function (b) {
+            const selected = b.getAttribute('data-severity') === activeSeverity;
+            if (selected) {
+              b.className = 'severity-filter-btn px-3.5 py-1.5 rounded-xl bg-dark-primary text-dark-on-primary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+            } else {
+              b.className = 'severity-filter-btn px-3.5 py-1.5 rounded-xl border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+            }
+          });
+          renderAlerts(getFilteredAlerts());
+        });
+      });
+
+      [filterCategory, filterReadStatus].forEach(function (el) {
+        el.addEventListener('change', function () {
+          renderAlerts(getFilteredAlerts());
+        });
+      });
+
+      markAllReadBtn.addEventListener('click', function () {
+        securityAlerts.forEach(function (a) { a.read = true; });
+        updateSummary(securityAlerts);
+        renderAlerts(getFilteredAlerts());
+      });
+
+      closeDetailsModalBtn.addEventListener('click', closeDetailsModal);
+      detailsCloseFooterBtn.addEventListener('click', closeDetailsModal);
+      cancelReportBtn.addEventListener('click', closeReportModal);
+
+      confirmReportBtn.addEventListener('click', function () {
+        reportSpinner.hidden = false;
+        confirmReportBtn.disabled = true;
+        reportBtnLabel.textContent = 'Submitting...';
+        // Wait for backend confirmation before showing issue-reported state.
+      });
+
+      dismissReportedBtn.addEventListener('click', function () {
+        bannerReported.hidden = true;
+      });
+
+      retryLoadBtn.addEventListener('click', function () {
+        setPageState('available');
+      });
+
+      previewButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setPageState(btn.getAttribute('data-preview-state'));
+        });
+      });
+
+      setPageState('available');
+    })();
+  </script>
+
+
+</body></html>

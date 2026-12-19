@@ -1,0 +1,720 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Profile Management — LBI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE/TABLET SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/75 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Exact Screen 12 Shell, Business Profile Active) -->
+    <aside id="app-sidebar" aria-label="Business Owner Portal Navigation" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 lg:static lg:z-auto shrink-0 min-h-[1024px] bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-surface-container dark:border-dark-outline/25 flex flex-col transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-5 flex items-center justify-between border-b border-light-surface-container dark:border-dark-outline/25 shrink-0">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-1">Business Portal</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav aria-label="Sidebar Menu" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="#top" aria-current="page" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded bg-light-primary/10 dark:bg-dark-surface-container border border-light-primary/30 dark:border-dark-secondary/40 text-light-primary dark:text-dark-tertiary font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+          <span>Business Profile</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Accounting</span>
+        </div>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#revenue" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+          <span>Revenue</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#expenses" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+          <span>Expenses</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#assets" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+          <span>Assets</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#liabilities" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_score</span>
+          <span>Liabilities</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#ledger" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+          <span>Financial Ledger</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Analytics &amp; AI</span>
+        </div>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#analytics" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+          <span>Analytics</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#pnl" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+          <span>Profit &amp; Loss</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#cashflow" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+          <span>Cash Flow</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#ai-analyst" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Financial Analyst</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#rca" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">troubleshoot</span>
+          <span>Root Cause Analysis</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#whatif" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span>What-if Scenarios</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#forecasting" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timeline</span>
+          <span>Forecasting</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Governance</span>
+        </div>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#reports" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">summarize</span>
+          <span>Reports</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#documents" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+          <span>Document Centre</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#disclosures" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">policy</span>
+          <span>Investor Disclosures</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#operations" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">engineering</span>
+          <span>Operations</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#settings" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION (Exact Screen 12 Shell) -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-low dark:bg-dark-surface border-b border-light-surface-container dark:border-dark-outline/25">
+        <div class="px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline/30 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+
+            <div class="relative hidden md:block w-56 xl:w-64">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="profile-search" type="search" placeholder="Search profile fields..." class="w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:border-light-primary dark:focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-light-secondary/30 dark:focus:ring-dark-secondary/30">
+            </div>
+
+            <select aria-label="Select business entity" class="max-w-[170px] sm:max-w-[220px] rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">
+              <option value="coastal">Coastal Agro Processing</option>
+              <option value="vizag">Vizag Cold Chain Logistics</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div role="status" aria-label="Active theme: Midnight Crisis" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" aria-hidden="true">dark_mode</span>
+              <span>Midnight Crisis</span>
+            </div>
+
+            <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-primary dark:bg-dark-secondary"></span>
+            </button>
+
+            <a href="../contact-lbi/ContactLbi.html" aria-label="Help" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+            </a>
+
+            <div class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface">
+              <span class="w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm flex items-center justify-center">SR</span>
+              <span class="hidden sm:inline font-label text-label-sm">Srinivas Rao</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN BODY -->
+      <main id="top" class="flex-1 p-4 sm:p-6 flex flex-col gap-6">
+
+        <!-- PAGE HEADER -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Business Profile</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Manage your business identity and public information.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="#public-preview" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline/40 dark:border-dark-secondary/50 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-tertiary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              <span>Preview Public Profile</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- SAVE STATUS BANNER -->
+        <div id="save-status-banner" hidden role="status" class="rounded-lg bg-success/15 border border-success/50 p-4 flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px] text-success shrink-0" aria-hidden="true">check_circle</span>
+          <p id="save-status-text" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Business profile changes saved successfully.</p>
+        </div>
+
+        <div id="error-status-banner" hidden role="alert" class="rounded-lg bg-error/15 border border-error/50 p-4 flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px] text-error shrink-0" aria-hidden="true">error</span>
+          <p id="error-status-text" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Please complete all required profile fields before saving.</p>
+        </div>
+
+        <!-- PROFILE HEADER CARD -->
+        <section aria-label="Business Identity Summary" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+            <div class="w-16 h-16 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/40 flex items-center justify-center text-light-primary dark:text-dark-secondary shrink-0">
+              <span class="material-symbols-outlined text-[32px]" aria-hidden="true">agriculture</span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Coastal Agro Processing Pvt Ltd</h2>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                  <span>Verified Business</span>
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" aria-hidden="true">category</span>Agro &amp; Food Processing</span>
+                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" aria-hidden="true">location_on</span>Visakhapatnam, Andhra Pradesh</span>
+                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" aria-hidden="true">calendar_today</span>Registered: 14 Mar 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button type="button" id="edit-profile-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              <span id="edit-btn-label">Edit Profile</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- MAIN FORM + SIDEBAR GRID -->
+        <form id="business-profile-form" class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start" novalidate>
+
+          <!-- LEFT 8 COLS: Profile Sections -->
+          <div class="xl:col-span-8 flex flex-col gap-6">
+
+            <!-- 1. BASIC INFORMATION -->
+            <section class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-6 flex flex-col gap-4">
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Basic Information</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5 sm:col-span-2">
+                  <label for="prof-biz-name" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Business Name *</label>
+                  <input id="prof-biz-name" type="text" required disabled value="Coastal Agro Processing Pvt Ltd" class="editable-field w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface disabled:opacity-75">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="prof-category" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Business Category *</label>
+                  <input id="prof-category" type="text" required disabled value="Agro &amp; Food Processing" class="editable-field w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface disabled:opacity-75">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="prof-type" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Business Type *</label>
+                  <input id="prof-type" type="text" required disabled value="B2B &amp; B2C Hybrid" class="editable-field w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface disabled:opacity-75">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="prof-year" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Year Established *</label>
+                  <input id="prof-year" type="number" required disabled value="2018" class="editable-field w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface disabled:opacity-75">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="prof-website" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Business Website</label>
+                  <input id="prof-website" type="url" disabled value="https://coastalagro.example.in" class="editable-field w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface disabled:opacity-75">
+                </div>
+                <div class="flex flex-col gap-1.5 sm:col-span-2">
+                  <label for="prof-desc" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Business Description *</label>
+                  <textarea id="prof-desc" rows="3" required disabled class="editable-field w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface disabled:opacity-75">Regional cold-chain and agricultural food processing enterprise serving coastal Andhra Pradesh distributors and retail networks.</textarea>
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. CONTACT INFORMATION -->
+            <section class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-6 flex flex-col gap-4">
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Contact Information</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="prof-email" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Business Email *</label>
+                  <input id="prof-email" type="email" required disabled value="contact@coastalagro.example.in" class="editable-field w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface disabled:opacity-75">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="prof-phone" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Phone Number *</label>
+                  <input id="prof-phone" type="tel" required disabled value="+91 891 255 0140" class="editable-field w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface disabled:opacity-75">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="prof-alt-phone" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Alternate Contact</label>
+                  <input id="prof-alt-phone" type="tel" disabled value="+91 98480 00142" class="editable-field w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface disabled:opacity-75">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="prof-address" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Business Address *</label>
+                  <input id="prof-address" type="text" required disabled value="Plot 14, Autonagar Industrial Estate, Visakhapatnam 530012" class="editable-field w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface disabled:opacity-75">
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. LEGAL INFORMATION (Locked — Requires Re-Verification Workflow) -->
+            <section class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-6 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Legal Information</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/30 dark:border-dark-secondary/40 font-label text-label-sm text-light-on-surface dark:text-dark-tertiary">Verified &amp; Locked</span>
+                </div>
+                <button type="button" id="reverify-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline/40 dark:border-dark-secondary/50 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-tertiary font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock_reset</span>
+                  <span>Request Re-Verification</span>
+                </button>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Verified legal records cannot be edited directly. Updating legal identifiers initiates a compliance re-verification workflow.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="legal-name" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Legal Business Name</label>
+                  <input id="legal-name" type="text" readonly value="Coastal Agro Processing Private Limited" class="w-full rounded border border-light-outline/25 dark:border-dark-outline/25 bg-light-surface/60 dark:bg-dark-surface/60 px-3.5 py-2 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-not-allowed">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="legal-type" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Registration Type</label>
+                  <input id="legal-type" type="text" readonly value="Private Limited Company" class="w-full rounded border border-light-outline/25 dark:border-dark-outline/25 bg-light-surface/60 dark:bg-dark-surface/60 px-3.5 py-2 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-not-allowed">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="legal-reg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Registration Number</label>
+                  <input id="legal-reg" type="text" readonly value="U15100AP2018PTC109422" class="w-full rounded border border-light-outline/25 dark:border-dark-outline/25 bg-light-surface/60 dark:bg-dark-surface/60 px-3.5 py-2 font-mono text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-not-allowed">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="legal-tax" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Applicable Tax Details (GSTIN)</label>
+                  <input id="legal-tax" type="text" readonly value="37AABCC4921M1Z8" class="w-full rounded border border-light-outline/25 dark:border-dark-outline/25 bg-light-surface/60 dark:bg-dark-surface/60 px-3.5 py-2 font-mono text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-not-allowed">
+                </div>
+              </div>
+            </section>
+
+            <!-- 4. BUSINESS MEDIA -->
+            <section class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-6 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Business Media</h3>
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline/40 dark:border-dark-secondary/50 bg-light-surface dark:bg-dark-surface font-label text-label-sm text-light-on-surface dark:text-dark-tertiary">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload</span>
+                    <span>Upload Logo</span>
+                    <input type="file" id="upload-logo-input" accept="image/*" class="sr-only">
+                  </label>
+                  <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
+                    <span>Update Documents</span>
+                    <input type="file" id="upload-doc-input" accept=".pdf,.png,.jpg" class="sr-only">
+                  </label>
+                </div>
+              </div>
+
+              <!-- Upload Progress Bar -->
+              <div id="media-upload-progress" hidden class="rounded bg-light-surface dark:bg-dark-surface border border-light-outline/30 dark:border-dark-secondary/40 p-3 flex flex-col gap-2">
+                <div class="flex items-center justify-between text-label-sm font-label">
+                  <span id="upload-file-label" class="text-light-on-surface dark:text-dark-on-surface">Uploading file...</span>
+                  <span id="upload-percent" class="font-mono text-light-primary dark:text-dark-secondary">0%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+                  <div id="upload-bar" class="h-full rounded-full bg-light-primary dark:bg-dark-secondary transition-all duration-200" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-body-sm">
+                <div class="rounded bg-light-surface dark:bg-dark-surface border border-light-outline/25 dark:border-dark-outline/25 p-3.5 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-secondary">Logo</span>
+                  <span class="text-light-on-surface dark:text-dark-on-surface">coastal-agro-mark.svg</span>
+                </div>
+                <div class="rounded bg-light-surface dark:bg-dark-surface border border-light-outline/25 dark:border-dark-outline/25 p-3.5 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-secondary">Cover Image</span>
+                  <span class="text-light-on-surface dark:text-dark-on-surface">facility-banner.jpg</span>
+                </div>
+                <div class="rounded bg-light-surface dark:bg-dark-surface border border-light-outline/25 dark:border-dark-outline/25 p-3.5 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-secondary">Business Gallery</span>
+                  <span class="text-light-on-surface dark:text-dark-on-surface">4 facility photos</span>
+                </div>
+                <div class="rounded bg-light-surface dark:bg-dark-surface border border-light-outline/25 dark:border-dark-outline/25 p-3.5 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-secondary">Supporting Documents</span>
+                  <span class="text-light-on-surface dark:text-dark-on-surface">3 verified PDFs</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- 5. BUSINESS DETAILS -->
+            <section class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-6 flex flex-col gap-4">
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Business Details</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5 sm:col-span-2">
+                  <label for="det-products" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Products and Services</label>
+                  <input id="det-products" type="text" disabled value="Cold-pressed spices, dehydrated produce, regional cold-storage warehousing" class="editable-field w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface disabled:opacity-75">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="det-hours" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Operating Hours</label>
+                  <input id="det-hours" type="text" disabled value="Mon–Sat, 08:00 – 19:00 IST" class="editable-field w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface disabled:opacity-75">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="det-size" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Business Size &amp; Employees</label>
+                  <input id="det-size" type="text" disabled value="Medium Enterprise • 48 Employees" class="editable-field w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface disabled:opacity-75">
+                </div>
+              </div>
+            </section>
+
+            <!-- EDIT MODE ACTION BAR -->
+            <div id="edit-actions-bar" hidden class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-secondary/40 p-4 flex flex-wrap items-center justify-end gap-3">
+              <button type="button" id="cancel-edit-btn" class="px-4 py-2 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">Cancel</button>
+              <button type="submit" id="save-changes-btn" class="px-5 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Save Changes</button>
+            </div>
+
+          </div>
+
+          <!-- RIGHT 4 COLS: Verification Info & Public Profile Preview -->
+          <div class="xl:col-span-4 flex flex-col gap-6">
+
+            <!-- 6. VERIFICATION INFORMATION -->
+            <section class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Verification Information</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">Verified</span>
+              </div>
+              <div class="flex flex-col gap-3 text-body-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Submitted Documents</span>
+                  <span class="text-light-on-surface dark:text-dark-on-surface">Incorporation Certificate, GSTIN, Address Proof</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pending Requirements</span>
+                  <span class="text-light-on-surface dark:text-dark-on-surface">None</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Review Remarks</span>
+                  <span class="text-light-on-surface dark:text-dark-on-surface">Legal entity and GST records verified by LBI compliance desk.</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- 7. PUBLIC PROFILE PREVIEW -->
+            <section id="public-preview" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/30 dark:border-dark-outline/35 p-6 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Public Profile Preview</h3>
+                <div class="inline-flex rounded border border-light-outline/30 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface p-0.5 gap-0.5">
+                  <button type="button" data-preview-mode="customer" class="preview-mode-btn px-2.5 py-1 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Customer</button>
+                  <button type="button" data-preview-mode="investor" class="preview-mode-btn px-2.5 py-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Investor</button>
+                </div>
+              </div>
+
+              <div class="rounded bg-light-surface dark:bg-dark-surface border border-light-outline/25 dark:border-dark-outline/30 p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Coastal Agro Processing</span>
+                  <span class="px-2 py-0.5 rounded bg-success text-on-success font-label text-label-sm">Verified</span>
+                </div>
+                <p id="preview-audience-desc" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Customer view: Displays business description, products, operating hours, and contact details. Financial ledgers remain hidden.
+                </p>
+                <div id="preview-disclosure-box" hidden class="rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline/25 dark:border-dark-secondary/40 p-3 text-body-sm text-light-on-surface dark:text-dark-tertiary">
+                  Investor view: Financial summaries and compliance records are visible only to investors granted disclosure permission.
+                </div>
+              </div>
+            </section>
+
+          </div>
+
+        </form>
+      </main>
+    </div>
+
+    <!-- CONFIRMATION DIALOG (Save / Re-Verification) -->
+    <div id="profile-modal" hidden role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" class="fixed inset-0 z-50 bg-dark-surface/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="max-w-md w-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline/40 dark:border-dark-secondary/50 p-6 flex flex-col gap-4">
+        <h3 id="profile-modal-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Confirm Action</h3>
+        <p id="profile-modal-desc" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-light-surface-container dark:border-dark-outline/25">
+          <button type="button" id="profile-modal-cancel" class="px-4 py-2 rounded border border-light-outline/40 dark:border-dark-outline/40 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">Cancel</button>
+          <button type="button" id="profile-modal-confirm" class="px-5 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('sidebar-open-btn');
+      const closeBtn = document.getElementById('sidebar-close-btn');
+      function setSidebar(open) {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.hidden = !open;
+      }
+      if (openBtn) openBtn.addEventListener('click', () => setSidebar(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => setSidebar(false));
+      if (backdrop) backdrop.addEventListener('click', () => setSidebar(false));
+
+      let isEditing = false;
+      const editBtn = document.getElementById('edit-profile-btn');
+      const editBtnLabel = document.getElementById('edit-btn-label');
+      const editActionsBar = document.getElementById('edit-actions-bar');
+      const cancelEditBtn = document.getElementById('cancel-edit-btn');
+      const editableFields = document.querySelectorAll('.editable-field');
+      const form = document.getElementById('business-profile-form');
+      const saveBanner = document.getElementById('save-status-banner');
+      const saveText = document.getElementById('save-status-text');
+      const errorBanner = document.getElementById('error-status-banner');
+
+      function setEditMode(editing) {
+        isEditing = editing;
+        editableFields.forEach((f) => { f.disabled = !editing; });
+        editActionsBar.hidden = !editing;
+        editBtnLabel.textContent = editing ? 'Editing...' : 'Edit Profile';
+      }
+
+      editBtn.addEventListener('click', () => setEditMode(!isEditing));
+      cancelEditBtn.addEventListener('click', () => {
+        setEditMode(false);
+        errorBanner.hidden = true;
+      });
+
+      const modal = document.getElementById('profile-modal');
+      const modalTitle = document.getElementById('profile-modal-title');
+      const modalDesc = document.getElementById('profile-modal-desc');
+      const modalCancel = document.getElementById('profile-modal-cancel');
+      const modalConfirm = document.getElementById('profile-modal-confirm');
+      let pendingAction = null;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const required = form.querySelectorAll('[required]');
+        let missing = false;
+        required.forEach((el) => {
+          if (!el.value || !el.value.trim()) missing = true;
+        });
+        if (missing) {
+          errorBanner.hidden = false;
+          saveBanner.hidden = true;
+          return;
+        }
+        errorBanner.hidden = true;
+        modalTitle.textContent = 'Save Profile Changes?';
+        modalDesc.textContent = 'Updated business details will be reflected on your public profile according to your active disclosure permissions.';
+        pendingAction = 'save';
+        modal.hidden = false;
+      });
+
+      document.getElementById('reverify-btn').addEventListener('click', () => {
+        modalTitle.textContent = 'Request Legal Re-Verification?';
+        modalDesc.textContent = 'Editing verified legal details requires submitting updated supporting documents to the LBI compliance team. Your legal fields will enter Pending Re-Verification.';
+        pendingAction = 'reverify';
+        modal.hidden = false;
+      });
+
+      modalCancel.addEventListener('click', () => {
+        modal.hidden = true;
+        pendingAction = null;
+      });
+
+      modalConfirm.addEventListener('click', () => {
+        modal.hidden = true;
+        if (pendingAction === 'save') {
+          setEditMode(false);
+          saveText.textContent = 'Business profile changes saved successfully.';
+          saveBanner.hidden = false;
+        } else if (pendingAction === 'reverify') {
+          saveText.textContent = 'Re-verification request logged. A compliance officer will review your updated legal documents.';
+          saveBanner.hidden = false;
+        }
+        pendingAction = null;
+      });
+
+      function simulateUpload(fileName) {
+        const box = document.getElementById('media-upload-progress');
+        const label = document.getElementById('upload-file-label');
+        const pct = document.getElementById('upload-percent');
+        const bar = document.getElementById('upload-bar');
+        box.hidden = false;
+        label.textContent = 'Uploading ' + fileName + '...';
+        pct.textContent = '45%';
+        bar.style.width = '45%';
+        setTimeout(() => {
+          pct.textContent = '100%';
+          bar.style.width = '100%';
+          label.textContent = fileName + ' uploaded';
+        }, 450);
+      }
+
+      document.getElementById('upload-logo-input').addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) simulateUpload(e.target.files[0].name);
+      });
+      document.getElementById('upload-doc-input').addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) simulateUpload(e.target.files[0].name);
+      });
+
+      const previewBtns = document.querySelectorAll('.preview-mode-btn');
+      const previewDesc = document.getElementById('preview-audience-desc');
+      const disclosureBox = document.getElementById('preview-disclosure-box');
+
+      previewBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-preview-mode');
+          previewBtns.forEach((b) => {
+            const active = b.getAttribute('data-preview-mode') === mode;
+            b.className = active
+              ? 'preview-mode-btn px-2.5 py-1 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm'
+              : 'preview-mode-btn px-2.5 py-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+          });
+          if (mode === 'investor') {
+            previewDesc.textContent = 'Investor view: Displays verified entity profile, sector, and approved financial disclosure summaries.';
+            disclosureBox.hidden = false;
+          } else {
+            previewDesc.textContent = 'Customer view: Displays business description, products, operating hours, and contact details. Financial ledgers remain hidden.';
+            disclosureBox.hidden = true;
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

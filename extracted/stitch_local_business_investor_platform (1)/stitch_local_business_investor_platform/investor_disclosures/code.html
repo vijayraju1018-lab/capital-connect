@@ -1,0 +1,1028 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investor Disclosures — LBI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@5&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .skeleton-pulse {
+      animation: pulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary/30 dark:selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE/TABLET SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/75 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Exact Business Owner Portal Shell) -->
+    <aside id="app-sidebar" aria-label="Business Owner Portal Navigation" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 lg:static lg:z-auto shrink-0 min-h-[1024px] bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-surface-container dark:border-dark-outline/25 flex flex-col transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-5 flex items-center justify-between border-b border-light-surface-container dark:border-dark-outline/25 shrink-0">
+        <a href="../lbi-landing/LbiLandingPage.html#home" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-1">Business Portal</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" aria-label="Sidebar Menu" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="../business-profile-management/BusinessProfileManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+          <span>Business Profile</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Accounting</span>
+        </div>
+        <a href="../revenue-management/RevenueManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+          <span>Revenue</span>
+        </a>
+        <a href="../expense-management/ExpenseManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+          <span>Expenses</span>
+        </a>
+        <a href="../asset-management/AssetManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+          <span>Assets</span>
+        </a>
+        <a href="../liabilities-management/LiabilitiesManagement.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_score</span>
+          <span>Liabilities</span>
+        </a>
+        <a href="../financial-ledger/FinancialLedger.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+          <span>Financial Ledger</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Analytics &amp; AI</span>
+        </div>
+        <a href="../financial-analytics/FinancialAnalytics.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+          <span>Analytics</span>
+        </a>
+        <a href="../profit-and-loss/ProfitAndLoss.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+          <span>Profit &amp; Loss</span>
+        </a>
+        <a href="../cash-flow-analytics/CashFlowAnalytics.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+          <span>Cash Flow</span>
+        </a>
+        <a href="../ai-financial-analyst/AiFinancialAnalyst.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Financial Analyst</span>
+        </a>
+        <a href="../root-cause-analysis/RootCauseAnalysis.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">troubleshoot</span>
+          <span>Root Cause Analysis</span>
+        </a>
+        <a href="../what-if-scenarios/WhatIfScenarios.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span>What-if Scenarios</span>
+        </a>
+        <a href="../financial-forecasting/FinancialForecasting.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timeline</span>
+          <span>Forecasting</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant/70 dark:text-dark-on-surface-variant/70">Governance</span>
+        </div>
+        <a href="../business-reports/BusinessReports.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">summarize</span>
+          <span>Reports</span>
+        </a>
+        <a href="../document-centre/DocumentCentre.html" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+          <span>Document Centre</span>
+        </a>
+        <a href="#disclosures-top" aria-current="page" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded bg-light-primary/10 dark:bg-dark-surface-container border border-light-primary/30 dark:border-dark-secondary/40 text-light-primary dark:text-dark-tertiary font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">policy</span>
+          <span>Investor Disclosures</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#operations" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">engineering</span>
+          <span>Operations</span>
+        </a>
+        <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#settings" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container/60 font-label text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-low dark:bg-dark-surface border-b border-light-surface-container dark:border-dark-outline/25">
+        <div class="px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline/30 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+
+            <div class="relative hidden md:block w-56 xl:w-64">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="top-search" type="search" placeholder="Search disclosures..." class="w-full rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:border-light-primary dark:focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-light-secondary/30 dark:focus:ring-dark-secondary/30">
+            </div>
+
+            <select id="business-selector" aria-label="Select business entity" class="max-w-[170px] sm:max-w-[220px] rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">
+              <option value="coastal">Coastal Agro Processing</option>
+              <option value="vizag">Vizag Cold Chain Logistics</option>
+            </select>
+
+            <select id="top-date-selector" aria-label="Select reporting period" class="hidden sm:block rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low px-2.5 py-1.5 font-label text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              <option value="fy" selected>FY 2026–27</option>
+              <option value="q3">Q3 2026</option>
+              <option value="yearly">Calendar 2026</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div role="status" aria-label="Active theme: Midnight Crisis" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" aria-hidden="true">dark_mode</span>
+              <span>Midnight Crisis</span>
+            </div>
+
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-primary dark:bg-dark-secondary"></span>
+              </button>
+              <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-72 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-outline/40 p-3 shadow-lg z-50 flex flex-col gap-2">
+                <span class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface">Notifications</span>
+                <div class="rounded bg-light-surface dark:bg-dark-surface p-2.5 text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  2 financial items are pending your explicit investor authorization.
+                </div>
+              </div>
+            </div>
+
+            <a href="../contact-lbi/ContactLbi.html" aria-label="Help" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+            </a>
+
+            <div class="relative">
+              <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-light-outline/35 dark:border-dark-outline/35 bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface">
+                <span class="w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm flex items-center justify-center">SR</span>
+                <span class="hidden sm:inline font-label text-label-sm">Srinivas Rao</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline/40 dark:border-dark-outline/40 p-2 shadow-lg z-50 flex flex-col gap-1">
+                <a href="../business-profile-management/BusinessProfileManagement.html" class="px-3 py-2 rounded text-body-sm font-body text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface">Business Profile</a>
+                <a href="../business-owner-dashboard/BusinessOwnerDashboard.html#settings" class="px-3 py-2 rounded text-body-sm font-body text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface">Account Settings</a>
+                <a href="../login-selection/LoginSelection.html" class="px-3 py-2 rounded text-body-sm font-body text-error hover:bg-light-surface dark:hover:bg-dark-surface">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN WORKSPACE -->
+      <main id="disclosures-top" class="flex-1 px-4 sm:px-6 py-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- PAGE HEADER -->
+        <section class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-dark-surface-container border border-dark-outline/35 text-dark-secondary font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">policy</span>
+                <span>Permission-Based Disclosures</span>
+              </span>
+              <span id="entity-badge" class="font-label text-label-sm text-dark-on-surface-variant">Coastal Agro Processing · Visakhapatnam, AP</span>
+            </div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+              Investor Disclosures
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+              Control what business information is shared with potential investors.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label for="state-switcher" class="sr-only">Preview disclosure workspace state</label>
+            <select id="state-switcher" class="rounded border border-dark-outline/35 bg-dark-surface-container-low px-3 py-2 font-label text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+              <option value="populated" selected>State: Populated</option>
+              <option value="empty">State: No Disclosures Configured</option>
+              <option value="pending">State: Pending Authorization</option>
+              <option value="saving">State: Saving Changes</option>
+              <option value="permission-denied">State: Permission Denied</option>
+              <option value="error">State: Server Error</option>
+            </select>
+
+            <a href="#investor-preview-panel" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-dark-surface-container border border-dark-secondary/45 text-dark-on-surface font-label text-label-lg hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              <span>Preview Investor View</span>
+            </a>
+
+            <button id="save-changes-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-dark-primary hover:bg-dark-primary/90 text-dark-on-primary font-label text-label-lg transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+              <span>Save Changes</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- STATUS / SECURITY BANNER -->
+        <div id="status-banner" hidden role="status" class="rounded-lg border p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span id="status-banner-icon" class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <div class="flex flex-col gap-0.5">
+              <span id="status-banner-title" class="font-headline text-title-md">Status</span>
+              <p id="status-banner-desc" class="font-body text-body-sm"></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="status-banner-retry" type="button" hidden class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-secondary/45 text-dark-on-surface font-label text-label-sm hover:bg-dark-surface">
+              Retry
+            </button>
+            <button id="status-banner-close" type="button" aria-label="Dismiss notification" class="p-1.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUMMARY CARDS (4 Cards) -->
+        <section aria-label="Disclosure summary metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Total Documents</span>
+              <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">inventory_2</span>
+            </div>
+            <span id="stat-total" class="font-mono text-headline-md text-dark-on-surface">12</span>
+            <span class="font-body text-label-sm text-dark-on-surface-variant">Across 4 disclosure categories</span>
+          </article>
+
+          <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Shared with Investors</span>
+              <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">share</span>
+            </div>
+            <span id="stat-shared" class="font-mono text-headline-md text-dark-on-surface">6</span>
+            <span class="font-body text-label-sm text-dark-on-surface-variant">Authorized Investors or Public</span>
+          </article>
+
+          <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Pending Approval</span>
+              <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">pending_actions</span>
+            </div>
+            <span id="stat-pending" class="font-mono text-headline-md text-dark-on-surface">2</span>
+            <span class="font-body text-label-sm text-dark-on-surface-variant">Awaiting owner sign-off</span>
+          </article>
+
+          <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Restricted Documents</span>
+              <span class="material-symbols-outlined text-[18px] text-error" aria-hidden="true">lock</span>
+            </div>
+            <span id="stat-restricted" class="font-mono text-headline-md text-dark-on-surface">4</span>
+            <span class="font-body text-label-sm text-dark-on-surface-variant">Private (Owner Only)</span>
+          </article>
+        </section>
+
+        <!-- MAIN TWO-COLUMN WORKSPACE: DISCLOSURE CONTROLS (LEFT 7) + INVESTOR PREVIEW (RIGHT 5) -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+          <!-- LEFT COLUMN (7 cols): 4 EXPANDABLE DISCLOSURE SECTIONS + DISCLOSURE MANAGEMENT TABLE -->
+          <div class="xl:col-span-7 flex flex-col gap-6">
+
+            <!-- Empty State -->
+            <div id="disclosures-empty" hidden class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-8 text-center flex flex-col items-center gap-3">
+              <span class="material-symbols-outlined text-[32px] text-dark-secondary" aria-hidden="true">shield</span>
+              <h2 class="font-headline text-title-lg text-dark-on-surface">No disclosures configured yet</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant max-w-md">
+                All business records default to Private. Configure which business, financial, and funding items you want to authorize for investor review.
+              </p>
+              <button id="init-disclosures-btn" type="button" class="mt-1 px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">
+                Configure Default Disclosures
+              </button>
+            </div>
+
+            <!-- 4 Expandable Disclosure Sections -->
+            <div id="disclosure-sections-wrap" class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Disclosure Sections</h2>
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Explicit authorization required for sensitive records</span>
+              </div>
+
+              <!-- 1. Business Information -->
+              <details open class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 overflow-hidden group">
+                <summary class="px-4 py-3.5 cursor-pointer flex items-center justify-between gap-3 bg-dark-surface-container/40 hover:bg-dark-surface-container/70 list-none">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">storefront</span>
+                    <span class="font-headline text-title-md text-dark-on-surface">1. Business Information</span>
+                  </div>
+                  <span class="font-mono text-label-sm text-dark-on-surface-variant">5 items</span>
+                </summary>
+                <div class="p-4 flex flex-col gap-2.5 border-t border-dark-outline/20" id="sec-business"></div>
+              </details>
+
+              <!-- 2. Financial Information -->
+              <details open class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 overflow-hidden group">
+                <summary class="px-4 py-3.5 cursor-pointer flex items-center justify-between gap-3 bg-dark-surface-container/40 hover:bg-dark-surface-container/70 list-none">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">monitoring</span>
+                    <span class="font-headline text-title-md text-dark-on-surface">2. Financial Information</span>
+                  </div>
+                  <span class="font-mono text-label-sm text-dark-on-surface-variant">7 items</span>
+                </summary>
+                <div class="p-4 flex flex-col gap-2.5 border-t border-dark-outline/20" id="sec-financial"></div>
+              </details>
+
+              <!-- 3. Business Documents -->
+              <details class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 overflow-hidden group">
+                <summary class="px-4 py-3.5 cursor-pointer flex items-center justify-between gap-3 bg-dark-surface-container/40 hover:bg-dark-surface-container/70 list-none">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">folder_shared</span>
+                    <span class="font-headline text-title-md text-dark-on-surface">3. Business Documents</span>
+                  </div>
+                  <span class="font-mono text-label-sm text-dark-on-surface-variant">4 items</span>
+                </summary>
+                <div class="p-4 flex flex-col gap-2.5 border-t border-dark-outline/20" id="sec-documents"></div>
+              </details>
+
+              <!-- 4. Funding Information -->
+              <details class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 overflow-hidden group">
+                <summary class="px-4 py-3.5 cursor-pointer flex items-center justify-between gap-3 bg-dark-surface-container/40 hover:bg-dark-surface-container/70 list-none">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">request_quote</span>
+                    <span class="font-headline text-title-md text-dark-on-surface">4. Funding Information</span>
+                  </div>
+                  <span class="font-mono text-label-sm text-dark-on-surface-variant">4 items</span>
+                </summary>
+                <div class="p-4 flex flex-col gap-2.5 border-t border-dark-outline/20" id="sec-funding"></div>
+              </details>
+            </div>
+
+            <!-- Disclosure Management Table -->
+            <div id="disclosure-table-card" class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 flex flex-col overflow-hidden">
+              <div class="p-4 sm:p-5 border-b border-dark-outline/25 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Disclosure Management</h2>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant">Manage visibility, authorization status, and access revocation.</p>
+                </div>
+                <select id="table-vis-filter" aria-label="Filter by visibility" class="rounded border border-dark-outline/35 bg-dark-surface px-2.5 py-1.5 font-label text-body-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value="all">All Visibilities</option>
+                  <option value="Private">Private</option>
+                  <option value="Authorized Investors">Authorized Investors</option>
+                  <option value="Public">Public</option>
+                </select>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[720px]">
+                  <thead>
+                    <tr class="border-b border-dark-outline/25 bg-dark-surface/60">
+                      <th class="py-3 px-4 font-label text-label-sm uppercase text-dark-on-surface-variant">Information / Document</th>
+                      <th class="py-3 px-3 font-label text-label-sm uppercase text-dark-on-surface-variant">Category</th>
+                      <th class="py-3 px-3 font-label text-label-sm uppercase text-dark-on-surface-variant">Current Visibility</th>
+                      <th class="py-3 px-3 font-label text-label-sm uppercase text-dark-on-surface-variant">Last Updated</th>
+                      <th class="py-3 px-3 font-label text-label-sm uppercase text-dark-on-surface-variant">Authorization Status</th>
+                      <th class="py-3 px-4 font-label text-label-sm uppercase text-dark-on-surface-variant text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="disclosure-tbody" class="divide-y divide-dark-outline/20 font-body text-body-sm">
+                    <!-- Populated by script -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN (5 cols): INVESTOR PREVIEW PANEL + DISCLOSURE HISTORY -->
+          <aside id="investor-preview-panel" aria-labelledby="preview-heading" class="xl:col-span-5 flex flex-col gap-5">
+
+            <!-- Investor Preview Card -->
+            <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 flex flex-col overflow-hidden">
+              <div class="p-4 sm:p-5 border-b border-dark-outline/25 flex items-center justify-between gap-3">
+                <div>
+                  <h2 id="preview-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Investor Preview</h2>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant">Live view as seen by authorized investors.</p>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded font-label text-label-sm bg-success text-on-success">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                  <span>LBI Verified</span>
+                </span>
+              </div>
+
+              <div class="p-4 sm:p-5 flex flex-col gap-4">
+                <div class="rounded bg-dark-surface-container border border-dark-secondary/35 p-3 flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-[18px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">lock</span>
+                  <p class="font-body text-label-sm text-dark-on-surface">
+                    Private items are strictly excluded from this preview and require explicit owner authorization before sharing.
+                  </p>
+                </div>
+
+                <!-- Business Overview -->
+                <div class="rounded-lg bg-dark-surface border border-dark-outline/30 p-4 flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <h3 id="prev-biz-name" class="font-headline text-title-md text-dark-on-surface text-balance">Coastal Agro Processing Pvt Ltd</h3>
+                    <span class="font-mono text-label-sm text-dark-on-surface-variant">Dec 18, 2026</span>
+                  </div>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant">
+                    Agro-processing &amp; cold-chain storage operator in Visakhapatnam, Andhra Pradesh serving regional food exporters.
+                  </p>
+                </div>
+
+                <!-- Approved Financial Highlights -->
+                <div class="flex flex-col gap-2">
+                  <span class="font-label text-label-sm text-dark-secondary uppercase">Approved Financial Highlights</span>
+                  <div id="preview-financial-list" class="grid grid-cols-2 gap-2.5">
+                    <!-- Populated dynamically from Authorized/Public items -->
+                  </div>
+                </div>
+
+                <!-- Authorized Documents -->
+                <div class="flex flex-col gap-2">
+                  <span class="font-label text-label-sm text-dark-secondary uppercase">Authorized Documents</span>
+                  <ul id="preview-doc-list" class="flex flex-col gap-1.5 font-body text-body-sm text-dark-on-surface">
+                    <!-- Populated dynamically -->
+                  </ul>
+                </div>
+
+                <!-- Funding Information -->
+                <div id="preview-funding-box" class="rounded-lg bg-dark-surface border border-dark-outline/30 p-3.5 flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm text-dark-secondary uppercase">Funding Information</span>
+                  <p class="font-body text-body-sm text-dark-on-surface">
+                    Seeking ₹45,00,000 working-capital &amp; cold-storage expansion facility (18-month term).
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Disclosure History -->
+            <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline/30 p-4 sm:p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">history</span>
+                  <h3 class="font-headline text-title-md text-dark-on-surface">Disclosure History</h3>
+                </div>
+                <span class="font-mono text-label-sm text-dark-on-surface-variant">Immutable Log</span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[460px]">
+                  <thead>
+                    <tr class="border-b border-dark-outline/25">
+                      <th class="py-2 pr-2 font-label text-label-sm text-dark-on-surface-variant">Information</th>
+                      <th class="py-2 px-2 font-label text-label-sm text-dark-on-surface-variant">By</th>
+                      <th class="py-2 px-2 font-label text-label-sm text-dark-on-surface-variant">Change</th>
+                      <th class="py-2 pl-2 font-label text-label-sm text-dark-on-surface-variant text-right">Ver.</th>
+                    </tr>
+                  </thead>
+                  <tbody id="history-tbody" class="divide-y divide-dark-outline/20 font-body text-label-sm">
+                    <!-- Populated by script -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </aside>
+
+        </section>
+
+        <!-- CONNECTED MODULES -->
+        <section aria-label="Connected modules" class="rounded-lg bg-dark-surface-container-low border border-dark-outline/25 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">hub</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant">Connected governance &amp; investor workflows:</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="../business-profile-management/BusinessProfileManagement.html" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline/30 text-dark-on-surface font-label text-label-sm hover:border-dark-secondary">Business Profile</a>
+            <a href="../document-centre/DocumentCentre.html" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline/30 text-dark-on-surface font-label text-label-sm hover:border-dark-secondary">Document Centre</a>
+            <a href="../business-reports/BusinessReports.html" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline/30 text-dark-on-surface font-label text-label-sm hover:border-dark-secondary">Business Reports</a>
+            <a href="../investor-solutions/InvestorSolutions.html" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-secondary/45 text-dark-tertiary font-label text-label-sm hover:bg-dark-surface">Investor Portal</a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- CONFIRM PERMISSION CHANGE MODAL -->
+  <div id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-lg bg-dark-surface-container-low border border-dark-outline/40 p-5 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-[24px] text-dark-secondary shrink-0" aria-hidden="true">admin_panel_settings</span>
+        <div class="flex flex-col gap-1">
+          <h2 id="confirm-modal-title" class="font-headline text-title-lg text-dark-on-surface">Confirm Visibility Change</h2>
+          <p id="confirm-modal-desc" class="font-body text-body-sm text-dark-on-surface-variant"></p>
+        </div>
+      </div>
+
+      <label class="flex items-start gap-2.5 p-3 rounded bg-dark-surface border border-dark-outline/30 cursor-pointer">
+        <input id="confirm-consent-check" type="checkbox" checked class="mt-0.5 rounded text-dark-primary focus:ring-dark-secondary">
+        <span class="font-body text-label-sm text-dark-on-surface-variant">
+          I explicitly authorize this visibility change and understand it will be recorded in the audit log.
+        </span>
+      </label>
+
+      <div class="flex items-center justify-end gap-2">
+        <button id="confirm-cancel-btn" type="button" class="px-3.5 py-2 rounded bg-dark-surface-container border border-dark-outline/35 text-dark-on-surface font-label text-label-lg">Cancel</button>
+        <button id="confirm-apply-btn" type="button" class="px-3.5 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">Confirm Change</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SECTIONS = {
+        business: [
+          'Business overview',
+          'Business category',
+          'Business location',
+          'Products and services',
+          'Business history'
+        ],
+        financial: [
+          'Revenue statements',
+          'Expense summaries',
+          'Profit & Loss statements',
+          'Cash-flow statements',
+          'Asset summaries',
+          'Liability summaries',
+          'Financial performance reports'
+        ],
+        documents: [
+          'Registration documents',
+          'Financial documents',
+          'Business agreements',
+          'Supporting documents'
+        ],
+        funding: [
+          'Funding requirement',
+          'Intended use of funds',
+          'Business expansion plans',
+          'Funding purpose'
+        ]
+      };
+
+      let disclosures = [
+        { id: 'DSC-01', name: 'Business overview & history', category: 'Business Information', section: 'business', visibility: 'Public', lastUpdated: 'Dec 12, 2026', status: 'Authorized', highlight: null },
+        { id: 'DSC-02', name: 'Products, services & location', category: 'Business Information', section: 'business', visibility: 'Public', lastUpdated: 'Dec 12, 2026', status: 'Authorized', highlight: null },
+        { id: 'DSC-03', name: 'Revenue statements (FY 2026–27)', category: 'Financial Information', section: 'financial', visibility: 'Authorized Investors', lastUpdated: 'Dec 18, 2026', status: 'Authorized', highlight: { label: 'Q3 Revenue', val: '₹48,60,000' } },
+        { id: 'DSC-04', name: 'Profit & Loss statements', category: 'Financial Information', section: 'financial', visibility: 'Authorized Investors', lastUpdated: 'Dec 18, 2026', status: 'Authorized', highlight: { label: 'Q3 Net Profit', val: '₹9,42,500' } },
+        { id: 'DSC-05', name: 'Cash-flow statements', category: 'Financial Information', section: 'financial', visibility: 'Private', lastUpdated: 'Dec 18, 2026', status: 'Pending Approval', highlight: { label: 'Net Cash Flow', val: '+₹3,84,200' } },
+        { id: 'DSC-06', name: 'Expense summaries & vendor bills', category: 'Financial Information', section: 'financial', visibility: 'Private', lastUpdated: 'Dec 14, 2026', status: 'Restricted', highlight: null },
+        { id: 'DSC-07', name: 'Asset & Liability summaries', category: 'Financial Information', section: 'financial', visibility: 'Authorized Investors', lastUpdated: 'Dec 15, 2026', status: 'Authorized', highlight: { label: 'Net Assets', val: '₹94,10,000' } },
+        { id: 'DSC-08', name: 'Certificate of Incorporation', category: 'Business Documents', section: 'documents', visibility: 'Authorized Investors', lastUpdated: 'Dec 10, 2026', status: 'Authorized', highlight: null },
+        { id: 'DSC-09', name: 'Q3 Audited Financial Statements', category: 'Business Documents', section: 'documents', visibility: 'Private', lastUpdated: 'Dec 18, 2026', status: 'Pending Approval', highlight: null },
+        { id: 'DSC-10', name: 'Supplier & lease agreements', category: 'Business Documents', section: 'documents', visibility: 'Private', lastUpdated: 'Dec 08, 2026', status: 'Restricted', highlight: null },
+        { id: 'DSC-11', name: 'Funding requirement & use of funds', category: 'Funding Information', section: 'funding', visibility: 'Authorized Investors', lastUpdated: 'Dec 16, 2026', status: 'Authorized', highlight: { label: 'Target Raise', val: '₹45,00,000' } },
+        { id: 'DSC-12', name: 'Cold-chain expansion plan', category: 'Funding Information', section: 'funding', visibility: 'Private', lastUpdated: 'Dec 11, 2026', status: 'Restricted', highlight: null }
+      ];
+
+      let historyLog = [
+        { item: 'Profit & Loss statements', by: 'Srinivas Rao', date: 'Dec 18, 14:10', prev: 'Private', next: 'Authorized Investors', ver: 'v2.1' },
+        { item: 'Funding requirement', by: 'Srinivas Rao', date: 'Dec 16, 16:45', prev: 'Private', next: 'Authorized Investors', ver: 'v1.4' },
+        { item: 'Certificate of Incorporation', by: 'Srinivas Rao', date: 'Dec 10, 11:20', prev: 'Private', next: 'Authorized Investors', ver: 'v1.0' }
+      ];
+
+      let pendingChange = null;
+      let currentState = 'populated';
+
+      // Mobile sidebar
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('sidebar-open-btn').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      });
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      document.getElementById('sidebar-close-btn').addEventListener('click', closeSidebar);
+      backdrop.addEventListener('click', closeSidebar);
+
+      // Header dropdowns
+      const notifBtn = document.getElementById('notif-btn');
+      const notifDrop = document.getElementById('notif-dropdown');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileDrop = document.getElementById('profile-dropdown');
+      notifBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        notifDrop.hidden = !notifDrop.hidden;
+        profileDrop.hidden = true;
+      });
+      profileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileDrop.hidden = !profileDrop.hidden;
+        notifDrop.hidden = true;
+      });
+      document.addEventListener('click', () => {
+        notifDrop.hidden = true;
+        profileDrop.hidden = true;
+      });
+
+      document.getElementById('business-selector').addEventListener('change', (e) => {
+        const isVizag = e.target.value === 'vizag';
+        document.getElementById('entity-badge').textContent = isVizag
+          ? 'Vizag Cold Chain Logistics · Visakhapatnam, AP'
+          : 'Coastal Agro Processing · Visakhapatnam, AP';
+        document.getElementById('prev-biz-name').textContent = isVizag
+          ? 'Vizag Cold Chain Logistics Pvt Ltd'
+          : 'Coastal Agro Processing Pvt Ltd';
+      });
+
+      // Banner helper
+      const banner = document.getElementById('status-banner');
+      const bannerIcon = document.getElementById('status-banner-icon');
+      const bannerTitle = document.getElementById('status-banner-title');
+      const bannerDesc = document.getElementById('status-banner-desc');
+      const bannerRetry = document.getElementById('status-banner-retry');
+
+      function showBanner(kind, title, desc, withRetry = false) {
+        banner.hidden = false;
+        banner.className = 'rounded-lg border p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3';
+        bannerRetry.hidden = !withRetry;
+        if (kind === 'error') {
+          banner.classList.add('bg-dark-surface-container', 'border-error', 'text-dark-on-surface');
+          bannerIcon.textContent = 'error';
+          bannerIcon.className = 'material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-error';
+        } else if (kind === 'warning') {
+          banner.classList.add('bg-dark-surface-container', 'border-warning', 'text-dark-on-surface');
+          bannerIcon.textContent = 'warning';
+          bannerIcon.className = 'material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-warning';
+        } else {
+          banner.classList.add('bg-dark-surface-container', 'border-dark-secondary/50', 'text-dark-on-surface');
+          bannerIcon.textContent = 'check_circle';
+          bannerIcon.className = 'material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-dark-secondary';
+        }
+        bannerTitle.textContent = title;
+        bannerDesc.textContent = desc;
+      }
+
+      document.getElementById('status-banner-close').addEventListener('click', () => { banner.hidden = true; });
+      bannerRetry.addEventListener('click', () => {
+        document.getElementById('state-switcher').value = 'populated';
+        applyState('populated');
+      });
+
+      function updateSummaryCards() {
+        if (currentState === 'empty') {
+          document.getElementById('stat-total').textContent = '0';
+          document.getElementById('stat-shared').textContent = '0';
+          document.getElementById('stat-pending').textContent = '0';
+          document.getElementById('stat-restricted').textContent = '0';
+          return;
+        }
+        document.getElementById('stat-total').textContent = disclosures.length;
+        document.getElementById('stat-shared').textContent = disclosures.filter((d) => d.visibility !== 'Private').length;
+        document.getElementById('stat-pending').textContent = disclosures.filter((d) => d.status === 'Pending Approval').length;
+        document.getElementById('stat-restricted').textContent = disclosures.filter((d) => d.visibility === 'Private').length;
+      }
+
+      function renderExpandableSections() {
+        Object.keys(SECTIONS).forEach((key) => {
+          const container = document.getElementById(`sec-${key}`);
+          const items = disclosures.filter((d) => d.section === key);
+          container.innerHTML = SECTIONS[key].map((label, idx) => {
+            const linked = items[idx % items.length];
+            const isShared = linked && linked.visibility !== 'Private';
+            return `
+              <div class="flex items-center justify-between gap-3 px-3 py-2 rounded bg-dark-surface border border-dark-outline/25">
+                <span class="font-body text-body-sm text-dark-on-surface">${label}</span>
+                <span class="px-2 py-0.5 rounded font-label text-label-sm ${isShared ? 'bg-success text-on-success' : 'bg-dark-surface-container border border-dark-outline/35 text-dark-on-surface-variant'}">
+                  ${linked ? linked.visibility : 'Private'}
+                </span>
+              </div>
+            `;
+          }).join('');
+        });
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById('disclosure-tbody');
+        const visFilter = document.getElementById('table-vis-filter').value;
+        const q = (document.getElementById('top-search').value || '').toLowerCase().trim();
+
+        const filtered = disclosures.filter((d) => {
+          if (visFilter !== 'all' && d.visibility !== visFilter) return false;
+          if (q && !d.name.toLowerCase().includes(q) && !d.category.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        tbody.innerHTML = filtered.map((d) => {
+          const statusClass = d.status === 'Authorized'
+            ? 'bg-success text-on-success'
+            : d.status === 'Pending Approval'
+              ? 'bg-warning text-on-warning'
+              : 'bg-error text-on-error';
+          return `
+            <tr class="hover:bg-dark-surface/40 transition-colors">
+              <td class="py-3 px-4 font-medium text-dark-on-surface">${d.name}</td>
+              <td class="py-3 px-3 text-dark-on-surface-variant whitespace-nowrap">${d.category}</td>
+              <td class="py-3 px-3 whitespace-nowrap">
+                <select data-vis-id="${d.id}" aria-label="Change visibility for ${d.name}" class="rounded border border-dark-outline/35 bg-dark-surface px-2 py-1 font-label text-label-sm text-dark-on-surface focus:border-dark-secondary focus:outline-none focus:ring-2 focus:ring-dark-secondary/30">
+                  <option value="Private" ${d.visibility === 'Private' ? 'selected' : ''}>Private</option>
+                  <option value="Authorized Investors" ${d.visibility === 'Authorized Investors' ? 'selected' : ''}>Authorized Investors</option>
+                  <option value="Public" ${d.visibility === 'Public' ? 'selected' : ''}>Public</option>
+                </select>
+              </td>
+              <td class="py-3 px-3 font-mono text-label-sm text-dark-on-surface-variant whitespace-nowrap">${d.lastUpdated}</td>
+              <td class="py-3 px-3 whitespace-nowrap">
+                <span class="px-2 py-0.5 rounded font-label text-label-sm ${statusClass}">${d.status}</span>
+              </td>
+              <td class="py-3 px-4 text-right whitespace-nowrap">
+                ${d.visibility !== 'Private' ? `
+                  <button type="button" data-revoke-id="${d.id}" class="px-2.5 py-1 rounded bg-dark-surface-container border border-error/50 text-error font-label text-label-sm hover:bg-error hover:text-on-error transition-colors">
+                    Revoke
+                  </button>
+                ` : `
+                  <span class="font-label text-label-sm text-dark-on-surface-variant">Protected</span>
+                `}
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('select[data-vis-id]').forEach((sel) => {
+          sel.addEventListener('change', (e) => {
+            const id = sel.getAttribute('data-vis-id');
+            const newVis = e.target.value;
+            const item = disclosures.find((d) => d.id === id);
+            if (!item) return;
+            if (currentState === 'permission-denied') {
+              showBanner('error', 'Permission denied', 'Only the verified Business Owner can modify disclosure permissions.');
+              renderTable();
+              return;
+            }
+            pendingChange = { id, newVis, oldVis: item.visibility };
+            document.getElementById('confirm-modal-desc').textContent = `Change visibility for "${item.name}" from ${item.visibility} to ${newVis}?`;
+            document.getElementById('confirm-modal').hidden = false;
+          });
+        });
+
+        tbody.querySelectorAll('button[data-revoke-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-revoke-id');
+            const item = disclosures.find((d) => d.id === id);
+            if (!item) return;
+            pendingChange = { id, newVis: 'Private', oldVis: item.visibility };
+            document.getElementById('confirm-modal-desc').textContent = `Revoke investor access for "${item.name}" and return it to Private?`;
+            document.getElementById('confirm-modal').hidden = false;
+          });
+        });
+      }
+
+      function renderInvestorPreview() {
+        const finWrap = document.getElementById('preview-financial-list');
+        const docWrap = document.getElementById('preview-doc-list');
+
+        const sharedFin = disclosures.filter((d) => d.visibility !== 'Private' && d.highlight);
+        const sharedDocs = disclosures.filter((d) => d.visibility !== 'Private' && d.section === 'documents');
+
+        if (sharedFin.length === 0) {
+          finWrap.innerHTML = `<p class="col-span-2 font-body text-label-sm text-dark-on-surface-variant">No financial highlights authorized for investors yet.</p>`;
+        } else {
+          finWrap.innerHTML = sharedFin.map((f) => `
+            <div class="rounded bg-dark-surface border border-dark-outline/25 p-2.5">
+              <span class="font-label text-label-sm text-dark-on-surface-variant block">${f.highlight.label}</span>
+              <span class="font-mono text-title-md text-dark-on-surface">${f.highlight.val}</span>
+            </div>
+          `).join('');
+        }
+
+        if (sharedDocs.length === 0) {
+          docWrap.innerHTML = `<li class="font-body text-label-sm text-dark-on-surface-variant">No documents currently shared with investors.</li>`;
+        } else {
+          docWrap.innerHTML = sharedDocs.map((doc) => `
+            <li class="flex items-center justify-between px-3 py-2 rounded bg-dark-surface border border-dark-outline/25">
+              <span>${doc.name}</span>
+              <span class="font-label text-label-sm text-dark-secondary">${doc.visibility}</span>
+            </li>
+          `).join('');
+        }
+      }
+
+      function renderHistory() {
+        const tbody = document.getElementById('history-tbody');
+        tbody.innerHTML = historyLog.map((h) => `
+          <tr>
+            <td class="py-2 pr-2 text-dark-on-surface">${h.item}</td>
+            <td class="py-2 px-2 text-dark-on-surface-variant whitespace-nowrap">${h.by}</td>
+            <td class="py-2 px-2 text-dark-on-surface-variant">${h.prev} → <span class="text-dark-secondary">${h.next}</span></td>
+            <td class="py-2 pl-2 font-mono text-dark-on-surface-variant text-right">${h.ver}</td>
+          </tr>
+        `).join('');
+      }
+
+      // Confirmation modal
+      document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
+        pendingChange = null;
+        document.getElementById('confirm-modal').hidden = true;
+        renderTable();
+      });
+
+      document.getElementById('confirm-apply-btn').addEventListener('click', () => {
+        if (!document.getElementById('confirm-consent-check').checked) return;
+        if (pendingChange) {
+          const item = disclosures.find((d) => d.id === pendingChange.id);
+          if (item) {
+            item.visibility = pendingChange.newVis;
+            item.status = pendingChange.newVis === 'Private' ? 'Restricted' : 'Authorized';
+            item.lastUpdated = 'Dec 18, 2026';
+            historyLog.unshift({
+              item: item.name,
+              by: 'Srinivas Rao',
+              date: 'Dec 18, Now',
+              prev: pendingChange.oldVis,
+              next: pendingChange.newVis,
+              ver: `v${historyLog.length + 1}.0`
+            });
+            showBanner('info', 'Disclosure permission updated', `"${item.name}" is now set to ${pendingChange.newVis}.`);
+          }
+        }
+        pendingChange = null;
+        document.getElementById('confirm-modal').hidden = true;
+        updateSummaryCards();
+        renderExpandableSections();
+        renderTable();
+        renderInvestorPreview();
+        renderHistory();
+      });
+
+      document.getElementById('save-changes-btn').addEventListener('click', () => {
+        if (currentState === 'permission-denied') {
+          showBanner('error', 'Permission denied', 'Unable to save disclosure settings under current role.');
+          return;
+        }
+        showBanner('info', 'Disclosure settings saved', 'Investor Portal preview and audit trail are now synchronized.');
+      });
+
+      document.getElementById('init-disclosures-btn').addEventListener('click', () => {
+        document.getElementById('state-switcher').value = 'populated';
+        applyState('populated');
+      });
+
+      function applyState(state) {
+        currentState = state;
+        const isEmpty = state === 'empty';
+        document.getElementById('disclosures-empty').hidden = !isEmpty;
+        document.getElementById('disclosure-sections-wrap').hidden = isEmpty;
+        document.getElementById('disclosure-table-card').hidden = isEmpty;
+
+        if (state === 'populated') {
+          banner.hidden = true;
+        } else if (state === 'empty') {
+          banner.hidden = true;
+        } else if (state === 'pending') {
+          showBanner('warning', 'Pending owner authorization', '2 sensitive financial disclosures require your explicit consent before investors can view them.');
+        } else if (state === 'saving') {
+          showBanner('info', 'Saving disclosure permissions...', 'Updating Investor Portal access rules and recording audit entry.');
+        } else if (state === 'permission-denied') {
+          showBanner('error', 'Permission denied', 'Only the primary Business Owner can authorize or revoke investor disclosures.');
+        } else if (state === 'error') {
+          showBanner('error', 'Failed to load disclosure policy', 'Unable to reach LBI Governance API. Please retry.', true);
+        }
+
+        updateSummaryCards();
+        renderExpandableSections();
+        renderTable();
+        renderInvestorPreview();
+        renderHistory();
+      }
+
+      document.getElementById('state-switcher').addEventListener('change', (e) => applyState(e.target.value));
+      document.getElementById('table-vis-filter').addEventListener('change', renderTable);
+      document.getElementById('top-search').addEventListener('input', renderTable);
+
+      applyState('populated');
+    })();
+  </script>
+
+
+</body></html>

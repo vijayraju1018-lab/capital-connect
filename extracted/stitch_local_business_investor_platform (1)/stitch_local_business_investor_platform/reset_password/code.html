@@ -1,0 +1,605 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create a New Password — LBI – Local Business Investor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 0.9s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col justify-between py-6 sm:py-10 px-4 sm:px-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP BRAND MARK -->
+    <header class="max-w-lg w-full mx-auto flex items-center justify-between pb-4">
+      <a href="../lbi-landing/LbiLandingPage.html" class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded-lg p-1">
+        <div class="w-9 h-9 rounded-lg bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+            <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Local Business Investor</span>
+        </div>
+      </a>
+
+      <a href="../contact-lbi/ContactLbi.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">help_outline</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Help</span>
+      </a>
+    </header>
+
+    <!-- CENTERED PASSWORD RESET CARD -->
+    <main class="flex-1 flex items-center justify-center py-4">
+      <div class="max-w-lg w-full mx-auto flex flex-col gap-5">
+
+        <section aria-label="Reset Password Card" class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl p-6 sm:p-8 flex flex-col gap-6">
+
+          <!-- STATUS BADGE + HEADING + SUBTITLE -->
+          <div class="flex flex-col items-center text-center gap-2.5">
+            <span id="reset-status-pill" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-primary/15 border border-dark-primary/40 text-dark-secondary">
+              <span id="reset-status-icon" class="material-symbols-outlined text-[15px]" aria-hidden="true">key</span>
+              <span id="reset-status-text" data-design-text-token="label-sm" class="font-label text-label-sm">Password Reset</span>
+            </span>
+
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface text-balance">
+              Create a New Password
+            </h1>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty max-w-md">
+              Choose a strong password to secure your LBI account.
+            </p>
+          </div>
+
+          <!-- DYNAMIC STATE BANNERS -->
+
+          <!-- 1. RESET SUCCESSFUL (only after backend confirmation; does not auto-sign in) -->
+          <div id="reset-banner-success" hidden role="status" class="p-4 rounded-xl bg-dark-surface-container-low border border-dark-secondary/50 flex flex-col gap-3">
+            <div class="flex items-start gap-2.5">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-success text-on-success shrink-0 mt-0.5">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+              </span>
+              <div class="flex flex-col gap-0.5">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Password Reset Successful</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+                  Your password has been updated. For security, please sign in with your new credentials.
+                </p>
+              </div>
+            </div>
+            <a href="../lbi-login/LbiLogin.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-dark-primary text-dark-on-primary hover:bg-dark-primary/90 transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In to LBI</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- 2. INVALID OR EXPIRED RESET LINK -->
+          <div id="reset-banner-expired" hidden role="alert" class="p-4 rounded-xl bg-error text-on-error flex flex-col gap-3">
+            <div class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">link_off</span>
+              <div class="flex flex-col gap-0.5">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg">Invalid or Expired Reset Link</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm">
+                  This password reset token is no longer valid. Request a fresh recovery link to continue.
+                </p>
+              </div>
+            </div>
+            <a href="../lbi-forgot-password/ForgotPassword.html" class="self-start inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-dark-surface text-dark-on-surface hover:bg-dark-surface-container-low transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Request New Reset Link</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- 3. FORM ERROR BANNER (Mismatch / Backend Failure) -->
+          <div id="reset-banner-error" hidden role="alert" class="p-3.5 rounded-xl bg-error text-on-error flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <div class="flex flex-col gap-0.5">
+              <p id="reset-error-title" data-design-text-token="label-lg" class="font-label text-label-lg">Unable to Reset Password</p>
+              <p id="reset-error-message" data-design-text-token="body-sm" class="font-body text-body-sm">Please review the password fields and try again.</p>
+            </div>
+          </div>
+
+          <!-- RESET PASSWORD FORM -->
+          <form id="reset-password-form" novalidate class="flex flex-col gap-4">
+
+            <!-- NEW PASSWORD -->
+            <div class="flex flex-col gap-1.5">
+              <label for="new-password" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">
+                New Password
+              </label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+                <input id="new-password" name="newPassword" type="password" autocomplete="new-password" placeholder="Create a strong password" class="w-full pl-10 pr-11 py-2.5 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 text-dark-on-surface placeholder:text-dark-on-surface-variant/70 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-dark-secondary focus:border-dark-secondary transition-colors">
+                <button type="button" data-toggle-target="new-password" aria-label="Show new password" aria-pressed="false" class="toggle-pw-btn absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg inline-flex items-center justify-center text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- PASSWORD STRENGTH METER & CONFIGURABLE REQUIREMENTS -->
+            <div class="p-4 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Password Strength</span>
+                <span id="strength-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline/25">
+                  Not Entered
+                </span>
+              </div>
+
+              <!-- 3-SEGMENT STRENGTH BAR -->
+              <div class="grid grid-cols-3 gap-2" aria-hidden="true">
+                <div id="strength-bar-1" class="h-1.5 rounded-full bg-dark-surface-container transition-colors"></div>
+                <div id="strength-bar-2" class="h-1.5 rounded-full bg-dark-surface-container transition-colors"></div>
+                <div id="strength-bar-3" class="h-1.5 rounded-full bg-dark-surface-container transition-colors"></div>
+              </div>
+
+              <!-- CONFIGURABLE REQUIREMENTS CHECKLIST -->
+              <ul id="requirements-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                <li data-req="length" class="flex items-center gap-2 text-dark-on-surface-variant">
+                  <span class="req-icon material-symbols-outlined text-[16px]" aria-hidden="true">radio_button_unchecked</span>
+                  <span id="req-length-label" data-design-text-token="body-sm" class="font-body text-body-sm">Minimum 10 characters</span>
+                </li>
+                <li data-req="case" class="flex items-center gap-2 text-dark-on-surface-variant">
+                  <span class="req-icon material-symbols-outlined text-[16px]" aria-hidden="true">radio_button_unchecked</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Upper &amp; lowercase letters</span>
+                </li>
+                <li data-req="number" class="flex items-center gap-2 text-dark-on-surface-variant">
+                  <span class="req-icon material-symbols-outlined text-[16px]" aria-hidden="true">radio_button_unchecked</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">At least one number</span>
+                </li>
+                <li data-req="special" class="flex items-center gap-2 text-dark-on-surface-variant">
+                  <span class="req-icon material-symbols-outlined text-[16px]" aria-hidden="true">radio_button_unchecked</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">One special character</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- CONFIRM NEW PASSWORD -->
+            <div class="flex flex-col gap-1.5">
+              <label for="confirm-password" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">
+                Confirm New Password
+              </label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">verified_user</span>
+                <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your new password" aria-describedby="confirm-password-error" class="w-full pl-10 pr-11 py-2.5 rounded-xl bg-dark-surface-container-low border border-dark-outline/30 text-dark-on-surface placeholder:text-dark-on-surface-variant/70 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-dark-secondary focus:border-dark-secondary transition-colors">
+                <button type="button" data-toggle-target="confirm-password" aria-label="Show confirm password" aria-pressed="false" class="toggle-pw-btn absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg inline-flex items-center justify-center text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <p id="confirm-password-error" hidden data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded bg-error text-on-error self-start">
+                Passwords do not match.
+              </p>
+            </div>
+
+            <!-- RESET PASSWORD BUTTON -->
+            <button id="reset-password-btn" type="submit" class="w-full mt-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-dark-primary text-dark-on-primary hover:bg-dark-primary/90 disabled:opacity-70 disabled:cursor-not-allowed transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span id="reset-spinner" hidden class="w-4 h-4 rounded-full border-2 border-dark-on-primary/30 border-t-dark-on-primary animate-spin-slow" aria-hidden="true"></span>
+              <span id="reset-btn-label" data-design-text-token="label-lg" class="font-label text-label-lg">Reset Password</span>
+            </button>
+          </form>
+
+          <!-- BACK TO LOGIN LINK -->
+          <div class="pt-2 border-t border-dark-outline/20 flex items-center justify-center">
+            <a href="../lbi-login/LbiLogin.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-dark-secondary hover:text-dark-tertiary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded px-2 py-1">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg">Back to Login</span>
+            </a>
+          </div>
+
+          <!-- UI STATE PREVIEW CONTROLS (for QA of all 7 states without storing passwords) -->
+          <div class="p-3 rounded-xl bg-dark-surface-container-low border border-dark-outline/20 flex flex-col gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Preview UI States:</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-pw-state="weak" class="pw-preview-btn px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Weak</span>
+              </button>
+              <button type="button" data-pw-state="medium" class="pw-preview-btn px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Medium</span>
+              </button>
+              <button type="button" data-pw-state="strong" class="pw-preview-btn px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Strong</span>
+              </button>
+              <button type="button" data-pw-state="mismatch" class="pw-preview-btn px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Mismatch</span>
+              </button>
+              <button type="button" data-pw-state="progress" class="pw-preview-btn px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">In Progress</span>
+              </button>
+              <button type="button" data-pw-state="success" class="pw-preview-btn px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Success</span>
+              </button>
+              <button type="button" data-pw-state="expired" class="pw-preview-btn px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Expired Link</span>
+              </button>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+    <!-- COMPACT FOOTER -->
+    <footer class="max-w-lg w-full mx-auto pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+        © 2026 LBI – Local Business Investor
+      </p>
+      <a href="../security-trust/SecurityAndTrust.html" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant hover:text-dark-secondary transition-colors">
+        Security &amp; Trust
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var PASSWORD_POLICY = {
+        minLength: 10,
+        requireMixedCase: true,
+        requireNumber: true,
+        requireSpecial: true
+      };
+
+      var form = document.getElementById('reset-password-form');
+      var newPwInput = document.getElementById('new-password');
+      var confirmPwInput = document.getElementById('confirm-password');
+      var confirmPwError = document.getElementById('confirm-password-error');
+      var resetBtn = document.getElementById('reset-password-btn');
+      var resetSpinner = document.getElementById('reset-spinner');
+      var resetBtnLabel = document.getElementById('reset-btn-label');
+
+      var statusPill = document.getElementById('reset-status-pill');
+      var statusIcon = document.getElementById('reset-status-icon');
+      var statusText = document.getElementById('reset-status-text');
+
+      var bannerSuccess = document.getElementById('reset-banner-success');
+      var bannerExpired = document.getElementById('reset-banner-expired');
+      var bannerError = document.getElementById('reset-banner-error');
+      var errorTitle = document.getElementById('reset-error-title');
+      var errorMessage = document.getElementById('reset-error-message');
+
+      var strengthBadge = document.getElementById('strength-badge');
+      var bar1 = document.getElementById('strength-bar-1');
+      var bar2 = document.getElementById('strength-bar-2');
+      var bar3 = document.getElementById('strength-bar-3');
+
+      var reqLengthLabel = document.getElementById('req-length-label');
+      reqLengthLabel.textContent = 'Minimum ' + PASSWORD_POLICY.minLength + ' characters';
+
+      var toggleButtons = document.querySelectorAll('.toggle-pw-btn');
+      var previewButtons = document.querySelectorAll('.pw-preview-btn');
+
+      function updateRequirementItem(key, met) {
+        var item = document.querySelector('[data-req="' + key + '"]');
+        if (!item) return;
+        var icon = item.querySelector('.req-icon');
+        if (met) {
+          item.classList.remove('text-dark-on-surface-variant');
+          item.classList.add('text-dark-secondary');
+          icon.textContent = 'check_circle';
+        } else {
+          item.classList.remove('text-dark-secondary');
+          item.classList.add('text-dark-on-surface-variant');
+          icon.textContent = 'radio_button_unchecked';
+        }
+      }
+
+      function renderStrengthLevel(level) {
+        bar1.className = 'h-1.5 rounded-full transition-colors bg-dark-surface-container';
+        bar2.className = 'h-1.5 rounded-full transition-colors bg-dark-surface-container';
+        bar3.className = 'h-1.5 rounded-full transition-colors bg-dark-surface-container';
+
+        if (level === 'none') {
+          strengthBadge.textContent = 'Not Entered';
+          strengthBadge.className = 'font-label text-label-sm px-2.5 py-0.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline/25';
+        } else if (level === 'weak') {
+          strengthBadge.textContent = 'Weak';
+          strengthBadge.className = 'font-label text-label-sm px-2.5 py-0.5 rounded-full bg-error text-on-error';
+          bar1.className = 'h-1.5 rounded-full transition-colors bg-error';
+        } else if (level === 'medium') {
+          strengthBadge.textContent = 'Medium';
+          strengthBadge.className = 'font-label text-label-sm px-2.5 py-0.5 rounded-full bg-warning text-on-warning';
+          bar1.className = 'h-1.5 rounded-full transition-colors bg-warning';
+          bar2.className = 'h-1.5 rounded-full transition-colors bg-warning';
+        } else if (level === 'strong') {
+          strengthBadge.textContent = 'Strong';
+          strengthBadge.className = 'font-label text-label-sm px-2.5 py-0.5 rounded-full bg-success text-on-success';
+          bar1.className = 'h-1.5 rounded-full transition-colors bg-success';
+          bar2.className = 'h-1.5 rounded-full transition-colors bg-success';
+          bar3.className = 'h-1.5 rounded-full transition-colors bg-success';
+        }
+      }
+
+      function evaluatePassword(pw) {
+        var checks = {
+          length: pw.length >= PASSWORD_POLICY.minLength,
+          case: !PASSWORD_POLICY.requireMixedCase || (/[a-z]/.test(pw) && /[A-Z]/.test(pw)),
+          number: !PASSWORD_POLICY.requireNumber || /\d/.test(pw),
+          special: !PASSWORD_POLICY.requireSpecial || /[^A-Za-z0-9]/.test(pw)
+        };
+        updateRequirementItem('length', checks.length);
+        updateRequirementItem('case', checks.case);
+        updateRequirementItem('number', checks.number);
+        updateRequirementItem('special', checks.special);
+
+        if (!pw) {
+          renderStrengthLevel('none');
+          return { score: 0, allMet: false };
+        }
+        var score = (checks.length ? 1 : 0) + (checks.case ? 1 : 0) + (checks.number ? 1 : 0) + (checks.special ? 1 : 0);
+        if (score <= 2) {
+          renderStrengthLevel('weak');
+        } else if (score === 3) {
+          renderStrengthLevel('medium');
+        } else {
+          renderStrengthLevel('strong');
+        }
+        return { score: score, allMet: score === 4 };
+      }
+
+      function clearFeedback() {
+        bannerSuccess.hidden = true;
+        bannerExpired.hidden = true;
+        bannerError.hidden = true;
+        confirmPwError.hidden = true;
+        confirmPwInput.classList.remove('border-error');
+        newPwInput.disabled = false;
+        confirmPwInput.disabled = false;
+        resetBtn.disabled = false;
+        resetSpinner.hidden = true;
+        resetBtnLabel.textContent = 'Reset Password';
+      }
+
+      function applyUiState(state) {
+        clearFeedback();
+        if (state === 'weak') {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error text-on-error';
+          statusIcon.textContent = 'warning';
+          statusText.textContent = 'Weak Password';
+          updateRequirementItem('length', false);
+          updateRequirementItem('case', true);
+          updateRequirementItem('number', false);
+          updateRequirementItem('special', false);
+          renderStrengthLevel('weak');
+        } else if (state === 'medium') {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning text-on-warning';
+          statusIcon.textContent = 'shield';
+          statusText.textContent = 'Medium Password';
+          updateRequirementItem('length', true);
+          updateRequirementItem('case', true);
+          updateRequirementItem('number', true);
+          updateRequirementItem('special', false);
+          renderStrengthLevel('medium');
+        } else if (state === 'strong') {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success text-on-success';
+          statusIcon.textContent = 'verified_user';
+          statusText.textContent = 'Strong Password';
+          updateRequirementItem('length', true);
+          updateRequirementItem('case', true);
+          updateRequirementItem('number', true);
+          updateRequirementItem('special', true);
+          renderStrengthLevel('strong');
+        } else if (state === 'mismatch') {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error text-on-error';
+          statusIcon.textContent = 'error';
+          statusText.textContent = 'Password Mismatch';
+          confirmPwError.hidden = false;
+          confirmPwInput.classList.add('border-error');
+        } else if (state === 'progress') {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-primary/15 border border-dark-primary/40 text-dark-secondary';
+          statusIcon.textContent = 'sync';
+          statusText.textContent = 'Reset in Progress';
+          resetBtn.disabled = true;
+          resetSpinner.hidden = false;
+          resetBtnLabel.textContent = 'Resetting Password...';
+        } else if (state === 'success') {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success text-on-success';
+          statusIcon.textContent = 'check_circle';
+          statusText.textContent = 'Reset Successful';
+          bannerSuccess.hidden = false;
+          resetBtn.disabled = true;
+          newPwInput.value = '';
+          confirmPwInput.value = '';
+        } else if (state === 'expired') {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error text-on-error';
+          statusIcon.textContent = 'link_off';
+          statusText.textContent = 'Invalid or Expired Link';
+          bannerExpired.hidden = false;
+          newPwInput.disabled = true;
+          confirmPwInput.disabled = true;
+          resetBtn.disabled = true;
+        }
+      }
+
+      toggleButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-toggle-target');
+          var input = document.getElementById(targetId);
+          if (!input) return;
+          var isHidden = input.type === 'password';
+          input.type = isHidden ? 'text' : 'password';
+          btn.setAttribute('aria-pressed', String(isHidden));
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+          }
+        });
+      });
+
+      newPwInput.addEventListener('input', function () {
+        evaluatePassword(newPwInput.value);
+      });
+
+      confirmPwInput.addEventListener('input', function () {
+        if (!confirmPwError.hidden && confirmPwInput.value === newPwInput.value) {
+          confirmPwError.hidden = true;
+          confirmPwInput.classList.remove('border-error');
+        }
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearFeedback();
+        var evaluation = evaluatePassword(newPwInput.value);
+
+        if (!evaluation.allMet) {
+          errorTitle.textContent = 'Password Requirements Not Met';
+          errorMessage.textContent = 'Ensure your new password meets all policy requirements above.';
+          bannerError.hidden = false;
+          return;
+        }
+
+        if (newPwInput.value !== confirmPwInput.value) {
+          applyUiState('mismatch');
+          confirmPwInput.focus();
+          return;
+        }
+
+        applyUiState('progress');
+        window.fetch('/api/auth/reset-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: newPwInput.value })
+        }).then(function (res) {
+          if (res.status === 410 || res.status === 401) {
+            applyUiState('expired');
+            return;
+          }
+          if (!res.ok) {
+            throw new Error('Reset failed');
+          }
+          applyUiState('success');
+        }).catch(function () {
+          clearFeedback();
+          errorTitle.textContent = 'Reset Failed';
+          errorMessage.textContent = 'The authentication service could not confirm your password reset. Request a new link or try again.';
+          bannerError.hidden = false;
+        });
+      });
+
+      previewButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyUiState(btn.getAttribute('data-pw-state'));
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

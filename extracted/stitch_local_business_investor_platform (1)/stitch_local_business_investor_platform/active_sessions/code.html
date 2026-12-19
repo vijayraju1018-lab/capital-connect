@@ -1,0 +1,795 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Active Sessions — LBI – Local Business Investor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 0.9s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/80 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- LEFT NAVIGATION SIDEBAR FOR ACCOUNT SETTINGS -->
+    <aside id="settings-sidebar" aria-label="Account Settings Navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-surface-container-low border-r border-dark-outline/25 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-200" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <!-- BRAND LOGO -->
+        <div class="flex items-center justify-between">
+          <a href="../lbi-landing/LbiLandingPage.html" class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary rounded-lg p-1">
+            <div class="w-9 h-9 rounded-lg bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+                <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Account Security</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden p-1.5 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- SETTINGS NAV ITEMS -->
+        <nav class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant px-3 pb-1">Account Settings</span>
+
+          <a href="../customer-account-settings/CustomerAccountSettings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Profile &amp; Identity</span>
+          </a>
+
+          <a href="../lbi-mfa-setup/MfaSetup.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_lock</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Multi-Factor Auth</span>
+          </a>
+
+          <a href="#active-sessions" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-dark-primary text-dark-on-primary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">devices</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Active Sessions</span>
+          </a>
+
+          <a href="../lbi-reset-password/ResetPassword.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Password &amp; Access</span>
+          </a>
+
+          <a href="../kyc-verification-status/KycVerificationStatus.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Verification Status</span>
+          </a>
+
+          <a href="../security-trust/SecurityAndTrust.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">policy</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Security &amp; Trust</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- SIDEBAR FOOTER -->
+      <div class="p-5 border-t border-dark-outline/20 flex flex-col gap-2">
+        <a href="../lbi-login/LbiLogin.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Login</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- STICKY TOP BAR -->
+      <header class="sticky top-0 z-30 h-16 bg-dark-surface/95 backdrop-blur-sm border-b border-dark-outline/25 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open account settings menu" class="lg:hidden p-2 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2 min-w-0">
+            <span data-design-text-token="body-sm" class="hidden sm:inline font-body text-body-sm text-dark-on-surface-variant">Account Settings</span>
+            <span class="hidden sm:inline text-dark-on-surface-variant">/</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface truncate">Active Sessions</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="../customer-account-settings/CustomerAccountSettings.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Back to Security Settings</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT AREA -->
+      <main id="active-sessions" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- PAGE HEADER -->
+        <section aria-label="Active Sessions Header" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
+              Active Sessions
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              Review the devices currently signed in to your LBI account.
+            </p>
+          </div>
+
+          <button id="signout-all-other-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-dark-outline/35 bg-dark-surface-container text-dark-on-surface hover:border-dark-secondary hover:bg-dark-surface-container-low disabled:opacity-50 disabled:cursor-not-allowed transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary shrink-0">
+            <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Sign Out All Other Devices</span>
+          </button>
+        </section>
+
+        <!-- SUMMARY CARDS (computed strictly from backend session data) -->
+        <section aria-label="Active Sessions Summary" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total Active Sessions</span>
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">devices</span>
+            </div>
+            <p id="summary-total-sessions" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">3</p>
+            <p id="summary-total-note" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Active backend sessions</p>
+          </div>
+
+          <div class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Current Device</span>
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">laptop_mac</span>
+            </div>
+            <p id="summary-current-device" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface truncate">Desktop</p>
+            <p id="summary-current-browser" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-secondary truncate">Chrome 131 · Current session</p>
+          </div>
+
+          <div class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Other Active Devices</span>
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">devices_other</span>
+            </div>
+            <p id="summary-other-devices" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">2</p>
+            <p id="summary-other-note" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Additional signed-in devices</p>
+          </div>
+        </section>
+
+        <!-- DYNAMIC STATE BANNERS -->
+
+        <!-- 1. SESSION REVOKED (only after backend confirmation) -->
+        <div id="banner-revoked" hidden role="status" class="p-4 rounded-xl bg-dark-surface-container border border-dark-secondary/50 flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-success text-on-success shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+            </span>
+            <div class="flex flex-col gap-0.5">
+              <p id="banner-revoked-title" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Session Revoked</p>
+              <p id="banner-revoked-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+                The authentication service confirmed that the selected session has been signed out.
+              </p>
+            </div>
+          </div>
+          <button id="dismiss-revoked-btn" type="button" aria-label="Dismiss notification" class="p-1 rounded text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- 2. FAILED TO LOAD SESSIONS -->
+        <div id="banner-load-failed" hidden role="alert" class="p-4 rounded-xl bg-error text-on-error flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <div class="flex flex-col gap-0.5">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg">Failed to Load Active Sessions</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm">
+                We could not retrieve your active session list from the authentication service. Please try again.
+              </p>
+            </div>
+          </div>
+          <button id="retry-load-btn" type="button" class="px-4 py-2 rounded-xl bg-dark-surface text-dark-on-surface hover:bg-dark-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary shrink-0 self-start sm:self-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Retry</span>
+          </button>
+        </div>
+
+        <!-- 3. LOADING SESSIONS STATE -->
+        <section id="sessions-loading-state" hidden aria-label="Loading Active Sessions" class="bg-dark-surface-container border border-dark-outline/25 rounded-2xl p-6 flex flex-col gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-4 h-4 rounded-full border-2 border-dark-secondary/30 border-t-dark-secondary animate-spin-slow" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Loading active sessions from authentication service...</span>
+          </div>
+          <div class="grid grid-cols-1 gap-3">
+            <div class="h-24 rounded-xl bg-dark-surface-container-low border border-dark-outline/20 animate-pulse"></div>
+            <div class="h-24 rounded-xl bg-dark-surface-container-low border border-dark-outline/20 animate-pulse"></div>
+          </div>
+        </section>
+
+        <!-- ACTIVE SESSIONS LIST -->
+        <section id="sessions-list-section" aria-label="Active Sessions List" class="flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">security</span>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Signed-In Devices</h2>
+            </div>
+            <span id="sessions-count-label" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">3 sessions</span>
+          </div>
+
+          <div id="sessions-cards-container" class="flex flex-col gap-3">
+            <!-- Rendered dynamically from backend-supplied session array -->
+          </div>
+
+          <!-- NO OTHER ACTIVE SESSIONS NOTICE -->
+          <div id="no-other-sessions-card" hidden class="p-5 rounded-2xl bg-dark-surface-container border border-dark-outline/25 flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+            <div class="flex flex-col gap-1">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">No Other Active Sessions</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+                Your account is currently signed in only on this device.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATE PREVIEW CONTROLS (for QA of all 5 session states) -->
+        <section aria-label="Preview Session States" class="p-4 rounded-2xl bg-dark-surface-container-low border border-dark-outline/20 flex flex-col gap-2.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Preview Session States:</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-preview-state="available" class="preview-state-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-secondary text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Active Sessions Available</span>
+            </button>
+            <button type="button" data-preview-state="loading" class="preview-state-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Loading Sessions</span>
+            </button>
+            <button type="button" data-preview-state="no-other" class="preview-state-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">No Other Active Sessions</span>
+            </button>
+            <button type="button" data-preview-state="revoked" class="preview-state-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Session Revoked</span>
+            </button>
+            <button type="button" data-preview-state="failed" class="preview-state-btn px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline/25 text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Failed to Load</span>
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- VIEW SESSION DETAILS MODAL -->
+  <div id="session-details-modal" hidden role="dialog" aria-modal="true" aria-labelledby="details-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/80 backdrop-blur-sm">
+    <div class="max-w-md w-full bg-dark-surface-container border border-dark-outline/35 rounded-2xl p-6 flex flex-col gap-5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[22px] text-dark-secondary" aria-hidden="true">info</span>
+          <h3 id="details-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Session Details</h3>
+        </div>
+        <button id="close-details-modal-btn" type="button" aria-label="Close session details" class="p-1 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <dl class="grid grid-cols-1 gap-3 p-4 rounded-xl bg-dark-surface-container-low border border-dark-outline/25">
+        <div class="flex items-center justify-between gap-3">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Device</dt>
+          <dd id="detail-device" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface text-right">—</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Browser</dt>
+          <dd id="detail-browser" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface text-right">—</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Operating System</dt>
+          <dd id="detail-os" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface text-right">—</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Approximate Location</dt>
+          <dd id="detail-location" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-right">—</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Last Active</dt>
+          <dd id="detail-last-active" data-design-text-token="body-sm" class="font-mono text-body-sm text-dark-on-surface tabular-nums text-right">—</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3 pt-2 border-t border-dark-outline/20">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Session Status</dt>
+          <dd id="detail-status" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary text-right">—</dd>
+        </div>
+      </dl>
+
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="details-close-footer-btn" type="button" class="px-4 py-2 rounded-xl border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Close</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGN OUT CONFIRMATION DIALOG -->
+  <div id="signout-confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/80 backdrop-blur-sm">
+    <div class="max-w-md w-full bg-dark-surface-container border border-dark-outline/35 rounded-2xl p-6 flex flex-col gap-5">
+      <div class="flex items-start gap-3">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-error text-on-error shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        </span>
+        <div class="flex flex-col gap-1">
+          <h3 id="confirm-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Confirm Sign Out</h3>
+          <p id="confirm-modal-message" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+            Are you sure you want to sign out of this session?
+          </p>
+        </div>
+      </div>
+
+      <!-- SELECTED SESSION SUMMARY -->
+      <div class="p-3.5 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 flex flex-col gap-1">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Selected Session</span>
+        <span id="confirm-selected-session" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">—</span>
+        <span id="confirm-current-warning" hidden data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded bg-warning text-on-warning mt-1 self-start">
+          This is your current session. Signing out will end access on this device.
+        </span>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="cancel-signout-btn" type="button" class="px-4 py-2.5 rounded-xl border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </button>
+        <button id="confirm-signout-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-error text-on-error hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed transition-opacity focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+          <span id="confirm-spinner" hidden class="w-4 h-4 rounded-full border-2 border-on-error/30 border-t-on-error animate-spin-slow" aria-hidden="true"></span>
+          <span id="confirm-btn-label" data-design-text-token="label-lg" class="font-label text-label-lg">Confirm</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('settings-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openSidebarBtn = document.getElementById('open-sidebar-btn');
+      const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      openSidebarBtn.addEventListener('click', openSidebar);
+      closeSidebarBtn.addEventListener('click', closeSidebar);
+      backdrop.addEventListener('click', closeSidebar);
+
+      // Backend-supplied session records (only rendered from actual data)
+      const initialBackendSessions = [
+        {
+          id: 'sess_current',
+          device: 'Desktop',
+          browser: 'Chrome 131',
+          os: 'macOS',
+          location: null,
+          lastActive: '19 Dec 2026, 04:58 UTC',
+          isCurrent: true
+        },
+        {
+          id: 'sess_mobile_1',
+          device: 'Mobile Device',
+          browser: 'Chrome Mobile 131',
+          os: 'Android',
+          location: null,
+          lastActive: '18 Dec 2026, 19:22 UTC',
+          isCurrent: false
+        },
+        {
+          id: 'sess_tablet_1',
+          device: 'Tablet',
+          browser: 'Safari 18',
+          os: 'iPadOS',
+          location: null,
+          lastActive: '17 Dec 2026, 11:05 UTC',
+          isCurrent: false
+        }
+      ];
+
+      let activeSessions = initialBackendSessions.slice();
+      let pendingRevokeTarget = null; // { mode: 'single', session } | { mode: 'all-other' }
+
+      const summaryTotal = document.getElementById('summary-total-sessions');
+      const summaryCurrentDevice = document.getElementById('summary-current-device');
+      const summaryCurrentBrowser = document.getElementById('summary-current-browser');
+      const summaryOther = document.getElementById('summary-other-devices');
+
+      const signoutAllOtherBtn = document.getElementById('signout-all-other-btn');
+      const bannerRevoked = document.getElementById('banner-revoked');
+      const bannerRevokedTitle = document.getElementById('banner-revoked-title');
+      const bannerRevokedDesc = document.getElementById('banner-revoked-desc');
+      const dismissRevokedBtn = document.getElementById('dismiss-revoked-btn');
+      const bannerLoadFailed = document.getElementById('banner-load-failed');
+      const retryLoadBtn = document.getElementById('retry-load-btn');
+
+      const loadingState = document.getElementById('sessions-loading-state');
+      const listSection = document.getElementById('sessions-list-section');
+      const cardsContainer = document.getElementById('sessions-cards-container');
+      const sessionsCountLabel = document.getElementById('sessions-count-label');
+      const noOtherSessionsCard = document.getElementById('no-other-sessions-card');
+
+      const detailsModal = document.getElementById('session-details-modal');
+      const closeDetailsModalBtn = document.getElementById('close-details-modal-btn');
+      const detailsCloseFooterBtn = document.getElementById('details-close-footer-btn');
+      const detailDevice = document.getElementById('detail-device');
+      const detailBrowser = document.getElementById('detail-browser');
+      const detailOs = document.getElementById('detail-os');
+      const detailLocation = document.getElementById('detail-location');
+      const detailLastActive = document.getElementById('detail-last-active');
+      const detailStatus = document.getElementById('detail-status');
+
+      const confirmModal = document.getElementById('signout-confirm-modal');
+      const confirmMessage = document.getElementById('confirm-modal-message');
+      const confirmSelected = document.getElementById('confirm-selected-session');
+      const confirmCurrentWarning = document.getElementById('confirm-current-warning');
+      const cancelSignoutBtn = document.getElementById('cancel-signout-btn');
+      const confirmSignoutBtn = document.getElementById('confirm-signout-btn');
+      const confirmSpinner = document.getElementById('confirm-spinner');
+      const confirmBtnLabel = document.getElementById('confirm-btn-label');
+
+      const previewButtons = document.querySelectorAll('.preview-state-btn');
+
+      function getDeviceIcon(device) {
+        const lower = (device || '').toLowerCase();
+        if (lower.includes('mobile')) return 'smartphone';
+        if (lower.includes('tablet')) return 'tablet_mac';
+        return 'laptop_mac';
+      }
+
+      function updateSummaryFromData(sessions) {
+        if (!sessions) {
+          summaryTotal.textContent = '—';
+          summaryCurrentDevice.textContent = '—';
+          summaryCurrentBrowser.textContent = 'Unavailable';
+          summaryOther.textContent = '—';
+          signoutAllOtherBtn.disabled = true;
+          return;
+        }
+        const current = sessions.find(function (s) { return s.isCurrent; });
+        const otherCount = sessions.filter(function (s) { return !s.isCurrent; }).length;
+        summaryTotal.textContent = String(sessions.length);
+        summaryCurrentDevice.textContent = current ? current.device : 'Unavailable';
+        summaryCurrentBrowser.textContent = current ? (current.browser + ' · Current session') : 'No active current session';
+        summaryOther.textContent = String(otherCount);
+        signoutAllOtherBtn.disabled = otherCount === 0;
+      }
+
+      function renderSessionsList(sessions) {
+        cardsContainer.innerHTML = '';
+        sessionsCountLabel.textContent = sessions.length + (sessions.length === 1 ? ' session' : ' sessions');
+        const otherCount = sessions.filter(function (s) { return !s.isCurrent; }).length;
+        noOtherSessionsCard.hidden = otherCount > 0;
+
+        sessions.forEach(function (session) {
+          const card = document.createElement('article');
+          card.className = 'bg-dark-surface-container border ' + (session.isCurrent ? 'border-dark-secondary/50' : 'border-dark-outline/25') + ' rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4';
+
+          const left = document.createElement('div');
+          left.className = 'flex items-start gap-4 min-w-0';
+
+          const iconWrap = document.createElement('div');
+          iconWrap.className = 'w-11 h-11 rounded-xl bg-dark-surface-container-low border border-dark-outline/25 flex items-center justify-center text-dark-secondary shrink-0';
+          const icon = document.createElement('span');
+          icon.className = 'material-symbols-outlined text-[22px]';
+          icon.setAttribute('aria-hidden', 'true');
+          icon.textContent = getDeviceIcon(session.device);
+          iconWrap.appendChild(icon);
+
+          const info = document.createElement('div');
+          info.className = 'flex flex-col gap-1.5 min-w-0';
+
+          const titleRow = document.createElement('div');
+          titleRow.className = 'flex items-center flex-wrap gap-2';
+
+          const title = document.createElement('h3');
+          title.setAttribute('data-design-text-token', 'title-md');
+          title.className = 'font-headline text-title-md text-dark-on-surface text-balance';
+          title.textContent = session.device + ' · ' + session.browser;
+          titleRow.appendChild(title);
+
+          if (session.isCurrent) {
+            const badge = document.createElement('span');
+            badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-dark-primary/20 border border-dark-secondary/50 text-dark-secondary';
+            const badgeText = document.createElement('span');
+            badgeText.setAttribute('data-design-text-token', 'label-sm');
+            badgeText.className = 'font-label text-label-sm';
+            badgeText.textContent = 'Current Session';
+            badge.appendChild(badgeText);
+            titleRow.appendChild(badge);
+          }
+
+          info.appendChild(titleRow);
+
+          const metaGrid = document.createElement('div');
+          metaGrid.className = 'flex flex-wrap items-center gap-x-4 gap-y-1 text-dark-on-surface-variant';
+
+          const osSpan = document.createElement('span');
+          osSpan.setAttribute('data-design-text-token', 'body-sm');
+          osSpan.className = 'font-body text-body-sm';
+          osSpan.textContent = 'OS: ' + (session.os || 'Not available');
+          metaGrid.appendChild(osSpan);
+
+          const locSpan = document.createElement('span');
+          locSpan.setAttribute('data-design-text-token', 'body-sm');
+          locSpan.className = 'font-body text-body-sm';
+          locSpan.textContent = 'Location: ' + (session.location || 'Not available');
+          metaGrid.appendChild(locSpan);
+
+          const timeSpan = document.createElement('span');
+          timeSpan.setAttribute('data-design-text-token', 'body-sm');
+          timeSpan.className = 'font-mono text-body-sm text-dark-on-surface tabular-nums';
+          timeSpan.textContent = 'Last active: ' + session.lastActive;
+          metaGrid.appendChild(timeSpan);
+
+          info.appendChild(metaGrid);
+          left.appendChild(iconWrap);
+          left.appendChild(info);
+
+          const actions = document.createElement('div');
+          actions.className = 'flex flex-wrap items-center gap-2.5 shrink-0';
+
+          const detailsBtn = document.createElement('button');
+          detailsBtn.type = 'button';
+          detailsBtn.className = 'px-3.5 py-2 rounded-xl border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:border-dark-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+          const detailsLabel = document.createElement('span');
+          detailsLabel.setAttribute('data-design-text-token', 'label-sm');
+          detailsLabel.className = 'font-label text-label-sm whitespace-nowrap';
+          detailsLabel.textContent = 'View Session Details';
+          detailsBtn.appendChild(detailsLabel);
+          detailsBtn.addEventListener('click', function () {
+            openDetailsModal(session);
+          });
+
+          const signoutBtn = document.createElement('button');
+          signoutBtn.type = 'button';
+          signoutBtn.className = 'px-3.5 py-2 rounded-xl border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface hover:bg-error hover:text-on-error hover:border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-dark-secondary';
+          const signoutLabel = document.createElement('span');
+          signoutLabel.setAttribute('data-design-text-token', 'label-sm');
+          signoutLabel.className = 'font-label text-label-sm whitespace-nowrap';
+          signoutLabel.textContent = 'Sign Out This Device';
+          signoutBtn.appendChild(signoutLabel);
+          signoutBtn.addEventListener('click', function () {
+            openConfirmModal({ mode: 'single', session: session });
+          });
+
+          actions.appendChild(detailsBtn);
+          actions.appendChild(signoutBtn);
+
+          card.appendChild(left);
+          card.appendChild(actions);
+          cardsContainer.appendChild(card);
+        });
+      }
+
+      function openDetailsModal(session) {
+        detailDevice.textContent = session.device;
+        detailBrowser.textContent = session.browser;
+        detailOs.textContent = session.os || 'Not available';
+        detailLocation.textContent = session.location || 'Not available';
+        detailLastActive.textContent = session.lastActive;
+        detailStatus.textContent = session.isCurrent ? 'Current Session' : 'Active Session';
+        detailsModal.hidden = false;
+      }
+
+      function closeDetailsModal() {
+        detailsModal.hidden = true;
+      }
+
+      function openConfirmModal(target) {
+        pendingRevokeTarget = target;
+        confirmSpinner.hidden = true;
+        confirmSignoutBtn.disabled = false;
+        confirmBtnLabel.textContent = 'Confirm';
+
+        if (target.mode === 'all-other') {
+          const otherCount = activeSessions.filter(function (s) { return !s.isCurrent; }).length;
+          confirmMessage.textContent = 'All other active devices will be signed out once confirmed by the authentication service.';
+          confirmSelected.textContent = otherCount + ' other active ' + (otherCount === 1 ? 'device' : 'devices');
+          confirmCurrentWarning.hidden = true;
+        } else {
+          const s = target.session;
+          confirmMessage.textContent = 'This device will need to sign in again after the session is revoked.';
+          confirmSelected.textContent = s.device + ' · ' + s.browser + ' (' + s.lastActive + ')';
+          confirmCurrentWarning.hidden = !s.isCurrent;
+        }
+        confirmModal.hidden = false;
+      }
+
+      function closeConfirmModal() {
+        confirmModal.hidden = true;
+        pendingRevokeTarget = null;
+      }
+
+      function setPageState(state) {
+        bannerRevoked.hidden = true;
+        bannerLoadFailed.hidden = true;
+        loadingState.hidden = true;
+        listSection.hidden = false;
+
+        previewButtons.forEach(function (btn) {
+          const isActive = btn.getAttribute('data-preview-state') === state;
+          btn.classList.toggle('border-dark-secondary', isActive);
+          btn.classList.toggle('border-dark-outline/25', !isActive);
+        });
+
+        if (state === 'loading') {
+          loadingState.hidden = false;
+          listSection.hidden = true;
+          updateSummaryFromData(null);
+        } else if (state === 'failed') {
+          bannerLoadFailed.hidden = false;
+          listSection.hidden = true;
+          updateSummaryFromData(null);
+        } else if (state === 'no-other') {
+          activeSessions = [initialBackendSessions[0]];
+          updateSummaryFromData(activeSessions);
+          renderSessionsList(activeSessions);
+        } else if (state === 'revoked') {
+          activeSessions = [initialBackendSessions[0], initialBackendSessions[1]];
+          updateSummaryFromData(activeSessions);
+          renderSessionsList(activeSessions);
+          bannerRevokedTitle.textContent = 'Session Revoked';
+          bannerRevokedDesc.textContent = 'The authentication service confirmed that the selected session has been signed out.';
+          bannerRevoked.hidden = false;
+        } else {
+          activeSessions = initialBackendSessions.slice();
+          updateSummaryFromData(activeSessions);
+          renderSessionsList(activeSessions);
+        }
+      }
+
+      signoutAllOtherBtn.addEventListener('click', function () {
+        openConfirmModal({ mode: 'all-other' });
+      });
+
+      closeDetailsModalBtn.addEventListener('click', closeDetailsModal);
+      detailsCloseFooterBtn.addEventListener('click', closeDetailsModal);
+
+      cancelSignoutBtn.addEventListener('click', closeConfirmModal);
+
+      confirmSignoutBtn.addEventListener('click', function () {
+        if (!pendingRevokeTarget) return;
+        confirmSpinner.hidden = false;
+        confirmSignoutBtn.disabled = true;
+        confirmBtnLabel.textContent = 'Revoking...';
+        // Wait for backend confirmation before updating activeSessions.
+      });
+
+      dismissRevokedBtn.addEventListener('click', function () {
+        bannerRevoked.hidden = true;
+      });
+
+      retryLoadBtn.addEventListener('click', function () {
+        setPageState('available');
+      });
+
+      previewButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setPageState(btn.getAttribute('data-preview-state'));
+        });
+      });
+
+      setPageState('available');
+    })();
+  </script>
+
+
+</body></html>

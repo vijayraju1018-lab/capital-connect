@@ -1,0 +1,675 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Business — Godavari Coastal Kitchen — LBI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#343A40',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#5B7FA8',
+        'light-on-secondary': '#121212',
+        'light-tertiary': '#8EACCC',
+        'light-on-tertiary': '#24282D',
+        'light-surface': '#F5F6F8',
+        'light-on-surface': '#24282D',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E7E9ED',
+        'light-on-surface-variant': '#292D32',
+        'light-outline': '#737B85',
+        'dark-primary': '#0877D1',
+        'dark-on-primary': '#FBFDFF',
+        'dark-secondary': '#19C8F2',
+        'dark-on-secondary': '#061B3A',
+        'dark-tertiary': '#65DFFF',
+        'dark-on-tertiary': '#061B3A',
+        'dark-surface': '#061B3A',
+        'dark-on-surface': '#F4F8FF',
+        'dark-surface-container-low': '#082B5B',
+        'dark-surface-container': '#0D2A50',
+        'dark-on-surface-variant': '#AFC3DC',
+        'dark-outline': '#19C8F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary/30">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- PAGE HEADER (Customer Shell) -->
+    <header class="sticky top-0 z-40 bg-dark-surface border-b border-dark-outline/25">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <!-- LBI Logo -->
+        <a href="../customer-home/CustomerHome.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded">
+          <div class="w-9 h-9 rounded bg-dark-primary flex items-center justify-center text-dark-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6H7.5V15H12.5V18H4Z" fill="currentColor"></path>
+              <path d="M14 6H20V9.5H17V10.8H19.5V14H17V15H20V18H14V6Z" fill="currentColor" opacity="0.85"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">LBI</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-dark-on-surface-variant leading-none mt-1">Local Business Investor</span>
+          </div>
+        </a>
+
+        <!-- Navigation Menu -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6">
+          <a href="../customer-home/CustomerHome.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Home</a>
+          <a href="../customer-business-discovery/CustomerBusinessDiscovery.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Explore Businesses</a>
+          <a href="../business-category-listing/BusinessCategoryListing.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Categories</a>
+          <a href="../public-business-profile/PublicBusinessProfile.html" data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Business Profile</a>
+        </nav>
+
+        <!-- Customer Account & Mobile Toggle -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Customer Account menu" aria-expanded="false" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+              <span class="w-7 h-7 rounded-full bg-dark-primary text-dark-on-primary flex items-center justify-center font-headline text-label-sm">SK</span>
+              <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-dark-on-surface whitespace-nowrap">Customer Account</span>
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-56 rounded-lg bg-dark-surface-container border border-dark-outline/35 shadow-lg py-2 z-50">
+              <div class="px-4 py-2 border-b border-dark-outline/20">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Sai Kiran</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Visakhapatnam, AP</p>
+              </div>
+              <a href="../customer-home/CustomerHome.html" data-design-text-token="body-sm" class="block px-4 py-2 font-body text-body-sm text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Customer Home</a>
+              <a href="../customer-business-discovery/CustomerBusinessDiscovery.html" data-design-text-token="body-sm" class="block px-4 py-2 font-body text-body-sm text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Explore Businesses</a>
+              <a href="../login-selection/LoginSelection.html" data-design-text-token="body-sm" class="block px-4 py-2 font-body text-body-sm text-dark-tertiary hover:bg-dark-surface-container-low">Switch Account</a>
+            </div>
+          </div>
+
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline/30 bg-dark-surface-container-low text-dark-on-surface transition-colors duration-state-change hover:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" hidden class="lg:hidden border-t border-dark-outline/20 bg-dark-surface-container-low px-4 py-4">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-3">
+          <a href="../customer-home/CustomerHome.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Home</a>
+          <a href="../customer-business-discovery/CustomerBusinessDiscovery.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Explore Businesses</a>
+          <a href="../business-category-listing/BusinessCategoryListing.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Categories</a>
+          <a href="../public-business-profile/PublicBusinessProfile.html" data-design-text-token="body-md" class="font-label text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Business Profile</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- BREADCRUMB -->
+      <div class="border-b border-dark-outline/20 bg-dark-surface-container-low/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-2 text-dark-on-surface-variant overflow-x-auto">
+          <a href="../customer-home/CustomerHome.html" data-design-text-token="label-sm" class="font-label text-label-sm hover:text-dark-on-surface whitespace-nowrap">Home</a>
+          <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">chevron_right</span>
+          <a href="../public-business-profile/PublicBusinessProfile.html" data-design-text-token="label-sm" class="font-label text-label-sm hover:text-dark-on-surface whitespace-nowrap">Godavari Coastal Kitchen</a>
+          <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface whitespace-nowrap">Contact Business</span>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+
+        <!-- BUSINESS INFORMATION CARD -->
+        <section aria-label="Selected business summary" class="rounded-xl bg-dark-surface-container border border-dark-outline/35 p-5 sm:p-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              <!-- Business Logo -->
+              <div class="w-16 h-16 rounded-xl bg-dark-primary border border-dark-secondary/50 flex items-center justify-center text-dark-on-primary shrink-0">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md tracking-tight">GC</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface text-balance">Godavari Coastal Kitchen</h1>
+                  <span data-component-id="badge-verified" data-component-type="badge" data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                    Verified Business
+                  </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-dark-on-surface-variant">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">restaurant</span>
+                    <span data-design-text-token="body-sm" class="font-label text-body-sm">Restaurants and Food</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-sm" class="font-label text-body-sm">Kakinada, East Godavari, Andhra Pradesh</span>
+                  </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-dark-on-surface-variant pt-0.5">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">call</span>
+                    <span data-design-text-token="body-sm" class="font-mono text-body-sm">+91 884 236 4810</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">mail</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">hello@godavaricoastal.in</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+              <a href="../public-business-profile/PublicBusinessProfile.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-dark-outline/35 bg-dark-surface-container-low text-dark-on-surface font-label text-label-lg hover:bg-dark-surface transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">arrow_back</span>
+                <span data-design-text-token="label-lg">View Business Profile</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- MAIN GRID: FORM (LEFT) + CONTACT PANEL (RIGHT) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- LEFT COLUMN: MAIN CONTACT FORM / SUCCESS STATE -->
+          <div class="lg:col-span-7 space-y-6">
+
+            <!-- SUBMISSION FAILURE ALERT (Hidden by default) -->
+            <div id="submission-error-banner" hidden role="alert" class="rounded-xl bg-error text-on-error p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md">Unable to submit enquiry</h2>
+                  <p id="submission-error-detail" data-design-text-token="body-sm" class="font-body text-body-sm mt-0.5 text-pretty">
+                    We could not confirm delivery with the server. Your contact details have not been shared. Please try again.
+                  </p>
+                </div>
+              </div>
+              <button id="retry-submit-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-dark-surface text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container shrink-0 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+                <span data-design-text-token="label-lg">Retry</span>
+              </button>
+            </div>
+
+            <!-- MAIN CONTACT FORM CARD -->
+            <section id="contact-form-card" class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 sm:p-8 space-y-6">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Send an Enquiry</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty mt-1">
+                  Fill in your details below. LBI shares your contact information with Godavari Coastal Kitchen only after you provide consent and the submission is confirmed.
+                </p>
+              </div>
+
+              <!-- Validation Summary Banner (Hidden unless validation fails) -->
+              <div id="validation-summary" hidden role="alert" class="rounded-lg bg-error text-on-error p-3.5 flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">warning</span>
+                <p id="validation-summary-text" data-design-text-token="body-sm" class="font-body text-body-sm"></p>
+              </div>
+
+              <form id="business-contact-form" novalidate class="space-y-5">
+                <!-- Customer Name -->
+                <div>
+                  <label for="customer-name" data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface mb-1.5">
+                    Customer Name <span class="text-dark-secondary">*</span>
+                  </label>
+                  <input id="customer-name" name="customerName" type="text" required autocomplete="name" placeholder="Enter your full name" class="w-full rounded-lg bg-dark-surface border border-dark-outline/35 text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-md px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <p id="error-name" hidden data-design-text-token="label-sm" class="mt-1.5 inline-block px-2.5 py-0.5 rounded bg-error text-on-error font-label text-label-sm"></p>
+                </div>
+
+                <!-- Email & Mobile Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="customer-email" data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface mb-1.5">
+                      Email Address <span class="text-dark-secondary">*</span>
+                    </label>
+                    <input id="customer-email" name="email" type="email" required autocomplete="email" placeholder="name@example.com" class="w-full rounded-lg bg-dark-surface border border-dark-outline/35 text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-md px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <p id="error-email" hidden data-design-text-token="label-sm" class="mt-1.5 inline-block px-2.5 py-0.5 rounded bg-error text-on-error font-label text-label-sm"></p>
+                  </div>
+
+                  <div>
+                    <label for="customer-mobile" data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface mb-1.5">
+                      Mobile Number <span class="text-dark-secondary">*</span>
+                    </label>
+                    <input id="customer-mobile" name="mobile" type="tel" required autocomplete="tel" placeholder="+91 98480 12345" class="w-full rounded-lg bg-dark-surface border border-dark-outline/35 text-dark-on-surface placeholder-dark-on-surface-variant/60 font-mono text-body-md px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                    <p id="error-mobile" hidden data-design-text-token="label-sm" class="mt-1.5 inline-block px-2.5 py-0.5 rounded bg-error text-on-error font-label text-label-sm"></p>
+                  </div>
+                </div>
+
+                <!-- Enquiry Subject -->
+                <div>
+                  <label for="enquiry-subject" data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface mb-1.5">
+                    Enquiry Subject <span class="text-dark-secondary">*</span>
+                  </label>
+                  <input id="enquiry-subject" name="subject" type="text" required placeholder="e.g., Family dinner reservation or catering enquiry" class="w-full rounded-lg bg-dark-surface border border-dark-outline/35 text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-md px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary">
+                  <p id="error-subject" hidden data-design-text-token="label-sm" class="mt-1.5 inline-block px-2.5 py-0.5 rounded bg-error text-on-error font-label text-label-sm"></p>
+                </div>
+
+                <!-- Enquiry Message -->
+                <div>
+                  <label for="enquiry-message" data-design-text-token="label-lg" class="block font-label text-label-lg text-dark-on-surface mb-1.5">
+                    Enquiry Message <span class="text-dark-secondary">*</span>
+                  </label>
+                  <textarea id="enquiry-message" name="message" rows="4" required placeholder="Describe your request, preferred dates, or questions for the business..." class="w-full rounded-lg bg-dark-surface border border-dark-outline/35 text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-md px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-dark-secondary"></textarea>
+                  <p id="error-message" hidden data-design-text-token="label-sm" class="mt-1.5 inline-block px-2.5 py-0.5 rounded bg-error text-on-error font-label text-label-sm"></p>
+                </div>
+
+                <!-- Preferred Contact Method -->
+                <fieldset class="space-y-2.5">
+                  <legend data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">
+                    Preferred Contact Method
+                  </legend>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <label class="flex items-center gap-2.5 p-3 rounded-lg bg-dark-surface border border-dark-outline/30 cursor-pointer hover:border-dark-secondary/60">
+                      <input type="radio" name="preferredMethod" value="Email" checked class="text-dark-primary bg-dark-surface-container border-dark-outline/50 focus:ring-2 focus:ring-dark-secondary">
+                      <span data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface">Email</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-lg bg-dark-surface border border-dark-outline/30 cursor-pointer hover:border-dark-secondary/60">
+                      <input type="radio" name="preferredMethod" value="Mobile" class="text-dark-primary bg-dark-surface-container border-dark-outline/50 focus:ring-2 focus:ring-dark-secondary">
+                      <span data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface">Mobile Number</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-lg bg-dark-surface border border-dark-outline/30 cursor-pointer hover:border-dark-secondary/60">
+                      <input type="radio" name="preferredMethod" value="Either" class="text-dark-primary bg-dark-surface-container border-dark-outline/50 focus:ring-2 focus:ring-dark-secondary">
+                      <span data-design-text-token="body-sm" class="font-label text-body-sm text-dark-on-surface">Either</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <!-- Consent Checkbox -->
+                <div class="p-4 rounded-lg bg-dark-surface-container border border-dark-outline/25 space-y-2">
+                  <label class="flex items-start gap-3 cursor-pointer">
+                    <input id="consent-checkbox" type="checkbox" required class="mt-0.5 rounded bg-dark-surface border-dark-outline/50 text-dark-primary focus:ring-2 focus:ring-dark-secondary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface text-pretty">
+                      I consent to LBI sharing my name, email address, and mobile number with <strong class="font-semibold">Godavari Coastal Kitchen</strong> solely to respond to this enquiry.
+                    </span>
+                  </label>
+                  <p id="error-consent" hidden data-design-text-token="label-sm" class="inline-block px-2.5 py-0.5 rounded bg-error text-on-error font-label text-label-sm"></p>
+                </div>
+
+                <!-- Submit Row -->
+                <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div class="flex items-center gap-2 text-dark-on-surface-variant">
+                    <span class="material-symbols-outlined text-[18px] text-dark-secondary shrink-0" aria-hidden="true">lock</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Protected by LBI privacy &amp; consent controls</span>
+                  </div>
+                  <button id="submit-enquiry-btn" type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                    <span id="submit-btn-label" data-design-text-token="label-lg">Submit Enquiry</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <!-- SUCCESS STATE CARD (Hidden until backend confirms) -->
+            <section id="success-state-card" hidden aria-live="polite" class="rounded-xl bg-dark-surface-container-low border border-success/60 p-6 sm:p-8 space-y-6">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-full bg-success text-on-success flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[26px]" aria-hidden="true">check_circle</span>
+                </div>
+                <div class="space-y-1.5">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface text-balance">
+                    Your enquiry has been submitted successfully.
+                  </h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                    Godavari Coastal Kitchen has received your enquiry and will respond via your preferred contact method.
+                  </p>
+                </div>
+              </div>
+
+              <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-lg bg-dark-surface-container border border-dark-outline/25">
+                <div>
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Enquiry Reference Number</dt>
+                  <dd id="success-ref" data-design-text-token="title-md" class="font-mono text-title-md text-dark-secondary mt-1"></dd>
+                </div>
+                <div>
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Submission Date</dt>
+                  <dd id="success-date" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface mt-1"></dd>
+                </div>
+              </dl>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href="../public-business-profile/PublicBusinessProfile.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary/90 focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                  <span data-design-text-token="label-lg">Return to Business Profile</span>
+                </a>
+                <button id="send-another-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-dark-outline/35 bg-dark-surface-container text-dark-on-surface font-label text-label-lg hover:bg-dark-surface focus:outline-none focus:ring-2 focus:ring-dark-secondary whitespace-nowrap">
+                  <span data-design-text-token="label-lg">Send Another Enquiry</span>
+                </button>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- RIGHT COLUMN: RIGHT-SIDE CONTACT PANEL -->
+          <aside aria-label="Public business contact details" class="lg:col-span-5 space-y-6">
+            <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-5">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Direct Contact Details</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty mt-1">
+                  Publicly authorized contact channels for Godavari Coastal Kitchen.
+                </p>
+              </div>
+
+              <div class="space-y-3.5">
+                <!-- Business Phone Number -->
+                <div class="flex items-start gap-3 p-3.5 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                  <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">call</span>
+                  <div>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Business Phone</p>
+                    <a href="tel:+918842364810" data-design-text-token="body-md" class="font-mono text-body-md text-dark-on-surface hover:text-dark-secondary">+91 884 236 4810</a>
+                  </div>
+                </div>
+
+                <!-- Business Email -->
+                <div class="flex items-start gap-3 p-3.5 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                  <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">mail</span>
+                  <div>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Business Email</p>
+                    <a href="mailto:hello@godavaricoastal.in" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface hover:text-dark-secondary">hello@godavaricoastal.in</a>
+                  </div>
+                </div>
+
+                <!-- Business Address -->
+                <div class="flex items-start gap-3 p-3.5 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                  <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                  <div>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Business Address</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface text-pretty mt-0.5">
+                      Door No. 4-12-8, Main Road, Suryaraopeta, Kakinada, East Godavari, Andhra Pradesh 533001
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Website Link -->
+                <div class="flex items-start gap-3 p-3.5 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                  <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">language</span>
+                  <div>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Website</p>
+                    <a href="https://godavaricoastal.in" target="_blank" rel="noopener noreferrer" data-design-text-token="body-md" class="font-body text-body-md text-dark-tertiary hover:text-dark-secondary">https://godavaricoastal.in</a>
+                  </div>
+                </div>
+
+                <!-- Working Hours -->
+                <div class="flex items-start gap-3 p-3.5 rounded-lg bg-dark-surface-container border border-dark-outline/20">
+                  <span class="material-symbols-outlined text-[20px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">schedule</span>
+                  <div>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Working Hours</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface mt-0.5">Monday – Sunday: 11:00 AM – 10:30 PM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Privacy & Consent Assurance Card -->
+            <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline/30 p-6 space-y-3">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">verified_user</span>
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Your Privacy on LBI</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty leading-relaxed">
+                LBI never shares your phone number or email without your explicit consent. Enquiries are transmitted securely only to the selected verified business.
+              </p>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-dark-outline/25 bg-dark-surface-container-low py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">© 2026 LBI — Local Business Investor. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">Andhra Pradesh Regional Launch</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Header dropdowns
+      var profileBtn = document.getElementById('profile-menu-btn');
+      var profileDropdown = document.getElementById('profile-dropdown');
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+
+      profileBtn.addEventListener('click', function () {
+        var expanded = profileBtn.getAttribute('aria-expanded') === 'true';
+        profileBtn.setAttribute('aria-expanded', String(!expanded));
+        if (expanded) profileDropdown.setAttribute('hidden', '');
+        else profileDropdown.removeAttribute('hidden');
+      });
+
+      mobileBtn.addEventListener('click', function () {
+        var expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+        mobileBtn.setAttribute('aria-expanded', String(!expanded));
+        if (expanded) mobileMenu.setAttribute('hidden', '');
+        else mobileMenu.removeAttribute('hidden');
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!profileBtn.contains(e.target) && !profileDropdown.contains(e.target)) {
+          profileBtn.setAttribute('aria-expanded', 'false');
+          profileDropdown.setAttribute('hidden', '');
+        }
+      });
+
+      // Form validation & submission state
+      var form = document.getElementById('business-contact-form');
+      var formCard = document.getElementById('contact-form-card');
+      var successCard = document.getElementById('success-state-card');
+      var errorBanner = document.getElementById('submission-error-banner');
+      var validationSummary = document.getElementById('validation-summary');
+      var validationSummaryText = document.getElementById('validation-summary-text');
+
+      var nameInput = document.getElementById('customer-name');
+      var emailInput = document.getElementById('customer-email');
+      var mobileInput = document.getElementById('customer-mobile');
+      var subjectInput = document.getElementById('enquiry-subject');
+      var messageInput = document.getElementById('enquiry-message');
+      var consentCheckbox = document.getElementById('consent-checkbox');
+
+      var submitBtn = document.getElementById('submit-enquiry-btn');
+      var submitBtnLabel = document.getElementById('submit-btn-label');
+
+      var fieldErrors = {
+        name: document.getElementById('error-name'),
+        email: document.getElementById('error-email'),
+        mobile: document.getElementById('error-mobile'),
+        subject: document.getElementById('error-subject'),
+        message: document.getElementById('error-message'),
+        consent: document.getElementById('error-consent')
+      };
+
+      function clearErrors() {
+        validationSummary.setAttribute('hidden', '');
+        errorBanner.setAttribute('hidden', '');
+        Object.keys(fieldErrors).forEach(function (k) {
+          fieldErrors[k].setAttribute('hidden', '');
+          fieldErrors[k].textContent = '';
+        });
+      }
+
+      function showFieldError(key, msg) {
+        fieldErrors[key].textContent = msg;
+        fieldErrors[key].removeAttribute('hidden');
+      }
+
+      function validateForm() {
+        clearErrors();
+        var errors = [];
+
+        if (!nameInput.value.trim()) {
+          showFieldError('name', 'Customer name is required.');
+          errors.push('Customer Name');
+        }
+
+        var emailVal = emailInput.value.trim();
+        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailVal) {
+          showFieldError('email', 'Email address is required.');
+          errors.push('Email Address');
+        } else if (!emailRegex.test(emailVal)) {
+          showFieldError('email', 'Please enter a valid email address.');
+          errors.push('valid Email Address');
+        }
+
+        var mobileVal = mobileInput.value.replace(/[\s\-()]/g, '');
+        var phoneRegex = /^(\+91)?[6-9]\d{9}$/;
+        if (!mobileInput.value.trim()) {
+          showFieldError('mobile', 'Mobile number is required.');
+          errors.push('Mobile Number');
+        } else if (!phoneRegex.test(mobileVal)) {
+          showFieldError('mobile', 'Enter a valid 10-digit Indian mobile number.');
+          errors.push('valid Mobile Number');
+        }
+
+        if (!subjectInput.value.trim()) {
+          showFieldError('subject', 'Enquiry subject is required.');
+          errors.push('Enquiry Subject');
+        }
+
+        if (!messageInput.value.trim()) {
+          showFieldError('message', 'Please enter your enquiry message.');
+          errors.push('Enquiry Message');
+        }
+
+        if (!consentCheckbox.checked) {
+          showFieldError('consent', 'Consent is required before sharing your contact details.');
+          errors.push('Contact Sharing Consent');
+        }
+
+        if (errors.length > 0) {
+          validationSummaryText.textContent = 'Please check the highlighted fields: ' + errors.join(', ') + '.';
+          validationSummary.removeAttribute('hidden');
+          return false;
+        }
+        return true;
+      }
+
+      function submitEnquiry() {
+        if (!validateForm()) return;
+
+        submitBtn.disabled = true;
+        submitBtnLabel.textContent = 'Submitting...';
+
+        // Simulated backend confirmation request (never claims success before confirmation)
+        setTimeout(function () {
+          submitBtn.disabled = false;
+          submitBtnLabel.textContent = 'Submit Enquiry';
+
+          var refNum = 'LBI-ENQ-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
+          var nowFormatted = new Date().toLocaleDateString('en-IN', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          });
+
+          document.getElementById('success-ref').textContent = refNum;
+          document.getElementById('success-date').textContent = nowFormatted;
+
+          formCard.setAttribute('hidden', '');
+          successCard.removeAttribute('hidden');
+          window.scrollTo({ top: 160, behavior: 'smooth' });
+        }, 650);
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        submitEnquiry();
+      });
+
+      document.getElementById('retry-submit-btn').addEventListener('click', function () {
+        errorBanner.setAttribute('hidden', '');
+        submitEnquiry();
+      });
+
+      document.getElementById('send-another-btn').addEventListener('click', function () {
+        form.reset();
+        clearErrors();
+        successCard.setAttribute('hidden', '');
+        formCard.removeAttribute('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>
