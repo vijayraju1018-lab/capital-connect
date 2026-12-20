@@ -19,6 +19,7 @@ export const MASTER_AI_INTENTS = [
   'OPPORTUNITY_DISCOVERY',
   'PORTFOLIO_ANALYSIS',
   'DUE_DILIGENCE',
+  'DEAL_ANALYSIS',
   'BUSINESS_VALUATION',
   'DOCUMENT_ANALYSIS',
   'REPORT_GENERATION',
@@ -107,6 +108,12 @@ export const AGENT_CAPABILITIES = [
   'customer_business_information',
   'customer_public_business_comparison',
   'customer_general_assistance',
+  // Unified Specialist Agents (Financial, Risk, Opportunity Matching, Decision, Deal Intelligence)
+  'specialist_financial_statement_analysis',
+  'specialist_risk_assessment',
+  'specialist_opportunity_matching',
+  'specialist_decision_synthesis',
+  'specialist_deal_intelligence',
 ] as const;
 
 export type AgentCapability = (typeof AGENT_CAPABILITIES)[number];
@@ -114,7 +121,12 @@ export type AgentCapability = (typeof AGENT_CAPABILITIES)[number];
 export type MasterAiAgentId =
   | 'business_intelligence_agent'
   | 'investor_intelligence_agent'
+  | 'financial_analysis_agent'
+  | 'risk_assessment_agent'
   | 'document_intelligence_agent'
+  | 'opportunity_matching_agent'
+  | 'decision_intelligence_agent'
+  | 'deal_intelligence_agent'
   | 'admin_intelligence_agent'
   | 'customer_intelligence_agent';
 

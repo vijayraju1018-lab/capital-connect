@@ -33,6 +33,10 @@ export function DocumentIntelligenceSection({ token, businessId }: Props) {
   const [file, setFile] = useState<File | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [correctionCategory, setCorrectionCategory] = useState('');
+  const [correctionGstin, setCorrectionGstin] = useState('');
+  const [correctionNote, setCorrectionNote] = useState('');
+  const [savingCorrection, setSavingCorrection] = useState(false);
 
   const loadDocs = useCallback(async () => {
     setLoading(true);
@@ -98,6 +102,41 @@ export function DocumentIntelligenceSection({ token, businessId }: Props) {
       setVersions(res.versions);
     } catch (err) {
       setError(err instanceof ApiRequestError ? err.message : 'Unable to load version history.');
+    }
+  };
+
+  const handleSaveCorrection = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!analysis || correctionNote.trim().length < 5) return;
+    setSavingCorrection(true);
+    setError(null);
+    setStatusMsg(null);
+    try {
+      const res = await documentsApi.submitCorrection(token, analysis.documentId, {
+        correctedCategory: correctionCategory || undefined,
+        correctedEntities: correctionGstin.trim()
+          ? { gstins: [correctionGstin.trim().toUpperCase()] }
+          : undefined,
+        correctionNote: correctionNote.trim(),
+      });
+      setStatusMsg(
+        `Manual correction saved (${res.reviewStatus}; total corrections: ${res.manualCorrectionsCount}). ${res.safeguards.note}`,
+      );
+      setCorrectionNote('');
+      setAnalysis((prev) =>
+        prev
+          ? {
+              ...prev,
+              classifiedCategory: res.classifiedCategory,
+              reviewStatus: 'CORRECTED_PENDING_REVIEW',
+              requiresHumanReview: true,
+            }
+          : prev,
+      );
+    } catch (err) {
+      setError(err instanceof ApiRequestError ? err.message : 'Unable to save manual correction.');
+    } finally {
+      setSavingCorrection(false);
     }
   };
 
@@ -259,6 +298,70 @@ export function DocumentIntelligenceSection({ token, businessId }: Props) {
             </div>
           )}
           <p className="lbi-muted">{analysis.safeguards.note}</p>
+
+          {analysis.processingStatus && (
+            <p className="lbi-muted" style={{ fontSize: '0.82rem' }}>
+              Processing Status: <strong>{analysis.processingStatus}</strong>
+              {analysis.reviewStatus ? ` • Review Status: ${analysis.reviewStatus}` : ''}
+              {analysis.missingFields && analysis.missingFields.length > 0
+                ? ` • Missing Fields: ${analysis.missingFields.join(', ')}`
+                : ''}
+            </p>
+          )}
+
+          <hr className="lbi-divider" />
+          <h5>Submit Manual Extraction Correction (Pending Human Admin Review)</h5>
+          <form onSubmit={handleSaveCorrection} className="lbi-form">
+            <div className="lbi-form-grid" style={{ gap: '0.75rem' }}>
+              <label className="lbi-field">
+                <span>Corrected Category (Optional)</span>
+                <select
+                  value={correctionCategory}
+                  onChange={(e) => setCorrectionCategory(e.target.value)}
+                >
+                  <option value="">Keep detected ({analysis.classifiedCategory})</option>
+                  <option value="gst_certificate">gst_certificate</option>
+                  <option value="pan_card">pan_card</option>
+                  <option value="cin_certificate">cin_certificate</option>
+                  <option value="udyam_certificate">udyam_certificate</option>
+                  <option value="invoice">invoice</option>
+                  <option value="purchase_order">purchase_order</option>
+                  <option value="financial_statement">financial_statement</option>
+                  <option value="project_document">project_document</option>
+                  <option value="term_sheet_or_agreement">term_sheet_or_agreement</option>
+                </select>
+              </label>
+              <label className="lbi-field">
+                <span>Corrected GSTIN (Optional)</span>
+                <input
+                  type="text"
+                  value={correctionGstin}
+                  onChange={(e) => setCorrectionGstin(e.target.value)}
+                  placeholder="37AABCV1001M1Z2"
+                />
+              </label>
+              <label className="lbi-field">
+                <span>Correction Reason (Required)</span>
+                <input
+                  type="text"
+                  required
+                  minLength={5}
+                  value={correctionNote}
+                  onChange={(e) => setCorrectionNote(e.target.value)}
+                  placeholder="Explain the manual field correction for reviewer..."
+                />
+              </label>
+            </div>
+            <div>
+              <button
+                type="submit"
+                className="lbi-btn lbi-btn-secondary"
+                disabled={savingCorrection}
+              >
+                {savingCorrection ? 'Saving Correction...' : 'Save Manual Correction'}
+              </button>
+            </div>
+          </form>
         </section>
       )}
     </div>

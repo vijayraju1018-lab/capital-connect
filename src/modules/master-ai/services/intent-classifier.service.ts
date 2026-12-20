@@ -83,10 +83,12 @@ const INTENT_RULES: readonly IntentRule[] = [
   {
     intent: 'DOCUMENT_ANALYSIS',
     patterns: [
-      { regex: /\b(analy[sz]e|review|extract|summari[sz]e|read|check)\s+(this|the|my)?\s*(agreement|contract|invoice|gst\s*filing|document|pdf|financial\s*statement|nda)\b/i, weight: 0.95 },
-      { regex: /\b(invoice\s+extraction|agreement\s+clause|document\s+intelligence|ocr)\b/i, weight: 0.92 },
+      { regex: /\b(analy[sz]e|review|extract|summari[sz]e|read|check|compare)\s+(this|the|my|latest)?\s*(agreement|contract|invoice|gst\s*filing|document|pdf|financial\s*statement|balance\s*sheet|cash[\s-]*flow\s*statement|bank\s*statement|profit\s*and\s*loss|nda|due\s*diligence\s*documents?)\b/i, weight: 0.96 },
+      { regex: /\b(compare\s+(the\s+)?(latest\s+)?document\s+with\s+(the\s+)?previous\s+version|document\s+version\s+(diff|comparison))\b/i, weight: 0.97 },
+      { regex: /\b(identify\s+missing\s+(due\s+diligence|statutory)?\s*documents?|missing\s+due\s+diligence\s+documents?|financial\s+inconsistenc(y|ies))\b/i, weight: 0.95 },
+      { regex: /\b(extract\s+(revenue|expenses?|profit|assets?|liabilities|debt|cash[\s-]*flow|financial)|invoice\s+extraction|agreement\s+clause|document\s+intelligence|ocr)\b/i, weight: 0.94 },
     ],
-    requiredCapabilities: ['document_analysis', 'document_agreement_analysis'],
+    requiredCapabilities: ['document_analysis', 'document_financial_analysis', 'document_summarization'],
     requiredContext: [],
   },
   {
@@ -115,6 +117,15 @@ const INTENT_RULES: readonly IntentRule[] = [
     ],
     requiredCapabilities: ['investor_portfolio_analysis', 'investor_watchlist_analysis'],
     requiredContext: ['authorizedInvestorId'],
+  },
+  {
+    intent: 'DEAL_ANALYSIS',
+    patterns: [
+      { regex: /\b(deal\s+(readiness|pipeline|risk|status|milestones?|tranche|review|summary|intelligence)|term[\s-]*sheet\s+(gaps?|review|risk|readiness|analysis)|milestone\s+(slippage|delay|tranche))\b/i, weight: 0.95 },
+      { regex: /\b(analy[sz]e|review|check|audit)\s+(my\s+|our\s+|the\s+|active\s+)?(deals?|deal\s+pipeline|term[\s-]*sheets?)\b/i, weight: 0.94 },
+    ],
+    requiredCapabilities: ['specialist_deal_intelligence'],
+    requiredContext: [],
   },
   {
     intent: 'DUE_DILIGENCE',

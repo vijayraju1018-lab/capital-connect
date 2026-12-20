@@ -8,6 +8,7 @@ import {
   type PortalTypeDto,
 } from '../../api/masterAiApi';
 import { ApiRequestError } from '../../types/auth';
+import { useI18n } from '../../app/I18nProvider';
 
 interface Props {
   token: string;
@@ -69,6 +70,7 @@ export function MasterAIAssistantDrawer({
   compareBusinessIds,
   financialYear = 'FY2026-27',
 }: Props) {
+  const { language } = useI18n();
   const [open, setOpen] = useState(false);
   const [conversations, setConversations] = useState<ConversationSummaryDto[]>([]);
   const [activeConv, setActiveConv] = useState<ConversationDetailDto | null>(null);
@@ -156,6 +158,7 @@ export function MasterAIAssistantDrawer({
         compareBusinessIds:
           compareBusinessIds && compareBusinessIds.length > 0 ? compareBusinessIds : undefined,
         financialYear,
+        language,
       });
 
       const refreshed = await masterAiApi.getConversation(token, result.conversationId);
@@ -253,6 +256,7 @@ export function MasterAIAssistantDrawer({
             ? compareBusinessIds
             : activeConv?.businessContext?.compareBusinessIds,
         financialYear,
+        language,
       });
       if (typeof URL.createObjectURL === 'function') {
         const href = URL.createObjectURL(blob);

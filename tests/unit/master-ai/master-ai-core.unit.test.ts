@@ -67,20 +67,56 @@ class MockAiProvider implements AiProviderContract {
 }
 
 describe('Master AI Core — Unit Tests (Registry, Intent, Planner, Provider, Executor)', () => {
-  it('1-4. registers all 5 agents, prevents duplicates, discovers role capabilities, and checks availability', async () => {
+  it('1-4. registers all 10 agents, validates specialist capabilities, prevents duplicates, discovers role capabilities, and checks availability', async () => {
     const registry = createDefaultMasterAiRegistry();
-    expect(registry.listAgents().length).toBe(5);
+    expect(registry.listAgents().length).toBe(10);
+
+    const registeredIds = registry.listAgents().map((a) => a.agentId);
+    expect(registeredIds).toEqual(
+      expect.arrayContaining([
+        'business_intelligence_agent',
+        'investor_intelligence_agent',
+        'financial_analysis_agent',
+        'risk_assessment_agent',
+        'document_intelligence_agent',
+        'opportunity_matching_agent',
+        'decision_intelligence_agent',
+        'deal_intelligence_agent',
+        'admin_intelligence_agent',
+        'customer_intelligence_agent',
+      ]),
+    );
 
     const bizAgent = registry.getAgent('business_intelligence_agent');
     expect(bizAgent?.owner).toBe('Lasya');
     expect(() => registry.register(bizAgent!)).toThrow(/already registered/i);
 
-    const invAgents = registry.findByCapability('investor_business_comparison');
-    expect(invAgents.map((a) => a.agentId)).toEqual(['investor_intelligence_agent']);
+    expect(registry.findByCapability('investor_business_comparison').map((a) => a.agentId)).toEqual([
+      'investor_intelligence_agent',
+    ]);
+    expect(registry.findByCapability('specialist_financial_statement_analysis').map((a) => a.agentId)).toEqual([
+      'financial_analysis_agent',
+    ]);
+    expect(registry.findByCapability('specialist_risk_assessment').map((a) => a.agentId)).toEqual([
+      'risk_assessment_agent',
+    ]);
+    expect(registry.findByCapability('specialist_opportunity_matching').map((a) => a.agentId)).toEqual([
+      'opportunity_matching_agent',
+    ]);
+    expect(registry.findByCapability('specialist_decision_synthesis').map((a) => a.agentId)).toEqual([
+      'decision_intelligence_agent',
+    ]);
+    expect(registry.findByCapability('specialist_deal_intelligence').map((a) => a.agentId)).toEqual([
+      'deal_intelligence_agent',
+    ]);
 
     const docAvail = await registry.checkAvailability('document_intelligence_agent');
     expect(docAvail.available).toBe(true);
     expect(docAvail.status).toBe('AVAILABLE');
+
+    const dealAvail = await registry.checkAvailability('deal_intelligence_agent');
+    expect(dealAvail.available).toBe(true);
+    expect(dealAvail.status).toBe('AVAILABLE');
 
     const customerVisible = await registry.discoverForRole('CUSTOMER', ROLE_PERMISSIONS.CUSTOMER);
     expect(customerVisible.map((a) => a.agentId)).toEqual(['customer_intelligence_agent']);
@@ -89,9 +125,31 @@ describe('Master AI Core — Unit Tests (Registry, Intent, Planner, Provider, Ex
       'BUSINESS_OWNER',
       ROLE_PERMISSIONS.BUSINESS_OWNER,
     );
-    expect(ownerVisible.map((a) => a.agentId)).toContain('business_intelligence_agent');
+    expect(ownerVisible.map((a) => a.agentId)).toEqual(
+      expect.arrayContaining([
+        'business_intelligence_agent',
+        'financial_analysis_agent',
+        'risk_assessment_agent',
+        'document_intelligence_agent',
+        'decision_intelligence_agent',
+        'deal_intelligence_agent',
+      ]),
+    );
     expect(ownerVisible.map((a) => a.agentId)).not.toContain('admin_intelligence_agent');
     expect(ownerVisible.map((a) => a.agentId)).not.toContain('investor_intelligence_agent');
+    expect(ownerVisible.map((a) => a.agentId)).not.toContain('opportunity_matching_agent');
+
+    const investorVisible = await registry.discoverForRole('INVESTOR', ROLE_PERMISSIONS.INVESTOR);
+    expect(investorVisible.map((a) => a.agentId)).toEqual(
+      expect.arrayContaining([
+        'investor_intelligence_agent',
+        'opportunity_matching_agent',
+        'risk_assessment_agent',
+        'deal_intelligence_agent',
+        'decision_intelligence_agent',
+      ]),
+    );
+    expect(investorVisible.map((a) => a.agentId)).not.toContain('admin_intelligence_agent');
   });
 
   it('5. classifies all required natural-language examples deterministically without an external API key', async () => {
@@ -119,6 +177,11 @@ describe('Master AI Core — Unit Tests (Registry, Intent, Planner, Provider, Ex
         query: 'Analyze Deccan Industrial Engineering for the past 12 months.',
         role: 'BUSINESS_OWNER',
         expected: ['BUSINESS_ANALYSIS'],
+      },
+      {
+        query: 'Review my active deal pipeline and term sheet gaps.',
+        role: 'INVESTOR',
+        expected: ['DEAL_ANALYSIS'],
       },
     ];
 
@@ -184,6 +247,57 @@ describe('Master AI Core — Unit Tests (Registry, Intent, Planner, Provider, Ex
     expect(plan.steps.length).toBeGreaterThanOrEqual(4);
     expect(plan.steps.some((s) => s.dependencies.length > 0)).toBe(true);
     expect(plan.blockedReasons).toEqual([]);
+
+    // Verify upgraded TaskPlanner coordinates specialist agents across Risk, Deal, and Opportunity intents
+    const riskClass = await classifier.classify({
+      query: 'Assess my business risk and red flags',
+      role: 'BUSINESS_OWNER',
+      request: { query: 'Assess my business risk and red flags' },
+    });
+    const riskPlan = await planner.buildPlan({
+      requestId: 'req_plan_risk',
+      classification: riskClass,
+      context: makeContext(),
+      query: 'Assess my business risk and red flags',
+    });
+    expect(riskPlan.steps.map((s) => s.agentId)).toEqual(
+      expect.arrayContaining([
+        'business_intelligence_agent',
+        'risk_assessment_agent',
+        'decision_intelligence_agent',
+      ]),
+    );
+
+    const dealClass = await classifier.classify({
+      query: 'Check deal readiness and milestone slippage',
+      role: 'INVESTOR',
+      request: { query: 'Check deal readiness and milestone slippage' },
+    });
+    expect(dealClass.primaryIntent).toBe('DEAL_ANALYSIS');
+    const dealPlan = await planner.buildPlan({
+      requestId: 'req_plan_deal',
+      classification: dealClass,
+      context: makeContext({ authenticatedRole: 'INVESTOR', authorizedInvestorId: '507f1f77bcf86cd799439011' }),
+      query: 'Check deal readiness and milestone slippage',
+    });
+    expect(dealPlan.steps.map((s) => s.agentId)).toEqual(
+      expect.arrayContaining(['deal_intelligence_agent', 'risk_assessment_agent']),
+    );
+
+    const oppClass = await classifier.classify({
+      query: 'Find investment opportunities matching my preferences',
+      role: 'INVESTOR',
+      request: { query: 'Find investment opportunities matching my preferences' },
+    });
+    const oppPlan = await planner.buildPlan({
+      requestId: 'req_plan_opp',
+      classification: oppClass,
+      context: makeContext({ authenticatedRole: 'INVESTOR', authorizedInvestorId: '507f1f77bcf86cd799439011' }),
+      query: 'Find investment opportunities matching my preferences',
+    });
+    expect(oppPlan.steps.map((s) => s.agentId)).toEqual(
+      expect.arrayContaining(['investor_intelligence_agent', 'opportunity_matching_agent']),
+    );
 
     // Circular dependency detection (A -> B -> A)
     const cyclicSteps: AgentExecutionPlan['steps'] = [

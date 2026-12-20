@@ -1,6 +1,5 @@
 import { ApiRequestError } from '../types/auth';
-
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '';
+import { buildApiUrl } from './client';
 
 async function dealRequest<T>(path: string, accessToken: string, init?: RequestInit): Promise<T> {
   const headers = new Headers(init?.headers ?? {});
@@ -9,7 +8,7 @@ async function dealRequest<T>(path: string, accessToken: string, init?: RequestI
     headers.set('Content-Type', 'application/json');
   }
 
-  const res = await fetch(`${API_BASE}${path}`, {
+  const res = await fetch(buildApiUrl(path), {
     ...init,
     headers,
     credentials: 'include',
@@ -167,7 +166,7 @@ export const dealsApi = {
 
   downloadTermSheetPdf: async (token: string, dealId: string, version?: number): Promise<void> => {
     const q = version ? `?version=${version}` : '';
-    const res = await fetch(`${API_BASE}/api/v1/deals/${dealId}/term-sheet/pdf${q}`, {
+    const res = await fetch(buildApiUrl(`/api/v1/deals/${dealId}/term-sheet/pdf${q}`), {
       headers: { Authorization: `Bearer ${token}` },
       credentials: 'include',
     });

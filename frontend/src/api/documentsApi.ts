@@ -1,6 +1,5 @@
 import { ApiRequestError } from '../types/auth';
-
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '';
+import { buildApiUrl } from './client';
 
 async function docRequest<T>(path: string, accessToken: string, init?: RequestInit): Promise<T> {
   const headers = new Headers(init?.headers ?? {});
@@ -9,7 +8,7 @@ async function docRequest<T>(path: string, accessToken: string, init?: RequestIn
     headers.set('Content-Type', 'application/json');
   }
 
-  const res = await fetch(`${API_BASE}${path}`, {
+  const res = await fetch(buildApiUrl(path), {
     ...init,
     headers,
     credentials: 'include',
@@ -65,6 +64,8 @@ export interface DocumentIntelligenceAnalysis {
   version: number;
   sha256Checksum: string;
   extractionMethod: string;
+  processingStatus?: 'COMPLETED' | 'OCR_REQUIRED' | 'FAILED';
+  processingFailureMessage?: string;
   ocrRequired: boolean;
   classifiedCategory: string;
   entities: {
@@ -75,6 +76,7 @@ export interface DocumentIntelligenceAnalysis {
     dates: string[];
     financialAmountsInr: Array<{ raw: string; numericInr: number }>;
   };
+  missingFields?: string[];
   completenessCheck: {
     completenessPercent: number;
     missingDocumentTypes: string[];
@@ -86,6 +88,7 @@ export interface DocumentIntelligenceAnalysis {
   consistencyWarnings: Array<{ code: string; severity: string; message: string }>;
   confidenceScore: number;
   requiresHumanReview: boolean;
+  reviewStatus?: 'PENDING_HUMAN_REVIEW' | 'CORRECTED_PENDING_REVIEW' | 'REVIEWED';
   humanReviewReasons: string[];
   summary: string;
   safeguards: {
@@ -142,6 +145,27 @@ export const documentsApi = {
       { method: 'POST' },
     ),
 
+  submitCorrection: (
+    token: string,
+    documentId: string,
+    payload: {
+      correctedCategory?: string;
+      correctedEntities?: { gstins?: string[]; pans?: string[]; cins?: string[] };
+      correctionNote: string;
+    },
+  ) =>
+    docRequest<{
+      documentId: string;
+      classifiedCategory: string;
+      reviewStatus: string;
+      requiresHumanReview: true;
+      manualCorrectionsCount: number;
+      safeguards: { autoApproved: false; note: string };
+    }>(`/api/v1/documents/${documentId}/intelligence/correction`, token, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    }),
+
   archive: (token: string, documentId: string, reason: string) =>
     docRequest<{ archivedVersionsCount: number; filesPreserved: true }>(
       `/api/v1/documents/${documentId}/archive`,
@@ -151,7 +175,7 @@ export const documentsApi = {
 
   downloadBlob: async (token: string, documentId: string, fileName: string, version?: number) => {
     const q = version ? `?version=${version}` : '';
-    const res = await fetch(`${API_BASE}/api/v1/documents/${documentId}/download${q}`, {
+    const res = await fetch(buildApiUrl(`/api/v1/documents/${documentId}/download${q}`), {
       headers: { Authorization: `Bearer ${token}` },
       credentials: 'include',
     });

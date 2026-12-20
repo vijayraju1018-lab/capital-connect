@@ -45,6 +45,7 @@ const INTENT_ALLOWED_ROLES: Readonly<Record<MasterAiIntent, readonly Role[]>> = 
   OPPORTUNITY_DISCOVERY: ['INVESTOR'],
   PORTFOLIO_ANALYSIS: ['INVESTOR'],
   DUE_DILIGENCE: ['INVESTOR'],
+  DEAL_ANALYSIS: ['BUSINESS_OWNER', 'INVESTOR', 'ADMIN', 'SUPER_ADMIN', 'COMPLIANCE_REVIEWER'],
   BUSINESS_VALUATION: ['INVESTOR'],
   INVESTMENT_RECOMMENDATION: ['INVESTOR'],
   DOCUMENT_ANALYSIS: ['BUSINESS_OWNER', 'INVESTOR', 'ADMIN', 'SUPER_ADMIN', 'COMPLIANCE_REVIEWER', 'BUSINESS_VERIFIER', 'INVESTOR_VERIFIER'],
@@ -334,6 +335,14 @@ export class TaskPlannerService {
             requiredPermissions: [PERMISSIONS.BUSINESS_ANALYTICS_READ_OWN],
           },
           {
+            stepId: 'step_specialist_financial_statements',
+            name: 'Verify double-entry revenue, expense, margin, and overdue bill totals',
+            agentId: 'financial_analysis_agent',
+            capability: 'specialist_financial_statement_analysis',
+            dependencies: [],
+            requiredPermissions: [PERMISSIONS.BUSINESS_ANALYTICS_READ_OWN],
+          },
+          {
             stepId: 'step_revenue_analysis',
             name: 'Break down revenue streams',
             agentId: 'business_intelligence_agent',
@@ -407,12 +416,28 @@ export class TaskPlannerService {
             requiredPermissions: [PERMISSIONS.BUSINESS_ANALYTICS_READ_OWN],
           },
           {
+            stepId: 'step_specialist_risk_assessment',
+            name: 'Compute explainable R2 Risk Score (0-100) and Business Stability sub-scores',
+            agentId: 'risk_assessment_agent',
+            capability: 'specialist_risk_assessment',
+            dependencies: [],
+            requiredPermissions: [PERMISSIONS.BUSINESS_ANALYTICS_READ_OWN],
+          },
+          {
             stepId: 'step_business_risks',
             name: 'Evaluate deterministic risk rules and action priorities',
             agentId: 'business_intelligence_agent',
             capability: 'business_risk_analysis',
             dependencies: ['step_business_health'],
             requiredPermissions: [PERMISSIONS.BUSINESS_AI_ANALYST_USE_OWN],
+          },
+          {
+            stepId: 'step_decision_synthesis',
+            name: 'Synthesize multi-agent signals and flag cross-domain conflicts',
+            agentId: 'decision_intelligence_agent',
+            capability: 'specialist_decision_synthesis',
+            dependencies: ['step_specialist_risk_assessment'],
+            requiredPermissions: [PERMISSIONS.BUSINESS_ANALYTICS_READ_OWN],
           },
         ];
 
@@ -486,6 +511,14 @@ export class TaskPlannerService {
             dependencies: [],
             requiredPermissions: [PERMISSIONS.BUSINESS_ANALYTICS_READ_OWN],
           },
+          {
+            stepId: 'step_financial_report_totals',
+            name: 'Aggregate posted revenue, expense, and net margin totals for report verification',
+            agentId: 'financial_analysis_agent',
+            capability: 'specialist_financial_statement_analysis',
+            dependencies: [],
+            requiredPermissions: [PERMISSIONS.BUSINESS_ANALYTICS_READ_OWN],
+          },
         ];
 
       case 'INVESTMENT_COMPARISON':
@@ -508,6 +541,14 @@ export class TaskPlannerService {
             name: 'Match verified published opportunities against investor preferences',
             agentId: 'investor_intelligence_agent',
             capability: 'investor_opportunity_matching',
+            dependencies: [],
+            requiredPermissions: [PERMISSIONS.INVESTOR_DISCOVERY_READ],
+          },
+          {
+            stepId: 'step_specialist_opportunity_ranking',
+            name: 'Score sector, location, and ticket-size fit across approved businesses',
+            agentId: 'opportunity_matching_agent',
+            capability: 'specialist_opportunity_matching',
             dependencies: [],
             requiredPermissions: [PERMISSIONS.INVESTOR_DISCOVERY_READ],
           },
@@ -535,7 +576,96 @@ export class TaskPlannerService {
             dependencies: [],
             requiredPermissions: [PERMISSIONS.INVESTOR_RESEARCH_MANAGE_OWN],
           },
+          {
+            stepId: 'step_due_diligence_deals',
+            name: 'Audit authorized deal milestones and term-sheet readiness',
+            agentId: 'deal_intelligence_agent',
+            capability: 'specialist_deal_intelligence',
+            dependencies: [],
+            requiredPermissions: [PERMISSIONS.INVESTOR_PORTFOLIO_READ_OWN],
+          },
+          ...(context.authorizedBusinessId || context.selectedDocumentIds.length > 0
+            ? [
+                {
+                  stepId: 'step_due_diligence_documents',
+                  name: 'Audit missing statutory and due-diligence documents via Document Intelligence',
+                  agentId: 'document_intelligence_agent' as const,
+                  capability: 'document_analysis' as const,
+                  dependencies: [],
+                  requiredPermissions: [PERMISSIONS.INVESTOR_RESEARCH_MANAGE_OWN],
+                },
+              ]
+            : []),
+          ...(context.authorizedBusinessId
+            ? [
+                {
+                  stepId: 'step_due_diligence_risk',
+                  name: 'Run explainable R2 Risk & Stability breakdown for target business',
+                  agentId: 'risk_assessment_agent' as const,
+                  capability: 'specialist_risk_assessment' as const,
+                  dependencies: [],
+                  requiredPermissions: [PERMISSIONS.INVESTOR_RESEARCH_MANAGE_OWN],
+                },
+              ]
+            : []),
         ];
+
+      case 'DEAL_ANALYSIS': {
+        const dealPerm =
+          context.authenticatedRole === 'BUSINESS_OWNER'
+            ? PERMISSIONS.BUSINESS_ANALYTICS_READ_OWN
+            : context.authenticatedRole === 'INVESTOR'
+              ? PERMISSIONS.INVESTOR_PORTFOLIO_READ_OWN
+              : PERMISSIONS.ADMIN_ANALYTICS_READ;
+        const riskPerm =
+          context.authenticatedRole === 'BUSINESS_OWNER'
+            ? PERMISSIONS.BUSINESS_ANALYTICS_READ_OWN
+            : context.authenticatedRole === 'INVESTOR'
+              ? PERMISSIONS.INVESTOR_RESEARCH_MANAGE_OWN
+              : PERMISSIONS.ADMIN_ANALYTICS_READ;
+        return [
+          {
+            stepId: 'step_deal_intelligence',
+            name: 'Evaluate authorized deals, term-sheet gaps, and milestone slippage',
+            agentId: 'deal_intelligence_agent',
+            capability: 'specialist_deal_intelligence',
+            dependencies: [],
+            requiredPermissions: [dealPerm],
+          },
+          ...(context.authenticatedRole === 'INVESTOR'
+            ? [
+                {
+                  stepId: 'step_deal_investor_context',
+                  name: 'Collaborate with Investor Intelligence for portfolio and diligence context',
+                  agentId: 'investor_intelligence_agent' as const,
+                  capability: 'investor_portfolio_analysis' as const,
+                  dependencies: [],
+                  requiredPermissions: [PERMISSIONS.INVESTOR_PORTFOLIO_READ_OWN],
+                },
+              ]
+            : []),
+          ...(context.authorizedBusinessId
+            ? [
+                {
+                  stepId: 'step_deal_financial_check',
+                  name: 'Collaborate with Financial Analysis Agent to verify underlying revenue & margin',
+                  agentId: 'financial_analysis_agent' as const,
+                  capability: 'specialist_financial_statement_analysis' as const,
+                  dependencies: [],
+                  requiredPermissions: [riskPerm],
+                },
+                {
+                  stepId: 'step_deal_business_risk',
+                  name: 'Cross-check deal against underlying business risk & stability profile',
+                  agentId: 'risk_assessment_agent' as const,
+                  capability: 'specialist_risk_assessment' as const,
+                  dependencies: ['step_deal_intelligence'],
+                  requiredPermissions: [riskPerm],
+                },
+              ]
+            : []),
+        ];
+      }
 
       case 'BUSINESS_VALUATION':
         return [
@@ -559,23 +689,96 @@ export class TaskPlannerService {
             dependencies: [],
             requiredPermissions: [PERMISSIONS.INVESTOR_DISCOVERY_READ],
           },
+          ...(context.authorizedBusinessId
+            ? [
+                {
+                  stepId: 'step_investor_specialist_risk',
+                  name: 'Run detailed Financial, Operational & Documentation risk breakdown',
+                  agentId: 'risk_assessment_agent' as const,
+                  capability: 'specialist_risk_assessment' as const,
+                  dependencies: [],
+                  requiredPermissions: [PERMISSIONS.INVESTOR_RESEARCH_MANAGE_OWN],
+                },
+              ]
+            : []),
         ];
 
-      case 'DOCUMENT_ANALYSIS':
-        return [
+      case 'DOCUMENT_ANALYSIS': {
+        const docCap = /\bagreement|contract|nda|term\s*sheet\b/i.test(query)
+          ? 'document_agreement_analysis'
+          : /\binvoice\b/i.test(query)
+            ? 'document_invoice_analysis'
+            : /\bsummari[sz]e\b/i.test(query)
+              ? 'document_summarization'
+              : /\brevenue|profit|expense|financial|inconsistenc|balance\s*sheet|cash\s*flow\b/i.test(query)
+                ? 'document_financial_analysis'
+                : 'document_analysis';
+        const finPerm =
+          context.authenticatedRole === 'BUSINESS_OWNER'
+            ? PERMISSIONS.BUSINESS_ANALYTICS_READ_OWN
+            : context.authenticatedRole === 'INVESTOR'
+              ? PERMISSIONS.INVESTOR_RESEARCH_MANAGE_OWN
+              : PERMISSIONS.ADMIN_ANALYTICS_READ;
+        const steps: BlueprintStep[] = [
           {
             stepId: 'step_document_intelligence',
-            name: 'Invoke Sahithi Document Intelligence Agent (availability-checked)',
+            name: 'Run Document Intelligence OCR, financial extraction, summarization, or version diff',
             agentId: 'document_intelligence_agent',
-            capability: /\bagreement|contract|nda\b/i.test(query)
-              ? 'document_agreement_analysis'
-              : /\binvoice\b/i.test(query)
-                ? 'document_invoice_analysis'
-                : 'document_analysis',
+            capability: docCap,
             dependencies: [],
             requiredPermissions: [],
           },
         ];
+        if (context.authorizedBusinessId) {
+          if (/\brevenue|profit|financial|inconsistenc|statement|risk\b/i.test(query)) {
+            steps.push({
+              stepId: 'step_doc_financial_crosscheck',
+              name: 'Cross-check extracted document figures with Financial Analysis Agent',
+              agentId: 'financial_analysis_agent',
+              capability: 'specialist_financial_statement_analysis',
+              dependencies: [],
+              requiredPermissions: [finPerm],
+            });
+          }
+          if (/\brisk|inconsistenc|due\s*diligence|missing\b/i.test(query)) {
+            steps.push({
+              stepId: 'step_doc_risk_check',
+              name: 'Correlate document findings with Risk Assessment Agent',
+              agentId: 'risk_assessment_agent',
+              capability: 'specialist_risk_assessment',
+              dependencies: ['step_document_intelligence'],
+              requiredPermissions: [finPerm],
+            });
+          }
+          if (
+            context.authenticatedRole === 'BUSINESS_OWNER' &&
+            /\binconsistenc|why|root\s*cause|loss|margin\b/i.test(query)
+          ) {
+            steps.push({
+              stepId: 'step_doc_root_cause',
+              name: 'Collaborate with Business Root Cause Analysis Agent',
+              agentId: 'business_intelligence_agent',
+              capability: 'business_root_cause_analysis',
+              dependencies: ['step_document_intelligence'],
+              requiredPermissions: [PERMISSIONS.BUSINESS_AI_ANALYST_USE_OWN],
+            });
+          }
+          if (
+            context.authenticatedRole === 'INVESTOR' &&
+            /\bdue\s*diligence|missing|deal|term\s*sheet\b/i.test(query)
+          ) {
+            steps.push({
+              stepId: 'step_doc_deal_check',
+              name: 'Collaborate with Deal Intelligence Agent on diligence documents',
+              agentId: 'deal_intelligence_agent',
+              capability: 'specialist_deal_intelligence',
+              dependencies: [],
+              requiredPermissions: [PERMISSIONS.INVESTOR_PORTFOLIO_READ_OWN],
+            });
+          }
+        }
+        return steps;
+      }
 
       case 'ADMIN_ANALYTICS':
         return [

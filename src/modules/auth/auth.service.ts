@@ -331,31 +331,34 @@ export class SharedAuthService {
     }
 
     const passwordHash = await hashPassword(input.password);
+    const requiresEmailVerification = this.config.requireEmailVerification;
     const user = await UserModel.create({
       email: normalizedEmail,
       fullName: input.fullName.trim(),
       passwordHash,
       role: input.role,
-      status: 'PENDING_VERIFICATION',
-      emailVerified: false,
+      status: requiresEmailVerification ? 'PENDING_VERIFICATION' : 'ACTIVE',
+      emailVerified: !requiresEmailVerification,
       tokenVersion: 0,
       failedLoginAttempts: 0,
     });
 
-    const rawToken = generateSecureToken(32);
-    const expiresAt = new Date(Date.now() + this.config.emailVerifyTtlMinutes * 60 * 1000);
-    await EmailVerificationTokenModel.create({
-      userId: user._id,
-      tokenHash: sha256Hex(rawToken),
-      expiresAt,
-    });
+    if (requiresEmailVerification) {
+      const rawToken = generateSecureToken(32);
+      const expiresAt = new Date(Date.now() + this.config.emailVerifyTtlMinutes * 60 * 1000);
+      await EmailVerificationTokenModel.create({
+        userId: user._id,
+        tokenHash: sha256Hex(rawToken),
+        expiresAt,
+      });
 
-    await this.emailAdapter.sendVerificationEmail({
-      toEmail: user.email,
-      fullName: user.fullName,
-      verificationToken: rawToken,
-      expiresAt,
-    });
+      await this.emailAdapter.sendVerificationEmail({
+        toEmail: user.email,
+        fullName: user.fullName,
+        verificationToken: rawToken,
+        expiresAt,
+      });
+    }
 
     await SecurityEventModel.create({
       eventType: 'REGISTER',
@@ -370,7 +373,9 @@ export class SharedAuthService {
 
     return {
       user: toSafeUserView(user),
-      message: 'Account created. Please verify your email address before signing in.',
+      message: requiresEmailVerification
+        ? 'Account created. Please verify your email address before signing in.'
+        : 'Account created successfully. You may now sign in.',
     };
   }
 

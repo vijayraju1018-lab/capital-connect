@@ -28,6 +28,33 @@ import {
 } from '../business-owner';
 import { InvestmentOpportunityModel } from './investment-opportunity.model';
 
+export const investorProfileUpdateSchema = z.object({
+  displayName: z.string().trim().min(2).max(120),
+  investorType: z.enum(['INDIVIDUAL', 'ANGEL', 'FAMILY_OFFICE', 'INSTITUTIONAL']).default('INDIVIDUAL'),
+  organizationName: z.string().trim().max(160).optional(),
+  bio: z.string().trim().max(1000).optional(),
+  city: z.string().trim().max(80).optional(),
+  district: z.string().trim().max(80).optional(),
+  state: z.string().trim().max(80).optional(),
+  phone: z.string().trim().max(30).optional(),
+  preferredStates: z.array(z.string().trim().min(2).max(80)).max(20).optional(),
+});
+
+export const investorPreferencesUpdateSchema = z
+  .object({
+    preferredSectors: z.array(z.string().trim().min(2).max(100)).max(20).default([]),
+    preferredStates: z.array(z.string().trim().min(2).max(80)).max(20).default(['Andhra Pradesh']),
+    preferredDistricts: z.array(z.string().trim().min(2).max(80)).max(30).default([]),
+    minTicketPaise: z.number().int().nonnegative().default(10000000),
+    maxTicketPaise: z.number().int().positive().default(250000000),
+    riskAppetite: z.enum(['CONSERVATIVE', 'MODERATE', 'GROWTH']).default('MODERATE'),
+    investmentHorizonMonths: z.number().int().min(1).max(240).default(36),
+  })
+  .refine((data) => data.maxTicketPaise >= data.minTicketPaise, {
+    message: 'maxTicketPaise must be greater than or equal to minTicketPaise',
+    path: ['maxTicketPaise'],
+  });
+
 const OBJECT_ID_REGEX = /^[0-9a-fA-F]{24}$/;
 
 function assertObjectId(id: string | undefined, label: string): string {
@@ -737,19 +764,7 @@ export function createInvestorFoundationRouter(authConfig?: SharedAuthConfig): R
     '/profile',
     requirePermissions(PERMISSIONS.INVESTOR_PROFILE_WRITE_OWN),
     asyncHandler(async (req, res) => {
-      const body = z
-        .object({
-          displayName: z.string().trim().min(2).max(120),
-          investorType: z.enum(['INDIVIDUAL', 'ANGEL', 'FAMILY_OFFICE', 'INSTITUTIONAL']).default('INDIVIDUAL'),
-          organizationName: z.string().trim().max(160).optional(),
-          bio: z.string().trim().max(1000).optional(),
-          city: z.string().trim().max(80).optional(),
-          district: z.string().trim().max(80).optional(),
-          state: z.string().trim().max(80).optional(),
-          phone: z.string().trim().max(30).optional(),
-          preferredStates: z.array(z.string().trim().min(2).max(80)).max(20).optional(),
-        })
-        .parse(req.body);
+      const body = investorProfileUpdateSchema.parse(req.body);
 
       const profile = await InvestorProfileModel.findOneAndUpdate(
         { investorUserId: req.auth!.userId },
@@ -776,24 +791,18 @@ export function createInvestorFoundationRouter(authConfig?: SharedAuthConfig): R
     '/preferences',
     requirePermissions(PERMISSIONS.INVESTOR_PROFILE_WRITE_OWN),
     asyncHandler(async (req, res) => {
-      const body = z
-        .object({
-          preferredSectors: z.array(z.string().trim().min(2).max(100)).max(20).default([]),
-          preferredStates: z.array(z.string().trim().min(2).max(80)).max(20).default(['Andhra Pradesh']),
-          preferredDistricts: z.array(z.string().trim().min(2).max(80)).max(30).default([]),
-          minTicketPaise: z.number().int().nonnegative().default(10000000),
-          maxTicketPaise: z.number().int().nonnegative().default(250000000),
-          riskAppetite: z.enum(['CONSERVATIVE', 'MODERATE', 'GROWTH']).default('MODERATE'),
-          investmentHorizonMonths: z.number().int().min(1).max(240).default(36),
-        })
-        .parse(req.body);
-
-      if (body.maxTicketPaise < body.minTicketPaise) {
-        throw new BadRequestError(
-          'maxTicketPaise must be greater than or equal to minTicketPaise',
-          'INVALID_TICKET_RANGE',
-        );
+      const parsed = investorPreferencesUpdateSchema.safeParse(req.body);
+      if (!parsed.success) {
+        const rangeIssue = parsed.error.issues.find((i) => i.path.includes('maxTicketPaise'));
+        if (rangeIssue) {
+          throw new BadRequestError(
+            'maxTicketPaise must be greater than or equal to minTicketPaise',
+            'INVALID_TICKET_RANGE',
+          );
+        }
+        throw parsed.error;
       }
+      const body = parsed.data;
 
       const preferences = await InvestorPreferencesModel.findOneAndUpdate(
         { investorUserId: req.auth!.userId },

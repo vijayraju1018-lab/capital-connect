@@ -19,6 +19,7 @@ import {
 import { renderStructuredReportPdf } from './modules/business-owner/utils/pdf-renderer.util';
 import { DealModel } from './modules/deals/deals.module';
 import { allocateNextDocumentVersion } from './modules/documents/document-version-counter.model';
+import { seedCompleteLbiDemoEnvironment } from './scripts/seed-demo-complete';
 import { seedDeccanIndustrialDemo } from './scripts/seed-demo-deccan';
 
 if (process.env.NODE_ENV === 'production') {
@@ -225,10 +226,16 @@ async function main(): Promise<void> {
     });
   }
 
+  // 5. Seed complete 10-account, 15-business (24m financials), 3-investor, 10-deal synthetic lbi_demo dataset
+  const completeDemo = await seedCompleteLbiDemoEnvironment(storage);
+
   const emailAdapter = new InMemoryAuthEmailAdapter();
   const app = createIntegratedApp({
     routerOptions: {
-      authConfig: loadSharedAuthConfig({ rateLimitAuthMax: 500 }),
+      authConfig: loadSharedAuthConfig({
+        rateLimitAuthMax: 500,
+        requireEmailVerification: false,
+      }),
       authEmailAdapter: emailAdapter,
       documentStorage: storage,
       aiRateLimitMaxPerMinute: 60,
@@ -248,6 +255,7 @@ async function main(): Promise<void> {
         geminiModel: process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash',
         grokKeyConfigured: Boolean(process.env.GROK_API_KEY?.trim()),
         businessId: seeded.businessId,
+        completeDemoSummary: completeDemo,
         healthUrl: `http://127.0.0.1:${port}/api/v1/health`,
       }),
     );

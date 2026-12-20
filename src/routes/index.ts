@@ -18,9 +18,14 @@ import {
 } from '../modules/business-owner';
 import { healthRouter } from '../modules/health';
 import {
+  createInvestorIntelligenceSubRouter,
+  createOwnerIntelligenceSubRouter,
+} from '../modules/analytics-suite/portal-intelligence.module';
+import {
   createInvestorFoundationRouter,
   createOwnerInvestorRelationsSubRouter,
 } from '../modules/investor/investor-foundation.module';
+import { createInvestorVirtualMarketSubRouter } from '../modules/investor/investor-virtual-market.module';
 import {
   createCustomerPortalRouter,
   createOwnerWebsiteSubRouter,
@@ -97,11 +102,17 @@ export function buildModuleRegistrations(
     emailProvider: options.emailProvider,
   });
 
-  // Mount Srinu owner public-website, customer-enquiry & investor-relations sub-routes only when real auth is wired
+  // Mount Srinu owner public-website, customer-enquiry, investor-relations & intelligence-suite sub-routes only when real auth is wired
   if (options.auth) {
     businessOwnerCombinedRouter.use(createOwnerWebsiteSubRouter(options.authConfig));
     businessOwnerCombinedRouter.use(createOwnerInvestorRelationsSubRouter(options.authConfig));
+    businessOwnerCombinedRouter.use(createOwnerIntelligenceSubRouter(options.authConfig));
   }
+
+  const investorCombinedRouter = Router();
+  investorCombinedRouter.use(createInvestorFoundationRouter(options.authConfig));
+  investorCombinedRouter.use(createInvestorIntelligenceSubRouter(options.authConfig));
+  investorCombinedRouter.use(createInvestorVirtualMarketSubRouter(options.authConfig));
 
   return [
     {
@@ -153,7 +164,7 @@ export function buildModuleRegistrations(
       name: 'investor',
       owner: 'Srinu + Vijay Raju',
       basePath: '/investor',
-      router: createInvestorFoundationRouter(options.authConfig),
+      router: investorCombinedRouter,
     },
     {
       name: 'business-owner',
@@ -168,6 +179,7 @@ export function buildModuleRegistrations(
       router: createDocumentsRouter({
         authConfig: options.authConfig,
         storage: options.documentStorage,
+        providerService: options.masterAiProviderService,
         uploadRateLimitMaxPerMinute: options.documentUploadRateLimitMaxPerMinute,
       }),
     },
@@ -186,6 +198,7 @@ export function buildModuleRegistrations(
         registry: options.masterAiRegistry,
         providerService: options.masterAiProviderService,
         rateLimitMaxPerMinute: options.aiRateLimitMaxPerMinute,
+        documentStorage: options.documentStorage,
       }),
     },
   ];

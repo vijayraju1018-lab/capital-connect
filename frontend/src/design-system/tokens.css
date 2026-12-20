@@ -1,48 +1,40 @@
-/* LBI Shared Design System Tokens
- * Exact Google Stitch palettes & typography from Suprajah's Stitch Design Boards
- * (Midnight Crisis + Barely Working) and LBI Master Specification
- */
+/* LBI Dark Gold Design System */
 
 :root,
-[data-theme='midnight-crisis'] {
-  --lbi-bg-primary: #061b3a;
-  --lbi-bg-secondary: #082b5b;
-  --lbi-bg-card: #0d2a50;
-  --lbi-accent-primary: #0877d1;
-  --lbi-accent-electric: #19c8f2;
-  --lbi-accent-soft: #65dfff;
-  --lbi-text-primary: #f4f8ff;
-  --lbi-text-secondary: #afc3dc;
-  --lbi-border: #1d4772;
+[data-theme='midnight-crisis'],
+[data-theme='dark-gold'] {
+  --lbi-bg-primary: #0b0b0d;
+  --lbi-bg-secondary: #151518;
+  --lbi-bg-card: #202024;
+  --lbi-accent-primary: #d4af37;
+  --lbi-accent-electric: #d4af37;
+  --lbi-accent-soft: #e6c76a;
+  --lbi-text-primary: #f5f1e8;
+  --lbi-text-secondary: #b5b5bd;
+  --lbi-border: #34343a;
   --lbi-success: #16a34a;
   --lbi-warning: #d97706;
   --lbi-error: #dc2626;
   --lbi-font-display: 'Hubot Sans', 'Albert Sans', system-ui, -apple-system, sans-serif;
   --lbi-font-body: 'Commissioner', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --lbi-font-mono: 'Reddit Mono', 'Spline Sans Mono', ui-monospace, monospace;
-  --lbi-card-shadow: 0 8px 24px rgba(3, 12, 28, 0.35);
+  --lbi-card-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
 }
 
 [data-theme='barely-working'] {
-  --lbi-bg-primary: #e7e9ed;
-  --lbi-bg-secondary: #f5f6f8;
-  --lbi-bg-card: #ffffff;
-  --lbi-charcoal: #343a40;
-  --lbi-charcoal-deep: #292d32;
-  --lbi-accent-primary: #5b7fa8;
-  --lbi-accent-electric: #5b7fa8;
-  --lbi-accent-soft: #8eaccc;
-  --lbi-light-blue: #dce6f0;
-  --lbi-text-primary: #24282d;
-  --lbi-text-secondary: #737b85;
-  --lbi-border: #c8cdd4;
-  --lbi-success: #2e6f40;
-  --lbi-warning: #8a6116;
-  --lbi-error: #9e2a2b;
-  --lbi-font-display: 'Albert Sans', 'Hubot Sans', system-ui, -apple-system, sans-serif;
-  --lbi-font-body: 'Commissioner', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --lbi-font-mono: 'Spline Sans Mono', 'Reddit Mono', ui-monospace, monospace;
-  --lbi-card-shadow: 0 4px 14px rgba(41, 45, 50, 0.08);
+  --lbi-bg-primary: #0b0b0d;
+  --lbi-bg-secondary: #18181c;
+  --lbi-bg-card: #232328;
+  --lbi-accent-primary: #e6c76a;
+  --lbi-accent-electric: #d4af37;
+  --lbi-accent-soft: #efd98a;
+  --lbi-text-primary: #f7f3e8;
+  --lbi-text-secondary: #bcbcc4;
+  --lbi-border: #3a3a40;
+  --lbi-success: #16a34a;
+  --lbi-warning: #d4af37;
+  --lbi-error: #dc2626;
+  --lbi-card-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
 }
 
 * {
@@ -56,6 +48,14 @@ body {
   color: var(--lbi-text-primary);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
+}
+
+html[lang='te'] body {
+  font-family: 'Noto Sans Telugu', var(--lbi-font-body);
+}
+
+html[lang='hi'] body {
+  font-family: 'Noto Sans Devanagari', var(--lbi-font-body);
 }
 
 h1,
@@ -106,7 +106,7 @@ h4 {
   height: 40px;
   border-radius: 10px;
   background: linear-gradient(135deg, var(--lbi-accent-primary), var(--lbi-accent-electric));
-  color: #ffffff;
+  color: #151518;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -115,7 +115,7 @@ h4 {
   font-size: 0.95rem;
   letter-spacing: 0.04em;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(8, 119, 209, 0.35);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.18);
 }
 
 [data-theme='barely-working'] .lbi-monogram {
@@ -174,6 +174,7 @@ h4 {
   text-decoration: none;
   font-weight: 600;
   font-size: 0.9rem;
+  overflow-wrap: anywhere;
 }
 
 [data-theme='barely-working'] .lbi-nav-link {
@@ -185,17 +186,50 @@ h4 {
   text-decoration: underline;
 }
 
-.lbi-btn {
-  display: inline-block;
-  cursor: pointer;
-  background-color: var(--lbi-accent-primary);
-  color: #ffffff;
-  border: 1px solid var(--lbi-border);
+.lbi-language-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--lbi-text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.lbi-language-select select {
+  min-height: 38px;
   border-radius: 8px;
-  padding: 0.6rem 1rem;
+  border: 1px solid var(--lbi-border);
+  background: var(--lbi-bg-card);
+  color: var(--lbi-text-primary);
+  padding: 0.45rem 0.55rem;
+  font-family: inherit;
+}
+
+.lbi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--lbi-accent-primary), color-mix(in srgb, var(--lbi-accent-primary) 82%, var(--lbi-accent-electric)));
+  color: #17140a;
+  border: 1px solid color-mix(in srgb, var(--lbi-accent-electric) 35%, var(--lbi-border));
+  border-radius: 8px;
+  padding: 0.6rem 1.05rem;
   font-weight: 600;
   font-size: 0.9rem;
   text-decoration: none;
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+
+.lbi-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 4px 14px rgba(8, 119, 209, 0.28);
+  transform: translateY(-1px);
+}
+
+.lbi-btn:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .lbi-btn:disabled {
@@ -204,8 +238,14 @@ h4 {
 }
 
 .lbi-btn-secondary {
-  background-color: var(--lbi-bg-secondary);
+  background: var(--lbi-bg-secondary);
   color: var(--lbi-text-primary);
+  border-color: var(--lbi-border);
+}
+
+.lbi-btn-secondary:hover:not(:disabled) {
+  box-shadow: var(--lbi-card-shadow);
+  border-color: var(--lbi-accent-primary);
 }
 
 .lbi-btn:focus-visible,
@@ -227,6 +267,12 @@ h4 {
   border: 1px solid var(--lbi-border);
   border-radius: 12px;
   padding: 1.25rem;
+  box-shadow: var(--lbi-card-shadow);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.lbi-card:hover {
+  border-color: color-mix(in srgb, var(--lbi-accent-electric) 45%, var(--lbi-border));
 }
 
 .lbi-auth-card {
@@ -350,11 +396,18 @@ h4 {
   color: var(--lbi-text-primary);
   font-weight: 600;
   font-size: 0.85rem;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.lbi-tab:hover:not(.lbi-tab-active) {
+  border-color: var(--lbi-accent-primary);
 }
 
 .lbi-tab-active {
-  background-color: var(--lbi-accent-primary);
+  background: linear-gradient(135deg, var(--lbi-accent-primary), color-mix(in srgb, var(--lbi-accent-primary) 78%, var(--lbi-accent-electric)));
+  border-color: var(--lbi-accent-electric);
   color: #ffffff;
+  box-shadow: 0 2px 10px rgba(8, 119, 209, 0.25);
 }
 
 .lbi-form-grid {
@@ -381,11 +434,24 @@ h4 {
   font-size: 0.88rem;
 }
 
+.lbi-table th {
+  font-family: var(--lbi-font-display);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--lbi-text-secondary);
+  background-color: var(--lbi-bg-secondary);
+}
+
 .lbi-table th,
 .lbi-table td {
   text-align: left;
-  padding: 0.6rem 0.75rem;
+  padding: 0.65rem 0.8rem;
   border-bottom: 1px solid var(--lbi-border);
+}
+
+.lbi-table tbody tr:hover {
+  background-color: color-mix(in srgb, var(--lbi-bg-secondary) 65%, transparent);
 }
 
 /* Phase 5 Admin Portal Sidebar & Responsive Workspace Layout */

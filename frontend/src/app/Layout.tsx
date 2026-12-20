@@ -3,9 +3,11 @@ import { Link, useNavigate } from 'react-router-dom';
 import { isAdminRole } from '../types/auth';
 import { useAuth } from './AuthProvider';
 import { useTheme } from './ThemeProvider';
+import { useI18n, type Language } from './I18nProvider';
 
 export function Layout({ children }: { children: ReactNode }) {
   const { theme, toggleTheme } = useTheme();
+  const { language, setLanguage, t } = useI18n();
   const auth = useAuth();
   const navigate = useNavigate();
 
@@ -31,60 +33,87 @@ export function Layout({ children }: { children: ReactNode }) {
 
         <nav className="lbi-nav" aria-label="Primary navigation">
           <Link to="/" className="lbi-nav-link">
-            Home
+            {t('Home')}
           </Link>
           <Link to="/directory" className="lbi-nav-link">
-            Directory
+            {t('Directory')}
           </Link>
 
           {auth.status === 'authenticated' && auth.user ? (
             <>
               {auth.user.role === 'BUSINESS_OWNER' && (
                 <Link to="/owner" className="lbi-nav-link">
-                  Owner Portal
+                  {t('Owner Portal')}
                 </Link>
               )}
               {auth.user.role === 'INVESTOR' && (
                 <Link to="/investor" className="lbi-nav-link">
-                  Investor Portal
+                  {t('Investor Portal')}
                 </Link>
               )}
               {auth.user.role === 'CUSTOMER' && (
                 <Link to="/customer" className="lbi-nav-link">
-                  Customer Portal
+                  {t('Customer Portal')}
                 </Link>
               )}
               {isAdminRole(auth.user.role) && (
                 <Link to="/admin" className="lbi-nav-link">
-                  Admin Portal
+                  {t('Admin Portal')}
                 </Link>
               )}
               <Link to="/account/sessions" className="lbi-nav-link">
-                Sessions
+                {t('Sessions')}
               </Link>
               <span className="lbi-badge" data-testid="nav-role-badge">
                 {auth.user.role}
               </span>
               <button type="button" className="lbi-btn lbi-btn-secondary" onClick={handleLogout}>
-                Sign Out
+                {t('Sign Out')}
               </button>
             </>
           ) : (
             <>
               <Link to="/login" className="lbi-nav-link">
-                Sign In
+                {t('Sign In')}
               </Link>
               <Link to="/register" className="lbi-nav-link">
-                Register
+                {t('Register')}
               </Link>
             </>
           )}
 
-          <button type="button" className="lbi-btn" onClick={toggleTheme}>
+          <label className="lbi-language-select">
+            <span>{t('Language')}</span>
+            <select
+              aria-label={t('Language')}
+              value={language}
+              onChange={(event) => setLanguage(event.target.value as Language)}
+            >
+              <option value="en">English</option>
+              <option value="te">తెలుగు</option>
+              <option value="hi">हिंदी</option>
+            </select>
+          </label>
+
+          <button type="button" className="lbi-btn lbi-btn-secondary" onClick={toggleTheme}>
             Theme: {theme === 'midnight-crisis' ? 'Midnight Crisis' : 'Barely Working'}
           </button>
         </nav>
       </header>
+
+      {auth.status === 'authenticated' && auth.user?.email.endsWith('.lbi.demo') && (
+        <div
+          className="lbi-alert lbi-alert-warning"
+          role="status"
+          data-testid="synthetic-demo-banner"
+          style={{ marginTop: '0.75rem', padding: '0.5rem 0.9rem', fontSize: '0.85rem' }}
+        >
+          <strong>SYNTHETIC DEMO DATA (lbi_demo):</strong> Signed in with local demo account{' '}
+          <code>{auth.user.email}</code>. All businesses, financials, deals, and risk scores in this
+          environment are synthetic demonstration records isolated from <code>lbi_dev</code> and{' '}
+          <code>lbi_test</code>.
+        </div>
+      )}
 
       <main style={{ marginTop: '1.5rem' }}>{children}</main>
     </div>

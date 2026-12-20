@@ -1,17 +1,21 @@
 import { ApiRequestError, type ApiErrorBody } from '../types/auth';
-
-const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
-const url = (path: string) => (apiBase ? `${apiBase}${path}` : path);
+import { buildApiUrl } from './client';
+const url = buildApiUrl;
 
 async function req<T>(
   path: string,
   token: string,
-  options: { method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'; body?: unknown } = {},
+  options: {
+    method?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
+    body?: unknown;
+    language?: 'en' | 'te' | 'hi';
+  } = {},
 ): Promise<T> {
   const headers: Record<string, string> = {
     Accept: 'application/json',
     Authorization: `Bearer ${token}`,
   };
+  if (options.language) headers['Accept-Language'] = options.language;
   if (options.body !== undefined) headers['Content-Type'] = 'application/json';
   const res = await fetch(url(path), {
     method: options.method ?? 'GET',
@@ -296,6 +300,7 @@ export interface ConversationDetailDto {
     businessName?: string;
     compareBusinessIds?: string[];
     financialYear?: string;
+    language?: 'en' | 'te' | 'hi';
     lastIntent?: string;
   };
   messages: ConversationMessageDto[];
@@ -395,12 +400,13 @@ export const masterAiApi = {
       businessId?: string;
       compareBusinessIds?: string[];
       financialYear?: string;
+      language?: 'en' | 'te' | 'hi';
     },
   ) {
     return req<SendConversationMessageResultDto>(
       `/api/v1/ai/master/conversations/${encodeURIComponent(conversationId)}/messages`,
       token,
-      { method: 'POST', body },
+      { method: 'POST', body, language: body.language },
     );
   },
   updateConversation(
@@ -444,15 +450,18 @@ export const masterAiApi = {
       compareBusinessIds?: string[];
       financialYear?: string;
       horizonMonths?: number;
+      language?: 'en' | 'te' | 'hi';
     },
   ): Promise<{ blob: Blob; fileName: string }> {
+    const headers: Record<string, string> = {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      Accept: 'application/pdf',
+    };
+    if (body.language) headers['Accept-Language'] = body.language;
     const res = await fetch(url('/api/v1/ai/master/reports/export'), {
       method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json',
-        Accept: 'application/pdf',
-      },
+      headers,
       credentials: 'include',
       body: JSON.stringify(body),
     });

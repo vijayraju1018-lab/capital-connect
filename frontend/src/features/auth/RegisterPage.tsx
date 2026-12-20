@@ -47,8 +47,8 @@ export function RegisterPage() {
       {success && (
         <div className="lbi-alert lbi-alert-success" role="status">
           {success}{' '}
-          <Link to="/verify-email" className="lbi-nav-link">
-            Proceed to email verification
+          <Link to="/login" className="lbi-nav-link">
+            Sign in now
           </Link>
         </div>
       )}

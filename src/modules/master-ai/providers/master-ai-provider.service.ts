@@ -41,11 +41,19 @@ export interface ProviderExecutionResult<T = string> {
 
 export interface ProviderAvailabilitySnapshot {
   configured: boolean;
+  configuredPrimaryProvider: 'gemini' | 'openai' | 'grok' | 'none';
   primaryProvider: MasterAiProviderName;
   fallbackProvider: MasterAiProviderName | null;
   primaryModel: string | null;
   deterministicFallbackAvailable: true;
   configuredProviders: MasterAiProviderName[];
+  timeoutMs: number;
+  providers: {
+    gemini: { status: 'CONFIGURED' | 'NOT_CONFIGURED'; model: string };
+    openai: { status: 'CONFIGURED' | 'NOT_CONFIGURED'; model: string };
+    grok: { status: 'CONFIGURED' | 'NOT_CONFIGURED'; model: string };
+    deterministicFallback: { status: 'CONNECTED' };
+  };
   healthStatus: 'EXTERNAL_READY' | 'DETERMINISTIC_FALLBACK_ONLY';
 }
 
@@ -152,19 +160,28 @@ export class MasterAiProviderService {
       if (geminiProvider) {
         return { primary: geminiProvider, secondary: openaiProvider ?? grokProvider };
       }
-      return { primary: new UnconfiguredAiProvider(), secondary: null };
+      return {
+        primary: openaiProvider ?? grokProvider ?? new UnconfiguredAiProvider(),
+        secondary: openaiProvider && grokProvider ? grokProvider : null,
+      };
     }
     if (env.AI_PROVIDER === 'openai') {
       if (openaiProvider) {
         return { primary: openaiProvider, secondary: geminiProvider ?? grokProvider };
       }
-      return { primary: new UnconfiguredAiProvider(), secondary: null };
+      return {
+        primary: geminiProvider ?? grokProvider ?? new UnconfiguredAiProvider(),
+        secondary: geminiProvider && grokProvider ? grokProvider : null,
+      };
     }
     if (env.AI_PROVIDER === 'grok') {
       if (grokProvider) {
         return { primary: grokProvider, secondary: geminiProvider ?? openaiProvider };
       }
-      return { primary: new UnconfiguredAiProvider(), secondary: null };
+      return {
+        primary: geminiProvider ?? openaiProvider ?? new UnconfiguredAiProvider(),
+        secondary: geminiProvider && openaiProvider ? openaiProvider : null,
+      };
     }
     return { primary: new UnconfiguredAiProvider(), secondary: null };
   }
@@ -181,6 +198,7 @@ export class MasterAiProviderService {
     }
     return {
       configured: primaryConfigured || secondaryConfigured,
+      configuredPrimaryProvider: env.AI_PROVIDER,
       primaryProvider: primaryConfigured
         ? (this.primary.providerName as MasterAiProviderName)
         : 'deterministic_fallback',
@@ -190,6 +208,31 @@ export class MasterAiProviderService {
       primaryModel: primaryConfigured ? this.primary.modelName : null,
       deterministicFallbackAvailable: true,
       configuredProviders,
+      timeoutMs: this.defaultTimeoutMs,
+      providers: {
+        gemini: {
+          status:
+            configuredProviders.includes('gemini') || Boolean(env.GEMINI_API_KEY)
+              ? 'CONFIGURED'
+              : 'NOT_CONFIGURED',
+          model: env.GEMINI_MODEL,
+        },
+        openai: {
+          status:
+            configuredProviders.includes('openai') || Boolean(env.OPENAI_API_KEY)
+              ? 'CONFIGURED'
+              : 'NOT_CONFIGURED',
+          model: env.OPENAI_MODEL,
+        },
+        grok: {
+          status:
+            configuredProviders.includes('grok') || Boolean(env.GROK_API_KEY)
+              ? 'CONFIGURED'
+              : 'NOT_CONFIGURED',
+          model: env.GROK_MODEL,
+        },
+        deterministicFallback: { status: 'CONNECTED' },
+      },
       healthStatus:
         primaryConfigured || secondaryConfigured
           ? 'EXTERNAL_READY'
@@ -210,6 +253,7 @@ export class MasterAiProviderService {
     let lastError: unknown;
 
     for (let attempt = 1; attempt <= maxRetries + 1; attempt += 1) {
+      let timer: ReturnType<typeof setTimeout> | undefined;
       try {
         const response = await Promise.race<AiCompletionResponse>([
           provider.generateCompletion({
@@ -217,16 +261,17 @@ export class MasterAiProviderService {
             maxTokens: options.maxTokens ?? env.AI_MAX_OUTPUT_TOKENS,
             temperature: options.temperature ?? 0.1,
             responseFormat: 'json_object',
+            timeoutMs,
           }),
-          new Promise<never>((_, reject) =>
-            setTimeout(() => {
+          new Promise<never>((_, reject) => {
+            timer = setTimeout(() => {
               const timeoutErr = Object.assign(new Error('AI provider request timed out'), {
                 code: 'AI_PROVIDER_TIMEOUT',
                 statusCode: 504,
               });
               reject(timeoutErr);
-            }, timeoutMs),
-          ),
+            }, timeoutMs);
+          }),
         ]);
         return { response, attempts: attempt };
       } catch (err) {
@@ -236,6 +281,8 @@ export class MasterAiProviderService {
           continue;
         }
         throw err;
+      } finally {
+        if (timer) clearTimeout(timer);
       }
     }
 

@@ -14,13 +14,28 @@ import {
   InvestorMasterComparePanel,
 } from '../ai-assistant/InvestorDecisionIntelligencePanel';
 import { MasterAIAssistantDrawer } from '../ai-assistant/MasterAIAssistantDrawer';
+import { MasterAiWorkspaceSection } from '../ai-assistant/MasterAiWorkspaceSection';
 import { R2RiskScorePanel } from '../ai-assistant/R2RiskScorePanel';
 import { DealsWorkspaceSection } from '../deals/DealsWorkspaceSection';
+import { InvestorIntelligenceGraphsSection } from './InvestorIntelligenceGraphsSection';
+import { InvestorVirtualMarketSection } from './InvestorVirtualMarketSection';
 
-type InvestorTab = 'dashboard' | 'discover' | 'research' | 'deals' | 'watchlist' | 'onboarding';
+type InvestorTab =
+  | 'dashboard'
+  | 'graphs'
+  | 'master-ai'
+  | 'virtual-market'
+  | 'discover'
+  | 'research'
+  | 'deals'
+  | 'watchlist'
+  | 'onboarding';
 
 const TABS: Array<{ id: InvestorTab; label: string }> = [
   { id: 'dashboard', label: 'Portfolio & Dashboard' },
+  { id: 'graphs', label: 'Analytics & 20 Graphs' },
+  { id: 'master-ai', label: 'Master AI Workspace' },
+  { id: 'virtual-market', label: 'Virtual Market (Paper Trade)' },
   { id: 'discover', label: 'Discover Opportunities' },
   { id: 'research', label: 'Research & AI Analyst' },
   { id: 'deals', label: 'Deals & Milestones' },
@@ -588,6 +603,10 @@ export function InvestorPortalPage() {
         </section>
       )}
 
+      {tab === 'graphs' && accessToken && (
+        <InvestorIntelligenceGraphsSection token={accessToken} />
+      )}
+
       {tab === 'deals' && accessToken && (
         <DealsWorkspaceSection
           token={accessToken}
@@ -641,6 +660,22 @@ export function InvestorPortalPage() {
             </button>
           </form>
         </section>
+      )}
+
+      {tab === 'master-ai' && accessToken && (
+        <MasterAiWorkspaceSection
+          token={accessToken}
+          portalRole="INVESTOR"
+          businesses={opportunities.map((o) => ({
+            id: o.id,
+            label: `${o.legalName} (${o.district})`,
+          }))}
+          defaultBusinessId={selectedBizId || opportunities[0]?.id}
+        />
+      )}
+
+      {tab === 'virtual-market' && accessToken && (
+        <InvestorVirtualMarketSection token={accessToken} />
       )}
 
       {accessToken && (

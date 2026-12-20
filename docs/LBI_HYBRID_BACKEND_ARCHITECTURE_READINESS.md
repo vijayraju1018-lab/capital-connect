@@ -1,4 +1,6 @@
-# LBI Hybrid Backend Architecture Readiness
+﻿git status
+git branch --show-current
+git remote -v# LBI Hybrid Backend Architecture Readiness
 
 ## Executive decision
 

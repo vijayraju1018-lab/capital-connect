@@ -121,7 +121,7 @@ describe('Master AI Phase 2 — End-to-End Integration, RBAC Isolation & Industr
       .get('/api/v1/ai/master/agents')
       .set('Authorization', `Bearer ${admin.token}`);
     expect(adminAgents.status).toBe(200);
-    expect(adminAgents.body.data.totalAgents).toBe(5);
+    expect(adminAgents.body.data.totalAgents).toBe(10);
 
     // 2. Seed synthetic Deccan Industrial Engineering Pvt Ltd fixture strictly in isolated lbi_test
     const deccanBiz = await BusinessModel.create({

@@ -1,14 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
-  formatInrFromPaise,
   ownerApi,
   type BusinessSummary,
-  type FinancialSummaryResponse,
-  type OperationsAnalyticsResponse,
 } from '../../api/ownerApi';
 import { useAuth } from '../../app/AuthProvider';
 import { ApiRequestError } from '../../types/auth';
 import { MasterAIAssistantDrawer } from '../ai-assistant/MasterAIAssistantDrawer';
+import { MasterAiWorkspaceSection } from '../ai-assistant/MasterAiWorkspaceSection';
 import { R2RiskScorePanel } from '../ai-assistant/R2RiskScorePanel';
 import { DealsWorkspaceSection } from '../deals/DealsWorkspaceSection';
 import { DocumentIntelligenceSection } from '../documents/DocumentIntelligenceSection';
@@ -16,11 +14,15 @@ import { BusinessOnboardingWizard } from './BusinessOnboardingWizard';
 import { OwnerAnalyticsAiSection } from './OwnerAnalyticsAiSection';
 import { OwnerFinanceSection } from './OwnerFinanceSection';
 import { OwnerIndustrialSection } from './OwnerIndustrialSection';
+import { OwnerIntelligenceGraphsSection } from './OwnerIntelligenceGraphsSection';
 import { OwnerInvestorSettingsSection } from './OwnerInvestorSettingsSection';
 import { OwnerWebsiteSection } from './OwnerWebsiteSection';
+import { OwnerOverviewDashboard } from './OwnerOverviewDashboard';
 
 type OwnerTab =
   | 'overview'
+  | 'graphs'
+  | 'master-ai'
   | 'onboarding'
   | 'documents'
   | 'finance'
@@ -32,6 +34,8 @@ type OwnerTab =
 
 const TABS: Array<{ id: OwnerTab; label: string }> = [
   { id: 'overview', label: 'Overview' },
+  { id: 'graphs', label: '2-Year Graphs & AI (17)' },
+  { id: 'master-ai', label: 'Master AI Workspace' },
   { id: 'onboarding', label: 'Register Business' },
   { id: 'documents', label: 'Documents & AI' },
   { id: 'finance', label: 'Financials' },
@@ -47,8 +51,6 @@ export function OwnerPortalPage() {
   const [tab, setTab] = useState<OwnerTab>('overview');
   const [businesses, setBusinesses] = useState<BusinessSummary[]>([]);
   const [selectedId, setSelectedId] = useState<string>('');
-  const [finOverview, setFinOverview] = useState<FinancialSummaryResponse | null>(null);
-  const [opsOverview, setOpsOverview] = useState<OperationsAnalyticsResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -72,26 +74,6 @@ export function OwnerPortalPage() {
   useEffect(() => {
     void loadBusinesses();
   }, [loadBusinesses]);
-
-  useEffect(() => {
-    if (!accessToken || !selectedId) {
-      setFinOverview(null);
-      setOpsOverview(null);
-      return;
-    }
-    Promise.all([
-      ownerApi.getFinancialSummary(accessToken, selectedId),
-      ownerApi.getOperationsAnalytics(accessToken, selectedId),
-    ])
-      .then(([fin, ops]) => {
-        setFinOverview(fin);
-        setOpsOverview(ops);
-      })
-      .catch(() => {
-        setFinOverview(null);
-        setOpsOverview(null);
-      });
-  }, [accessToken, selectedId]);
 
   const activeBiz = businesses.find((b) => b.id === selectedId) ?? null;
 
@@ -117,7 +99,7 @@ export function OwnerPortalPage() {
             </p>
           </div>
           {businesses.length > 0 && (
-            <label className="lbi-field">
+            <label className="lbi-field owner-business-select">
               <span>Active Business</span>
               <select value={selectedId} onChange={(e) => setSelectedId(e.target.value)}>
                 {businesses.map((b) => (
@@ -164,11 +146,11 @@ export function OwnerPortalPage() {
       )}
 
       {tab === 'overview' && (
-        <section className="lbi-card">
+        <section>
           {loading ? (
             <p className="lbi-muted">Loading business overview...</p>
           ) : !activeBiz ? (
-            <div>
+            <div className="lbi-card">
               <h3>No Business Registered Yet</h3>
               <p className="lbi-muted">
                 Register your local business to start tracking financials, inventory, projects, and
@@ -178,68 +160,30 @@ export function OwnerPortalPage() {
                 Start Business Onboarding
               </button>
             </div>
-          ) : (
-            <div className="lbi-stack">
-              <div className="lbi-status-row">
-                <div>
-                  <h3>{activeBiz.legalName}</h3>
-                  <p className="lbi-muted">
-                    {activeBiz.categoryName} — {activeBiz.city}, {activeBiz.district},{' '}
-                    {activeBiz.state}
-                  </p>
-                </div>
-                <div>
-                  <span className="lbi-badge">Status: {activeBiz.status}</span>{' '}
-                  <span className="lbi-badge">Visibility: {activeBiz.visibilityTier}</span>
-                  {activeBiz.status === 'DRAFT' && (
-                    <button
-                      type="button"
-                      className="lbi-btn"
-                      style={{ marginLeft: '0.5rem' }}
-                      onClick={() => void handleSubmitVerification()}
-                    >
-                      Submit for Verification
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {finOverview && (
-                <div className="lbi-grid">
-                  <article className="lbi-card">
-                    <p className="lbi-muted">Revenue ({finOverview.period})</p>
-                    <strong>{formatInrFromPaise(finOverview.totals.revenuePaise)}</strong>
-                  </article>
-                  <article className="lbi-card">
-                    <p className="lbi-muted">Net Profit</p>
-                    <strong>{formatInrFromPaise(finOverview.totals.netProfitPaise)}</strong>
-                  </article>
-                  <article className="lbi-card">
-                    <p className="lbi-muted">Net Cash Flow</p>
-                    <strong>{formatInrFromPaise(finOverview.totals.netCashFlowPaise)}</strong>
-                  </article>
-                  <article className="lbi-card">
-                    <p className="lbi-muted">Receivables / Payables</p>
-                    <strong>
-                      {formatInrFromPaise(finOverview.receivablesPaise)} /{' '}
-                      {formatInrFromPaise(finOverview.payablesPaise)}
-                    </strong>
-                  </article>
-                </div>
-              )}
-
-              {opsOverview && (
-                <p className="lbi-muted">
-                  Low-stock alerts: <strong>{opsOverview.lowStock.length}</strong> | Active
-                  projects: <strong>{opsOverview.projectVariance.length}</strong> | Delayed
-                  milestones: <strong>{opsOverview.delayedMilestones.length}</strong>
-                </p>
-              )}
-            </div>
+          ) : !accessToken ? null : (
+            <OwnerOverviewDashboard
+              token={accessToken}
+              business={activeBiz}
+              onSubmitVerification={() => void handleSubmitVerification()}
+            />
           )}
         </section>
       )}
 
+      {tab === 'graphs' && accessToken && activeBiz && (
+        <OwnerIntelligenceGraphsSection token={accessToken} businessId={activeBiz.id} />
+      )}
+      {tab === 'master-ai' && accessToken && (
+        <MasterAiWorkspaceSection
+          token={accessToken}
+          portalRole="BUSINESS_OWNER"
+          businesses={businesses.map((b) => ({
+            id: b.id,
+            label: `${b.legalName} (${b.status})`,
+          }))}
+          defaultBusinessId={activeBiz?.id}
+        />
+      )}
       {tab === 'documents' && accessToken && activeBiz && (
         <DocumentIntelligenceSection token={accessToken} businessId={activeBiz.id} />
       )}

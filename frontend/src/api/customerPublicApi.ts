@@ -1,6 +1,5 @@
 import { type ApiErrorBody, ApiRequestError } from '../types/auth';
-
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '';
+import { buildApiUrl } from './client';
 
 async function apiFetch<T>(
   path: string,
@@ -12,7 +11,7 @@ async function apiFetch<T>(
   if (options.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
-  const res = await fetch(`${API_BASE}${path}`, {
+  const res = await fetch(buildApiUrl(path), {
     ...options,
     headers,
     credentials: 'include',
@@ -211,7 +210,7 @@ export interface OwnerWebsiteAnalytics {
 
 export const customerPublicApi = {
   searchDirectory: async (query = '') => {
-    const res = await fetch(`${API_BASE}/api/v1/public/directory${query ? `?${query}` : ''}`, {
+    const res = await fetch(buildApiUrl(`/api/v1/public/directory${query ? `?${query}` : ''}`), {
       credentials: 'include',
     });
     const json = (await res.json().catch(() => ({}))) as {

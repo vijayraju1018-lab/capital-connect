@@ -19,6 +19,7 @@ export * from './services/risk-scoring-engine';
 export * from './services/risk-validation.service';
 export * from './services/business-health.service';
 export * from './services/investor-decision.service';
+export * from './services/deal-intelligence.service';
 export * from './services/conversation.service';
 export * from './services/feedback.service';
 export * from './services/report-export.service';

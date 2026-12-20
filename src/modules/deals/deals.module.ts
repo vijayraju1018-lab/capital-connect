@@ -16,6 +16,11 @@ import {
 import { BusinessModel, BusinessDocumentRecordModel } from '../business-owner';
 import { renderStructuredReportPdf } from '../business-owner/utils/pdf-renderer.util';
 import { toCentralDocumentDto } from '../documents/central-document.service';
+import {
+  analyzeAuthorizedDeal,
+  analyzeDealMilestones,
+  analyzeDealTermSheets,
+} from '../master-ai/services/deal-intelligence.service';
 
 const OBJECT_ID_REGEX = /^[0-9a-fA-F]{24}$/;
 
@@ -28,11 +33,18 @@ export const DEAL_INSTRUMENT_TYPES = [
 export type DealInstrumentType = (typeof DEAL_INSTRUMENT_TYPES)[number];
 
 export const DEAL_STATUSES = [
+  'INTERESTED',
+  'DISCUSSION',
+  'DUE_DILIGENCE',
   'DRAFT',
+  'TERM_SHEET_DRAFT',
   'TERM_SHEET_ISSUED',
   'UNDER_REVIEW',
+  'NEGOTIATION',
+  'APPROVED',
   'ACTIVE',
   'COMPLETED',
+  'REJECTED',
   'CANCELLED',
 ] as const;
 export type DealStatus = (typeof DEAL_STATUSES)[number];
@@ -1369,6 +1381,85 @@ export function createDealsRouter(authConfig?: SharedAuthConfig): Router {
           versions: sorted,
           byDocumentKey,
         },
+      });
+    }),
+  );
+
+  /**
+   * GET /api/v1/deals/:dealId/ai-analysis
+   * Complete Deal Intelligence AI analysis (attractiveness, readiness, financial health,
+   * funding analysis, risk classification, illustrative non-guaranteed return scenarios,
+   * negotiation insights, DD gaps, red flags, milestone delays, next actions).
+   */
+  router.get(
+    '/:dealId/ai-analysis',
+    asyncHandler(async (req, res) => {
+      const data = await analyzeAuthorizedDeal({
+        auth: req.auth!,
+        dealId: String(req.params.dealId ?? ''),
+        financialYear:
+          typeof req.query.financialYear === 'string' ? req.query.financialYear : undefined,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+      });
+      sendSuccess(res, {
+        message: 'Deal Intelligence AI analysis completed',
+        data,
+      });
+    }),
+  );
+
+  /**
+   * GET /api/v1/deals/:dealId/term-sheet/intelligence
+   * AI-assisted term-sheet version comparison, changed terms, financial implications,
+   * missing information, negotiation considerations, and risk warnings (draft-only).
+   */
+  router.get(
+    '/:dealId/term-sheet/intelligence',
+    asyncHandler(async (req, res) => {
+      const fromVersion =
+        req.query.fromVersion !== undefined ? Number(req.query.fromVersion) : undefined;
+      const toVersion =
+        req.query.toVersion !== undefined ? Number(req.query.toVersion) : undefined;
+      if (
+        (fromVersion !== undefined && (!Number.isInteger(fromVersion) || fromVersion < 1)) ||
+        (toVersion !== undefined && (!Number.isInteger(toVersion) || toVersion < 1))
+      ) {
+        throw new BadRequestError('Invalid term-sheet version query parameter', 'INVALID_VERSION');
+      }
+
+      const data = await analyzeDealTermSheets({
+        auth: req.auth!,
+        dealId: String(req.params.dealId ?? ''),
+        fromVersion,
+        toVersion,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+      });
+      sendSuccess(res, {
+        message: 'Term-sheet intelligence analysis completed',
+        data,
+      });
+    }),
+  );
+
+  /**
+   * GET /api/v1/deals/:dealId/milestones/intelligence
+   * Deal Milestone Intelligence (completed, pending, overdue, delayed dependencies,
+   * funding release conditions, progress %, and recommended follow-ups).
+   */
+  router.get(
+    '/:dealId/milestones/intelligence',
+    asyncHandler(async (req, res) => {
+      const data = await analyzeDealMilestones({
+        auth: req.auth!,
+        dealId: String(req.params.dealId ?? ''),
+        requestId: req.requestId,
+        ipAddress: req.ip,
+      });
+      sendSuccess(res, {
+        message: 'Deal milestone intelligence analysis completed',
+        data,
       });
     }),
   );

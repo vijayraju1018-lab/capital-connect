@@ -18,11 +18,18 @@ async function registerAndVerifyViaApi(
     data: { email, fullName, password, role },
   });
   expect(reg.status()).toBe(201);
-  const tokRes = await request.get(`${API}/__e2e/verification-token?email=${encodeURIComponent(email)}`);
-  const { token } = (await tokRes.json()) as { token: string };
-  expect(token).toBeTruthy();
-  const ver = await request.post(`${API}/auth/verify-email`, { data: { token } });
-  expect(ver.status()).toBe(200);
+  const regJson = (await reg.json()) as {
+    data?: { verificationRequired?: boolean; user?: { status?: string } };
+  };
+  if (regJson.data?.verificationRequired) {
+    const tokRes = await request.get(`${API}/__e2e/verification-token?email=${encodeURIComponent(email)}`);
+    const { token } = (await tokRes.json()) as { token: string };
+    expect(token).toBeTruthy();
+    const ver = await request.post(`${API}/auth/verify-email`, { data: { token } });
+    expect(ver.status()).toBe(200);
+  } else {
+    expect(regJson.data?.user?.status).toBe('ACTIVE');
+  }
 }
 
 test('Unified Localhost Complete 15-Step Cross-Portal Workflow, Stitch Themes & Reload Persistence', async ({
@@ -50,8 +57,9 @@ test('Unified Localhost Complete 15-Step Cross-Portal Workflow, Stitch Themes & 
   await registerAndVerifyViaApi(request, 'investor.e2e@lbi.test', 'Vijay Investor E2E', pw, 'INVESTOR');
   await registerAndVerifyViaApi(request, 'customer.e2e@lbi.test', 'Sita Local Customer', pw, 'CUSTOMER');
 
-  // Step 2: Owner signs in & registers 2 businesses (enabling Step 8 comparison) + reload persistence
+  // Step 2: Owner signs in (confirming ZERO visible DEMO LOGIN buttons) & registers 2 businesses
   await page.goto('/login');
+  await expect(page.getByTestId('demo-login-section')).toHaveCount(0);
   await page.getByLabel(/Email/i).fill('owner.e2e@lbi.test');
   await page.getByLabel(/Password/i).fill(pw);
   await page.getByRole('button', { name: /^Sign In$/i }).click();
@@ -201,6 +209,17 @@ test('Unified Localhost Complete 15-Step Cross-Portal Workflow, Stitch Themes & 
   await page.getByLabel(/Message to Business Owner/i).fill('Requesting FY2025-26 ledger review & Vizag plant visit.');
   await page.getByRole('button', { name: /Submit Non-Binding Interest/i }).click();
   await expect(page.getByText(/Non-binding expression of interest submitted/i)).toBeVisible();
+
+  // Verify Investor Virtual Market (Paper Trade) & Unified Master AI Workspace live in browser
+  await page.getByRole('tab', { name: /Virtual Market \(Paper Trade\)/i }).click();
+  await expect(page.getByText(/PAPER TRADE \/ VIRTUAL INVESTMENT — SIMULATED ONLY/i).first()).toBeVisible();
+  await page.getByRole('button', { name: /Execute Simulated BUY Order/i }).click();
+  await expect(page.getByText(/Simulated BUY executed/i)).toBeVisible();
+
+  await page.getByRole('tab', { name: /Master AI Workspace/i }).click();
+  await page.getByRole('button', { name: /Run Multi-Agent Analysis/i }).click();
+  await expect(page.getByText(/Specialist Agent Execution Trace/i)).toBeVisible();
+
   await page.getByRole('button', { name: /Sign Out/i }).click();
 
   // Step 12: Owner receives & accepts investor interest

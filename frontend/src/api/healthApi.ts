@@ -10,10 +10,10 @@ export interface BackendHealthPayload {
   requestId?: string;
 }
 
-const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
+import { buildApiUrl } from './client';
 
 export async function fetchBackendHealth(signal?: AbortSignal): Promise<BackendHealthPayload> {
-  const endpoint = apiBase ? `${apiBase}/api/v1/health` : '/api/v1/health';
+  const endpoint = buildApiUrl('/api/v1/health');
   const response = await fetch(endpoint, {
     method: 'GET',
     headers: { Accept: 'application/json' },

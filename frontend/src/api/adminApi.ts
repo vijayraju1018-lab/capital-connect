@@ -1,6 +1,5 @@
 import { type ApiErrorBody, ApiRequestError, type SafeUser } from '../types/auth';
-
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '';
+import { buildApiUrl } from './client';
 
 async function adminRequest<T>(
   path: string,
@@ -12,7 +11,7 @@ async function adminRequest<T>(
   if (options.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
-  const res = await fetch(`${API_BASE}${path}`, {
+  const res = await fetch(buildApiUrl(path), {
     ...options,
     headers,
     credentials: 'include',

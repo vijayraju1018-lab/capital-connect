@@ -1,7 +1,6 @@
 import { ApiRequestError, type ApiErrorBody } from '../types/auth';
-
-const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
-const url = (path: string) => (apiBase ? `${apiBase}${path}` : path);
+import { buildApiUrl } from './client';
+const url = buildApiUrl;
 
 async function req<T>(
   path: string,
@@ -80,6 +79,49 @@ export interface FinancialSummaryResponse {
   receivablesPaise: number;
   payablesPaise: number;
   formulaNotes: Record<string, string>;
+}
+
+export interface ExecutiveDashboardOverview {
+  kpis: {
+    totalRevenue: string | null;
+    totalExpenses: string | null;
+    netProfit: string | null;
+    netProfitMarginPercent: string | null;
+    revenueGrowthPercent: string | null;
+    netCashFlow: string | null;
+    activeProjectsCount: number;
+  };
+  financialPeriodComparison: {
+    comparisonPeriod: string;
+    dataAvailability: {
+      selectedPeriodComplete: boolean;
+      selectedPeriodHasTransactions: boolean;
+      comparisonPeriodComplete: boolean;
+      comparisonPeriodHasTransactions: boolean;
+    };
+    revenue: { percentageChange: string | null };
+    expenses: { percentageChange: string | null };
+    netProfit: { percentageChange: string | null };
+    marginComparison: {
+      netProfitMarginPercent: {
+        current: string | null;
+        previous: string | null;
+      };
+    };
+  };
+  dataAvailability: {
+    hasFinancialData: boolean;
+    financialTotalsComplete: boolean;
+    hasOperationsData: boolean;
+  };
+}
+
+export interface ExecutiveDashboardFilters {
+  financialYear?: string;
+  quarter?: 'Q1' | 'Q2' | 'Q3' | 'Q4';
+  month?: string;
+  fromDate?: string;
+  toDate?: string;
 }
 
 export interface OperationsAnalyticsResponse {
@@ -507,6 +549,23 @@ export const ownerApi = {
       payablesPaise: 0,
       formulaNotes: { source: 'Computed from canonical double-entry ledger (Decimal128 -> integer paise).' },
     };
+  },
+
+  getExecutiveDashboardOverview: (
+    token: string,
+    businessId: string,
+    filters: ExecutiveDashboardFilters = {},
+  ): Promise<ExecutiveDashboardOverview> => {
+    const query = new URLSearchParams();
+    Object.entries(filters).forEach(([key, value]) => {
+      if (value) query.set(key, value);
+    });
+    const queryString = query.toString();
+    const suffix = queryString ? `?${queryString}` : '';
+    return req<ExecutiveDashboardOverview>(
+      `/api/v1/business-owner/businesses/${businessId}/dashboard/overview${suffix}`,
+      token,
+    );
   },
 
   getOperationsAnalytics: async (

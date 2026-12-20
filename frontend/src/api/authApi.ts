@@ -1,17 +1,10 @@
 import {
-  ApiRequestError,
-  type ApiErrorBody,
   type AuthSessionPayload,
   type SafeUser,
   type SelfRegisterRole,
   type SessionItem,
 } from '../types/auth';
-
-const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
-
-function buildUrl(path: string): string {
-  return apiBase ? `${apiBase}${path}` : path;
-}
+import { apiRequest } from './client';
 
 async function requestJson<T>(
   path: string,
@@ -32,24 +25,12 @@ async function requestJson<T>(
     headers.Authorization = `Bearer ${options.accessToken}`;
   }
 
-  const response = await fetch(buildUrl(path), {
-    method: options.method ?? 'GET',
-    headers,
-    credentials: 'include',
-    body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+  return apiRequest<T>(path, {
+    method: options.method,
+    body: options.body,
+    accessToken: options.accessToken,
     signal: options.signal,
   });
-
-  const payload = (await response.json().catch(() => ({}))) as {
-    status?: string;
-    data?: T;
-  } & Partial<ApiErrorBody>;
-
-  if (!response.ok) {
-    throw new ApiRequestError(response.status, payload);
-  }
-
-  return payload.data as T;
 }
 
 export const authApi = {

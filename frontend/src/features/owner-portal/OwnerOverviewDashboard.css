@@ -1,0 +1,452 @@
+.owner-dashboard {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.owner-dashboard-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  border-color: color-mix(in srgb, var(--lbi-accent-primary) 30%, var(--lbi-border));
+}
+
+.owner-dashboard-heading h2 {
+  margin: 0.2rem 0;
+  color: var(--lbi-text-primary);
+}
+
+.owner-dashboard-heading p {
+  margin: 0.25rem 0 0.7rem;
+}
+
+.owner-business-status {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+}
+
+.owner-dashboard-eyebrow {
+  color: var(--lbi-accent-soft);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.owner-dashboard-controls {
+  display: flex;
+  align-items: end;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.owner-dashboard-loading {
+  color: var(--lbi-text-secondary);
+  font-size: 0.75rem;
+}
+
+.owner-custom-range {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: end;
+  border-top: 1px solid var(--lbi-border);
+  padding-top: 0.8rem;
+}
+
+.owner-custom-range .lbi-field,
+.owner-dashboard-controls .lbi-field {
+  min-width: 170px;
+}
+
+.owner-business-select {
+  flex: 0 1 380px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.owner-business-select select {
+  width: 100%;
+  min-width: 0;
+}
+
+.owner-dashboard-notice {
+  margin: 0;
+}
+
+.owner-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.owner-kpi-card {
+  position: relative;
+  display: flex;
+  min-height: 150px;
+  flex-direction: column;
+  gap: 0.4rem;
+  overflow: hidden;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.owner-kpi-card:hover,
+.owner-kpi-card:focus-within {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--lbi-accent-primary) 60%, var(--lbi-border));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.owner-kpi-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.owner-kpi-label {
+  color: var(--lbi-text-secondary);
+  font-size: 0.82rem;
+}
+
+.owner-kpi-icon {
+  display: inline-flex;
+  width: 31px;
+  height: 31px;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--lbi-accent-primary) 35%, var(--lbi-border));
+  border-radius: 9px;
+  color: var(--lbi-accent-primary);
+  background: rgba(212, 175, 55, 0.07);
+}
+
+.owner-kpi-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.owner-kpi-value {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--lbi-text-primary);
+  font-size: clamp(1.05rem, 1.7vw, 1.38rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.owner-kpi-change,
+.owner-kpi-risk-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.owner-kpi-change.is-positive,
+.owner-kpi-risk-label.is-low {
+  color: var(--lbi-success);
+}
+
+.owner-kpi-change.is-negative,
+.owner-kpi-risk-label.is-high {
+  color: var(--lbi-error);
+}
+
+.owner-kpi-risk-label.is-moderate {
+  color: var(--lbi-warning);
+}
+
+.owner-kpi-sparkline {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.55rem;
+  width: 82px;
+  height: 27px;
+  color: var(--lbi-accent-soft);
+  opacity: 0.8;
+}
+
+.owner-dashboard-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.owner-chart-card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.owner-chart-card > h3,
+.owner-chart-card > h4 {
+  margin: 0;
+}
+
+.owner-chart-card > .lbi-muted {
+  margin: 0.3rem 0 0.7rem;
+  font-size: 0.8rem;
+}
+
+.owner-area-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--lbi-text-secondary);
+}
+
+.owner-dashboard-lower-grid,
+.owner-dashboard-insights-grid {
+  align-items: stretch;
+}
+
+.owner-project-list {
+  display: grid;
+  gap: 0.75rem;
+  max-height: 430px;
+  overflow: auto;
+  padding-right: 0.15rem;
+}
+
+.owner-project-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.3rem 0.7rem;
+  align-items: center;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--lbi-border);
+}
+
+.owner-project-info {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.owner-project-info strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.owner-project-info .lbi-muted,
+.owner-project-cost,
+.owner-project-status {
+  font-size: 0.75rem;
+}
+
+.owner-project-cost {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.owner-project-progress {
+  grid-column: 1 / -1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--lbi-bg-primary);
+}
+
+.owner-project-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lbi-accent-primary);
+  transition: width 180ms ease;
+}
+
+.owner-project-progress span.is-over-budget {
+  background: var(--lbi-error);
+}
+
+.owner-project-status {
+  grid-column: 1 / -1;
+  color: var(--lbi-text-secondary);
+}
+
+.owner-project-status.is-over-budget {
+  color: var(--lbi-error);
+}
+
+.owner-backend-gap {
+  margin: 0.9rem 0 0;
+  color: var(--lbi-text-secondary);
+  font-size: 0.72rem;
+}
+
+.owner-risk-gauge {
+  display: grid;
+  justify-items: center;
+  color: var(--lbi-success);
+  margin: 0.5rem 0 1rem;
+}
+
+.owner-risk-gauge.is-moderate {
+  color: var(--lbi-warning);
+}
+
+.owner-risk-gauge.is-high {
+  color: var(--lbi-error);
+}
+
+.owner-risk-gauge svg {
+  display: block;
+  width: min(100%, 220px);
+}
+
+.owner-risk-number {
+  fill: var(--lbi-text-primary);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.owner-risk-caption {
+  fill: var(--lbi-text-secondary);
+  font-size: 0.75rem;
+}
+
+.owner-risk-evidence {
+  margin-top: 0.8rem;
+}
+
+.owner-risk-evidence h4,
+.owner-ai-answer h4 {
+  margin: 0.6rem 0 0.35rem;
+  color: var(--lbi-accent-soft);
+}
+
+.owner-risk-evidence ul,
+.owner-ai-answer ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--lbi-text-secondary);
+  font-size: 0.8rem;
+}
+
+.owner-risk-evidence li + li,
+.owner-ai-answer li + li {
+  margin-top: 0.35rem;
+}
+
+.owner-risk-evidence li {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.owner-risk-evidence li strong {
+  color: var(--lbi-text-primary);
+}
+
+.owner-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.owner-section-heading h3,
+.owner-section-heading p {
+  margin: 0;
+}
+
+.owner-ai-answer {
+  margin-top: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.owner-dashboard-skeleton {
+  display: grid;
+  gap: 1rem;
+}
+
+.owner-skeleton-header,
+.owner-skeleton-card {
+  min-height: 110px;
+  border: 1px solid var(--lbi-border);
+  border-radius: 12px;
+  background: linear-gradient(100deg, var(--lbi-bg-secondary) 25%, #242429 40%, var(--lbi-bg-secondary) 60%);
+  background-size: 220% 100%;
+  animation: owner-dashboard-shimmer 1.4s ease-in-out infinite;
+}
+
+.owner-skeleton-header {
+  min-height: 125px;
+}
+
+.owner-skeleton-kpis,
+.owner-skeleton-charts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.owner-skeleton-charts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.owner-dashboard-error {
+  border-color: color-mix(in srgb, var(--lbi-error) 45%, var(--lbi-border));
+}
+
+@keyframes owner-dashboard-shimmer {
+  to {
+    background-position-x: -220%;
+  }
+}
+
+@media (max-width: 980px) {
+  .owner-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .owner-dashboard-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .owner-business-select {
+    flex: 1 1 100%;
+  }
+
+  .owner-dashboard-chart-grid,
+  .owner-skeleton-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .owner-dashboard-controls {
+    align-items: stretch;
+  }
+
+  .owner-dashboard-controls .lbi-field {
+    flex: 1 1 100%;
+  }
+
+  .owner-project-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .owner-project-cost {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .owner-kpi-card,
+  .owner-project-progress span {
+    transition: none;
+  }
+
+  .owner-skeleton-header,
+  .owner-skeleton-card {
+    animation: none;
+  }
+}

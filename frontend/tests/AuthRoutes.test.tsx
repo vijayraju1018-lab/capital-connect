@@ -77,6 +77,7 @@ describe('Frontend Protected Routes, Role Navigation & Auth Workflows', () => {
 
     expect(screen.getByRole('heading', { name: /Sign In to LBI/i })).toBeVisible();
     expect(screen.getByText(/Your session expired or was revoked/i)).toBeVisible();
+    expect(screen.queryByText(/Verify email token/i)).toBeNull();
   });
 
   it('authenticates a Business Owner via login API, routes to /owner, and supports Sign Out', async () => {

@@ -1,7 +1,6 @@
 import { ApiRequestError, type ApiErrorBody } from '../types/auth';
-
-const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
-const url = (path: string) => (apiBase ? `${apiBase}${path}` : path);
+import { buildApiUrl } from './client';
+const url = buildApiUrl;
 
 async function req<T>(
   path: string,

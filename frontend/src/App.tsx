@@ -12,7 +12,6 @@ import { RegisterPage } from './features/auth/RegisterPage';
 import { ResetPasswordPage } from './features/auth/ResetPasswordPage';
 import { SessionsPage } from './features/auth/SessionsPage';
 import { UnauthorizedPage } from './features/auth/UnauthorizedPage';
-import { VerifyEmailPage } from './features/auth/VerifyEmailPage';
 import { CustomerPortalPage } from './features/customer-portal/CustomerPortalPage';
 import { InvestorPortalPage } from './features/investor-portal/InvestorPortalPage';
 import { OwnerPortalPage } from './features/owner-portal/OwnerPortalPage';
@@ -145,7 +144,6 @@ export function App() {
         <Route path="/b/:slug" element={<PublicBusinessWebsitePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/unauthorized" element={<UnauthorizedPage />} />

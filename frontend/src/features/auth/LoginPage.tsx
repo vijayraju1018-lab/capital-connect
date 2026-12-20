@@ -20,7 +20,11 @@ export function LoginPage() {
     setError(null);
     setSubmitting(true);
     try {
-      const user = await auth.login({ email, password, deviceName: 'Web Browser' });
+      const user = await auth.login({
+        email,
+        password,
+        deviceName: 'Web Browser',
+      });
       const from = (location.state as { from?: string } | null)?.from;
       navigate(from ?? getDefaultPortalPath(user.role), { replace: true });
     } catch (err) {
@@ -35,65 +39,69 @@ export function LoginPage() {
   };
 
   return (
-    <section className="lbi-card lbi-auth-card">
-      <h2>Sign In to LBI</h2>
-      <p className="lbi-muted">
-        Shared authentication across Business Owner, Investor, Customer, and Admin portals.
-      </p>
+    <div style={{ display: 'grid', gap: '1.25rem' }}>
+      <section className="lbi-card lbi-auth-card">
+        <h2>Sign In to LBI</h2>
+        <p className="lbi-muted">
+          Shared authentication across Business Owner, Investor, Customer, and Admin portals.
+        </p>
 
-      {isExpired && (
-        <div className="lbi-alert lbi-alert-warning" role="alert">
-          Your session expired or was revoked. Please sign in again to continue.
+        {isExpired && (
+          <div className="lbi-alert lbi-alert-warning" role="alert">
+            Your session expired or was revoked. Please sign in again to continue.
+          </div>
+        )}
+
+        {error && (
+          <div className="lbi-alert lbi-alert-error" role="alert">
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="lbi-form" noValidate>
+          <label className="lbi-field">
+            <span>Email Address</span>
+            <input
+              type="email"
+              required
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@company.in"
+            />
+          </label>
+
+          <label className="lbi-field">
+            <span>Password</span>
+            <input
+              type="password"
+              required
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter your password"
+            />
+          </label>
+
+          <button type="submit" className="lbi-btn" disabled={submitting}>
+            {submitting ? 'Signing In...' : 'Sign In'}
+          </button>
+        </form>
+
+        <p className="lbi-muted" style={{ fontSize: '0.8rem', marginTop: '1rem', marginBottom: 0 }}>
+          Sign in with your registered email and password. Email / OTP delivery, if enabled by
+          the backend, is never simulated on the client.
+        </p>
+
+        <div className="lbi-auth-links">
+          <Link to="/forgot-password" className="lbi-nav-link">
+            Forgot password?
+          </Link>
+          <Link to="/register" className="lbi-nav-link">
+            Create an account
+          </Link>
         </div>
-      )}
-
-      {error && (
-        <div className="lbi-alert lbi-alert-error" role="alert">
-          {error}
-        </div>
-      )}
-
-      <form onSubmit={handleSubmit} className="lbi-form" noValidate>
-        <label className="lbi-field">
-          <span>Email Address</span>
-          <input
-            type="email"
-            required
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@company.in"
-          />
-        </label>
-
-        <label className="lbi-field">
-          <span>Password</span>
-          <input
-            type="password"
-            required
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter your password"
-          />
-        </label>
-
-        <button type="submit" className="lbi-btn" disabled={submitting}>
-          {submitting ? 'Signing In...' : 'Sign In'}
-        </button>
-      </form>
-
-      <div className="lbi-auth-links">
-        <Link to="/forgot-password" className="lbi-nav-link">
-          Forgot password?
-        </Link>
-        <Link to="/verify-email" className="lbi-nav-link">
-          Verify email token
-        </Link>
-        <Link to="/register" className="lbi-nav-link">
-          Create an account
-        </Link>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

@@ -9,6 +9,7 @@ export interface SharedAuthConfig {
   jwtAudience: string;
   cookieSecure: boolean;
   cookieSameSite: 'lax' | 'strict' | 'none';
+  requireEmailVerification: boolean;
   emailVerifyTtlMinutes: number;
   passwordResetTtlMinutes: number;
   loginMaxAttempts: number;
@@ -51,6 +52,11 @@ export function loadSharedAuthConfig(overrides: Partial<SharedAuthConfig> = {}):
     cookieSameSite:
       overrides.cookieSameSite ??
       ((process.env.COOKIE_SAMESITE as 'lax' | 'strict' | 'none' | undefined) ?? 'lax'),
+    requireEmailVerification:
+      overrides.requireEmailVerification ??
+      (process.env.REQUIRE_EMAIL_VERIFICATION !== undefined
+        ? process.env.REQUIRE_EMAIL_VERIFICATION === 'true'
+        : env.NODE_ENV === 'production' || env.NODE_ENV === 'test'),
     emailVerifyTtlMinutes:
       overrides.emailVerifyTtlMinutes ?? Number(process.env.EMAIL_VERIFY_TTL_MINUTES ?? 60),
     passwordResetTtlMinutes:
