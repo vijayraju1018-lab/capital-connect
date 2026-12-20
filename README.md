@@ -6,6 +6,24 @@ LBI is a local-business management, discovery, analytics, and investor-intellige
 
 > **Evidence status (2026-12-19):** The owner dashboard and local API were inspected in an authenticated `lbi_demo` browser session. The dashboard identifies its displayed values as synthetic demonstration data. Local health/readiness and builds were checked; production Atlas, Gemini, all portal workflows, and deployment were not verified. See [EVIDENCE.md](./EVIDENCE.md) and [DEPLOYMENT_READINESS_REPORT.md](./DEPLOYMENT_READINESS_REPORT.md).
 
+> **Security notice (2026-12-20):** A review found non-placeholder demo-account password values in the public Git history, in `LBI_DEMO_CREDENTIALS_SHEET.md` and `src/scripts/seed-demo-complete.ts` (commit `f6cf9cd`). Values are intentionally omitted. Treat affected accounts as exposed if they exist or were reused. Do not distribute an archive containing the original `.git` history until the finding is remediated. Details are in [EVIDENCE.md](./EVIDENCE.md#23-security-and-confidentiality-audit).
+
+## Table of contents
+
+- [Problem, solution, and objectives](#problem-solution-and-objectives)
+- [Users and portals](#users-and-portals)
+- [Architecture](#architecture)
+- [Technology stack](#technology-stack)
+- [Repository map](#repository-map)
+- [Local development](#local-development)
+- [Deployment](#deployment)
+- [Documentation and evidence](#documentation-and-evidence)
+- [Team contribution records](#team-contribution-records)
+- [Cinematic website introduction](#cinematic-website-introduction)
+- [Data, safety, and product boundaries](#data-safety-and-product-boundaries)
+- [Contribution guidelines](#contribution-guidelines)
+- [License](#license)
+
 ## Problem, solution, and objectives
 
 Local businesses often lack accessible digital tools for maintaining operational and financial records. Investors have difficulty discovering businesses and reviewing consistent, trustworthy information; owners may not have clear visibility into financial trends and risks. LBI brings business records, analytics, document workflows, public discovery, and investor research into one role-based application.
@@ -285,6 +303,12 @@ Deployment configuration targets Vercel (frontend), Render (Express API), MongoD
 - [Architecture diagrams index](./docs/evidence/architecture/README.md)
 - Preserved references: [`documentation/original-references/`](./documentation/original-references/)
 
+## Team contribution records
+
+The available Git refs contain 28 reachable commits authored under four Git author handles: `thirumalasrinivas9573-cell`, `nekkantilasya05-png`, `pasumarthisupraja09-oss`, and `vijayraju1018-lab`. Project records map these handles to the Srinu, Lasya, Suprajah/Supraja, and Vijay workstreams with differing levels of confidence. A Git author count is not a measure of effort or ownership of merged files. Sahithi is named in planning and agent records, but no Sahithi author identity or branch is present in the inspected refs. See [the contribution audit](./EVIDENCE.md#16-team-contributions) and [Git/merge evidence](./EVIDENCE.md#22-git-and-merge-evidence) for the distinctions and limitations.
+
+No `LICENSE` file is tracked. Reuse and redistribution terms have not been established by this repository.
+
 ## Cinematic website introduction
 
 The home route lazily loads an optional 50-second introduction on a visitor's first visit in the current browser session. It does not call the backend; **all charts and investment visuals are conceptual**, contain no financial values, and are labelled accordingly. The existing LBI monogram is used because no separate official logo asset was found.
@@ -314,5 +338,18 @@ Test and build results, capture context, accessibility behavior, and known limit
 - Keep `lbi_dev`, `lbi_test`, `lbi_demo`, and production `lbi_prod` isolated. Never present synthetic demo rows as verified business or investor information.
 - The simulated investor market is paper-only. No real-money securities execution, custody, transfers, or withdrawals are established by this application.
 - Do not claim legal/regulatory compliance without qualified review.
+- The public history currently contains demo-account credential values identified in the security notice above. Rotation/validity was not verified, and no cleanup or history rewrite has been performed.
 - Do not commit credentials, real `.env` files, JWTs, or private user/business data.
 - Do not claim a provider, API, test, workflow, screenshot, or deployment is verified unless evidence in this repository documents the test and its limits.
+
+## Contribution guidelines
+
+- Keep changes scoped to an approved issue or task and preserve the existing modular architecture.
+- Run the smallest relevant typecheck, test, and build commands; report failures and blockers accurately.
+- Update implementation evidence when behavior or verification status changes.
+- Keep secrets and real user/business data out of source, tests, screenshots, logs, and documentation.
+- Do not label simulated, demo, or paper-market data as live or verified.
+
+## License
+
+No repository license file was found in the inspected refs. The project does not grant an explicit open-source license in this checkout; obtain permission before reuse or redistribution.
