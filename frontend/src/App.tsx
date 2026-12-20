@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
 import { ADMIN_ROLES } from './types/auth';
 import { type BackendHealthPayload, fetchBackendHealth } from './api/healthApi';
 import { Layout } from './app/Layout';
+import { useI18n } from './app/I18nProvider';
 import { ProtectedRoute } from './app/ProtectedRoute';
 import { AdminPortalPage } from './features/admin-portal/AdminPortalPage';
 import { ForbiddenPage } from './features/auth/ForbiddenPage';
@@ -18,10 +19,24 @@ import { OwnerPortalPage } from './features/owner-portal/OwnerPortalPage';
 import { PublicBusinessWebsitePage } from './features/public-website/PublicBusinessWebsitePage';
 import { PublicDirectoryPage } from './features/public-website/PublicDirectoryPage';
 
+const IntroAnimation = lazy(() =>
+  import('./features/intro/IntroAnimation').then((module) => ({
+    default: module.IntroAnimation,
+  })),
+);
+
 type HealthState =
   | { kind: 'loading' }
   | { kind: 'ready'; data: BackendHealthPayload }
   | { kind: 'error'; message: string };
+
+function shouldShowIntro(): boolean {
+  try {
+    return window.sessionStorage.getItem('lbi_intro_seen') !== 'true';
+  } catch {
+    return false;
+  }
+}
 
 const PORTAL_CARDS = [
   {
@@ -55,7 +70,10 @@ const PORTAL_CARDS = [
 ] as const;
 
 function HomePage() {
+  const { t } = useI18n();
   const [health, setHealth] = useState<HealthState>({ kind: 'loading' });
+  const [introVisible, setIntroVisible] = useState(shouldShowIntro);
+  const replayIntroButtonRef = useRef<HTMLButtonElement>(null);
 
   const checkHealth = useCallback(async (signal?: AbortSignal) => {
     setHealth({ kind: 'loading' });
@@ -69,6 +87,11 @@ function HomePage() {
     }
   }, []);
 
+  const closeIntro = useCallback(() => {
+    setIntroVisible(false);
+    window.setTimeout(() => replayIntroButtonRef.current?.focus(), 0);
+  }, []);
+
   useEffect(() => {
     const controller = new AbortController();
     void checkHealth(controller.signal);
@@ -77,6 +100,29 @@ function HomePage() {
 
   return (
     <>
+      {introVisible && (
+        <Suspense fallback={null}>
+          <IntroAnimation onClose={closeIntro} />
+        </Suspense>
+      )}
+
+      <section className="lbi-card lbi-intro-launch">
+        <div>
+          <h2>{t('One Platform. Every Local Business. More Opportunities.')}</h2>
+          <p className="lbi-muted">
+            {t('Universal Local Business Management, Discovery & Investment Platform.')}
+          </p>
+        </div>
+        <button
+          ref={replayIntroButtonRef}
+          type="button"
+          className="lbi-btn"
+          onClick={() => setIntroVisible(true)}
+        >
+          {t('Replay Introduction')}
+        </button>
+      </section>
+
       <section className="lbi-card" aria-live="polite">
         <div className="lbi-status-row">
           <h2>Backend Health Status</h2>
@@ -110,8 +156,7 @@ function HomePage() {
               <span className="lbi-badge">Backend Unreachable</span>
             </p>
             <p className="lbi-muted">
-              {health.message}. Start the backend server on http://localhost:5000 to verify live
-              connectivity.
+              {health.message}. Check the configured backend API endpoint or try again later.
             </p>
           </div>
         )}

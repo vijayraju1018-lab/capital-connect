@@ -1,0 +1,45 @@
+{
+  "verifiedAtLocalDate": "2026-12-19",
+  "environment": "local development",
+  "checks": [
+    {
+      "method": "GET",
+      "path": "/api/v1/health",
+      "httpStatus": 200,
+      "service": "lbi-backend",
+      "environmentReported": "development",
+      "database": {
+        "state": "connected",
+        "name": "lbi_demo"
+      },
+      "ai": {
+        "activeProvider": "none",
+        "gemini": "NOT_CONFIGURED",
+        "liveVerification": "NOT_TESTED"
+      },
+      "documentStorage": "private_local_storage",
+      "emailProvider": "NOT_CONFIGURED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "httpStatus": 200,
+      "environmentReported": "development",
+      "database": {
+        "state": "connected",
+        "name": "lbi_demo"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/owner",
+      "httpStatus": 200,
+      "note": "The SPA route served an authenticated owner page in the shared browser. The UI explicitly labelled its business data synthetic."
+    }
+  ],
+  "limitations": [
+    "This response summary is local and is not production Atlas verification.",
+    "No protected owner endpoint response body or individual HTTP status was captured separately.",
+    "No credentials, tokens, user identifiers, or financial values are included."
+  ]
+}

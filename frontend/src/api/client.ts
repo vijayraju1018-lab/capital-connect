@@ -1,16 +1,40 @@
 import { ApiRequestError, type ApiErrorBody } from '../types/auth';
 
-const configuredBase = (import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5000/api/v1').replace(
-  /\/+$/,
-  '',
-);
+function getApiBase(): string {
+  const configuredBase = import.meta.env.VITE_API_BASE_URL?.trim();
 
-function normalizeBase(base: string): string {
-  return base || 'http://localhost:5000/api/v1';
+  if (!configuredBase) {
+    if (import.meta.env.PROD) {
+      throw new Error('VITE_API_BASE_URL must be configured for production deployments.');
+    }
+    return 'http://localhost:5000/api/v1';
+  }
+
+  if (import.meta.env.PROD) {
+    let apiUrl: URL;
+    try {
+      apiUrl = new URL(configuredBase);
+    } catch {
+      throw new Error('VITE_API_BASE_URL must be an absolute HTTPS URL in production.');
+    }
+
+    const hostname = apiUrl.hostname.toLowerCase();
+    if (
+      apiUrl.protocol !== 'https:' ||
+      hostname === 'localhost' ||
+      hostname === '127.0.0.1' ||
+      hostname === '[::1]' ||
+      hostname.endsWith('.localhost')
+    ) {
+      throw new Error('VITE_API_BASE_URL must point to an HTTPS backend in production.');
+    }
+  }
+
+  return configuredBase.replace(/\/+$/, '');
 }
 
 export function buildApiUrl(path: string): string {
-  const base = normalizeBase(configuredBase);
+  const base = getApiBase();
   if (!/^https?:\/\//i.test(base) && base.startsWith('/')) {
     if (base === '/api/v1' && path.startsWith('/api/v1')) return path;
   }

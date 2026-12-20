@@ -1,86 +1,318 @@
-# capital-connect
+# LBI — Local Business Investor
 
-LBI is intended to be a local business management, discovery, analytics, and investor-intelligence platform. The initial market is Andhra Pradesh, India, with a path to Pan-India expansion.
+**One Platform. Every Local Business. More Opportunities.**
 
-> **Rebuild status: Phase 0 baseline verified; Phase 1+ work remains separate.** The original production source has not been recovered. Files already present in the workspace include later-phase artifacts that were not created or expanded during this Phase 0 verification. No MongoDB connection or real credential setup was performed.
+LBI is a local-business management, discovery, analytics, and investor-intelligence application. Its initial market is Andhra Pradesh, India, with a potential Pan-India expansion path. This repository contains a React/Vite frontend and an integrated Node.js/Express/TypeScript API, plus separate supporting projects and historical reports.
 
-## Product experiences
+> **Evidence status (2026-12-19):** The owner dashboard and local API were inspected in an authenticated `lbi_demo` browser session. The dashboard identifies its displayed values as synthetic demonstration data. Local health/readiness and builds were checked; production Atlas, Gemini, all portal workflows, and deployment were not verified. See [EVIDENCE.md](./EVIDENCE.md) and [DEPLOYMENT_READINESS_REPORT.md](./DEPLOYMENT_READINESS_REPORT.md).
 
-1. **Business Owner Portal** — business onboarding and verification; financial records and analytics; mechanical and industrial workflows; evidence-based AI business analysis; reports and customer enquiries.
-2. **Investor Portal** — investor onboarding and review; approved business discovery and disclosures; comparisons and private investor tools; bounded expressions of interest. Any simulated market feature must be isolated and unmistakably labelled as synthetic.
-3. **Admin Portal** — user and account governance, business and investor review queues, access control, and auditable administrative actions.
-4. **Customer Portal and public business websites** — public business discovery and profiles, products or services, and customer enquiry capture.
+## Problem, solution, and objectives
 
-These are product requirements, not implemented or verified features.
+Local businesses often lack accessible digital tools for maintaining operational and financial records. Investors have difficulty discovering businesses and reviewing consistent, trustworthy information; owners may not have clear visibility into financial trends and risks. LBI brings business records, analytics, document workflows, public discovery, and investor research into one role-based application.
 
-## Proposed architecture
+Project objectives are to:
 
-- **Backend:** Node.js, Express, and TypeScript; versioned REST API; modular monolith organized around domain features.
-- **Persistence:** MongoDB Atlas through Mongoose. Development, automated test, and synthetic demo environments use distinct databases: `lbi_dev`, `lbi_test`, and `lbi_demo`.
-- **Identity and authorization:** JWT-based authentication and backend-enforced role and resource authorization. Detailed token/session policy and permissions require design and security review before implementation.
-- **Frontend:** React, TypeScript, and Vite; responsive portal experiences using a shared, typed API integration layer.
-- **Cross-cutting:** validation, centralized error handling, auditability, automated tests, security controls, and deployment configuration.
+- Give business owners a place to maintain business, financial, and operational information.
+- Support controlled business discovery, investor due diligence, and expressions of interest.
+- Provide explainable financial and risk analysis with data provenance and explicit gaps.
+- Provide governance workflows for verification, review, and administration.
+- Support English, Telugu, and Hindi user interfaces.
 
-### Proposed workspace structure
+These are product goals, not a claim that every workflow is complete or production-ready.
+
+## Users and portals
+
+| Portal | Implemented areas in this checkout | Verification caveat |
+|---|---|---|
+| Business Owner | Business onboarding/profile, financial ledger and statements, operational records, analytics, documents, risk/AI panels, deals, investor settings, public website | Local owner view uses labelled synthetic `lbi_demo` data; not production data |
+| Investor | Profile/KYC, discovery, watchlist, comparison, research, due diligence, opportunity/deal and paper-market components | Source and tests exist; no production API workflow verified |
+| Admin | User, business, investor, opportunity, document, compliance, support, audit and configuration components | Source and tests exist; no production governance workflow verified |
+| Customer/public | Public directory, business websites, enquiries, customer and support components | Source and tests exist; no production workflow verified |
+
+Portal names are backed by routes and modules in this repository. Individual screens and APIs may remain incomplete, provider-dependent, or not live-verified; see the [feature matrix](./EVIDENCE.md#17-feature-completion-matrix).
+
+## Architecture
+
+The root `package.json` is the active integrated Express API used by the Render configuration. `backend/` and `capital-connect-investor/` are separate artifacts; they are not the API mounted by the root Express app.
+
+```mermaid
+flowchart LR
+  Browser[React 19 + Vite + TypeScript] -->|HTTPS / JSON, JWT| API[Express API /api/v1]
+  API --> Auth[JWT auth + RBAC + ownership checks]
+  API --> Domains[Owner, Investor, Admin, Customer, Documents, Deals, AI]
+  Domains --> Mongo[Mongoose / MongoDB]
+  AI --> Providers[Gemini / OpenAI-compatible / deterministic fallback]
+  Docs[Document workflows] --> LocalFiles[Private local filesystem provider]
+  API -. production target .-> Atlas[MongoDB Atlas lbi_prod]
+  Browser -. production target .-> Vercel[Vercel]
+  API -. production target .-> Render[Render]
+```
+
+### Frontend-to-backend communication
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant F as React/Vite frontend
+  participant C as Central API client
+  participant A as Express /api/v1
+  participant M as Mongoose
+  U->>F: Open portal / submit action
+  F->>C: typed request + access token
+  C->>A: HTTP request, credentials included
+  A->>A: validate, authenticate, authorize, scope resource
+  A->>M: query or update domain records
+  M-->>A: persisted records / computed DTO
+  A-->>C: success or structured error
+  C-->>F: data / visible loading or error state
+```
+
+### MongoDB integration
+
+```mermaid
+flowchart LR
+  Env[Environment config] --> DB[connectDatabase]
+  DB -->|MONGODB_URI + MONGODB_DB_NAME| M[Mongoose connection]
+  M --> AuthModels[Users, sessions, revocation, audit]
+  M --> OwnerModels[Businesses, ledger, projects, operations, documents]
+  M --> InvestorModels[Profiles, watchlists, interests, research, paper market]
+  M --> AIM[AI conversations, executions, feedback, snapshots]
+  DB -. current local connection .-> Demo[lbi_demo]
+  DB -. production is not configured .-> Prod[lbi_prod / Atlas]
+```
+
+### Master AI request flow
+
+```mermaid
+flowchart LR
+  Q[Authenticated request] --> I[Intent classifier]
+  I --> C[Verified role/business context]
+  C --> P[Task planner + agent registry]
+  P --> X[Plan executor]
+  X --> A[Authorized specialist agent(s)]
+  A --> R[Structured result + evidence/limitations]
+  R --> S[Provider synthesis when configured]
+  S --> O[Validated response + execution record]
+  S -. provider missing/failure .-> D[Deterministic fallback / unavailable status]
+```
+
+### Business Owner workflow
+
+```mermaid
+flowchart TD
+  O[Owner login] --> B[Owned business list]
+  B --> P[Business profile / verification]
+  B --> F[Ledger, statements, records]
+  B --> Op[Inventory, projects, production]
+  F --> An[Analytics, cash flow, comparisons]
+  B --> Doc[Document upload / extraction / review]
+  An --> Risk[Explainable risk and recommendations]
+  An --> AI[Owner AI and root-cause routes]
+  B --> Deal[Funding opportunity / investor relations]
+```
+
+### Investor workflow
+
+```mermaid
+flowchart TD
+  I[Investor registration / login] --> KYC[Investor profile and verification]
+  KYC --> Search[Eligible business/opportunity discovery]
+  Search --> Compare[Watchlist and comparisons]
+  Compare --> DD[Due-diligence notes and research]
+  DD --> Risk[Risk / deal intelligence]
+  Risk --> Interest[Interest / owner communication]
+  Search -. isolated simulation only .-> Paper[Virtual paper market]
+```
+
+### Document intelligence workflow
+
+```mermaid
+flowchart LR
+  Upload[Authorized upload] --> Storage[Storage provider abstraction]
+  Storage --> Extract[Text/OCR and financial extraction]
+  Extract --> Record[Document intelligence record]
+  Record --> Review[Human verification/review]
+  Review --> Approval[Approval / disclosure state]
+  Approval --> Analytics[Authorized financial or investor context]
+  Storage -. current default .-> Local[Private local filesystem]
+  Storage -. production storage pending .-> Cloud[Approved durable object storage]
+```
+
+### Risk intelligence workflow
+
+```mermaid
+flowchart LR
+  Inputs[Authorized records + completeness signals] --> Score[Deterministic weighted risk engine]
+  Score --> Category[LOW / MODERATE / HIGH / CRITICAL]
+  Score --> Reasons[Contributing factors and red flags]
+  Score --> Gaps[Missing data explicitly reported]
+  Reasons --> Actions[Mitigations / due-diligence actions]
+  Gaps --> Actions
+```
+
+### Authentication workflow
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant F as Frontend
+  participant A as Auth API
+  participant DB as MongoDB
+  U->>F: Register / login
+  F->>A: credentials and requested self-register role
+  A->>DB: validate account, password, email-verification state
+  A-->>F: short-lived access JWT + HttpOnly refresh cookie
+  F->>A: bearer-token API request
+  A->>A: role, permission, and resource-ownership checks
+  A-->>F: scoped response
+  Note over A,F: Email verification is still present in the current auth contract.
+```
+
+### Owner-to-investor workflow
+
+```mermaid
+flowchart LR
+  Owner[Business Owner] --> Records[Verified business / financial / document records]
+  Records --> Disclosure[Owner-managed investor disclosures]
+  Disclosure --> Discovery[Investor discovery and eligibility]
+  Discovery --> DD[Investor analysis and due diligence]
+  DD --> Interest[Bounded expression of interest / communication]
+  Interest --> Governance[Admin review and audit]
+  Interest -. no real-money execution .-> Stop[No custody, transfer, or withdrawal workflow]
+```
+
+## Technology stack
+
+| Technology | Use in this repository |
+|---|---|
+| React 19, React DOM, React Router | Browser UI and portal routing |
+| Vite 6, TypeScript | Frontend development/build and type-checking |
+| Node.js 24, Express 4, TypeScript | Integrated versioned REST API and modular domain services |
+| MongoDB, Mongoose 9 | Persistence and typed schemas/models |
+| JWT, `jsonwebtoken`, cookie-parser | Access-token authentication and refresh-session handling |
+| Zod | Request and environment validation |
+| Helmet, CORS, rate limits, NoSQL sanitization | HTTP security controls and request validation |
+| `@google/genai` | Gemini provider implementation; live provider is not configured in the inspected local environment |
+| Tesseract.js, `pdfjs-dist` | OCR/PDF and document processing dependencies |
+| Vitest, Testing Library, Supertest, Playwright | Unit, integration, UI, and end-to-end test tooling |
+
+Additional dependencies, service state, and package scripts are recorded in the root and frontend `package.json` files.
+
+## Repository map
 
 ```text
-C:\Projects\LBI
-├── backend/                  # Express API, domain modules, and backend tests
-├── frontend/                 # React application, shared API client, and UI tests
-├── database/                 # Schemas, indexes, migrations, and isolated fixtures
-├── testing/                  # End-to-end, security, and reconciliation tests
-├── security/                 # Policies, threat models, and compliance review notes
-├── deployment/               # Environment configuration, containers, CI, and backups
-├── documentation/
-│   ├── original-references/  # Preserved source documents; do not edit
-│   ├── architecture/        # Approved architecture and interface decisions
-│   └── reports/               # Verification and project reports
-├── LBI-REBUILD-BASELINE.md
-├── LBI-REBUILD-ROADMAP.md
-└── README.md
+src/                         Integrated Express API (root package)
+  config/                    Environment and Mongoose connection
+  core/                      Errors, middleware, shared types/utilities
+  modules/                   Auth, owner, investor, admin, AI, documents, deals, etc.
+  routes/index.ts            Central /api/v1 module registration
+  server.ts                  Connect-before-listen startup and shutdown
+frontend/src/                React application, shared API client, portals, i18n, tokens
+tests/                       Backend unit and integration suites
+frontend/tests/              Frontend component and workflow tests
+testing/                     Separate Playwright E2E/security/reconciliation project
+database/                    Schemas, migrations, indexes, and isolated fixtures
+capital-connect-investor/    Separate Python Investor API artifact
+docs/                        Existing architecture notes and reports
+documentation/               Preserved source/reference material and reports
 ```
 
-This is the proposed organization, not a claim that the listed components are implemented. The corresponding top-level folders already exist in the workspace; their present contents and provenance have not been validated.
+## Local development
 
-## Existing Investor FastAPI backend
+### Prerequisites
 
-A separate Investor FastAPI application is present under `capital-connect-investor/app`. Its setup and test instructions are documented here for that artifact; its presence does not change the proposed architecture or establish that the broader product requirements are implemented. Python 3.11+ is required (Python 3.14 was verified). From the repository root, create a local environment and install its pinned runtime dependencies:
+- Node.js `24.24.0` as pinned by `.node-version` and `.nvmrc`, with npm.
+- MongoDB connection configured for a non-production development database.
+- Windows PowerShell examples below; do not copy credentials into source control.
+
+### Install and configure
 
 ```powershell
-py -3.14 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r capital-connect-investor\requirements.txt
+npm ci
+npm ci --prefix frontend
+Copy-Item .env.example .env
+Copy-Item frontend\.env.example frontend\.env.local
 ```
 
-Run tests from the application directory:
+Edit `.env` locally with an authorized development MongoDB URI and `MONGODB_DB_NAME=lbi_dev`. The inspected running browser used `lbi_demo`; never treat its records as real business data. Keep backend secrets only in the backend `.env`, which is gitignored. The frontend template uses `VITE_API_BASE_URL=http://localhost:5000/api/v1`; do not put Gemini, JWT, or database secrets in any `VITE_*` variable.
+
+### Start backend and frontend
+
+In separate PowerShell terminals from the repository root:
 
 ```powershell
-Set-Location capital-connect-investor\app
-..\..\.venv\Scripts\python.exe -m unittest tests.test_main -v
+npm run dev
+npm run dev --prefix frontend
 ```
 
-Start the app from the repository root:
+The backend defaults to port `5000`; Vite uses port `3000` and proxies `/api` to the backend. Local URLs:
+
+- Frontend: `http://localhost:3000`
+- API: `http://localhost:5000/api/v1`
+- Liveness: `http://localhost:5000/api/v1/health`
+- Readiness: `http://localhost:5000/api/v1/health/ready`
+
+The current local health and readiness endpoints returned HTTP 200 on 2026-12-19. Health identified `lbi_demo`, not Atlas production. See [sanitized local health evidence](./docs/evidence/api-responses/local-health.json).
+
+### Tests and builds
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn main:app --app-dir capital-connect-investor\app --host 127.0.0.1 --port 8000
+npm run typecheck
+npm run build
+npm run test:unit
+npm run test:integration
+npm run typecheck --prefix frontend
+npm test --prefix frontend
+npm run build --prefix frontend
 ```
 
-The health endpoints are `/health/live` and `/health/ready`. See [HYBRID_BACKEND_INTEGRATION_AUDIT.md](HYBRID_BACKEND_INTEGRATION_AUDIT.md) for repository and integration status.
+The latest backend integration run collected the full suite despite the extra file arguments, and failed; see [test results](./EVIDENCE.md#13-automated-testing) and the [deployment readiness report](./DEPLOYMENT_READINESS_REPORT.md). To run a focused test, invoke Vitest directly with explicit file paths rather than appending them to the `test:integration` script.
 
-## Data and safety boundaries
+## Deployment
 
-- Keep development (`lbi_dev`), test (`lbi_test`), and synthetic demo (`lbi_demo`) data strictly separate. Never use demo records as real business or investor data.
-- Do not use fake success responses or static-only dashboards in place of real workflows.
-- Do not claim database integration, security controls, or feature completion without executable verification.
-- Never commit credentials or `.env` files.
-- Do not claim regulatory compliance without qualified review. Do not implement real-money securities trading, custody, transfers, or withdrawals without appropriate legal review and authorization.
+Deployment configuration targets Vercel (frontend), Render (Express API), MongoDB Atlas, and Gemini, but **no public service is deployed**. Production readiness is blocked by Atlas provisioning/verification, durable document storage, email delivery, Gemini verification, integration-test failure, and operational controls. Follow [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) and stop before creating or applying paid services until explicitly approved.
 
-## References and current status
+## Documentation and evidence
 
-The two supplied Markdown references are preserved under [`documentation/original-references/`](./documentation/original-references/):
+- [Implementation evidence and feature matrix](./EVIDENCE.md)
+- [API documentation](./API_DOCUMENTATION.md)
+- [Database architecture](./DATABASE_ARCHITECTURE.md)
+- [Master AI architecture](./MASTER_AI_ARCHITECTURE.md)
+- [Deployment guide](./DEPLOYMENT_GUIDE.md)
+- [Project completion report](./PROJECT_COMPLETION_REPORT.md)
+- [Deployment readiness report](./DEPLOYMENT_READINESS_REPORT.md)
+- [Screenshot evidence](./docs/evidence/screenshots/README.md)
+- [Architecture diagrams index](./docs/evidence/architecture/README.md)
+- Preserved references: [`documentation/original-references/`](./documentation/original-references/)
 
-- `LBI-EXISTING-PROJECT-DISCOVERY.md`
-- `LBI-ORIGINAL-PROJECT-RECOVERY-REPORT.md`
+## Cinematic website introduction
 
-They document discovery and recovery findings, including the absence of accessible original application source in the searched locations. They do not prove that earlier implementation claims work. See the [rebuild baseline](./LBI-REBUILD-BASELINE.md) for the distinction between those findings and unverified files currently in this workspace, and the [roadmap](./LBI-REBUILD-ROADMAP.md) for the proposed gated sequence.
+The home route lazily loads an optional 50-second introduction on a visitor's first visit in the current browser session. It does not call the backend; **all charts and investment visuals are conceptual**, contain no financial values, and are labelled accordingly. The existing LBI monogram is used because no separate official logo asset was found.
 
-**Next gate:** review and approve the proposed architecture and folder structure. No further application implementation is included in this initialization.
+| Scene | Time |
+|---|---:|
+| Local-business challenges | 0–6 s |
+| LBI brand reveal | 6–12 s |
+| Business Owner intelligence | 12–20 s |
+| Master AI intelligence | 20–28 s |
+| Investor intelligence | 28–36 s |
+| Connected ecosystem | 36–44 s |
+| Final brand reveal | 44–50 s |
+
+The feature is implemented in `frontend/src/features/intro/IntroAnimation.tsx` and its stylesheet. Reusable visuals include the particle background, conceptual financial charts, AI network, portal connections, and final logo reveal. Controls support skip, pause/resume, progress, keyboard Escape/Space, and replay from the home launch panel. The intro uses the existing English/Telugu/Hindi i18n provider and saved language preference. It remembers skip/completion for the session, pauses when the tab is hidden, and presents a translated static overview when reduced motion is preferred. Sound is muted by default; opting in enables a soft Web Audio chime at scene transitions. No animation/audio dependency or backend endpoint is added.
+
+Real local-browser captures:
+
+- [English LBI brand reveal](./docs/evidence/screenshots/lbi-intro-scene-brand-en.png)
+- [Telugu Business Owner conceptual dashboard](./docs/evidence/screenshots/lbi-intro-scene-owner-te.png)
+- [English final brand reveal](./docs/evidence/screenshots/lbi-intro-scene-finale-en.png)
+
+Test and build results, capture context, accessibility behavior, and known limitations are recorded in [EVIDENCE.md](./EVIDENCE.md#21-cinematic-introduction).
+
+## Data, safety, and product boundaries
+
+- Keep `lbi_dev`, `lbi_test`, `lbi_demo`, and production `lbi_prod` isolated. Never present synthetic demo rows as verified business or investor information.
+- The simulated investor market is paper-only. No real-money securities execution, custody, transfers, or withdrawals are established by this application.
+- Do not claim legal/regulatory compliance without qualified review.
+- Do not commit credentials, real `.env` files, JWTs, or private user/business data.
+- Do not claim a provider, API, test, workflow, screenshot, or deployment is verified unless evidence in this repository documents the test and its limits.

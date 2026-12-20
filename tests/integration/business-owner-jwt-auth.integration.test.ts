@@ -21,6 +21,7 @@ const authConfig: SharedAuthConfig = {
   jwtAudience: 'lbi-test-api',
   cookieSecure: false,
   cookieSameSite: 'lax',
+  requireEmailVerification: true,
   emailVerifyTtlMinutes: 60,
   passwordResetTtlMinutes: 30,
   loginMaxAttempts: 5,

@@ -211,7 +211,11 @@ h4 {
   justify-content: center;
   gap: 0.4rem;
   cursor: pointer;
-  background: linear-gradient(135deg, var(--lbi-accent-primary), color-mix(in srgb, var(--lbi-accent-primary) 82%, var(--lbi-accent-electric)));
+  background: linear-gradient(
+    135deg,
+    var(--lbi-accent-primary),
+    color-mix(in srgb, var(--lbi-accent-primary) 82%, var(--lbi-accent-electric))
+  );
   color: #17140a;
   border: 1px solid color-mix(in srgb, var(--lbi-accent-electric) 35%, var(--lbi-border));
   border-radius: 8px;
@@ -219,7 +223,10 @@ h4 {
   font-weight: 600;
   font-size: 0.9rem;
   text-decoration: none;
-  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    filter 140ms ease;
 }
 
 .lbi-btn:hover:not(:disabled) {
@@ -268,7 +275,9 @@ h4 {
   border-radius: 12px;
   padding: 1.25rem;
   box-shadow: var(--lbi-card-shadow);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .lbi-card:hover {
@@ -396,7 +405,10 @@ h4 {
   color: var(--lbi-text-primary);
   font-weight: 600;
   font-size: 0.85rem;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
 }
 
 .lbi-tab:hover:not(.lbi-tab-active) {
@@ -404,7 +416,11 @@ h4 {
 }
 
 .lbi-tab-active {
-  background: linear-gradient(135deg, var(--lbi-accent-primary), color-mix(in srgb, var(--lbi-accent-primary) 78%, var(--lbi-accent-electric)));
+  background: linear-gradient(
+    135deg,
+    var(--lbi-accent-primary),
+    color-mix(in srgb, var(--lbi-accent-primary) 78%, var(--lbi-accent-electric))
+  );
   border-color: var(--lbi-accent-electric);
   color: #ffffff;
   box-shadow: 0 2px 10px rgba(8, 119, 209, 0.25);
@@ -746,5 +762,32 @@ h4 {
     border-right: none;
     border-bottom: 1px solid var(--lbi-border);
     max-height: 110px;
+  }
+}
+
+.lbi-intro-launch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+  border-color: color-mix(in srgb, var(--lbi-accent-primary) 38%, var(--lbi-border));
+  background:
+    radial-gradient(ellipse at 85% 50%, rgba(212, 175, 55, 0.08), transparent 38%),
+    var(--lbi-bg-card);
+}
+
+.lbi-intro-launch h2 {
+  margin-bottom: 0.4rem;
+}
+
+.lbi-intro-launch p {
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .lbi-intro-launch {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
